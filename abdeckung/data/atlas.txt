@@ -2,8 +2,48 @@ D|2026-11-16
 A|at-carinthia|p|L|Carinthia|Kärnten|at/Kärnten|pw96C-6ZoG_iBiGqDkBmO2NnNgEc2CpH2C6BxG6WM-IkDuI1C0SxH8OsIiU1DqO0CudhIgJpErBlHoChFmFRrGpCpCqBjCnBlF7F7DxErMtDhDuCtCqB_FC_PwElQO5N4C_L
 A|es-madrid|p|MC|Madrid|Madrid|es|c40420,-3700,22000
 A|tr-istanbul|p|MTFS|Istanbul|Istanbul|tr|c41010,28980,45000
-A|ua-kyiv|p|MTS|Kyiv|Kiew|ua|c50450,30520,30000
+A|ua-kyiv|p|M|Kyiv|Kiew|ua|c50450,30520,30000
 A|xk-pristina|p|C|Pristina|Pristina|xk|c42660,21170,15000
+A|gr-athens|p|C|Athens and Piraeus|Athen und Piräus|gr|c37990,23730,18000
+A|pt-porto|p|C|Porto|Porto|pt|c41150,-8620,9000
+A|tr-izmir|p|CF|İzmir|İzmir|tr|c38440,27150,15000
+A|tr-bursa|p|MT|Bursa|Bursa|tr|c40200,29070,12000
+A|tr-adana|p|M|Adana|Adana|tr|c37000,35320,10000
+A|tr-kayseri|p|TC|Kayseri|Kayseri|tr|c38730,35490,10000
+A|tr-eskisehir|p|T|Eskişehir|Eskişehir|tr|c39790,30530,8000
+A|tr-samsun|p|T|Samsun|Samsun|tr|c41280,36340,8000
+A|tr-trabzon|p|C|Trabzon|Trabzon|tr|c40980,39720,8000
+A|es-zaragoza|p|C|Zaragoza|Saragossa|es|c41650,-890,8000
+A|es-cordoba|p|C|Córdoba|Córdoba|es|c37880,-4770,7000
+A|es-tenerife|p|T|Santa Cruz and La Laguna|Santa Cruz und La Laguna|es|c28470,-16250,9000
+A|gb-glasgow|p|M|Glasgow|Glasgow|gb|c55880,-4250,5000
+A|gb-nottingham|p|T|Nottingham|Nottingham|gb|c52970,-1170,9000
+A|sk-kosice|p|TC|Košice|Košice|sk|c48730,21250,8000
+A|it-trieste|p|C|Trieste|Triest|it|c45650,13800,7000
+A|it-bergamo|p|TC|Bergamo|Bergamo|it|c45700,9670,7000
+A|it-como|p|CF|Como|Como|it|c45810,9080,7000
+A|it-pescara|p|C|Pescara|Pescara|it|c42460,14220,7000
+A|it-messina|p|T|Messina|Messina|it|c38200,15550,6000
+A|az-baku|p|M|Baku|Baku|az|c40400,49860,15000
+A|am-yerevan|p|MC|Yerevan|Jerewan|am|c40180,44510,12000
+A|ua-kharkiv|p|MTC|Kharkiv|Charkiw|ua|c50000,36250,15000
+A|ua-dnipro|p|MTC|Dnipro|Dnipro|ua|c48480,35000,15000
+A|ua-zaporizhzhia|p|TC|Zaporizhzhia|Saporischschja|ua|c47860,35170,12000
+A|ua-kryvyirih|p|TC|Kryvyi Rih|Krywyj Rih|ua|c47930,33340,15000
+A|ua-mykolaiv|p|TC|Mykolaiv|Mykolajiw|ua|c46970,31980,9000
+A|ua-vinnytsia|p|TC|Vinnytsia|Winnyzja|ua|c49230,28480,9000
+A|ua-zhytomyr|p|TC|Zhytomyr|Schytomyr|ua|c50250,28660,8000
+A|ua-kherson|p|C|Kherson|Cherson|ua|c46630,32600,8000
+A|ua-poltava|p|C|Poltava|Poltawa|ua|c49570,34570,8000
+A|ua-chernihiv|p|C|Chernihiv|Tschernihiw|ua|c51500,31300,8000
+A|ua-chernivtsi|p|C|Chernivtsi|Czernowitz|ua|c48310,25920,8000
+A|ua-cherkasy|p|C|Cherkasy|Tscherkassy|ua|c49430,32070,8000
+A|ua-sumy|p|C|Sumy|Sumy|ua|c50920,34780,8000
+A|ua-rivne|p|C|Rivne|Riwne|ua|c50620,26250,7000
+A|ua-kropyvnytskyi|p|C|Kropyvnytskyi|Kropywnyzkyj|ua|c48500,32260,7000
+A|ua-ternopil|p|C|Ternopil|Ternopil|ua|c49540,25580,7000
+A|ua-lutsk|p|C|Lutsk|Luzk|ua|c50750,25330,7000
+A|ua-khmelnytskyi|p|C|Khmelnytskyi|Chmelnyzkyj|ua|c49420,27000,7000
 A|town-jp-osaka|s||Ōsaka|Ōsaka|jp|c34752,135458,10000
 A|town-jp-yokohama|s||Yokohama|Yokohama|jp|c35431,139602,10000
 A|town-tn-tunis|s||Tunis|Tunis|tn|c36803,10180,10000
@@ -14,7 +54,6 @@ A|town-us-sanbernardino|s||San Bernardino|San Bernardino|us|c34122,-117302,10000
 A|town-us-columbus|s||Columbus|Columbus|us|c39982,-82992,10000
 A|town-us-westpalmbeach|s||West Palm Beach|West Palm Beach|us|c26745,-80124,10000
 A|town-us-birmingham|s||Birmingham|Birmingham|us|c33530,-86825,10000
-A|town-ua-dnipro|s||Dnipro|Dnipro|ua|c48482,34998,10000
 A|town-us-bridgeport|s||Bridgeport|Bridgeport|us|c41182,-73202,10000
 A|town-us-buffalo|s||Buffalo|Buffalo|us|c42882,-78882,10000
 A|town-us-jacksonville|s||Jacksonville|Jacksonville|us|c30332,-81672,10000
@@ -35,7 +74,6 @@ A|town-us-lowell|s||Lowell|Lowell|us|c42634,-71317,10000
 A|town-us-stockton|s||Stockton|Stockton|us|c37958,-121290,10000
 A|town-jp-utsunomiya|s||Utsunomiya|Utsunomiya|jp|c36550,139870,10000
 A|town-us-syracuse|s||Syracuse|Syracuse|us|c43050,-76150,10000
-A|town-ua-kryvyirih|s||Kryvyi Rih|Kryvyi Rih|ua|c47928,33345,10000
 A|town-us-pasadena|s||Pasadena|Pasadena|us|c29661,-95148,10000
 A|town-us-fresno|s||Fresno|Fresno|us|c36748,-119773,10000
 A|town-us-oceanside|s||Oceanside|Oceanside|us|c33220,-117335,10000
@@ -68,8 +106,6 @@ A|town-us-sanford|s||Sanford|Sanford|us|c28790,-81280,7000
 A|town-tn-sousse|s||Sousse|Sousse|tn|c35830,10625,7000
 A|town-jp-miyazaki|s||Miyazaki|Miyazaki|jp|c31918,131418,7000
 A|town-us-modesto|s||Modesto|Modesto|us|c37655,-120990,7000
-A|town-es-cordoba|s||Córdoba|Córdoba|es|c37880,-4770,7000
-A|town-it-pescara|s||Pescara|Pescara|it|c42455,14219,7000
 A|town-us-youngstown|s||Youngstown|Youngstown|us|c41100,-80650,7000
 A|town-ma-ksarelkebir|s||Ksar El Kebir|Ksar El Kebir|ma|c35020,-5910,7000
 A|town-jp-hakodate|s||Hakodate|Hakodate|jp|c41795,140740,7000
@@ -78,11 +114,9 @@ A|town-jp-aomori|s||Aomori|Aomori|jp|c40825,140710,7000
 A|town-tr-iskenderun|s||İskenderun|İskenderun|tr|c36580,36170,7000
 A|town-us-riverside|s||Riverside|Riverside|us|c33942,-117398,7000
 A|town-jp-morioka|s||Morioka|Morioka|jp|c39720,141130,7000
-A|town-ua-sumy|s||Sumy|Sumy|ua|c50924,34781,7000
 A|town-jp-fukushima|s||Fukushima|Fukushima|jp|c37740,140470,7000
 A|town-us-worcester|s||Worcester|Worcester|us|c42270,-71800,7000
 A|town-es-cadiz|s||Cádiz|Cádiz|es|c36535,-6225,7000
-A|town-ua-zhytomyr|s||Zhytomyr|Zhytomyr|ua|c50246,28662,7000
 A|town-us-winstonsalem|s||Winston-Salem|Winston-Salem|us|c36105,-80260,7000
 A|town-us-melbourne|s||Melbourne|Melbourne|us|c28083,-80608,7000
 A|town-us-lexington|s||Lexington|Lexington|us|c38050,-84500,7000
@@ -94,7 +128,6 @@ A|town-us-davenport|s||Davenport|Davenport|us|c41554,-90588,7000
 A|town-us-mobile|s||Mobile|Mobile|us|c30680,-88050,7000
 A|town-us-jackson|s||Jackson|Jackson|us|c32299,-90185,7000
 A|town-us-coralsprings|s||Coral Springs|Coral Springs|us|c26271,-80271,7000
-A|town-it-como|s||Como|Como|it|c45810,9080,7000
 A|town-it-caserta|s||Caserta|Caserta|it|c41060,14337,7000
 A|town-us-shreveport|s||Shreveport|Shreveport|us|c32500,-93770,7000
 A|town-jp-shimonoseki|s||Shimonoseki|Shimonoseki|jp|c33965,130945,7000
@@ -108,12 +141,10 @@ A|town-us-fortpierce|s||Fort Pierce|Fort Pierce|us|c27447,-80326,7000
 A|town-us-tallahassee|s||Tallahassee|Tallahassee|us|c30450,-84280,7000
 A|town-us-columbus-2|s||Columbus|Columbus|us|c32470,-84980,7000
 A|town-us-daytonabeach|s||Daytona Beach|Daytona Beach|us|c29211,-81023,7000
-A|town-it-trieste|s||Trieste|Trieste|it|c45650,13800,7000
 A|town-us-huntsville|s||Huntsville|Huntsville|us|c34720,-86610,7000
 A|town-us-springfield|s||Springfield|Springfield|us|c37180,-93320,7000
 A|town-us-appleton|s||Appleton|Appleton|us|c44269,-88401,7000
 A|town-it-taranto|s||Taranto|Taranto|it|c40508,17230,7000
-A|town-it-bergamo|s||Bergamo|Bergamo|it|c45700,9670,7000
 A|town-ro-bacau|s||Bacău|Bacău|ro|c46578,26920,7000
 A|town-jp-kushiro|s||Kushiro|Kushiro|jp|c42975,144375,7000
 A|town-us-montgomery|s||Montgomery|Montgomery|us|c32362,-86279,7000
