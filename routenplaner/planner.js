@@ -6,6 +6,9 @@
 const API = (window.PUBLIT_ROUTER || 'https://api.transitous.org').replace(/\/$/, '');
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const qs = new URLSearchParams(location.search);
+// The home page carries the same planner (section.rp-home). There site.js owns the header, the language key and the page title.
+const HOME = !!$('.rp-home'), BASE = HOME ? '' : '../';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('shot');
 
 /* ---------- Language ---------- */
 const TXT = {
@@ -23,7 +26,7 @@ const TXT = {
     errT: 'Die Suche hat nicht geklappt.', errX: 'Der Routing-Dienst ist gerade nicht erreichbar. Bitte versuch es in ein paar Sekunden noch einmal.',
     pickT: 'Ort nicht gefunden.', pickX: s => `Zu „${s}“ gibt es keinen Treffer. Bitte wähl einen Vorschlag aus der Liste.`,
     geoErr: 'Standort nicht verfügbar. Bitte gib den Start von Hand ein.',
-    open: 'In Publit öffnen', share: 'Link teilen', copied: 'Link kopiert', map: 'Karte anzeigen', arrive: 'Ankunft',
+    open: 'In Publit öffnen', share: 'Link teilen', copied: 'Link kopiert', arrive: 'Ankunft', mapA: 'Karte mit der gewählten Verbindung', wait: 'Umsteigezeit', fastest: 'Schnellste', fewest: 'Wenigste Umstiege',
     appT: 'Unterwegs begleitet dich die App.', appX: 'Publit zeigt Verspätungen live, erinnert dich ans Aussteigen und findet einen neuen Anschluss, wenn einer platzt.', appB: 'App laden',
     i1: 'Nah- und Fernverkehr in einer Suche', i1x: 'Straßenbahn, Regionalzug und Nachtzug stehen in derselben Verbindung, auch wenn mehrere Betriebe fahren.',
     i2: 'Über Ländergrenzen hinweg', i2x: 'Der Routenplaner nutzt offene Fahrpläne aus ganz Europa. Wo es sie gibt, zeigt die Abdeckungskarte.',
@@ -45,7 +48,7 @@ const TXT = {
     errT: 'The search did not work.', errX: 'The routing service cannot be reached right now. Please try again in a few seconds.',
     pickT: 'Place not found.', pickX: s => `No match for “${s}”. Please pick a suggestion from the list.`,
     geoErr: 'Location not available. Please type your origin.',
-    open: 'Open in Publit', share: 'Share link', copied: 'Link copied', map: 'Show map', arrive: 'Arrival',
+    open: 'Open in Publit', share: 'Share link', copied: 'Link copied', arrive: 'Arrival', mapA: 'Map with the selected connection', wait: 'Transfer time', fastest: 'Fastest', fewest: 'Fewest changes',
     appT: 'On the way, the app guides you.', appX: 'Publit shows delays live, reminds you to get off and finds a new connection when one breaks.', appB: 'Get the app',
     i1: 'Local and long distance in one search', i1x: 'Tram, regional train and night train appear in the same connection, even when several operators run it.',
     i2: 'Across borders', i2x: 'The route planner uses open timetables from all over Europe. The coverage map shows where they exist.',
@@ -62,20 +65,27 @@ $$('[data-t]').forEach(e => NAV_DE[e.dataset.t] = e.textContent);
 $$('[data-t-html]').forEach(e => NAV_DE[e.dataset.tHtml] = e.innerHTML);
 function applyLang() {
   L = TXT[lang];
-  document.documentElement.lang = lang;
-  document.title = L.title;
-  $$('[data-t]').forEach(e => { const v = lang === 'de' ? NAV_DE[e.dataset.t] : NAV_EN[e.dataset.t]; if (v) e.textContent = v; });
-  $$('[data-t-html]').forEach(e => { const v = lang === 'de' ? NAV_DE[e.dataset.tHtml] : NAV_EN[e.dataset.tHtml]; if (v) e.innerHTML = v; });
+  if (!HOME) {
+    document.documentElement.lang = lang;
+    document.title = L.title;
+    $$('[data-t]').forEach(e => { const v = lang === 'de' ? NAV_DE[e.dataset.t] : NAV_EN[e.dataset.t]; if (v) e.textContent = v; });
+    $$('[data-t-html]').forEach(e => { const v = lang === 'de' ? NAV_DE[e.dataset.tHtml] : NAV_EN[e.dataset.tHtml]; if (v) e.innerHTML = v; });
+    $('.lang').textContent = lang === 'de' ? 'EN' : 'DE';
+  }
   $$('[data-l]').forEach(e => { const v = L[e.dataset.l]; if (typeof v === 'string') e.textContent = v; });
-  $$('[data-l-html]').forEach(e => { e.innerHTML = L[e.dataset.lHtml]; });
+  $$('[data-l-html]').forEach(e => { e.innerHTML = L[e.dataset.lHtml].replaceAll('href="../', 'href="' + BASE); });
   $$('[data-l-ph]').forEach(e => { e.placeholder = L[e.dataset.lPh]; });
   $$('[data-l-aria]').forEach(e => { e.setAttribute('aria-label', L[e.dataset.lAria]); e.title = L[e.dataset.lAria]; });
-  $('.lang').textContent = lang === 'de' ? 'EN' : 'DE';
   if (last) render(); else if (!busy) showEmpty();
 }
-$('.lang').addEventListener('click', () => { lang = lang === 'de' ? 'en' : 'de'; localStorage.setItem('lang', lang); applyLang(); });
-const top = $('.top');
-addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
+if (HOME) {
+  // site.js switches the language and writes it to <html lang>
+  new MutationObserver(() => { const l = document.documentElement.lang === 'de' ? 'de' : 'en'; if (l !== lang) { lang = l; applyLang(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+} else {
+  $('.lang').addEventListener('click', () => { lang = lang === 'de' ? 'en' : 'de'; localStorage.setItem('lang', lang); applyLang(); });
+  const top = $('.top');
+  addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
+}
 
 /* ---------- Helpers ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -115,7 +125,8 @@ function field(which) {
   const input = $(`#rp-${which}`), box = $(`#rp-${which}-sugg`);
   let ctl, timer, items = [], sel = -1;
   const close = () => { box.hidden = true; input.setAttribute('aria-expanded', 'false'); sel = -1; };
-  const pick = p => { place[which] = p; input.value = p.name; close(); if (which === 'from' && !$('#rp-to').value) $('#rp-to').focus(); };
+  // a chosen suggestion starts the search as soon as both ends are known
+  const pick = p => { place[which] = p; input.value = p.name; close(); if (which === 'from' && !$('#rp-to').value) $('#rp-to').focus(); else if (place.from && place.to) search(); };
   const draw = () => {
     box.innerHTML = items.map((p, i) => `<li role="option" id="rp-${which}-o${i}" aria-selected="${i === sel}">${p.type === 'STOP' ? ICON.STOP : ICON.PLACE}<div><b>${esc(p.name)}</b><small>${esc([L.types[p.type] || '', p.where].filter(Boolean).join(' · '))}</small></div></li>`).join('');
     box.hidden = !items.length; input.setAttribute('aria-expanded', String(!!items.length));
@@ -128,7 +139,7 @@ function field(which) {
     timer = setTimeout(async () => {
       ctl = new AbortController();
       try { items = await geocode(text, ctl.signal); sel = -1; if (document.activeElement === input) draw(); } catch (e) { /* aborted or offline: keep typing */ }
-    }, 280);
+    }, 140);
   });
   input.addEventListener('keydown', e => {
     if (box.hidden) return;
@@ -163,7 +174,7 @@ modeSel.addEventListener('change', syncWhen); syncWhen();
 /* ---------- Search ---------- */
 const out = $('#rp-out');
 let last = null, busy = false, searchCtl;
-function message(t, x) { last = null; out.innerHTML = `<div class="rp-msg" role="status"><b>${esc(t)}</b>${esc(x)}</div>`; }
+function message(t, x) { last = null; clearRoute(); out.innerHTML = `<div class="rp-msg" role="status"><b>${esc(t)}</b>${esc(x)}</div>`; }
 const EXAMPLES = [['Wien Hauptbahnhof', 'München Hauptbahnhof'], ['Wien Stephansplatz', 'Flughafen Wien'], ['Berlin Hauptbahnhof', 'Praha hl.n.'], ['Zürich HB', 'Milano Centrale']];
 function showEmpty() {
   out.innerHTML = `<div class="rp-empty"><b>${L.emptyT}</b>${L.emptyX}<div class="rp-ex">${EXAMPLES.map((e, i) => `<button type="button" data-ex="${i}">${esc(e[0])} → ${esc(e[1])}</button>`).join('')}</div></div>`;
@@ -173,8 +184,13 @@ out.addEventListener('click', e => {
   if (ex) { const [a, b] = EXAMPLES[+ex.dataset.ex]; place.from = place.to = null; $('#rp-from').value = a; $('#rp-to').value = b; search(); return; }
   const more = e.target.closest('[data-page]'); if (more) { search(more.dataset.page); return; }
   const share = e.target.closest('[data-share]'); if (share) { shareLink(share); return; }
-  const map = e.target.closest('[data-map]'); if (map) { showMap(map); }
 });
+// one connection is open at a time; the map follows it
+out.addEventListener('toggle', e => {
+  const d = e.target; if (!d.classList || !d.classList.contains('rp-it')) return;
+  if (d.open) { $$('.rp-it[open]', out).forEach(o => { if (o !== d) o.open = false; }); select(+d.dataset.i); }
+}, true);
+out.addEventListener('pointerover', e => { const d = e.target.closest('.rp-it'); if (d && e.pointerType === 'mouse' && !$('.rp-it[open]', out)) select(+d.dataset.i); });
 async function resolve(which) {
   if (place[which]) return place[which];
   const text = $(`#rp-${which}`).value.trim();
@@ -202,7 +218,7 @@ async function search(cursor) {
     if (!r.ok) throw new Error('plan ' + r.status);
     const d = await r.json();
     const its = (d.itineraries || []).sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
-    last = { from, to, its, prev: d.previousPageCursor, next: d.nextPageCursor };
+    last = { from, to, its, prev: d.previousPageCursor, next: d.nextPageCursor, sel: -1 };
     busy = false;
     render();
     // a link that brings this search back
@@ -210,7 +226,7 @@ async function search(cursor) {
     if (from.here) u.delete('from');
     if (qs.get('lang')) u.set('lang', lang);
     history.replaceState(null, '', '?' + u);
-    if (!cursor && innerWidth < 1000) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!cursor && innerWidth < 1000) (its.length ? mapWrap : out).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   } catch (e) {
     if (e.name === 'AbortError') return;
     busy = false; message(L.errT, L.errX);
@@ -248,7 +264,14 @@ function render() {
   const { from, to, its } = last;
   if (!its.length) { out.innerHTML = `<div class="rp-msg" role="status"><b>${L.noneT}</b>${L.noneX}</div>${pager()}`; return; }
   const day0 = dayOf(new Date().toISOString());
+  // one time axis for the whole list, so the bars can be compared at a glance
+  const t0 = Math.min(...its.map(it => +new Date(it.startTime))), t1 = Math.max(...its.map(it => +new Date(it.endTime))), span = Math.max(1, t1 - t0);
+  const pct = ms => (ms / span * 100).toFixed(2);
+  const quick = its.length > 1 ? its.reduce((a, b) => b.duration < a.duration ? b : a) : null;
+  const few = its.length > 1 && its.some(it => it.transfers !== its[0].transfers) ? its.reduce((a, b) => b.transfers < a.transfers ? b : a) : null;
   const items = its.map((it, i) => {
+    const bar = it.legs.map(l => { const a = +new Date(l.startTime), b = +new Date(l.endTime); return `<i class="${isWalk(l) ? 'w' : ''}" style="left:${pct(a - t0)}%;width:${pct(b - a)}%${!isWalk(l) && l.routeColor ? `;background:#${esc(l.routeColor)}` : ''}"></i>`; }).join('');
+    const badge = it === quick ? `<em class="rp-badge">${L.fastest}</em>` : it === few ? `<em class="rp-badge">${L.fewest}</em>` : '';
     // short walks at both ends are part of the stop, not worth a chip
     const legs = it.legs.filter(l => !(isWalk(l) && l.duration < 120));
     const first = it.legs[0], lastLeg = it.legs[it.legs.length - 1];
@@ -256,20 +279,21 @@ function render() {
     const rt = it.legs.some(l => l.realTime), dDep = delayMin(first.startTime, first.scheduledStartTime);
     const date = dayOf(it.startTime, tz1) !== day0 ? new Intl.DateTimeFormat(lang === 'de' ? 'de-AT' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz1 }).format(new Date(it.startTime)) + ' · ' : '';
     const ops = [...new Set(it.legs.filter(l => !isWalk(l) && l.agencyName).map(l => l.agencyName))];
-    const deep = `../open/#route?${new URLSearchParams({ f: from.name, t: to.name, fl: `${from.lat},${from.lon}`, tl: `${to.lat},${to.lon}`, d: String(Math.round(new Date(it.startTime) / 1000)) })}`;
-    return `<li><details class="rp-it"${i === 0 && its.length === 1 ? ' open' : ''}><summary>
-      <span class="rp-times">${hm(it.startTime, tz1)} – ${hm(it.endTime, tz2)}${delayTag(dDep, rt)}</span>
+    const deep = `${BASE}open/#route?${new URLSearchParams({ f: from.name, t: to.name, fl: `${from.lat},${from.lon}`, tl: `${to.lat},${to.lon}`, d: String(Math.round(new Date(it.startTime) / 1000)) })}`;
+    return `<li style="--n:${i}"><details class="rp-it" data-i="${i}"${i === 0 && its.length === 1 ? ' open' : ''}><summary>
+      <span class="rp-times">${hm(it.startTime, tz1)} – ${hm(it.endTime, tz2)}${delayTag(dDep, rt)}${badge}</span>
       <span class="rp-dur">${dur(it.duration)}<small>${L.transfers(it.transfers)}</small></span>
+      <span class="rp-bar" aria-hidden="true">${bar}</span>
       <span class="rp-legs">${legs.map(chip).join('<span class="rp-sep">›</span>')}</span>
       <span class="rp-meta">${date}${esc(ops.slice(0, 3).join(', '))}${ops.length > 3 ? ' …' : ''}</span>
     </summary><div class="rp-detail">
       <ol class="rp-steps">${it.legs.map((l, k) => step(l, k === it.legs.length - 1)).join('')}</ol>
-      <div class="rp-map" data-i="${i}" hidden></div>
-      <div class="rp-actions"><a class="key key-ink" href=${attr(deep)}>${L.open}</a><button class="key" type="button" data-map="${i}">${L.map}</button><button class="key" type="button" data-share>${L.share}</button></div>
+      <div class="rp-actions"><a class="key key-ink" href=${attr(deep)}>${L.open}</a><button class="key" type="button" data-share>${L.share}</button></div>
     </div></details></li>`;
   }).join('');
   out.innerHTML = `<div class="rp-head"><b>${esc(from.name)} → ${esc(to.name)}</b><span>${L.results}</span></div><ol class="rp-list">${items}</ol>${pager()}
-    <div class="rp-app"><div><b>${L.appT}</b><span>${L.appX}</span></div><a class="key" href="../#laden">${L.appB}</a></div>`;
+    <div class="rp-app"><div><b>${L.appT}</b><span>${L.appX}</span></div><a class="key" href=${attr(BASE + '#laden')}>${L.appB}</a></div>`;
+  const keep = last.sel; last.sel = -1; select(keep >= 0 && keep < its.length ? keep : 0, keep >= 0);
 }
 const pager = () => last && (last.prev || last.next) ? `<div class="rp-more">${last.prev ? `<button class="key" type="button" data-page="${esc(last.prev)}">← ${L.earlier}</button>` : ''}${last.next ? `<button class="key" type="button" data-page="${esc(last.next)}">${L.later} →</button>` : ''}</div>` : '';
 async function shareLink(btn) {
@@ -289,28 +313,73 @@ function decode(str, precision) {
   }
   return out;
 }
-let mapLib;
+let mapLib, map, mapReady, drawRun = 0, pins = [];
+const mapWrap = $('#rp-mapwrap'), mapBox = $('#rp-map');
+const dark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 const loadMap = () => mapLib || (mapLib = new Promise((ok, fail) => {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css'; document.head.appendChild(css);
   const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js'; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
 }));
-async function showMap(btn) {
-  const it = last.its[+btn.dataset.map], box = btn.closest('.rp-detail').querySelector('.rp-map');
-  btn.remove(); box.hidden = false;
-  try { await loadMap(); } catch (e) { box.hidden = true; return; }
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-  const map = new maplibregl.Map({ container: box, style: `https://tiles.openfreemap.org/styles/${dark ? 'dark' : 'positron'}`, attributionControl: { compact: true }, cooperativeGestures: true });
-  const feats = it.legs.filter(l => l.legGeometry && l.legGeometry.points).map(l => ({ type: 'Feature', properties: { walk: isWalk(l), color: !isWalk(l) && l.routeColor ? '#' + l.routeColor : (dark ? '#f2f2f0' : '#111111') }, geometry: { type: 'LineString', coordinates: decode(l.legGeometry.points, l.legGeometry.precision) } }));
-  const b = new maplibregl.LngLatBounds(); feats.forEach(f => f.geometry.coordinates.forEach(c => b.extend(c)));
-  if (!b.isEmpty()) map.fitBounds(b, { padding: 36, animate: false });
+// One map for the page. On wide screens it opens with Europe once the browser is idle, on phones with the first result.
+const initMap = () => mapReady || (mapReady = loadMap().then(() => new Promise(ok => {
+  mapWrap.hidden = false; mapWrap.classList.add('live');
+  map = new maplibregl.Map({ container: mapBox, style: `https://tiles.openfreemap.org/styles/${dark() ? 'dark' : 'positron'}`, center: [12.5, 48.6], zoom: innerWidth < 1000 ? 2.6 : 3.5, attributionControl: { compact: true }, cooperativeGestures: true, fadeDuration: calm ? 0 : 200 });
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   map.on('load', () => {
-    map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: feats } });
+    map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addSource('stops', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    const ink = dark() ? '#f2f2f0' : '#111111', ground = dark() ? '#111111' : '#ffffff';
+    map.addLayer({ id: 'route-case', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ground, 'line-width': 8, 'line-opacity': .9 } });
     map.addLayer({ id: 'route-walk', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], true], paint: { 'line-color': '#8b8b85', 'line-width': 3, 'line-dasharray': [1, 2] } });
-    map.addLayer({ id: 'route', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'color'], 'line-width': 4 } });
-    const ends = [it.legs[0].from, it.legs[it.legs.length - 1].to];
-    ends.forEach((p, i) => { const el = document.createElement('div'); el.style.cssText = `width:14px;height:14px;border-radius:50%;border:3px solid ${dark ? '#f2f2f0' : '#111'};background:${i ? '#ffc531' : (dark ? '#111' : '#fff')}`; new maplibregl.Marker({ element: el }).setLngLat([p.lon, p.lat]).addTo(map); });
+    map.addLayer({ id: 'route', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], ink], 'line-width': 4.5 } });
+    map.addLayer({ id: 'stops', type: 'circle', source: 'stops', paint: { 'circle-radius': 4.5, 'circle-color': ground, 'circle-stroke-color': ink, 'circle-stroke-width': 2 } });
+    mapWrap.classList.add('on');
+    const at = $('.maplibregl-ctrl-attrib', mapBox); if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
+    ok(map);
   });
+})).catch(() => { mapWrap.hidden = true; mapReady = null; return null; }));
+function clearRoute() {
+  drawRun++; pins.forEach(p => p.remove()); pins = [];
+  if (map && map.getSource('route')) { map.getSource('route').setData({ type: 'FeatureCollection', features: [] }); map.getSource('stops').setData({ type: 'FeatureCollection', features: [] }); }
 }
+// the label of the eastern end points left, so both names stay inside the map
+function pin(p, cls, text, east) {
+  const el = document.createElement('div'); el.className = 'rp-pin ' + cls + (east ? ' east' : ''); el.innerHTML = `<i></i><span>${esc(text)}</span>`;
+  pins.push(new maplibregl.Marker({ element: el, anchor: east ? 'right' : 'left', offset: [east ? 8 : -8, 0] }).setLngLat([p.lon, p.lat]).addTo(map));
+}
+// Draws the connection leg by leg: the line grows from origin to destination while the map moves to it.
+async function drawRoute(it, fast) {
+  const run = ++drawRun;
+  if (!await initMap() || run !== drawRun) return;
+  pins.forEach(p => p.remove()); pins = [];
+  const legs = it.legs.filter(l => l.legGeometry && l.legGeometry.points).map(l => ({ walk: isWalk(l), color: !isWalk(l) && l.routeColor ? '#' + l.routeColor : null, pts: decode(l.legGeometry.points, l.legGeometry.precision) })).filter(l => l.pts.length > 1);
+  const b = new maplibregl.LngLatBounds(); legs.forEach(l => l.pts.forEach(c => b.extend(c)));
+  if (b.isEmpty()) { [it.legs[0].from, it.legs[it.legs.length - 1].to].forEach(p => b.extend([p.lon, p.lat])); }
+  const wide = innerWidth >= 1000, ms = calm ? 0 : fast ? 450 : 1100;
+  // the part of the map below the fold does not count, the whole route should be visible without scrolling
+  const below = Math.max(0, Math.min(mapBox.getBoundingClientRect().bottom - innerHeight, mapBox.clientHeight - 260));
+  map.fitBounds(b, { padding: wide ? { top: 70, bottom: 70 + below, left: 70, right: 90 } : { top: 40, bottom: 48, left: 40, right: 40 }, maxZoom: 15, duration: ms, essential: false });
+  const ride = it.legs.filter(l => !isWalk(l));
+  map.getSource('stops').setData({ type: 'FeatureCollection', features: ride.slice(1).map(l => ({ type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [l.from.lon, l.from.lat] } })) });
+  const A = it.legs[0].from, B = it.legs[it.legs.length - 1].to;
+  pin(A, 'a', nameOf(A), A.lon > B.lon); pin(B, 'b', nameOf(B), B.lon >= A.lon);
+  const total = legs.reduce((n, l) => n + l.pts.length, 0), src = map.getSource('route');
+  const frame = k => {
+    let left = Math.max(2, Math.round(total * k));
+    src.setData({ type: 'FeatureCollection', features: legs.map(l => { const n = Math.min(l.pts.length, left); left -= n; return n > 1 ? { type: 'Feature', properties: { walk: l.walk, color: l.color }, geometry: { type: 'LineString', coordinates: n === l.pts.length ? l.pts : l.pts.slice(0, n) } } : null; }).filter(Boolean) });
+  };
+  if (!ms || !total) { frame(1); return; }
+  const start = performance.now();
+  const tick = now => { if (run !== drawRun) return; const k = Math.min(1, (now - start) / ms); frame(1 - Math.pow(1 - k, 3)); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function select(i, fast) {
+  if (!last || !last.its[i] || last.sel === i) return;
+  last.sel = i; mapWrap.classList.add('live');
+  $$('.rp-it', out).forEach(d => d.classList.toggle('sel', +d.dataset.i === i));
+  drawRoute(last.its[i], fast);
+}
+if (innerWidth >= 1000 && mapBox) (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => initMap(), { timeout: 2500 });
 
 /* ---------- Start: a link or the home page form may bring origin and destination ---------- */
 applyLang();
