@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=601a6fa">
+<link rel="stylesheet" href="../site.css?v=f0db9f7">
 <link rel="preconnect" href="https://api.transitous.org" crossorigin>
 <meta name="description" content="Kostenloser Routenplaner für öffentliche Verkehrsmittel in ganz Europa: Verbindungen mit Bus, Bim, U-Bahn und Zug über Ländergrenzen hinweg, mit Live-Zeiten. Ohne Anmeldung, ohne Werbung.">
 <link rel="canonical" href="https://publit.eu/routenplaner/">
@@ -89,6 +89,7 @@
       <button class="key key-ink" type="submit" data-l="go">Verbindung suchen</button>
       <p class="rp-note" data-l-html="note">Die Suche geht direkt von deinem Browser an <a href="https://transitous.org/" rel="noopener">Transitous</a>. Publit speichert sie nicht. <a href="https://transitous.org/sources/" rel="noopener">Datenquellen</a> · <a href="../privacy/">Datenschutz</a></p>
     </form>
+    <div class="rp-mapwrap" id="rp-mapwrap"><div id="rp-map" role="img" aria-label="Karte mit der gewählten Verbindung" data-l-aria="mapA"></div></div>
     <div class="rp-out" id="rp-out" aria-live="polite"><noscript><div class="rp-msg"><b>JavaScript nötig.</b>Der Routenplaner braucht JavaScript. Die App funktioniert ohne Browser: publit.eu.</div></noscript></div>
   </div>
 
@@ -150,7 +151,7 @@ const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCo
 window.PUBLIT_NAV_EN = EN;
 })();
 </script>
-<script src="planner.js?v=7f46233" defer></script>
+<script src="planner.js?v=9591ef8" defer></script>
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>
