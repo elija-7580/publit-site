@@ -7,9 +7,12 @@ const API = (window.PUBLIT_ROUTER || 'https://api.transitous.org').replace(/\/$/
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const qs = new URLSearchParams(location.search);
 // The home page carries the same planner (section.rp-home). There site.js owns the header, the language key and the page title.
-const HOME = !!$('.rp-home'), BASE = HOME ? '' : '../';
+// Country and route pages (tools/places.py) are written in one language and sit two folders deep: their section.rp
+// says so with data-lang, data-alt (the same page in the other language) and data-base (the way to the site root).
+const RP = $('.rp'), HOME = !!$('.rp-home'), FIXED = RP.dataset.lang || '', BASE = HOME ? '' : (RP.dataset.base || '../');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('shot');
 
+const short = s => s.length > 60 ? s.slice(0, 57).trim() + '…' : s;
 /* ---------- Language ---------- */
 const TXT = {
   de: {
@@ -24,8 +27,10 @@ const TXT = {
     plat: 'Steig', dir: 'Richtung', stops: n => n === 1 ? '1 Halt' : n + ' Halte', ontime: 'pünktlich', live: 'Live', cancelled: 'Fällt aus',
     noneT: 'Keine Verbindung gefunden.', noneX: 'Probier eine andere Zeit oder eine größere Haltestelle in der Nähe. Nicht überall gibt es offene Fahrplandaten.',
     errT: 'Die Suche hat nicht geklappt.', errX: 'Der Routing-Dienst ist gerade nicht erreichbar. Bitte versuch es in ein paar Sekunden noch einmal.',
-    pickT: 'Ort nicht gefunden.', pickX: s => `Zu „${s}“ gibt es keinen Treffer. Bitte wähl einen Vorschlag aus der Liste.`,
-    geoErr: 'Standort nicht verfügbar. Bitte gib den Start von Hand ein.',
+    pickT: 'Ort nicht gefunden.', pickX: s => `Zu „${short(s)}“ gibt es keinen Treffer. Bitte wähl einen Vorschlag aus der Liste.`,
+    geoT: 'Standort nicht verfügbar.', geoErr: 'Bitte erlaube den Standort im Browser oder gib den Start von Hand ein.',
+    sameT: 'Start und Ziel sind gleich.', sameX: 'Bitte wähl ein anderes Ziel.', dateT: 'Für dieses Datum gibt es keinen Fahrplan.', dateX: 'Fahrpläne sind meist für die nächsten Monate veröffentlicht. Bitte wähl ein Datum, das näher liegt.',
+    offT: 'Keine Internetverbindung.', offX: 'Sobald du wieder online bist, such einfach noch einmal.', retry: 'Noch einmal versuchen',
     open: 'In Publit öffnen', share: 'Link teilen', copied: 'Link kopiert', arrive: 'Ankunft', mapA: 'Karte mit der gewählten Verbindung', wait: 'Umsteigezeit', fastest: 'Schnellste', fewest: 'Wenigste Umstiege',
     appT: 'Unterwegs begleitet dich die App.', appX: 'Publit zeigt Verspätungen live, erinnert dich ans Aussteigen und findet einen neuen Anschluss, wenn einer platzt.', appB: 'App laden',
     i1: 'Nah- und Fernverkehr in einer Suche', i1x: 'Straßenbahn, Regionalzug und Nachtzug stehen in derselben Verbindung, auch wenn mehrere Betriebe fahren.',
@@ -46,8 +51,10 @@ const TXT = {
     plat: 'Platform', dir: 'towards', stops: n => n === 1 ? '1 stop' : n + ' stops', ontime: 'on time', live: 'Live', cancelled: 'Cancelled',
     noneT: 'No connection found.', noneX: 'Try another time or a bigger stop nearby. Open timetable data is not available everywhere.',
     errT: 'The search did not work.', errX: 'The routing service cannot be reached right now. Please try again in a few seconds.',
-    pickT: 'Place not found.', pickX: s => `No match for “${s}”. Please pick a suggestion from the list.`,
-    geoErr: 'Location not available. Please type your origin.',
+    pickT: 'Place not found.', pickX: s => `No match for “${short(s)}”. Please pick a suggestion from the list.`,
+    geoT: 'Location not available.', geoErr: 'Please allow location access in your browser or type your origin.',
+    sameT: 'Origin and destination are the same.', sameX: 'Please pick another destination.', dateT: 'There is no timetable for this date.', dateX: 'Timetables are usually published for the coming months. Please pick a closer date.',
+    offT: 'No internet connection.', offX: 'Search again as soon as you are back online.', retry: 'Try again',
     open: 'Open in Publit', share: 'Share link', copied: 'Link copied', arrive: 'Arrival', mapA: 'Map with the selected connection', wait: 'Transfer time', fastest: 'Fastest', fewest: 'Fewest changes',
     appT: 'On the way, the app guides you.', appX: 'Publit shows delays live, reminds you to get off and finds a new connection when one breaks.', appB: 'Get the app',
     i1: 'Local and long distance in one search', i1x: 'Tram, regional train and night train appear in the same connection, even when several operators run it.',
@@ -57,7 +64,7 @@ const TXT = {
     types: { STOP: 'Stop', ADDRESS: 'Address', PLACE: 'Place' },
   },
 };
-let lang = qs.get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
+let lang = FIXED || qs.get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
 if (lang !== 'de') lang = 'en';
 let L = TXT[lang];
 const NAV_EN = window.PUBLIT_NAV_EN || {}, NAV_DE = {};
@@ -65,7 +72,7 @@ $$('[data-t]').forEach(e => NAV_DE[e.dataset.t] = e.textContent);
 $$('[data-t-html]').forEach(e => NAV_DE[e.dataset.tHtml] = e.innerHTML);
 function applyLang() {
   L = TXT[lang];
-  if (!HOME) {
+  if (!HOME && !FIXED) {
     document.documentElement.lang = lang;
     document.title = L.title;
     $$('[data-t]').forEach(e => { const v = lang === 'de' ? NAV_DE[e.dataset.t] : NAV_EN[e.dataset.t]; if (v) e.textContent = v; });
@@ -82,7 +89,10 @@ if (HOME) {
   // site.js switches the language and writes it to <html lang>
   new MutationObserver(() => { const l = document.documentElement.lang === 'de' ? 'de' : 'en'; if (l !== lang) { lang = l; applyLang(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 } else {
-  $('.lang').addEventListener('click', () => { lang = lang === 'de' ? 'en' : 'de'; localStorage.setItem('lang', lang); applyLang(); });
+  $('.lang').addEventListener('click', () => {
+    if (FIXED) { localStorage.setItem('lang', lang === 'de' ? 'en' : 'de'); location.href = RP.dataset.alt; return; }
+    lang = lang === 'de' ? 'en' : 'de'; localStorage.setItem('lang', lang); applyLang();
+  });
   const top = $('.top');
   addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
 }
@@ -156,10 +166,10 @@ function field(which) {
 const F = { from: field('from'), to: field('to') };
 $('.rp-swap').addEventListener('click', () => { const a = place.from, b = place.to, av = $('#rp-from').value, bv = $('#rp-to').value; F.from.set(b); F.to.set(a); if (!b) $('#rp-from').value = bv; if (!a) $('#rp-to').value = av; });
 $('.rp-here').addEventListener('click', () => {
-  if (!navigator.geolocation) return message(L.pickT, L.geoErr);
+  if (!navigator.geolocation) return message(L.geoT, L.geoErr);
   navigator.geolocation.getCurrentPosition(
     p => F.from.set({ name: L.here, id: '', lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5), type: 'PLACE', here: true }),
-    () => message(L.pickT, L.geoErr), { timeout: 8000, maximumAge: 60000 });
+    () => message(L.geoT, L.geoErr), { timeout: 8000, maximumAge: 60000 });
 });
 
 /* ---------- When ---------- */
@@ -174,23 +184,26 @@ modeSel.addEventListener('change', syncWhen); syncWhen();
 /* ---------- Search ---------- */
 const out = $('#rp-out');
 let last = null, busy = false, searchCtl;
-function message(t, x) { last = null; clearRoute(); out.innerHTML = `<div class="rp-msg" role="status"><b>${esc(t)}</b>${esc(x)}</div>`; }
-const EXAMPLES = [['Wien Hauptbahnhof', 'München Hauptbahnhof'], ['Wien Stephansplatz', 'Flughafen Wien'], ['Berlin Hauptbahnhof', 'Praha hl.n.'], ['Zürich HB', 'Milano Centrale']];
+function message(t, x, retry) { last = null; clearRoute(); out.innerHTML = `<div class="rp-msg" role="status"><b>${esc(t)}</b>${esc(x)}${retry ? `<button class="key" type="button" data-retry>${L.retry}</button>` : ''}</div>`; }
+const EXAMPLES = window.PUBLIT_EXAMPLES || [['Wien Hauptbahnhof', 'München Hauptbahnhof'], ['Wien Stephansplatz', 'Flughafen Wien'], ['Berlin Hauptbahnhof', 'Praha hl.n.'], ['Zürich HB', 'Milano Centrale']];
 function showEmpty() {
   out.innerHTML = `<div class="rp-empty"><b>${L.emptyT}</b>${L.emptyX}<div class="rp-ex">${EXAMPLES.map((e, i) => `<button type="button" data-ex="${i}">${esc(e[0])} → ${esc(e[1])}</button>`).join('')}</div></div>`;
 }
 out.addEventListener('click', e => {
   const ex = e.target.closest('[data-ex]');
   if (ex) { const [a, b] = EXAMPLES[+ex.dataset.ex]; place.from = place.to = null; $('#rp-from').value = a; $('#rp-to').value = b; search(); return; }
-  const more = e.target.closest('[data-page]'); if (more) { search(more.dataset.page); return; }
+  const more = e.target.closest('[data-page]'); if (more) { more.disabled = true; more.classList.add('busy'); search(more.dataset.page); return; }
+  if (e.target.closest('[data-retry]')) { search(); return; }
   const share = e.target.closest('[data-share]'); if (share) { shareLink(share); return; }
 });
 // one connection is open at a time; the map follows it
 out.addEventListener('toggle', e => {
   const d = e.target; if (!d.classList || !d.classList.contains('rp-it')) return;
-  if (d.open) { $$('.rp-it[open]', out).forEach(o => { if (o !== d) o.open = false; }); select(+d.dataset.i); }
+  if (!last) return;
+  if (d.open) { $$('.rp-it[open]', out).forEach(o => { if (o !== d) o.open = false; }); last.open = last.its[+d.dataset.i]; select(+d.dataset.i); }
+  else if (last.open === last.its[+d.dataset.i]) last.open = null;
 }, true);
-out.addEventListener('pointerover', e => { const d = e.target.closest('.rp-it'); if (d && e.pointerType === 'mouse' && !$('.rp-it[open]', out)) select(+d.dataset.i); });
+
 async function resolve(which) {
   if (place[which]) return place[which];
   const text = $(`#rp-${which}`).value.trim();
@@ -201,6 +214,7 @@ async function resolve(which) {
   return list[0];
 }
 const ref = p => p.id || `${p.lat},${p.lon}`;
+const key = it => it.startTime + it.endTime + it.legs.map(l => l.tripId || l.mode).join();
 async function search(cursor) {
   if (searchCtl) searchCtl.abort();
   searchCtl = new AbortController();
@@ -209,27 +223,35 @@ async function search(cursor) {
   try {
     const from = await resolve('from'); if (!from) { busy = false; if (!$('.rp-msg', out)) showEmpty(); return; }
     const to = await resolve('to'); if (!to) { busy = false; if (!$('.rp-msg', out)) showEmpty(); return; }
+    if (ref(from) === ref(to) || (Math.abs(from.lat - to.lat) < 2e-4 && Math.abs(from.lon - to.lon) < 2e-4)) { busy = false; message(L.sameT, L.sameX); $('#rp-to').focus(); return; }
     if (modeSel.value === 'now') setNow();
     const when = new Date(`${dateIn.value}T${timeIn.value || '00:00'}`);
     const p = new URLSearchParams({ fromPlace: ref(from), toPlace: ref(to), time: (isNaN(when) ? new Date() : when).toISOString(), numItineraries: '5' });
     if (modeSel.value === 'arr') p.set('arriveBy', 'true');
-    if (cursor) p.set('pageCursor', cursor);
+    if (cursor) { p.set('pageCursor', cursor); p.set('maxItineraries', '6'); }
     const r = await fetch(`${API}/api/v5/plan?${p}`, { signal: searchCtl.signal });
+    if (r.status === 400 && /timetable window/.test(await r.clone().text())) { busy = false; message(L.dateT, L.dateX); return; }
     if (!r.ok) throw new Error('plan ' + r.status);
     const d = await r.json();
-    const its = (d.itineraries || []).sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
-    last = { from, to, its, prev: d.previousPageCursor, next: d.nextPageCursor, sel: -1 };
+    let its = (d.itineraries || []).sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+    if (cursor && last && last.its.length) {
+      // Earlier and Later extend the list, the open connection stays where it is
+      const later = cursor === last.next, seen = new Set(last.its.map(key)), add = its.filter(it => !seen.has(key(it))), chosen = last.its[last.sel];
+      its = later ? [...last.its, ...add] : [...add, ...last.its];
+      last = { from, to, its, prev: later ? last.prev : d.previousPageCursor, next: later ? d.nextPageCursor : last.next, sel: its.indexOf(chosen), open: last.open, drawn: last.drawn };
+    } else last = { from, to, its, prev: d.previousPageCursor, next: d.nextPageCursor, sel: -1 };
     busy = false;
     render();
     // a link that brings this search back
     const u = new URLSearchParams({ from: from.here ? '' : from.name, to: to.name });
     if (from.here) u.delete('from');
-    if (qs.get('lang')) u.set('lang', lang);
+    if (qs.get('lang') && !FIXED) u.set('lang', lang);
     history.replaceState(null, '', '?' + u);
     if (!cursor && innerWidth < 1000) (its.length ? mapWrap : out).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   } catch (e) {
     if (e.name === 'AbortError') return;
-    busy = false; message(L.errT, L.errX);
+    busy = false;
+    if (navigator.onLine === false) message(L.offT, L.offX, true); else message(L.errT, L.errX, true);
   }
 }
 $('#rp-form').addEventListener('submit', e => { e.preventDefault(); search(); });
@@ -269,6 +291,7 @@ function render() {
   const pct = ms => (ms / span * 100).toFixed(2);
   const quick = its.length > 1 ? its.reduce((a, b) => b.duration < a.duration ? b : a) : null;
   const few = its.length > 1 && its.some(it => it.transfers !== its[0].transfers) ? its.reduce((a, b) => b.transfers < a.transfers ? b : a) : null;
+  let fresh = 0;
   const items = its.map((it, i) => {
     const bar = it.legs.map(l => { const a = +new Date(l.startTime), b = +new Date(l.endTime); return `<i class="${isWalk(l) ? 'w' : ''}" style="left:${pct(a - t0)}%;width:${pct(b - a)}%${!isWalk(l) && l.routeColor ? `;background:#${esc(l.routeColor)}` : ''}"></i>`; }).join('');
     const badge = it === quick ? `<em class="rp-badge">${L.fastest}</em>` : it === few ? `<em class="rp-badge">${L.fewest}</em>` : '';
@@ -280,7 +303,8 @@ function render() {
     const date = dayOf(it.startTime, tz1) !== day0 ? new Intl.DateTimeFormat(lang === 'de' ? 'de-AT' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz1 }).format(new Date(it.startTime)) + ' · ' : '';
     const ops = [...new Set(it.legs.filter(l => !isWalk(l) && l.agencyName).map(l => l.agencyName))];
     const deep = `${BASE}open/#route?${new URLSearchParams({ f: from.name, t: to.name, fl: `${from.lat},${from.lon}`, tl: `${to.lat},${to.lon}`, d: String(Math.round(new Date(it.startTime) / 1000)) })}`;
-    return `<li style="--n:${i}"><details class="rp-it" data-i="${i}"${i === 0 && its.length === 1 ? ' open' : ''}><summary>
+    const open = last.open === it || (i === 0 && its.length === 1);
+    return `<li${it.seen ? ' class="seen"' : ` style="--n:${fresh++}"`}><details class="rp-it" data-i="${i}"${open ? ' open' : ''}><summary>
       <span class="rp-times">${hm(it.startTime, tz1)} – ${hm(it.endTime, tz2)}${delayTag(dDep, rt)}${badge}</span>
       <span class="rp-dur">${dur(it.duration)}<small>${L.transfers(it.transfers)}</small></span>
       <span class="rp-bar" aria-hidden="true">${bar}</span>
@@ -293,6 +317,7 @@ function render() {
   }).join('');
   out.innerHTML = `<div class="rp-head"><b>${esc(from.name)} → ${esc(to.name)}</b><span>${L.results}</span></div><ol class="rp-list">${items}</ol>${pager()}
     <div class="rp-app"><div><b>${L.appT}</b><span>${L.appX}</span></div><a class="key" href=${attr(BASE + '#laden')}>${L.appB}</a></div>`;
+  its.forEach(it => { it.seen = true; });
   const keep = last.sel; last.sel = -1; select(keep >= 0 && keep < its.length ? keep : 0, keep >= 0);
 }
 const pager = () => last && (last.prev || last.next) ? `<div class="rp-more">${last.prev ? `<button class="key" type="button" data-page="${esc(last.prev)}">← ${L.earlier}</button>` : ''}${last.next ? `<button class="key" type="button" data-page="${esc(last.next)}">${L.later} →</button>` : ''}</div>` : '';
@@ -374,16 +399,24 @@ async function drawRoute(it, fast) {
   requestAnimationFrame(tick);
 }
 function select(i, fast) {
-  if (!last || !last.its[i] || last.sel === i) return;
-  last.sel = i; mapWrap.classList.add('live');
+  if (!last || !last.its[i]) return;
+  const same = last.drawn === last.its[i];
+  last.sel = i; last.drawn = last.its[i]; mapWrap.classList.add('live');
   $$('.rp-it', out).forEach(d => d.classList.toggle('sel', +d.dataset.i === i));
-  drawRoute(last.its[i], fast);
+  if (!same) drawRoute(last.its[i], fast);
 }
 if (innerWidth >= 1000 && mapBox) (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => initMap(), { timeout: 2500 });
 
 /* ---------- Start: a link or the home page form may bring origin and destination ---------- */
 applyLang();
-const qFrom = qs.get('from'), qTo = qs.get('to');
+let qFrom = qs.get('from'), qTo = qs.get('to');
+// ?q= takes one line, as typed into a browser's address bar: "Wien nach Graz", "Vienna to Graz", "Wien - Graz"
+const q = (qs.get('q') || '').trim().slice(0, 200);
+if (q && !qFrom && !qTo) {
+  const m = q.replace(/^(von|from)\s+/i, '').match(/^(.+?)\s+(?:nach|to|bis|→|->|–|-)\s+(.+)$/i);
+  if (m) { qFrom = m[1].trim(); qTo = m[2].trim(); } else qTo = q;
+}
+if (!qFrom && !qTo && RP.dataset.from) { qFrom = RP.dataset.from; qTo = RP.dataset.to; }
 if (qFrom) $('#rp-from').value = qFrom;
 if (qTo) $('#rp-to').value = qTo;
 if (qFrom && qTo) search(); else showEmpty();
