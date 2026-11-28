@@ -63,8 +63,7 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 
 /* Hero */
 .hero{overflow-x:clip;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px;padding-top:132px;padding-bottom:88px}
-.hero h1,.hero h2{max-width:11.5em}
-.hero-app{padding-top:64px}
+.hero h1{max-width:11.5em}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin-top:28px;font-size:14px;font-weight:550;color:var(--soft)}
 .facts li{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--faint)}
@@ -530,9 +529,6 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .rp-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--dot);color:#111;font-size:11.5px;font-weight:700;font-style:normal;letter-spacing:.01em;vertical-align:3px}
 .rp-detail{animation:fade .28s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(-4px)}}
-/* Home: the planner is the first screen */
-.rp-home{min-height:0;padding-bottom:56px}
-.rp-home h1{max-width:18em}
 /* Country and route pages (tools/places.py) */
 .rp-place .crumbs{margin-bottom:18px}
 .rp-place h1{max-width:20em}

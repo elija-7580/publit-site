@@ -90,8 +90,6 @@ Object.assign(EN, {
  "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",
  "kicker": "For iPhone, Apple Watch and Android",
  "heroTitle": "One app for local and long-distance transport across Europe.",
- "homeSub": "Find your connection right here: bus, tram, metro and train across borders, with live times. Free, no sign-up.",
- "appTitle": "On the way, the app guides you.",
  "heroLead": "Publit plans your trip by bus, tram, metro and train across borders and guides you until you get off. Free, with no account and no ads.",
  "androidDownload": "Get the Android app (APK)",
  "androidTest": "Android test on Google Play",
