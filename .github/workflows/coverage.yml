@@ -43,6 +43,10 @@ jobs:
           SITE=$GITHUB_WORKSPACE python3 $GITHUB_WORKSPACE/tools/coverage/build.py
           SITE=$GITHUB_WORKSPACE python3 $GITHUB_WORKSPACE/tools/coverage/build_world.py
           python3 $GITHUB_WORKSPACE/tools/coverage/make_atlas.py --site $GITHUB_WORKSPACE/abdeckung/data --places pp.geojson
+      - name: Laenderseiten mit den neuen Zahlen
+        run: |
+          python3 tools/places.py
+          python3 tools/landing.py
       - name: Plausibel?
         # Faellt eine Quelle bei Transitous kurz aus, soll die Karte nicht ganze Laender verlieren.
         run: |
@@ -55,7 +59,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add -A abdeckung/data
+          git add -A abdeckung/data public-transport oeffis routes verbindungen sitemap.xml llms.txt llms-full.txt
           git diff --cached --quiet && { echo "Keine Aenderungen"; exit 0; }
           day=$(date -u +%Y-%m-%d)
           branch="generated/coverage-$day-$GITHUB_RUN_ID"

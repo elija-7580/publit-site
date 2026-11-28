@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
+<!-- SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich -->
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Publit</ShortName>
+  <Description>Publit: Verbindungen mit Öffis und Bahn in ganz Europa / public transport connections across Europe</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/svg+xml">https://publit.eu/assets/publit.svg</Image>
+  <Url type="text/html" method="get" template="https://publit.eu/routenplaner/?q={searchTerms}"/>
+</OpenSearchDescription>

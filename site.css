@@ -533,6 +533,16 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 /* Home: the planner is the first screen */
 .rp-home{min-height:0;padding-bottom:56px}
 .rp-home h1{max-width:18em}
+/* Country and route pages (tools/places.py) */
+.rp-place .crumbs{margin-bottom:18px}
+.rp-place h1{max-width:20em}
+.rp-info .faq{margin-top:24px}
+.rp-info .cta{margin-top:0}
+.rp-routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:24px}
+.rp-route{display:block;padding:16px 18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:border-color .2s}
+.rp-route:hover{border-color:var(--ink)}
+.rp-route b{display:block;font-size:16px;font-weight:650;line-height:1.3}
+.rp-route span{display:block;margin-top:3px;font-size:14px;color:var(--faint)}
 .rp-it>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:18px 20px}
 .rp-it>summary::-webkit-details-marker{display:none}
 .rp-times{font-size:21px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -573,6 +583,9 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .rp-more .key{flex:1;min-height:44px;font-size:14.5px}
 .rp-msg{padding:22px 24px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--soft);font-size:15.5px;line-height:1.5}
 .rp-msg b{display:block;color:var(--ink);margin-bottom:4px}
+.rp-msg .key{display:flex;margin-top:14px;min-height:42px;font-size:14.5px}
+.rp-list>li.seen,.rp-list>li.seen .rp-bar i{animation:none}
+.rp-more .key.busy{opacity:.55;pointer-events:none}
 .rp-skel{height:104px;border-radius:var(--radius);background:linear-gradient(90deg,var(--fill),var(--surface),var(--fill));background-size:200% 100%;animation:skel 1.4s linear infinite}
 @keyframes skel{to{background-position:-200% 0}}
 .rp-app{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-top:20px;padding:20px 22px;border-radius:var(--radius);background:var(--band);color:var(--band-ink)}
@@ -640,6 +653,7 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   .team blockquote p{font-size:18px}
   .vband{padding:12px 12px 56px}.vband-in{border-radius:16px}
   .closing{padding-bottom:88px}
+  .top nav .nav-cta{white-space:nowrap}
   .rp{padding-top:84px}
   .rp-form{padding:14px}
   .rp-it>summary{padding:16px}
