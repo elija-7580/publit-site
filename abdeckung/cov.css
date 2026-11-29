@@ -155,3 +155,4 @@
 }
 /* The floating privacy-settings button would cover the sheet while the map is on screen. */
 @media (max-width:1320px){html.map-in-view .pc-consent-settings{display:none}}
+@media (max-width:900px),(pointer:coarse){.m-search input{font-size:16px}.cov-toggle{min-height:40px;align-items:center}}
