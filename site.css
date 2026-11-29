@@ -62,8 +62,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .num{font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.1em;margin-bottom:14px;font-variant-numeric:tabular-nums}
 
 /* Hero */
-.hero{overflow-x:clip;display:grid;grid-template-columns:1.08fr .92fr;align-items:start;gap:48px;padding-top:112px;padding-bottom:88px}
-.hero-text{padding-top:clamp(8px,3vh,32px)}
+.hero{overflow-x:clip;display:grid;grid-template-columns:1.08fr .92fr;align-items:start;gap:48px;padding-top:84px;padding-bottom:88px}
+.hero-text{padding-top:14px}
 .hero h1{max-width:11.5em}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin-top:28px;font-size:14px;font-weight:550;color:var(--soft)}
 .facts li{display:flex;align-items:center;gap:8px;white-space:nowrap}
