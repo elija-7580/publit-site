@@ -28,7 +28,7 @@ const TXT = {
     noneT: 'Keine Verbindung gefunden.', noneX: 'Probier eine andere Zeit oder eine größere Haltestelle in der Nähe. Nicht überall gibt es offene Fahrplandaten.',
     errT: 'Die Suche hat nicht geklappt.', errX: 'Der Routing-Dienst ist gerade nicht erreichbar. Bitte versuch es in ein paar Sekunden noch einmal.',
     pickT: 'Ort nicht gefunden.', pickX: s => `Zu „${short(s)}“ gibt es keinen Treffer. Bitte wähl einen Vorschlag aus der Liste.`,
-    geoT: 'Standort nicht verfügbar.', geoErr: 'Bitte erlaube den Standort im Browser oder gib den Start von Hand ein.',
+    geoT: 'Standort nicht verfügbar.', geoErr: 'Der Standort konnte nicht bestimmt werden. Versuch es noch einmal oder gib den Start von Hand ein.', geoDenied: 'Der Browser darf den Standort nicht verwenden. Erlaube ihn in den Website-Einstellungen (am Mac auch unter Systemeinstellungen, Datenschutz, Ortungsdienste) oder gib den Start von Hand ein.',
     sameT: 'Start und Ziel sind gleich.', sameX: 'Bitte wähl ein anderes Ziel.', dateT: 'Für dieses Datum gibt es keinen Fahrplan.', dateX: 'Fahrpläne sind meist für die nächsten Monate veröffentlicht. Bitte wähl ein Datum, das näher liegt.',
     offT: 'Keine Internetverbindung.', offX: 'Sobald du wieder online bist, such einfach noch einmal.', retry: 'Noch einmal versuchen',
     open: 'In Publit öffnen', share: 'Link teilen', copied: 'Link kopiert', arrive: 'Ankunft', mapA: 'Karte mit der gewählten Verbindung', wait: 'Umsteigezeit', fastest: 'Schnellste', fewest: 'Wenigste Umstiege',
@@ -52,7 +52,7 @@ const TXT = {
     noneT: 'No connection found.', noneX: 'Try another time or a bigger stop nearby. Open timetable data is not available everywhere.',
     errT: 'The search did not work.', errX: 'The routing service cannot be reached right now. Please try again in a few seconds.',
     pickT: 'Place not found.', pickX: s => `No match for “${short(s)}”. Please pick a suggestion from the list.`,
-    geoT: 'Location not available.', geoErr: 'Please allow location access in your browser or type your origin.',
+    geoT: 'Location not available.', geoErr: 'Your location could not be determined. Try again or type your origin.', geoDenied: 'The browser is not allowed to use your location. Allow it in the site settings (on a Mac also in System Settings, Privacy, Location Services) or type your origin.',
     sameT: 'Origin and destination are the same.', sameX: 'Please pick another destination.', dateT: 'There is no timetable for this date.', dateX: 'Timetables are usually published for the coming months. Please pick a closer date.',
     offT: 'No internet connection.', offX: 'Search again as soon as you are back online.', retry: 'Try again',
     open: 'Open in Publit', share: 'Share link', copied: 'Link copied', arrive: 'Arrival', mapA: 'Map with the selected connection', wait: 'Transfer time', fastest: 'Fastest', fewest: 'Fewest changes',
@@ -165,11 +165,29 @@ function field(which) {
 }
 const F = { from: field('from'), to: field('to') };
 $('.rp-swap').addEventListener('click', () => { const a = place.from, b = place.to, av = $('#rp-from').value, bv = $('#rp-to').value; F.from.set(b); F.to.set(a); if (!b) $('#rp-from').value = bv; if (!a) $('#rp-to').value = av; });
+// The button shows the nearest address instead of only "My location"; the search still starts at the exact position.
+async function nearest(lat, lon) {
+  const r = await fetch(`${API}/api/v1/reverse-geocode?place=${lat},${lon}`);
+  if (!r.ok) throw new Error('reverse ' + r.status);
+  const list = await r.json(), a = list.find(x => x.type === 'ADDRESS') || list[0];
+  if (!a || !a.name) return '';
+  const areas = a.areas || [], city = areas.find(x => x.default) || areas.find(x => x.adminLevel === 8) || areas.find(x => x.adminLevel === 4);
+  return city && city.name !== a.name ? `${a.name}, ${city.name}` : a.name;
+}
 $('.rp-here').addEventListener('click', () => {
+  const btn = $('.rp-here');
   if (!navigator.geolocation) return message(L.geoT, L.geoErr);
+  if (btn.classList.contains('busy')) return;
+  btn.classList.add('busy');
   navigator.geolocation.getCurrentPosition(
-    p => F.from.set({ name: L.here, id: '', lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5), type: 'PLACE', here: true }),
-    () => message(L.geoT, L.geoErr), { timeout: 8000, maximumAge: 60000 });
+    p => {
+      btn.classList.remove('busy');
+      const me = { name: L.here, id: '', lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5), type: 'PLACE', here: true };
+      F.from.set(me);
+      nearest(me.lat, me.lon).then(n => { if (n && place.from === me) { me.name = n; $('#rp-from').value = n; } }).catch(() => { /* keep "My location" */ });
+    },
+    e => { btn.classList.remove('busy'); message(L.geoT, e && e.code === 1 ? L.geoDenied : L.geoErr); },
+    { timeout: 15000, maximumAge: 60000 });
 });
 
 /* ---------- When ---------- */
