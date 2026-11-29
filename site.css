@@ -479,6 +479,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .rp-here,.rp-swap{position:absolute;display:grid;place-items:center;width:36px;height:36px;border-radius:9px;color:var(--soft)}
 .rp-here{right:8px;top:11px}
 .rp-here:hover,.rp-swap:hover{color:var(--ink);background:var(--fill)}
+.rp-here.busy{animation:rp-pulse 1s ease-in-out infinite;color:var(--ink)}
+@keyframes rp-pulse{50%{opacity:.35}}
 .rp-swap{right:52px;top:50%;margin-top:-18px;z-index:3;background:var(--surface);border:1px solid var(--line-strong)}
 .rp-swap:hover{background:var(--surface);border-color:var(--ink)}
 .rp-sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;list-style:none;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 14px 34px rgba(0,0,0,.14);max-height:300px;overflow:auto}
