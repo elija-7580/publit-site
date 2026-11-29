@@ -9,7 +9,7 @@ The website is in German by default; add ?lang=en to any page for English (e.g. 
 
 ## The app
 - [Home](https://publit.eu/): overview, numbers, frequently asked questions.
-- [Route planner](https://publit.eu/routenplaner/): free journey planner in the browser for public transport and rail across Europe, no sign-up; add ?from=…&to=… to link a search, or ?q=Vienna to Munich for one line of text (https://publit.eu/routenplaner/?q=Vienna%20to%20Munich). The home page opens with the same planner.
+- [Route planner](https://publit.eu/routenplaner/): free journey planner in the browser for public transport and rail across Europe, no sign-up; add ?from=…&to=… to link a search, or ?q=Vienna to Munich for one line of text (https://publit.eu/routenplaner/?q=Vienna%20to%20Munich).
 - [All features](https://publit.eu/features/): departures nearby, journey planning, live trip, map, tickets, Apple Watch, widgets, Siri.
 - [Coverage](https://publit.eu/abdeckung/): map of where timetable and real-time data are available (data from Transitous).
 - [Transit app for Vienna](https://publit.eu/oeffi-app-wien/): Wiener Linien, ÖBB, S-Bahn and regional buses in one app, with live data.
