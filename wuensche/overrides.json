@@ -207,5 +207,68 @@
       "enX": "Tap an intermediate stop and see its departures.",
       "area": "plan"
     }
+  },
+  "4": {
+    "short": {
+      "de": "Live-Zeiten für Busse um Lissabon",
+      "en": "Live bus times around Lisbon",
+      "deX": "Die Busse von Carris Metropolitana rund um Lissabon mit Echtzeit.",
+      "enX": "Carris Metropolitana buses around Lisbon with live times.",
+      "area": "plan"
+    }
+  },
+  "12": {
+    "short": {
+      "de": "Eigene Fahrpläne",
+      "en": "Your own timetables",
+      "deX": "Einen GTFS-Fahrplan hinzufügen und seine Abfahrten in der Nähe und an Haltestellen sehen.",
+      "enX": "Add a GTFS timetable and see its departures nearby and on stop boards.",
+      "area": "plan"
+    }
+  },
+  "30": {
+    "short": {
+      "de": "Eigenes Rad-Tempo",
+      "en": "Your own cycling speed",
+      "deX": "Routen mit dem Rad rechnen mit deinem eigenen Tempo.",
+      "enX": "Bike routes are calculated with your own speed.",
+      "area": "plan"
+    }
+  },
+  "31": {
+    "short": {
+      "de": "Frühere Verbindungen",
+      "en": "Earlier connections",
+      "deX": "Über der ersten Route frühere Verbindungen laden, auch Züge, die schon abgefahren sind.",
+      "enX": "Load earlier connections above the first route, including trains that have already left.",
+      "area": "plan"
+    }
+  },
+  "32": {
+    "short": {
+      "de": "Fahrzeuge als Bilder auf der Karte",
+      "en": "Vehicles as pictures on the map",
+      "deX": "Bus, Tram und Zug fahren als kleines Bild in der Linienfarbe über die Karte.",
+      "enX": "Buses, trams and trains move across the map as small pictures in their line's colour.",
+      "area": "map"
+    }
+  },
+  "33": {
+    "short": {
+      "de": "OpenStreetMap als Karte",
+      "en": "OpenStreetMap as your map",
+      "deX": "In den Einstellungen OpenStreetMap für die Stationskarte wählen.",
+      "enX": "Choose OpenStreetMap for the station map in Settings.",
+      "area": "map"
+    }
+  },
+  "34": {
+    "short": {
+      "de": "Abfahrt der ersten Fahrt in der Routenliste",
+      "en": "First ride's departure in the route list",
+      "deX": "Die Liste zeigt, wann Bus oder Zug abfahren, nicht nur, wann du losgehst.",
+      "enX": "The list shows when the bus or train leaves, not only when to start walking.",
+      "area": "plan"
+    }
   }
 }
