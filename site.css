@@ -62,7 +62,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .num{font-size:13px;font-weight:700;color:var(--faint);letter-spacing:.1em;margin-bottom:14px;font-variant-numeric:tabular-nums}
 
 /* Hero */
-.hero{overflow-x:clip;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px;padding-top:132px;padding-bottom:88px}
+.hero{overflow-x:clip;display:grid;grid-template-columns:1.08fr .92fr;align-items:start;gap:48px;padding-top:112px;padding-bottom:88px}
+.hero-text{padding-top:clamp(8px,3vh,32px)}
 .hero h1{max-width:11.5em}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin-top:28px;font-size:14px;font-weight:550;color:var(--soft)}
 .facts li{display:flex;align-items:center;gap:8px;white-space:nowrap}
@@ -605,7 +606,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   .mnav[open]::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:39}
   .mnav-sheet{top:66px}
   .top nav .mnav-sheet a{display:flex}
-  .hero{grid-template-columns:1fr;padding-top:100px;padding-bottom:64px;gap:44px}
+  .hero{grid-template-columns:1fr;padding-top:92px;padding-bottom:64px;gap:44px}
+  .hero-text{padding-top:0}
   .hero-phones{height:520px;margin-bottom:60px}.hero-phones .phone{--w:254px}
   .feature,.europe{grid-template-columns:1fr;gap:44px}
   .feature.flip .feature-text{order:0}
@@ -638,9 +640,9 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   .rp-app{grid-template-columns:1fr}
 }
 @media (max-width:560px){
-  section{padding:60px var(--pad)}
+  section{padding:52px var(--pad)}
   p{font-size:16.5px}
-  .hero{padding-top:88px;padding-bottom:52px;gap:36px}
+  .hero{padding-top:82px;padding-bottom:48px;gap:32px}
   .hero-phones{height:470px}.hero-phones .phone{--w:230px}
   .phone-front{transform:none}.phone-back{display:none}
   .cta .key{flex:1 1 100%}
@@ -698,4 +700,43 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   .mnav[open]::before{background:rgba(0,0,0,.55)}
   .rp-chip{background:#f2f2f0;color:#111}
   .rp-chip.walk{background:var(--fill);color:var(--soft)}
+}
+/* ---------- Touch: fingers need 44px, iOS zooms into fields below 16px ---------- */
+a,button,summary,label,input,select{-webkit-tap-highlight-color:transparent}
+button,summary,.key,.link{touch-action:manipulation}
+.foot{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+@media (max-width:900px),(pointer:coarse){
+  .top{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+  .brand{min-height:44px}
+  .lang{height:40px;min-width:40px}
+  .top nav .nav-cta{height:40px}
+  .mnav summary{width:44px;height:44px}
+  .cycle-tabs button{min-height:40px}
+  .theme span{min-height:38px}
+  .hero-tools .theme span{padding:7px 12px}
+  .link{padding-top:10px;margin-top:12px}
+  .chips button,.rp-ex button,.covframe button{min-height:42px;padding-left:15px;padding-right:15px}
+  .faq details{padding:0}
+  .faq summary{padding:18px 0;min-height:56px;align-items:center}
+  .faq details p{margin-top:0;padding-bottom:18px}
+  .foot-col{gap:0}
+  .foot-col b{margin-bottom:6px}
+  .foot-col a{display:flex;align-items:center;min-height:42px}
+  .foot-base a{display:inline-block;padding:8px 0}
+  .rp-here,.rp-swap{width:44px;height:44px}
+  .rp-here{right:4px;top:7px}
+  .rp-swap{margin-top:-22px;right:48px}
+  .rp-when select,.rp-when input,.cov-search input,input[type=search]{font-size:16px}
+}
+@media (max-width:560px){
+  h1{text-wrap:balance}
+  .cycle-tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .cycle-tabs::-webkit-scrollbar{display:none}
+  .stats li{padding:16px 12px}
+}
+/* phone held sideways: the hero must not be taller than the screen twice over */
+@media (max-height:480px) and (orientation:landscape){
+  .hero{grid-template-columns:1.1fr .9fr;align-items:start;padding-top:76px;gap:24px}
+  .hero-phones{height:300px;margin-bottom:52px}.hero-phones .phone{--w:150px}
+  .hero h1{font-size:clamp(28px,5vw,40px)}
 }
