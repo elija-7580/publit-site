@@ -61,14 +61,14 @@ def header(prefix, current=""):
   </a>
   <nav>
 {links}
-    <a class="nav-tickets" href="{TICKETS}" data-tickets aria-label="Tickets">{TICKET}<span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></a>
+    <a class="nav-tickets" href="{TICKETS}#/tickets" data-tickets aria-label="Tickets">{TICKET}<span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></a>
     <a class="nav-biz" href="{prefix}partner/" data-t="navBiz"{cur("partner/")}>Für Unternehmen</a>
     <button class="lang" type="button" aria-label="Sprache / Language">EN</button>
     <a class="nav-cta" href="{prefix}#laden" data-t="navGet">App laden</a>
     <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu">{BARS}</summary>
       <div class="mnav-sheet" onclick="if(event.target.closest('a'))this.parentNode.open=false">
 {sheet}
-        <a href="{TICKETS}" data-tickets><span><span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></span></a>
+        <a href="{TICKETS}#/tickets" data-tickets><span><span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></span></a>
         <a href="{prefix}partner/" data-t="navBiz">Für Unternehmen</a>
         <hr>
         <a class="mnav-small" href="{prefix}staedte/" data-t="navCities">Für Städte</a>
