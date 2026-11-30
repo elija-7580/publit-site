@@ -240,3 +240,43 @@ applyLang();
   fetch('/api/wishes?sort=top', {cache: 'no-store'}).then(r => r.ok ? r.json() : null)
     .then(d => { if (d) { top = d.wishes.slice(0, 3); renderWishTop(); } }).catch(() => {});
 })();
+
+/* ---------- Tickets: "My tickets · 2" for passengers signed in at tickets.publit.eu ---------- */
+// An invisible page from tickets.publit.eu (only publit.eu may embed it) reports signed in, first name and the
+// number of valid tickets on this device. Nothing is stored here and no cookie is set.
+(() => {
+  const links = [...document.querySelectorAll('a[data-tickets]')];
+  if (!links.length || !/^https:\/\/(www\.)?publit\.eu$/.test(location.origin)) return;
+  const TICKETS = 'https://tickets.publit.eu';
+  let info = null;
+  const show = () => {
+    if (!info) return;
+    const de = document.documentElement.lang === 'de';
+    const mine = info.signedIn || info.tickets > 0;
+    links.forEach(a => {
+      const label = a.querySelector('[data-t="navTickets"]');
+      if (label && mine) label.textContent = de ? 'Meine Tickets' : 'My tickets';
+      const count = a.querySelector('.tk-count');
+      if (count) { count.hidden = !(info.tickets > 0); count.textContent = info.tickets; }
+      a.classList.toggle('has', mine);
+      if (mine) a.href = TICKETS + '/#/tickets';
+      a.title = info.signedIn && info.name ? (de ? `Hallo ${info.name}` : `Hi ${info.name}`) : '';
+    });
+  };
+  addEventListener('message', e => {
+    if (e.origin !== TICKETS || !e.data || e.data.type !== 'publit-tickets') return;
+    info = { signedIn: e.data.signedIn === true, name: typeof e.data.name === 'string' ? e.data.name.slice(0, 30) : null, tickets: Math.max(0, Math.min(99, Number(e.data.tickets) || 0)) };
+    show();
+  });
+  new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  const load = () => {
+    const f = document.createElement('iframe');
+    f.src = TICKETS + '/bridge';
+    f.title = 'Publit Tickets';
+    f.setAttribute('aria-hidden', 'true');
+    f.tabIndex = -1;
+    f.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+    document.body.appendChild(f);
+  };
+  if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 }); else setTimeout(load, 1500);
+})();

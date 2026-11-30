@@ -16,12 +16,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APP_STORE = "https://apps.apple.com/app/id6824481988"
+TICKETS = "https://tickets.publit.eu/"
 
 # English for every data-t key the header and footer use
 EN = {
     "navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes",
     "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit",
-    "navPress": "Press", "navHome": "Home",
+    "navPress": "Press", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets",
+    "footImprint": "Imprint", "footTerms": "Terms",
     "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.",
     "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project",
     "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android",
@@ -56,12 +58,14 @@ def header(prefix, current=""):
   </a>
   <nav>
 {links}
+    <a class="nav-tickets" href="{TICKETS}" data-tickets aria-label="Tickets"><span aria-hidden="true">🎫</span> <span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></a>
     <a class="nav-biz" href="{prefix}partner/" data-t="navBiz"{cur("partner/")}>Für Unternehmen</a>
     <button class="lang" type="button" aria-label="Sprache / Language">EN</button>
     <a class="nav-cta" href="{prefix}#laden" data-t="navGet">App laden</a>
     <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu">{BARS}</summary>
       <div class="mnav-sheet" onclick="if(event.target.closest('a'))this.parentNode.open=false">
 {sheet}
+        <a href="{TICKETS}" data-tickets><span>🎫 <span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></span></a>
         <a href="{prefix}partner/" data-t="navBiz">Für Unternehmen</a>
         <hr>
         <a class="mnav-small" href="{prefix}staedte/" data-t="navCities">Für Städte</a>
@@ -89,6 +93,7 @@ def footer(prefix):
       <a href="{prefix}abdeckung/" data-t="navCov">Abdeckung</a>
       <a href="{prefix}android/" data-t="footAndroid">Android</a>
       <a href="{prefix}wuensche/" data-t="navWishes">Wünsche</a>
+      <a href="{TICKETS}" data-t="navTickets">Tickets</a>
     </nav>
     <nav class="foot-col" aria-label="Für Unternehmen">
       <b data-t="fBiz">Für Unternehmen</b>
@@ -111,6 +116,8 @@ def footer(prefix):
       <a href="https://github.com/elija-7580/Publit">GitHub iOS</a>
       <a href="https://github.com/elija-7580/Publit-Android">GitHub Android</a>
       <a href="{prefix}privacy/" data-t="footPrivacy">Datenschutz</a>
+      <a href="{prefix}agb/" data-t="footTerms">AGB</a>
+      <a href="{prefix}impressum/" data-t="footImprint">Impressum</a>
     </nav>
   </div>
   <div class="foot-base">

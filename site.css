@@ -740,3 +740,10 @@ button,summary,.key,.link{touch-action:manipulation}
   .hero-phones{height:300px;margin-bottom:52px}.hero-phones .phone{--w:150px}
   .hero h1{font-size:clamp(28px,5vw,40px)}
 }
+/* Tickets link in the header: "My tickets · 2" once tickets.publit.eu reports a signed-in passenger */
+.top nav>a.nav-tickets{display:inline-flex;align-items:center;gap:5px}
+.top nav>a.nav-tickets.has{color:var(--ink);font-weight:600}
+.tk-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--dot);color:#1a1400;font-size:12px;font-weight:700;margin-left:4px}
+@media (max-width:900px){.top nav>a.nav-tickets.has{display:inline-flex;font-size:14px}.top nav>a.nav-tickets.has [data-t]{display:none}}
+.top nav>a{white-space:nowrap}
+@media (max-width:1100px){.top nav{gap:18px}.top nav>a.nav-tickets [data-t]{display:none}}
