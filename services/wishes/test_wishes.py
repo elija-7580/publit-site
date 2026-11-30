@@ -56,6 +56,22 @@ def main():
         assert call("POST", "/api/wishes", {"title": "Fünfter Wunsch hier"}, ip="198.51.100.2")[0] == 429
         w = [x for x in call("GET", "/api/wishes")[1]["wishes"] if x["id"] == wid][0]
         assert w["status"] == "doing" and w["title"] == "CarPlay"
+        # "Not right?" reports from the apps: only station facts, counted per station, line and direction
+        R = {"station": "Karlsplatz", "line": "U1", "headsign": "Leopoldau", "mode": "subway", "said": "front",
+             "right": "back", "change": True, "lat": 48.200712, "lon": 16.369, "platform": "ios", "app": "0.12.0"}
+        assert call("POST", "/api/wishes/exit-report", R, ip="198.51.100.20") == (201, {"ok": True})
+        assert call("POST", "/api/wishes/exit-report", R | {"platform": "android"}, ip="198.51.100.21")[0] == 201
+        assert call("POST", "/api/wishes/exit-report", R | {"right": "front"})[0] == 422          # same as said
+        assert call("POST", "/api/wishes/exit-report", R | {"right": "roof"})[0] == 422
+        assert call("POST", "/api/wishes/exit-report", R | {"station": ""})[0] == 422
+        s, r = call("GET", "/api/wishes/exit-reports")
+        assert s == 200 and len(r["reports"]) == 1, r
+        x = r["reports"][0]
+        assert (x["station"], x["line"], x["mode"], x["said"], x["right"], x["reports"], x["change"], x["lat"]) == \
+            ("Karlsplatz", "U1", "SUBWAY", "front", "back", 2, True, 48.201), x
+        for i in range(20):
+            call("POST", "/api/wishes/exit-report", R, ip="198.51.100.22")
+        assert call("POST", "/api/wishes/exit-report", R, ip="198.51.100.22")[0] == 429
         print("ok")
     finally:
         p.terminate()

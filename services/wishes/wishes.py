@@ -7,6 +7,13 @@ A tiny HTTP service (Python standard library + SQLite) that Caddy proxies at /ap
   POST /api/wishes                         {"title", "body", "lang", "website"}  (website = honeypot, must be empty)
   POST /api/wishes/<id>/vote               {"voter"}  toggles the vote of this voter
   GET  /api/wishes/health
+  POST /api/wishes/exit-report             {"station", "line", "headsign", "mode", "said", "right", "change",
+                                            "lat", "lon", "platform", "app"}: "board at the front" was wrong
+  GET  /api/wishes/exit-reports            those reports, counted per station, line and direction
+
+Exit reports (the apps' "Not right?" under "Board at the front/middle/back") hold only public facts
+about the station: its name and position (rounded to about 100 m), the line, its direction, what
+Publit said and what is right, the app and the day. Nothing about the person or the device.
 
 Privacy: no accounts, no cookies. The browser sends a random voter id it keeps in localStorage.
 IP addresses are never stored: they are hashed with a salt that changes every day and lives only in
@@ -25,7 +32,8 @@ DB = os.environ.get("WISHES_DB", "/var/lib/publit-wishes/wishes.db")
 OVERLAY = os.environ.get("WISHES_OVERLAY", "https://publit.eu/wuensche/status.json")
 _ov_cache = {"at": 0.0, "data": {}}
 STATUSES = ("open", "planned", "doing", "done")
-LIMITS = {"post": (3, 3600), "vote": (60, 3600)}     # per hashed address: count per seconds
+LIMITS = {"post": (3, 3600), "vote": (60, 3600), "report": (20, 3600)}
+PARTS = ("front", "middle", "back")     # per hashed address: count per seconds
 MAX_BODY = 4000
 
 SCHEMA = """
@@ -35,6 +43,10 @@ create table if not exists wishes(
 create table if not exists votes(
   wish integer not null references wishes(id) on delete cascade, voter text not null, created integer not null,
   primary key(wish, voter));
+create table if not exists exit_reports(
+  id integer primary key, station text not null, line text not null default '', headsign text not null default '',
+  mode text not null default '', said text not null default '', right text not null, change integer not null default 0,
+  lat real, lon real, platform text not null default '', app text not null default '', day text not null);
 """
 
 _lock = threading.Lock()
@@ -116,6 +128,35 @@ def listing(c, sort, voter):
     return out
 
 
+def exit_report(data):
+    """The stored row for a report, or None when it is not a valid one."""
+    station = clean(data.get("station"), 80)
+    said, right = clean(data.get("said"), 8), clean(data.get("right"), 8)
+    if len(station) < 2 or right not in PARTS or said not in PARTS + ("",) or said == right:
+        return None
+    def coord(k, lim):
+        try:
+            v = float(data.get(k))
+        except (TypeError, ValueError):
+            return None
+        return round(v, 3) if -lim <= v <= lim else None
+    platform = clean(data.get("platform"), 10).lower()
+    return {"station": station, "line": clean(data.get("line"), 20), "headsign": clean(data.get("headsign"), 60),
+            "mode": clean(data.get("mode"), 24).upper(), "said": said, "right": right,
+            "change": 1 if data.get("change") is True else 0, "lat": coord("lat", 90), "lon": coord("lon", 180),
+            "platform": platform if platform in ("ios", "android", "watch", "web") else "",
+            "app": clean(data.get("app"), 20), "day": time.strftime("%Y-%m-%d", time.gmtime())}
+
+
+def exit_summary(c):
+    """Reports of the last year, one line per station, line, direction and correction, most first."""
+    since = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 365 * 86400))
+    rows = c.execute("""select station, line, headsign, mode, change, said, right, count(*) as reports,
+        max(day) as last, round(avg(lat), 3) as lat, round(avg(lon), 3) as lon from exit_reports where day >= ?
+        group by station, line, headsign, change, said, right order by reports desc, last desc limit 500""", (since,)).fetchall()
+    return [dict(r) | {"change": bool(r["change"])} for r in rows]
+
+
 # ref 3eed0a5a6103
 class Handler(BaseHTTPRequestHandler):
     server_version = "publit-wishes"
@@ -154,6 +195,9 @@ class Handler(BaseHTTPRequestHandler):
         path, _, q = self.path.partition("?")
         if path.rstrip("/") == "/api/wishes/health":
             return self._send(200, {"ok": True})
+        if path.rstrip("/") == "/api/wishes/exit-reports":
+            with db() as c:
+                return self._send(200, {"reports": exit_summary(c)})
         if path.rstrip("/") != "/api/wishes":
             return self._send(404, {"error": "not found"})
         args = dict(p.split("=", 1) for p in q.split("&") if "=" in p)
@@ -185,6 +229,15 @@ class Handler(BaseHTTPRequestHandler):
                 if re.fullmatch(r"[A-Za-z0-9_-]{16,64}", voter or ""):
                     c.execute("insert or ignore into votes values(?,?,?)", (cur.lastrowid, voter, int(time.time())))
             return self._send(201, {"ok": True, "id": cur.lastrowid})
+        if path == "/api/wishes/exit-report":
+            row = exit_report(data)
+            if row is None:
+                return self._send(422, {"error": "report"})
+            if not allowed("report", key):
+                return self._send(429, {"error": "slow down"})
+            with db() as c:
+                c.execute(f"insert into exit_reports({', '.join(row)}) values({', '.join('?' * len(row))})", tuple(row.values()))
+            return self._send(201, {"ok": True})
         m = re.fullmatch(r"/api/wishes/(\d+)/vote", path)
         if m:
             voter = clean(data.get("voter"), 64)
@@ -220,6 +273,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8787); s.add_argument("--host", default="127.0.0.1")
     sub.add_parser("list")
+    sub.add_parser("exit-reports")
     for name in ("hide", "show", "delete"):
         sub.add_parser(name).add_argument("id", type=int)
     st = sub.add_parser("status"); st.add_argument("id", type=int); st.add_argument("status", choices=STATUSES)
@@ -234,6 +288,10 @@ def main():
         if a.cmd == "list":
             for r in c.execute("select w.*, (select count(*) from votes v where v.wish=w.id) n from wishes w order by n desc"):
                 print(f"{r['id']:4} {r['n']:4} {r['status']:8} {'HIDDEN ' if r['hidden'] else ''}{r['title']}")
+        elif a.cmd == "exit-reports":
+            for r in exit_summary(c):
+                print(f"{r['reports']:4} {r['last']} {r['station']} · {r['line']} → {r['headsign']}: "
+                      f"{r['said'] or '-'} → {r['right']}{' (change)' if r['change'] else ''}")
         elif a.cmd in ("hide", "show"):
             c.execute("update wishes set hidden = ? where id = ?", (1 if a.cmd == "hide" else 0, a.id))
         elif a.cmd == "status":
