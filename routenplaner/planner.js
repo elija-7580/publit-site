@@ -4,6 +4,9 @@
 // https://transitous.org/api/); set window.PUBLIT_ROUTER to use another MOTIS server.
 (() => {
 const API = (window.PUBLIT_ROUTER || 'https://api.transitous.org').replace(/\/$/, '');
+// Ticket shop: asked which rides of each connection still need a ticket and what it costs (POST /v1/coverage).
+// A connection only gets a buy button when the shop really sells a ticket for it.
+const TICKETS = (window.PUBLIT_TICKETS || 'https://tickets.publit.eu').replace(/\/$/, '');
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const qs = new URLSearchParams(location.search);
 // The home page carries the same planner (section.rp-home). There site.js owns the header, the language key and the page title.
@@ -31,7 +34,7 @@ const TXT = {
     geoT: 'Standort nicht verfügbar.', geoErr: 'Der Standort konnte nicht bestimmt werden. Versuch es noch einmal oder gib den Start von Hand ein.', geoDenied: 'Der Browser darf den Standort nicht verwenden. Erlaube ihn in den Website-Einstellungen (am Mac auch unter Systemeinstellungen, Datenschutz, Ortungsdienste) oder gib den Start von Hand ein.',
     sameT: 'Start und Ziel sind gleich.', sameX: 'Bitte wähl ein anderes Ziel.', dateT: 'Für dieses Datum gibt es keinen Fahrplan.', dateX: 'Fahrpläne sind meist für die nächsten Monate veröffentlicht. Bitte wähl ein Datum, das näher liegt.',
     offT: 'Keine Internetverbindung.', offX: 'Sobald du wieder online bist, such einfach noch einmal.', retry: 'Noch einmal versuchen',
-    open: 'In Publit öffnen', share: 'Link teilen', copied: 'Link kopiert', arrive: 'Ankunft', mapA: 'Karte mit der gewählten Verbindung', wait: 'Umsteigezeit', fastest: 'Schnellste', fewest: 'Wenigste Umstiege',
+    open: 'In Publit öffnen', buy: p => `Ticket kaufen · ${p}`, buyN: (n, p) => p ? `${n} Tickets · ${p}` : `${n} Tickets kaufen`, share: 'Link teilen', copied: 'Link kopiert', arrive: 'Ankunft', mapA: 'Karte mit der gewählten Verbindung', wait: 'Umsteigezeit', fastest: 'Schnellste', fewest: 'Wenigste Umstiege',
     appT: 'Unterwegs begleitet dich die App.', appX: 'Publit zeigt Verspätungen live, erinnert dich ans Aussteigen und findet einen neuen Anschluss, wenn einer platzt.', appB: 'App laden',
     i1: 'Nah- und Fernverkehr in einer Suche', i1x: 'Straßenbahn, Regionalzug und Nachtzug stehen in derselben Verbindung, auch wenn mehrere Betriebe fahren.',
     i2: 'Über Ländergrenzen hinweg', i2x: 'Der Routenplaner nutzt offene Fahrpläne aus ganz Europa. Wo es sie gibt, zeigt die Abdeckungskarte.',
@@ -55,7 +58,7 @@ const TXT = {
     geoT: 'Location not available.', geoErr: 'Your location could not be determined. Try again or type your origin.', geoDenied: 'The browser is not allowed to use your location. Allow it in the site settings (on a Mac also in System Settings, Privacy, Location Services) or type your origin.',
     sameT: 'Origin and destination are the same.', sameX: 'Please pick another destination.', dateT: 'There is no timetable for this date.', dateX: 'Timetables are usually published for the coming months. Please pick a closer date.',
     offT: 'No internet connection.', offX: 'Search again as soon as you are back online.', retry: 'Try again',
-    open: 'Open in Publit', share: 'Share link', copied: 'Link copied', arrive: 'Arrival', mapA: 'Map with the selected connection', wait: 'Transfer time', fastest: 'Fastest', fewest: 'Fewest changes',
+    open: 'Open in Publit', buy: p => `Buy ticket · ${p}`, buyN: (n, p) => p ? `${n} tickets · ${p}` : `Buy ${n} tickets`, share: 'Share link', copied: 'Link copied', arrive: 'Arrival', mapA: 'Map with the selected connection', wait: 'Transfer time', fastest: 'Fastest', fewest: 'Fewest changes',
     appT: 'On the way, the app guides you.', appX: 'Publit shows delays live, reminds you to get off and finds a new connection when one breaks.', appB: 'Get the app',
     i1: 'Local and long distance in one search', i1x: 'Tram, regional train and night train appear in the same connection, even when several operators run it.',
     i2: 'Across borders', i2x: 'The route planner uses open timetables from all over Europe. The coverage map shows where they exist.',
@@ -260,6 +263,7 @@ async function search(cursor) {
     } else last = { from, to, its, prev: d.previousPageCursor, next: d.nextPageCursor, sel: -1 };
     busy = false;
     render();
+    offers(its);
     // a link that brings this search back
     const u = new URLSearchParams({ from: from.here ? '' : from.name, to: to.name });
     if (from.here) u.delete('from');
@@ -330,13 +334,45 @@ function render() {
       <span class="rp-meta">${date}${esc(ops.slice(0, 3).join(', '))}${ops.length > 3 ? ' …' : ''}</span>
     </summary><div class="rp-detail">
       <ol class="rp-steps">${it.legs.map((l, k) => step(l, k === it.legs.length - 1)).join('')}</ol>
-      <div class="rp-actions"><a class="key key-ink" href=${attr(deep)}>${L.open}</a><button class="key" type="button" data-share>${L.share}</button></div>
+      <div class="rp-actions">${buyKey(it)}<a class="key key-ink" href=${attr(deep)}>${L.open}</a><button class="key" type="button" data-share>${L.share}</button></div>
     </div></details></li>`;
   }).join('');
   out.innerHTML = `<div class="rp-head"><b>${esc(from.name)} → ${esc(to.name)}</b><span>${L.results}</span></div><ol class="rp-list">${items}</ol>${pager()}
     <div class="rp-app"><div><b>${L.appT}</b><span>${L.appX}</span></div><a class="key" href=${attr(BASE + '#laden')}>${L.appB}</a></div>`;
   its.forEach(it => { it.seen = true; });
   const keep = last.sel; last.sel = -1; select(keep >= 0 && keep < its.length ? keep : 0, keep >= 0);
+}
+const price = o => new Intl.NumberFormat(lang === 'de' ? 'de-AT' : 'en-GB', { style: 'currency', currency: o.currency || 'EUR' }).format((o.amount || 0) / 100);
+function buyKey(it) {
+  const t = it.tickets;
+  if (!t || !t.offers.length) return '';
+  const one = t.offers.length === 1;
+  const href = `${TICKETS}/#/p/${encodeURIComponent(t.offers[0].productId)}`;
+  const total = t.extra ? price(t.extra) : one ? price(t.offers[0].price) : '';
+  return `<a class="key key-buy" href=${attr(href)} title=${attr(t.offers.map(o => `${o.name?.[lang] || o.name?.en || o.name || ''} (${o.operator})`).join(', '))}>${one ? L.buy(total) : L.buyN(t.offers.length, total)}</a>`;
+}
+// Which connections the shop has a ticket for. Silent on any error: the planner works without the shop.
+async function offers(its) {
+  const todo = its.filter(it => !it.tickets).slice(0, 12);
+  if (!todo.length) return;
+  const slim = it => ({ legs: it.legs.slice(0, 16).map(({ legGeometry, steps, ...l }) => l) });
+  try {
+    const r = await fetch(`${TICKETS}/v1/coverage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ journeys: todo.map(slim), offers: true }) });
+    if (!r.ok) return;
+    const d = await r.json();
+    for (const j of d.journeys || []) {
+      const it = todo[j.index]; if (!it || !j.coverage) continue;
+      const seen = new Set();
+      const list = (j.coverage.legs || []).map(l => l.offer).filter(o => o && !seen.has(o.productId) && seen.add(o.productId));
+      it.tickets = { offers: list, extra: j.coverage.extra };
+    }
+    if (last && last.its === its && todo.some(it => it.tickets && it.tickets.offers.length)) {
+      for (const it of todo) {
+        const el = $(`.rp-it[data-i="${its.indexOf(it)}"] .rp-actions`, out);
+        if (el && it.tickets && it.tickets.offers.length && !$('.key-buy', el)) el.insertAdjacentHTML('afterbegin', buyKey(it));
+      }
+    }
+  } catch { /* shop not reachable: no buy buttons */ }
 }
 const pager = () => last && (last.prev || last.next) ? `<div class="rp-more">${last.prev ? `<button class="key" type="button" data-page="${esc(last.prev)}">← ${L.earlier}</button>` : ''}${last.next ? `<button class="key" type="button" data-page="${esc(last.next)}">${L.later} →</button>` : ''}</div>` : '';
 async function shareLink(btn) {
