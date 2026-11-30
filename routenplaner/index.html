@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=3b45183">
+<link rel="stylesheet" href="../site.css?v=8e01fa5">
 <link rel="preconnect" href="https://api.transitous.org" crossorigin>
 <link rel="search" type="application/opensearchdescription+xml" title="Publit" href="/opensearch.xml">
 <meta name="description" content="Kostenloser Routenplaner für öffentliche Verkehrsmittel in ganz Europa: Verbindungen mit Bus, Bim, U-Bahn und Zug über Ländergrenzen hinweg, mit Live-Zeiten. Ohne Anmeldung, ohne Werbung.">
@@ -43,6 +43,7 @@
     <a href="../routenplaner/" data-t="navRoute" aria-current="page">Routenplaner</a>
     <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
     <a href="../wuensche/" data-t="navWishes">Wünsche</a>
+    <a class="nav-tickets" href="https://tickets.publit.eu/" data-tickets aria-label="Tickets"><span aria-hidden="true">🎫</span> <span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></a>
     <a class="nav-biz" href="../partner/" data-t="navBiz">Für Unternehmen</a>
     <button class="lang" type="button" aria-label="Sprache / Language">EN</button>
     <a class="nav-cta" href="../#laden" data-t="navGet">App laden</a>
@@ -52,6 +53,7 @@
         <a href="../routenplaner/" data-t="navRoute">Routenplaner</a>
         <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
         <a href="../wuensche/" data-t="navWishes">Wünsche</a>
+        <a href="https://tickets.publit.eu/" data-tickets><span>🎫 <span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></span></a>
         <a href="../partner/" data-t="navBiz">Für Unternehmen</a>
         <hr>
         <a class="mnav-small" href="../staedte/" data-t="navCities">Für Städte</a>
@@ -118,6 +120,7 @@
       <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
       <a href="../android/" data-t="footAndroid">Android</a>
       <a href="../wuensche/" data-t="navWishes">Wünsche</a>
+      <a href="https://tickets.publit.eu/" data-t="navTickets">Tickets</a>
     </nav>
     <nav class="foot-col" aria-label="Für Unternehmen">
       <b data-t="fBiz">Für Unternehmen</b>
@@ -140,6 +143,8 @@
       <a href="https://github.com/elija-7580/Publit">GitHub iOS</a>
       <a href="https://github.com/elija-7580/Publit-Android">GitHub Android</a>
       <a href="../privacy/" data-t="footPrivacy">Datenschutz</a>
+      <a href="../agb/" data-t="footTerms">AGB</a>
+      <a href="../impressum/" data-t="footImprint">Impressum</a>
     </nav>
   </div>
   <div class="foot-base">
@@ -149,7 +154,7 @@
 </footer>
 <script>
 (() => {
-const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navHome": "Home", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/};
+const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "footImprint": "Imprint", "footTerms": "Terms", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/};
 window.PUBLIT_NAV_EN = EN;
 })();
 </script>
