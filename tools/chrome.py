@@ -36,6 +36,9 @@ EN = {
 LOGO = ('<svg viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><g transform="translate(-38 -18)">'
         '<path d="M400 790 V420 a150 150 0 1 1 150 150 H400" fill="none" stroke="currentColor" stroke-width="96" '
         'stroke-linecap="round" stroke-linejoin="round"/><circle cx="550" cy="420" r="58" fill="#ffc531"/></g></svg>')
+TICKET = ('<svg class="tk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2'
+          'a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg>')
 BARS = ('<svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
         'stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
         '<svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
@@ -58,14 +61,14 @@ def header(prefix, current=""):
   </a>
   <nav>
 {links}
-    <a class="nav-tickets" href="{TICKETS}" data-tickets aria-label="Tickets"><span aria-hidden="true">🎫</span> <span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></a>
+    <a class="nav-tickets" href="{TICKETS}" data-tickets aria-label="Tickets">{TICKET}<span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></a>
     <a class="nav-biz" href="{prefix}partner/" data-t="navBiz"{cur("partner/")}>Für Unternehmen</a>
     <button class="lang" type="button" aria-label="Sprache / Language">EN</button>
     <a class="nav-cta" href="{prefix}#laden" data-t="navGet">App laden</a>
     <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu">{BARS}</summary>
       <div class="mnav-sheet" onclick="if(event.target.closest('a'))this.parentNode.open=false">
 {sheet}
-        <a href="{TICKETS}" data-tickets><span>🎫 <span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></span></a>
+        <a href="{TICKETS}" data-tickets><span><span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></span></a>
         <a href="{prefix}partner/" data-t="navBiz">Für Unternehmen</a>
         <hr>
         <a class="mnav-small" href="{prefix}staedte/" data-t="navCities">Für Städte</a>
