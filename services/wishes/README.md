@@ -44,6 +44,16 @@ localStorage. To limit posting (3 per hour) and voting (60 per hour), the addres
 with a salt that lives only in memory and changes every day. A hidden form field catches
 simple bots; titles must be unique; at most two links per wish.
 
+## Exit reports ("Not right?" in the apps)
+
+Under "Board at the front/middle/back" the apps offer "Not right?". The app remembers the correction
+on the device and posts it to `/api/wishes/exit-report` (same Caddy route, same rate-limit scheme,
+20 per hour). Stored: station name and position rounded to ~100 m, line, direction, what Publit
+said, what is right, change or exit, platform, app version, day. Nothing about the person.
+`GET /api/wishes/exit-reports` counts them per station, line and direction (last 365 days); the
+"Wishes to issues" workflow in elija-7580/Publit keeps one issue with that table up to date.
+On the server: `wishes.py --db /var/lib/publit-wishes/wishes.db exit-reports`.
+
 ## Test
 
 `python3 test_wishes.py`
