@@ -61,14 +61,14 @@ def header(prefix, current=""):
   </a>
   <nav>
 {links}
-    <a class="nav-tickets" href="{TICKETS}#/konto" data-tickets aria-label="Konto">{ACCOUNT}<span data-t="navAccount">Konto</span><b class="tk-count" hidden></b></a>
+    <a class="nav-tickets" href="{TICKETS}#/konto" data-tickets aria-label="Konto">{ACCOUNT}<span class="tk-label" data-t="navAccount">Konto</span><b class="tk-count" hidden></b></a>
     <a class="nav-biz" href="{prefix}partner/" data-t="navBiz"{cur("partner/")}>Für Unternehmen</a>
     <button class="lang" type="button" aria-label="Sprache / Language">EN</button>
     <a class="nav-cta" href="{prefix}#laden" data-t="navGet">App laden</a>
     <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu">{BARS}</summary>
       <div class="mnav-sheet" onclick="if(event.target.closest('a'))this.parentNode.open=false">
 {sheet}
-        <a href="{TICKETS}#/konto" data-tickets><span><span data-t="navAccount">Konto</span><b class="tk-count" hidden></b></span></a>
+        <a href="{TICKETS}#/konto" data-tickets><span><span class="tk-label" data-t="navAccount">Konto</span><b class="tk-count" hidden></b></span></a>
         <a href="{prefix}partner/" data-t="navBiz">Für Unternehmen</a>
         <hr>
         <a class="mnav-small" href="{prefix}staedte/" data-t="navCities">Für Städte</a>
@@ -84,6 +84,7 @@ def header(prefix, current=""):
 def footer(prefix):
     home = prefix or "./"
     return f'''<footer class="foot">
+  <script src="/account.js?v=0000000" defer></script>
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="brand" href="{home}" aria-label="Publit">{LOGO}<span>publit</span></a>
@@ -133,9 +134,9 @@ def footer(prefix):
 def stamp(text):
     """?v= for the shared stylesheet/script and for the planner script, so browsers never mix old and new files."""
     import hashlib
-    v = hashlib.sha1((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:7]
+    v = hashlib.sha1((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes() + (ROOT / "account.js").read_bytes()).hexdigest()[:7]
     pv = hashlib.sha1((ROOT / "routenplaner" / "planner.js").read_bytes()).hexdigest()[:7]
-    text = re.sub(r"(site\.(?:css|js))\?v=[0-9a-f]{7}", rf"\1?v={v}", text)
+    text = re.sub(r"((?:site\.(?:css|js)|/account\.js))\?v=[0-9a-f]{7}", rf"\1?v={v}", text)
     return re.sub(r"(planner\.js)\?v=[0-9a-f]{7}", rf"\1?v={pv}", text)
 
 
