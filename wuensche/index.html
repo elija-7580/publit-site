@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=2bd1cb4">
+<link rel="stylesheet" href="../site.css?v=87b96ca">
 <meta name="description" content="Schlage Funktionen für Publit vor und stimme ab, was als Nächstes kommt. Ohne Anmeldung.">
 <link rel="canonical" href="https://publit.eu/wuensche/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -38,7 +38,7 @@
     <a href="../routenplaner/" data-t="navRoute">Routenplaner</a>
     <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
     <a href="../wuensche/" data-t="navWishes" aria-current="page">Wünsche</a>
-    <a class="nav-tickets" href="https://tickets.publit.eu/#/tickets" data-tickets aria-label="Tickets"><svg class="tk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2.5"/></svg><span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></a>
+    <a class="nav-tickets" href="https://tickets.publit.eu/#/konto" data-tickets aria-label="Konto"><svg class="tk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0"/></svg><span data-t="navAccount">Konto</span><b class="tk-count" hidden></b></a>
     <a class="nav-biz" href="../partner/" data-t="navBiz">Für Unternehmen</a>
     <button class="lang" type="button" aria-label="Sprache / Language">EN</button>
     <a class="nav-cta" href="../#laden" data-t="navGet">App laden</a>
@@ -48,7 +48,7 @@
         <a href="../routenplaner/" data-t="navRoute">Routenplaner</a>
         <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
         <a href="../wuensche/" data-t="navWishes">Wünsche</a>
-        <a href="https://tickets.publit.eu/#/tickets" data-tickets><span><span data-t="navTickets">Tickets</span><b class="tk-count" hidden></b></span></a>
+        <a href="https://tickets.publit.eu/#/konto" data-tickets><span><span data-t="navAccount">Konto</span><b class="tk-count" hidden></b></span></a>
         <a href="../partner/" data-t="navBiz">Für Unternehmen</a>
         <hr>
         <a class="mnav-small" href="../staedte/" data-t="navCities">Für Städte</a>
@@ -144,7 +144,7 @@
       <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
       <a href="../android/" data-t="footAndroid">Android</a>
       <a href="../wuensche/" data-t="navWishes">Wünsche</a>
-      <a href="https://tickets.publit.eu/" data-t="navTickets">Tickets</a>
+      <a href="https://tickets.publit.eu/#/konto" data-t="navAccount">Konto</a>
     </nav>
     <nav class="foot-col" aria-label="Für Unternehmen">
       <b data-t="fBiz">Für Unternehmen</b>
@@ -178,7 +178,7 @@
 </footer>
 <script>
 (() => {
-const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "footImprint": "Imprint", "footTerms": "Terms", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/vbK: 'Where Publit is going', vbT: 'One app for local and long-distance transport across Europe.', vbX: 'Find the route, buy the ticket, get on. Today Publit plans your trip and guides you until you get off, and ticket sales are coming step by step.', vbApp: 'Download on the App Store', vbHome: 'More about the idea →', kick: 'A community project', cityHint: 'Also wanted: which city or transit operator should be the first to get tickets in Publit? Post it as a wish.', navSupport: 'Support', navApp: 'The app', navFeat: 'Features', navCov: 'Coverage', navWishes: 'Wishes', navCities: 'For cities', footPrivacy: 'Privacy', footData: 'Timetable data: Transitous and open data sources', navHome: 'Home', title: 'What should Publit do next?', lead: 'Publit is built with its community. Suggest a feature or vote for what others asked for, with no sign-up and no cookies. What many people want comes sooner.',
+const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account", "footImprint": "Imprint", "footTerms": "Terms", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/vbK: 'Where Publit is going', vbT: 'One app for local and long-distance transport across Europe.', vbX: 'Find the route, buy the ticket, get on. Today Publit plans your trip and guides you until you get off, and ticket sales are coming step by step.', vbApp: 'Download on the App Store', vbHome: 'More about the idea →', kick: 'A community project', cityHint: 'Also wanted: which city or transit operator should be the first to get tickets in Publit? Post it as a wish.', navSupport: 'Support', navApp: 'The app', navFeat: 'Features', navCov: 'Coverage', navWishes: 'Wishes', navCities: 'For cities', footPrivacy: 'Privacy', footData: 'Timetable data: Transitous and open data sources', navHome: 'Home', title: 'What should Publit do next?', lead: 'Publit is built with its community. Suggest a feature or vote for what others asked for, with no sign-up and no cookies. What many people want comes sooner.',
   sortTop: 'Popular', sortNew: 'New', toBoard: 'What is already here →', toSupport: 'Support Publit ♥', formT: 'New wish', fTitle: 'What would you like?', fBody: 'Description (optional)', fBodyPh: 'How should it work, and when would you use it?', fSend: 'Send wish',
   fNote: 'Wishes are public. We store no IP addresses and no account; your browser only keeps a random ID so you cannot vote twice.',
   footData: 'Timetable data: Transitous and open data sources', footPrivacy: 'Privacy'};

@@ -9,7 +9,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const EN = {
   ctaIphone: 'Download on the App Store', wTitle: 'On your wrist.', wText: 'The Apple Watch app shows departures nearby and guides you through the trip: which line, how long, where to get off. A tap on your wrist reminds you to get off.', wa: 'Departures nearby, without the iPhone in your hand', wb: 'Live trip with changes and platforms', wc: 'Tickets with their code right on the watch', wishTitle: 'What should come next?', wishText: 'Suggest a feature or vote for what others asked for. No sign-up.', wishLink: 'See all wishes →',
 navSupport: 'Support', donTitle: 'A community project.', donText: 'Publit has no ads and no tracking. From €1.50 a month you help pay for servers and development – every feature stays free for everyone.', donLink: 'Support Publit ♥', navApp: 'The app', navFeat: 'Features', navCov: 'Coverage', navWishes: 'Wishes', navCities: 'For cities', footPrivacy: 'Privacy', footSources: 'Data sources', footPress: 'Press', footData: 'Timetable data: Transitous and open data sources',   platforms:'iOS uses Apple Maps; Android uses MapLibre. Android is available as an APK and remains in development. Screenshots show the iPhone and the Pixel 8 Pro.', androidDownload:'Download Android APK',
-  navApp:'The app', navEurope:'Europe', navWhy:'Why', navAll:'All features', navCities:'For cities', footCities:'For cities and transit operators', light:'Light', dark:'Dark',
+  navApp:'The app', navEurope:'Europe', navWhy:'Why', navAll:'All features', navAccount:'Account', navCities:'For cities', footCities:'For cities and transit operators', light:'Light', dark:'Dark',
   film1:'Board', film2:'On the way', film3:'Get off', filmBanner:'Next stop: Marienplatz', filmBannerSub:'Get off now · U6 towards Klinikum Großhadern', allFeatures:'See all features →',
   kicker:'For iPhone and Android. Made in EU. Open source.',
   heroTitle:'One app.<br>Every ticket.<br>All of Europe.',
@@ -254,12 +254,9 @@ applyLang();
     const de = document.documentElement.lang === 'de';
     const mine = info.signedIn || info.tickets > 0;
     links.forEach(a => {
-      const label = a.querySelector('[data-t="navTickets"]');
-      if (label && mine) label.textContent = de ? 'Meine Tickets' : 'My tickets';
       const count = a.querySelector('.tk-count');
       if (count) { count.hidden = !(info.tickets > 0); count.textContent = info.tickets; }
       a.classList.toggle('has', mine);
-      if (mine) a.href = TICKETS + '/#/tickets';
       a.title = info.signedIn && info.name ? (de ? `Hallo ${info.name}` : `Hi ${info.name}`) : '';
     });
   };
