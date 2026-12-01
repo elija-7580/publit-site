@@ -270,5 +270,41 @@
       "enX": "The list shows when the bus or train leaves, not only when to start walking.",
       "area": "plan"
     }
+  },
+  "35": {
+    "short": {
+      "de": "Suche eingrenzen: über einen Bahnhof, ohne Fernbusse",
+      "en": "Narrow the search: via a station, without long-distance buses",
+      "deX": "Über einen Bahnhof mit Aufenthalt planen und Fernbusse weglassen.",
+      "enX": "Plan via a station with a stay there, and leave out long-distance buses.",
+      "area": "plan"
+    }
+  },
+  "36": {
+    "short": {
+      "de": "Abfahrts- oder Ankunftszeit beim Planen wählen",
+      "en": "Choose departure or arrival time when planning",
+      "deX": "Gibt es schon: In Planen „Abfahrt“ oder „Ankunft“ wählen, dann Tag und Uhrzeit.",
+      "enX": "Already there: in Plan, choose Depart or Arrive, then the day and time.",
+      "area": "plan"
+    }
+  },
+  "38": {
+    "short": {
+      "de": "Haltestelle dauerhaft ausblenden",
+      "en": "Hide a stop for good",
+      "deX": "Eine Haltestelle aus „In der Nähe“ ausblenden und in den Einstellungen wieder einblenden.",
+      "enX": "Hide a stop from Nearby and bring it back in Settings.",
+      "area": "go"
+    }
+  },
+  "39": {
+    "short": {
+      "de": "Busse in „In der Nähe“ weniger auffällig",
+      "en": "Buses less prominent in Nearby",
+      "deX": "Ein Verkehrsmittel in „In der Nähe“ nach hinten stellen, ohne es in den Routen zu verlieren.",
+      "enX": "Move one kind of transport down in Nearby without losing it in routes.",
+      "area": "go"
+    }
   }
 }
