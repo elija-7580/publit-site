@@ -302,6 +302,16 @@ function step(l, isLast) {
   }
   return html;
 }
+// The app link for one connection, in the format the apps share (SharedRoute): `i` is the MOTIS itinerary ID as
+// `b` + base64url, so the app opens exactly this connection with live times. Values use %20, never `+` (the apps
+// read `+` as a plus). `d` is the planned departure of the first leg, as the apps send it.
+function appQuery(it, from, to) {
+  const v = [];
+  if (it.id) v.push(['i', 'b' + it.id.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')]);
+  const first = it.legs[0], dep = (first && (first.scheduledStartTime || first.startTime)) || it.startTime;
+  v.push(['f', from.name], ['fl', `${from.lat},${from.lon}`], ['t', to.name], ['tl', `${to.lat},${to.lon}`], ['d', String(Math.round(new Date(dep) / 1000))]);
+  return v.map(([k, x]) => `${k}=${encodeURIComponent(x)}`).join('&');
+}
 const nameOf = (p, start) => p.name === 'START' ? last.from.name : p.name === 'END' ? last.to.name : p.name;
 function render() {
   if (!last) return;
@@ -324,7 +334,7 @@ function render() {
     const rt = it.legs.some(l => l.realTime), dDep = delayMin(first.startTime, first.scheduledStartTime);
     const date = dayOf(it.startTime, tz1) !== day0 ? new Intl.DateTimeFormat(lang === 'de' ? 'de-AT' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz1 }).format(new Date(it.startTime)) + ' · ' : '';
     const ops = [...new Set(it.legs.filter(l => !isWalk(l) && l.agencyName).map(l => l.agencyName))];
-    const deep = `${BASE}open/#route?${new URLSearchParams({ f: from.name, t: to.name, fl: `${from.lat},${from.lon}`, tl: `${to.lat},${to.lon}`, d: String(Math.round(new Date(it.startTime) / 1000)) })}`;
+    const deep = `${BASE}open/#route?${appQuery(it, from, to)}`;
     const open = last.open === it || (i === 0 && its.length === 1);
     return `<li${it.seen ? ' class="seen"' : ` style="--n:${fresh++}"`}><details class="rp-it" data-i="${i}"${open ? ' open' : ''}><summary>
       <span class="rp-times">${hm(it.startTime, tz1)} – ${hm(it.endTime, tz2)}${delayTag(dDep, rt)}${badge}</span>
