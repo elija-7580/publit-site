@@ -132,10 +132,11 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Press](https://publit.eu/presse/): press release, numbers, images, logo, contact.
 - [Privacy](https://publit.eu/privacy/)
 - Source code iOS: https://github.com/elija-7580/Publit · Android: https://github.com/elija-7580/Publit-Android (licence AGPL-3.0)
+- Wikidata: https://www.wikidata.org/wiki/Q142351135
 
 ## Facts
 - Platforms: iPhone (iOS 17 or later) and Apple Watch on the App Store (https://apps.apple.com/app/id6824481988). Android: APK on GitHub, Google Play in closed testing.
-- Price: free, with no ads, no account, no tracking and no analytics SDKs. Supporting the project unlocks nothing.
+- Price: free, with no ads, no tracking and no analytics SDKs; no account needed. Supporting the project unlocks nothing.
 - Data: timetables and real-time data from Transitous (an open, volunteer-run routing service with more than 1,000 sources in 49 countries). Extra live sources on iPhone: Wiener Linien (departures, disruptions, elevators), ÖBB, search.ch (Switzerland), several German transit networks, ACTV Venice, SL Stockholm, TfL London.
 - Languages: the app is available in 15 languages.
 - Buying tickets in the app: planned, not live yet. Publit plans to sell tickets on behalf of transport operators for a commission; fares and prices stay with the operators.
