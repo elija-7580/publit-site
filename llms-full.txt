@@ -2,13 +2,14 @@
 
 > Publit is a free, open-source app for local and long-distance public transport across Europe, for iPhone, Apple Watch and Android.
 > It shows departures nearby, plans journeys by bus, tram, metro and train across borders, and guides you until you get off,
-> with no account, ads or tracking. Built by Elija Friedrich-Ulrich in Vienna, Austria.
+> with no ads or tracking and no account needed. Built by Elija Friedrich-Ulrich in Vienna, Austria.
 > Tagline: "One app for local and long-distance transport across Europe." Full version with all FAQs: https://publit.eu/llms-full.txt
 
-The website is in German by default; add ?lang=en to any page for English (e.g. https://publit.eu/?lang=en). German page names are kept in the links below.
+The website is in German by default. The English home page is https://publit.eu/en/; on other pages add ?lang=en for English. German page names are kept in the links below.
 
 ## The app
 - [Home](https://publit.eu/): overview, numbers, frequently asked questions.
+- [Home in English](https://publit.eu/en/): the same overview and FAQ in English.
 - [Route planner](https://publit.eu/routenplaner/): free journey planner in the browser for public transport and rail across Europe, no sign-up; add ?from=…&to=… to link a search, or ?q=Vienna to Munich for one line of text (https://publit.eu/routenplaner/?q=Vienna%20to%20Munich).
 - [All features](https://publit.eu/features/): departures nearby, journey planning, live trip, map, tickets, Apple Watch, widgets, Siri.
 - [Coverage](https://publit.eu/abdeckung/): map of where timetable and real-time data are available (data from Transitous).

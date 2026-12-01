@@ -147,14 +147,18 @@ const DE = {};
 $$('[data-t]').forEach(e => DE[e.dataset.t] = e.textContent);
 $$('[data-t-html]').forEach(e => DE[e.dataset.tHtml] = e.innerHTML);
 $$('[data-ph]').forEach(e => DE[e.dataset.ph] = e.placeholder);
-let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
+// /en/ is the English home page with English HTML (tools/english_home.py), so crawlers see English too
+const EN_PAGE = location.pathname.startsWith('/en/');
+let lang = EN_PAGE ? 'en' : new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
 const langBtn = $('.lang');
 function applyLang() {
   const d = lang === 'de' ? DE : EN;
   document.documentElement.lang = lang;
-  $$('[data-t]').forEach(e => { if (d[e.dataset.t]) e.textContent = d[e.dataset.t]; });
-  $$('[data-t-html]').forEach(e => { if (d[e.dataset.tHtml]) e.innerHTML = d[e.dataset.tHtml]; });
-  $$('[data-ph]').forEach(e => { if (d[e.dataset.ph]) e.placeholder = d[e.dataset.ph]; });
+  if (!EN_PAGE) {
+    $$('[data-t]').forEach(e => { if (d[e.dataset.t]) e.textContent = d[e.dataset.t]; });
+    $$('[data-t-html]').forEach(e => { if (d[e.dataset.tHtml]) e.innerHTML = d[e.dataset.tHtml]; });
+    $$('[data-ph]').forEach(e => { if (d[e.dataset.ph]) e.placeholder = d[e.dataset.ph]; });
+  }
   langBtn.textContent = lang === 'de' ? 'EN' : 'DE';
   // Android screens exist per language: web-x-android.webp (de) and web-x-android-en.webp
   $$('img[data-lang-src]').forEach(i => { const a = i.hasAttribute('src') ? 'src' : 'data-src', s = i.getAttribute(a).replace(/-en\.webp$/, '.webp'); i.setAttribute(a, lang === 'en' ? s.replace(/\.webp$/, '-en.webp') : s); });
@@ -162,7 +166,14 @@ function applyLang() {
   $$('.planbar').forEach(f => { let h = $('input[name=lang]', f); if (lang === 'en' && !h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'lang'; h.value = 'en'; f.appendChild(h); } else if (lang !== 'en' && h) h.remove(); });
   if (window.renderWishTop) renderWishTop();
 }
-langBtn.addEventListener('click', () => { lang = lang === 'de' ? 'en' : 'de'; localStorage.setItem('lang', lang); applyLang(); });
+langBtn.addEventListener('click', () => {
+  lang = lang === 'de' ? 'en' : 'de';
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+  // the two home pages are separate URLs; other pages switch in place
+  if (EN_PAGE) { location.href = '/' + location.hash; return; }
+  if (location.pathname === '/' && lang === 'en') { location.href = '/en/' + location.hash; return; }
+  applyLang();
+});
 
 // ref eb8825712d52
 /* ---------- Header: a hairline once the page has moved ---------- */
