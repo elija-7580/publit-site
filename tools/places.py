@@ -399,7 +399,7 @@ def block(text, start, end, new):
 def main():
     check = "--check" in sys.argv
     countries, routes, cov_date, snap_date = load()
-    versions = (hashlib.sha1((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:7],
+    versions = (chrome.asset_version(),
                 hashlib.sha1((ROOT / "routenplaner" / "planner.js").read_bytes()).hexdigest()[:7])
     files, urls = {}, []
     for lang in ("en", "de"):
