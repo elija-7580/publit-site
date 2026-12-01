@@ -90,7 +90,7 @@ function pick(t) {
   return false;
 }
 
-fetch('abdeckung/data/home.json').then(r => r.json()).then(d => {
+fetch('/abdeckung/data/home.json').then(r => r.json()).then(d => {
   D = d;
   const NS = 'http://www.w3.org/2000/svg';
   const withData = D.countries.filter(c => c[3] && c[3] !== 'n' && c[3] !== 'v');
