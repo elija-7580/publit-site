@@ -32,7 +32,7 @@ def esc(s):
 
 
 def asset_version():
-    return hashlib.sha1((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:7]
+    return chrome.asset_version()
 
 
 def jsonld(p):

@@ -81,10 +81,16 @@ def header(prefix, current=""):
 </header>'''
 
 
+def asset_version():
+    """First 7 of sha1(site.css + site.js + account.js): the ?v= of the shared files, the same on every page."""
+    import hashlib
+    return hashlib.sha1((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes() + (ROOT / "account.js").read_bytes()).hexdigest()[:7]
+
+
 def footer(prefix):
     home = prefix or "./"
     return f'''<footer class="foot">
-  <script src="/account.js?v=0000000" defer></script>
+  <script src="/account.js?v={asset_version()}" defer></script>
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="brand" href="{home}" aria-label="Publit">{LOGO}<span>publit</span></a>
@@ -134,7 +140,7 @@ def footer(prefix):
 def stamp(text):
     """?v= for the shared stylesheet/script and for the planner script, so browsers never mix old and new files."""
     import hashlib
-    v = hashlib.sha1((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes() + (ROOT / "account.js").read_bytes()).hexdigest()[:7]
+    v = asset_version()
     pv = hashlib.sha1((ROOT / "routenplaner" / "planner.js").read_bytes()).hexdigest()[:7]
     text = re.sub(r"((?:site\.(?:css|js)|/account\.js))\?v=[0-9a-f]{7}", rf"\1?v={v}", text)
     return re.sub(r"(planner\.js)\?v=[0-9a-f]{7}", rf"\1?v={pv}", text)
