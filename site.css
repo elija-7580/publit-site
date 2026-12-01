@@ -538,7 +538,7 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .rp-place .crumbs{margin-bottom:18px}
 .rp-place h1{max-width:20em}
 .rp-info .faq{margin-top:24px}
-.rp-info .cta{margin-top:0}
+.rp-info .cta{margin-top:28px}
 .rp-routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:24px}
 .rp-route{display:block;padding:16px 18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:border-color .2s}
 .rp-route:hover{border-color:var(--ink)}
