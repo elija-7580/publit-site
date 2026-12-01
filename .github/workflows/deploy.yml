@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      alle_urls:
+        description: Alle URLs aus sitemap.xml per IndexNow melden (sonst nur geänderte)
+        type: boolean
+        default: false
 concurrency: deploy
 permissions: {}
 jobs:
@@ -22,3 +27,28 @@ jobs:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+
+  # Meldet geänderte Seiten sofort an Bing (und damit DuckDuckGo), Yandex, Seznam.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          ALLE: ${{ inputs.alle_urls }}
+        run: |
+          if [ "$ALLE" = "true" ]; then
+            python3 tools/indexnow.py --all
+          elif [ -n "$BEFORE" ] && ! printf '%s' "$BEFORE" | grep -qE '^0+$' && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            python3 tools/indexnow.py --changed "$BEFORE..$AFTER"
+          else
+            python3 tools/indexnow.py --changed "$AFTER~1..$AFTER"
+          fi
