@@ -39,7 +39,7 @@
       "enX": "Carris Metropolitana buses around Lisbon with live times.",
       "area": "plan"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/156"
     ]
@@ -132,7 +132,7 @@
       "enX": "Add a GTFS timetable and see its departures nearby and on stop boards.",
       "area": "plan"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/171"
     ]
@@ -352,7 +352,7 @@
       "enX": "Bike routes are calculated with your own speed.",
       "area": "plan"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/195"
     ]
@@ -365,7 +365,7 @@
       "enX": "Load earlier connections above the first route, including trains that have already left.",
       "area": "plan"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/251"
     ]
@@ -378,7 +378,7 @@
       "enX": "Buses, trams and trains move across the map as small pictures in their line's colour.",
       "area": "map"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/252"
     ]
@@ -391,7 +391,7 @@
       "enX": "Choose OpenStreetMap for the station map in Settings.",
       "area": "map"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/253"
     ]
@@ -404,9 +404,61 @@
       "enX": "The list shows when the bus or train leaves, not only when to start walking.",
       "area": "plan"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/254"
+    ]
+  },
+  "35": {
+    "short": {
+      "de": "Suche eingrenzen: über einen Bahnhof, ohne Fernbusse",
+      "en": "Narrow the search: via a station, without long-distance buses",
+      "deX": "Über einen Bahnhof mit Aufenthalt planen und Fernbusse weglassen.",
+      "enX": "Plan via a station with a stay there, and leave out long-distance buses.",
+      "area": "plan"
+    },
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/285"
+    ]
+  },
+  "36": {
+    "short": {
+      "de": "Abfahrts- oder Ankunftszeit beim Planen wählen",
+      "en": "Choose departure or arrival time when planning",
+      "deX": "Gibt es schon: In Planen „Abfahrt“ oder „Ankunft“ wählen, dann Tag und Uhrzeit.",
+      "enX": "Already there: in Plan, choose Depart or Arrive, then the day and time.",
+      "area": "plan"
+    },
+    "status": "done",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/286"
+    ]
+  },
+  "38": {
+    "short": {
+      "de": "Haltestelle dauerhaft ausblenden",
+      "en": "Hide a stop for good",
+      "deX": "Eine Haltestelle aus „In der Nähe“ ausblenden und in den Einstellungen wieder einblenden.",
+      "enX": "Hide a stop from Nearby and bring it back in Settings.",
+      "area": "go"
+    },
+    "status": "planned",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/287"
+    ]
+  },
+  "39": {
+    "short": {
+      "de": "Busse in „In der Nähe“ weniger auffällig",
+      "en": "Buses less prominent in Nearby",
+      "deX": "Ein Verkehrsmittel in „In der Nähe“ nach hinten stellen, ohne es in den Routen zu verlieren.",
+      "enX": "Move one kind of transport down in Nearby without losing it in routes.",
+      "area": "go"
+    },
+    "status": "planned",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/288"
     ]
   }
 }
