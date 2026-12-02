@@ -15,6 +15,18 @@
 <link rel="stylesheet" href="../site.css?v=a45075c">
 <link rel="preconnect" href="https://api.transitous.org" crossorigin>
 <link rel="search" type="application/opensearchdescription+xml" title="Publit" href="/opensearch.xml">
+<script>
+// Opened as a mini app inside a SuperApp (KOBIL marks its web view with ";KOBILAST/" in the user agent; ?in=superapp
+// to test in a browser): only the planner, without the website's header, footer, marketing blocks and consent panel.
+if (/;KOBILAST\//.test(navigator.userAgent) || /[?&]in=superapp(&|$)/.test(location.search)) document.documentElement.classList.add('superapp');
+</script>
+<style>
+.superapp .top, .superapp .foot, .superapp .rp-info, .superapp .rp-app, .superapp #publit-analytics-consent { display: none !important; }
+.superapp body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.superapp .rp { padding-top: 16px; }
+.superapp .rp h1 { font-size: 1.5rem; }
+.superapp .rp-sub { display: none; }
+</style>
 <meta name="description" content="Kostenloser Routenplaner für öffentliche Verkehrsmittel in ganz Europa: Verbindungen mit Bus, Bim, U-Bahn und Zug über Ländergrenzen hinweg, mit Live-Zeiten. Ohne Anmeldung, ohne Werbung.">
 <link rel="canonical" href="https://publit.eu/routenplaner/">
 <meta name="robots" content="index,follow,max-image-preview:large">
