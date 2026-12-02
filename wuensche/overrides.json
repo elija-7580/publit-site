@@ -306,5 +306,50 @@
       "enX": "Move one kind of transport down in Nearby without losing it in routes.",
       "area": "go"
     }
+  },
+  "40": {
+    "short": {
+      "de": "Zugarten in eigenen Farben",
+      "en": "Train types in their own colours",
+      "deX": "Regionalzug, Intercity und Fernzug bekommen verschiedene Farben; Orange steht nur noch für Verspätung.",
+      "enX": "Regional, intercity and long-distance trains get different colours; orange is for delays only.",
+      "area": "go"
+    }
+  },
+  "41": {
+    "short": {
+      "de": "Widget: Haltestelle nur einmal",
+      "en": "Widget: each stop once",
+      "deX": "Im Widget „Abfahrten in der Nähe“ beide Richtungen einer Haltestelle zusammen zeigen.",
+      "enX": "Show both directions of a stop together in the “Departures nearby” widget.",
+      "area": "dev"
+    }
+  },
+  "43": {
+    "short": {
+      "de": "Ausstieg ansagen, auch mit VoiceOver",
+      "en": "Announce where to get off, with VoiceOver too",
+      "deX": "An jeder Haltestelle einer Fahrt erinnern lassen und die Hinweise der Live-Fahrt mit VoiceOver hören.",
+      "enX": "Set a reminder for any stop of a ride, and hear the live trip's cues with VoiceOver.",
+      "area": "go"
+    }
+  },
+  "44": {
+    "short": {
+      "de": "Tickets-Tab abschaltbar",
+      "en": "Tickets tab can be switched off",
+      "deX": "Wer keine Tickets in Publit hat, blendet den Tab in den Einstellungen aus.",
+      "enX": "If you keep no tickets in Publit, hide the tab in Settings.",
+      "area": "tix"
+    }
+  },
+  "45": {
+    "short": {
+      "de": "Gleiche Verbindung, andere Zeit",
+      "en": "Same connection, another time",
+      "deX": "Eine selbst zusammengestellte Verbindung früher oder später nehmen, ohne sie neu zu bauen.",
+      "enX": "Take a connection you built earlier or later, without building it again.",
+      "area": "plan"
+    }
   }
 }
