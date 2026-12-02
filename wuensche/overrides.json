@@ -289,6 +289,15 @@
       "area": "plan"
     }
   },
+  "37": {
+    "short": {
+      "de": "Auslastung der Züge anzeigen",
+      "en": "Show how full trains are",
+      "deX": "Bei einer Fahrt sehen, wie voll der Zug voraussichtlich ist, wo der Betreiber das veröffentlicht.",
+      "enX": "See how busy a train is expected to be, where the operator publishes it.",
+      "area": "go"
+    }
+  },
   "38": {
     "short": {
       "de": "Haltestelle dauerhaft ausblenden",
