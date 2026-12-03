@@ -435,6 +435,18 @@
       "https://github.com/elija-7580/publit/issues/286"
     ]
   },
+  "37": {
+    "short": {
+      "de": "Auslastung der Züge anzeigen",
+      "en": "Show how full trains are",
+      "deX": "Bei einer Fahrt sehen, wie voll der Zug voraussichtlich ist, wo der Betreiber das veröffentlicht.",
+      "enX": "See how busy a train is expected to be, where the operator publishes it.",
+      "area": "go"
+    },
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/315"
+    ]
+  },
   "38": {
     "short": {
       "de": "Haltestelle dauerhaft ausblenden",
@@ -443,7 +455,7 @@
       "enX": "Hide a stop from Nearby and bring it back in Settings.",
       "area": "go"
     },
-    "status": "planned",
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/287"
     ]
@@ -456,9 +468,94 @@
       "enX": "Move one kind of transport down in Nearby without losing it in routes.",
       "area": "go"
     },
-    "status": "planned",
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/288"
+    ]
+  },
+  "40": {
+    "short": {
+      "de": "Zugarten in eigenen Farben",
+      "en": "Train types in their own colours",
+      "deX": "Regionalzug, Intercity und Fernzug bekommen verschiedene Farben; Orange steht nur noch für Verspätung.",
+      "enX": "Regional, intercity and long-distance trains get different colours; orange is for delays only.",
+      "area": "go"
+    },
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/298"
+    ]
+  },
+  "41": {
+    "short": {
+      "de": "Widget: Haltestelle nur einmal",
+      "en": "Widget: each stop once",
+      "deX": "Im Widget „Abfahrten in der Nähe“ beide Richtungen einer Haltestelle zusammen zeigen.",
+      "enX": "Show both directions of a stop together in the “Departures nearby” widget.",
+      "area": "dev"
+    },
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/299"
+    ]
+  },
+  "43": {
+    "short": {
+      "de": "Ausstieg ansagen, auch mit VoiceOver",
+      "en": "Announce where to get off, with VoiceOver too",
+      "deX": "An jeder Haltestelle einer Fahrt erinnern lassen und die Hinweise der Live-Fahrt mit VoiceOver hören.",
+      "enX": "Set a reminder for any stop of a ride, and hear the live trip's cues with VoiceOver.",
+      "area": "go"
+    },
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/300"
+    ]
+  },
+  "44": {
+    "short": {
+      "de": "Tickets-Tab abschaltbar",
+      "en": "Tickets tab can be switched off",
+      "deX": "Wer keine Tickets in Publit hat, blendet den Tab in den Einstellungen aus.",
+      "enX": "If you keep no tickets in Publit, hide the tab in Settings.",
+      "area": "tix"
+    },
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/301"
+    ]
+  },
+  "45": {
+    "short": {
+      "de": "Gleiche Verbindung, andere Zeit",
+      "en": "Same connection, another time",
+      "deX": "Eine selbst zusammengestellte Verbindung früher oder später nehmen, ohne sie neu zu bauen.",
+      "enX": "Take a connection you built earlier or later, without building it again.",
+      "area": "plan"
+    },
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/302"
+    ]
+  },
+  "46": {
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/325"
+    ]
+  },
+  "47": {
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/324"
+    ]
+  },
+  "48": {
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/323"
+    ]
+  },
+  "49": {
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/322"
     ]
   }
 }
