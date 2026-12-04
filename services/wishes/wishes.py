@@ -4,7 +4,8 @@
 A tiny HTTP service (Python standard library + SQLite) that Caddy proxies at /api/wishes.
 
   GET  /api/wishes?sort=top|new           list of visible wishes
-  POST /api/wishes                         {"title", "body", "lang", "website"}  (website = honeypot, must be empty)
+  POST /api/wishes                         {"title", "body", "lang", "email", "website"}  (website = honeypot, must be empty;
+                                            email optional, kept private, see "Contact" below)
   POST /api/wishes/<id>/vote               {"voter"}  toggles the vote of this voter
   GET  /api/wishes/health
   POST /api/wishes/exit-report             {"station", "line", "headsign", "mode", "said", "right", "change",
@@ -19,9 +20,14 @@ Privacy: no accounts, no cookies. The browser sends a random voter id it keeps i
 IP addresses are never stored: they are hashed with a salt that changes every day and lives only in
 memory, and only to limit how often one address can post or vote.
 
+Contact: whoever suggests a wish may leave an e-mail address so Elija can ask what was meant. It goes
+into its own table, is never part of any API answer (the listing only says "contact": true), and is
+deleted after CONTACT_DAYS or with the wish. Read it on the server with `wishes.py contacts`.
+
 Admin (on the server):
   wishes.py serve [--port 8787] [--db /var/lib/publit-wishes/wishes.db]
   wishes.py list | hide <id> | show <id> | status <id> <open|planned|doing|done> | delete <id>
+  wishes.py contacts | forget <id>          e-mail addresses left with wishes | delete one
 """
 import argparse, hashlib, json, os, re, secrets, sqlite3, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -35,6 +41,8 @@ STATUSES = ("open", "planned", "doing", "done")
 LIMITS = {"post": (3, 3600), "vote": (60, 3600), "report": (20, 3600)}
 PARTS = ("front", "middle", "back")     # per hashed address: count per seconds
 MAX_BODY = 4000
+CONTACT_DAYS = 365                      # e-mail addresses are deleted after a year at the latest
+EMAIL = re.compile(r"[^@\s<>\"',;]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+")
 
 SCHEMA = """
 create table if not exists wishes(
@@ -47,6 +55,8 @@ create table if not exists exit_reports(
   id integer primary key, station text not null, line text not null default '', headsign text not null default '',
   mode text not null default '', said text not null default '', right text not null, change integer not null default 0,
   lat real, lon real, platform text not null default '', app text not null default '', day text not null);
+create table if not exists contacts(
+  wish integer primary key references wishes(id) on delete cascade, email text not null, created integer not null);
 """
 
 _lock = threading.Lock()
@@ -92,6 +102,18 @@ def clean(s, n):
     return re.sub(r"[ \t]+", " ", s)[:n]
 
 
+def email_of(data):
+    """The optional contact address: "" when none was given, None when it is not a valid address."""
+    e = clean(data.get("email"), 254)
+    if not e:
+        return ""
+    return e if EMAIL.fullmatch(e) else None
+
+
+def purge_contacts(c, now=None):
+    c.execute("delete from contacts where created < ?", (int((now or time.time()) - CONTACT_DAYS * 86400),))
+
+
 def overlay():
     if time.time() - _ov_cache["at"] < 60:
         return _ov_cache["data"]
@@ -116,12 +138,13 @@ def listing(c, sort, voter):
     order = "votes desc, w.created desc" if sort != "new" else "w.created desc"
     rows = c.execute(f"""select w.id, w.title, w.body, w.lang, w.status, w.created,
         (select count(*) from votes v where v.wish = w.id) as votes,
+        exists(select 1 from contacts k where k.wish = w.id) as contact,
         exists(select 1 from votes v where v.wish = w.id and v.voter = ?) as mine
         from wishes w where w.hidden = 0 order by {order} limit 500""", (voter or "",)).fetchall()
     ov = overlay()
     out = []
     for r in rows:
-        w = dict(r) | {"mine": bool(r["mine"])} | ov.get(r["id"], {})
+        w = dict(r) | {"mine": bool(r["mine"]), "contact": bool(r["contact"])} | ov.get(r["id"], {})
         if w["status"] not in STATUSES:
             w["status"] = r["status"]
         out.append(w)
@@ -219,12 +242,18 @@ class Handler(BaseHTTPRequestHandler):
             if re.search(r"https?://", title, re.I) or len(re.findall(r"https?://", body, re.I)) > 2:
                 return self._send(422, {"error": "links"})
             lang = "en" if data.get("lang") == "en" else "de"
+            email = email_of(data)
+            if email is None:
+                return self._send(422, {"error": "email"})
             with db() as c:
                 if c.execute("select 1 from wishes where lower(title) = lower(?)", (title,)).fetchone():
                     return self._send(409, {"error": "exists"})
                 if not allowed("post", key):
                     return self._send(429, {"error": "slow down"})
                 cur = c.execute("insert into wishes(title, body, lang, created) values(?,?,?,?)", (title, body, lang, int(time.time())))
+                purge_contacts(c)
+                if email:
+                    c.execute("insert into contacts values(?,?,?)", (cur.lastrowid, email, int(time.time())))
                 voter = clean(data.get("voter"), 64)
                 if re.fullmatch(r"[A-Za-z0-9_-]{16,64}", voter or ""):
                     c.execute("insert or ignore into votes values(?,?,?)", (cur.lastrowid, voter, int(time.time())))
@@ -274,7 +303,8 @@ def main():
     s = sub.add_parser("serve"); s.add_argument("--port", type=int, default=8787); s.add_argument("--host", default="127.0.0.1")
     sub.add_parser("list")
     sub.add_parser("exit-reports")
-    for name in ("hide", "show", "delete"):
+    sub.add_parser("contacts")
+    for name in ("hide", "show", "delete", "forget"):
         sub.add_parser(name).add_argument("id", type=int)
     st = sub.add_parser("status"); st.add_argument("id", type=int); st.add_argument("status", choices=STATUSES)
     a = ap.parse_args()
@@ -288,6 +318,13 @@ def main():
         if a.cmd == "list":
             for r in c.execute("select w.*, (select count(*) from votes v where v.wish=w.id) n from wishes w order by n desc"):
                 print(f"{r['id']:4} {r['n']:4} {r['status']:8} {'HIDDEN ' if r['hidden'] else ''}{r['title']}")
+        elif a.cmd == "contacts":
+            purge_contacts(c)
+            for r in c.execute("""select k.wish, k.email, k.created, w.title from contacts k join wishes w on w.id = k.wish
+                                  order by k.created desc"""):
+                print(f"{r['wish']:4} {time.strftime('%Y-%m-%d', time.gmtime(r['created']))} {r['email']}  {r['title']}")
+        elif a.cmd == "forget":
+            c.execute("delete from contacts where wish = ?", (a.id,))
         elif a.cmd == "exit-reports":
             for r in exit_summary(c):
                 print(f"{r['reports']:4} {r['last']} {r['station']} · {r['line']} → {r['headsign']}: "
