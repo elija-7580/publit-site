@@ -544,6 +544,7 @@
     ]
   },
   "47": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/324"
     ]
@@ -554,6 +555,7 @@
     ]
   },
   "49": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/322"
     ]
@@ -564,8 +566,15 @@
     ]
   },
   "51": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/335"
+    ]
+  },
+  "52": {
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/337"
     ]
   }
 }
