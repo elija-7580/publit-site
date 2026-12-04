@@ -72,6 +72,21 @@ def main():
         for i in range(20):
             call("POST", "/api/wishes/exit-report", R, ip="198.51.100.22")
         assert call("POST", "/api/wishes/exit-report", R, ip="198.51.100.22")[0] == 429
+        # optional e-mail for questions: stored privately, never in an answer, only "contact": true
+        assert call("POST", "/api/wishes", {"title": "Wunsch mit Kontakt", "email": "kein-mail"}, ip="198.51.100.30") == (422, {"error": "email"})
+        s, r = call("POST", "/api/wishes", {"title": "Wunsch mit Kontakt", "email": " fahrgast@example.org "}, ip="198.51.100.30")
+        assert s == 201
+        cid = r["id"]
+        assert call("POST", "/api/wishes", {"title": "Wunsch ohne Kontakt", "email": ""}, ip="198.51.100.30")[0] == 201
+        s, r = call("GET", "/api/wishes?sort=new")
+        assert "fahrgast@" not in json.dumps(r)
+        by = {x["title"]: x for x in r["wishes"]}
+        assert by["Wunsch mit Kontakt"]["contact"] is True and by["Wunsch ohne Kontakt"]["contact"] is False
+        cli = [sys.executable, os.path.join(HERE, "wishes.py"), "--db", os.path.join(d, "w.db"), "--overlay", ovp]
+        out = subprocess.run(cli + ["contacts"], capture_output=True, text=True, check=True).stdout
+        assert "fahrgast@example.org" in out and "Wunsch mit Kontakt" in out, out
+        subprocess.run(cli + ["forget", str(cid)], check=True)
+        assert "fahrgast@" not in subprocess.run(cli + ["contacts"], capture_output=True, text=True, check=True).stdout
         print("ok")
     finally:
         p.terminate()

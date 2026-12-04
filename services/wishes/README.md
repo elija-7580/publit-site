@@ -39,10 +39,25 @@ sudo systemctl restart publit-wishes
 
 ## Privacy and abuse
 
-No accounts, no cookies, no IP addresses stored. The browser keeps a random voter id in
+No accounts, no cookies, no IP addresses stored. An e-mail address only when someone types one in (see above). The browser keeps a random voter id in
 localStorage. To limit posting (3 per hour) and voting (60 per hour), the address is hashed
 with a salt that lives only in memory and changes every day. A hidden form field catches
 simple bots; titles must be unique; at most two links per wish.
+
+## E-mail for questions (optional)
+
+The form (and the apps) offer an optional e-mail field so Elija can ask what a wish means. The address
+goes into its own table `contacts` (created automatically on the next start), is never part of any API
+answer and never reaches GitHub; the listing only carries `"contact": true`, and the issue filed for the
+wish says that a contact exists. It is deleted after 365 days (`CONTACT_DAYS`), with the wish, or on request:
+
+```sh
+sudo -u publit-wishes python3 /opt/publit-wishes/wishes.py --db /var/lib/publit-wishes/wishes.db contacts
+... forget <id>      # delete the address left with wish <id>
+```
+
+The server must run this version of `wishes.py` (see "Update the installed service" above); an older one
+ignores the field and stores no address.
 
 ## Exit reports ("Not right?" in the apps)
 
