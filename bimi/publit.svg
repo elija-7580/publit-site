@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
+<!-- SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich -->
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 1024 1024">
+<title>Publit</title>
+<rect width="1024" height="1024" fill="#F5F5F5"/>
+<path d="M362 772 V402 a150 150 0 1 1 150 150 H362" fill="none" stroke="#111111" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="512" cy="402" r="58" fill="#FFC531"/>
+</svg>
