@@ -11,6 +11,8 @@ A tiny HTTP service (Python standard library + SQLite) that Caddy proxies at /ap
   POST /api/wishes/exit-report             {"station", "line", "headsign", "mode", "said", "right", "change",
                                             "lat", "lon", "platform", "app"}: "board at the front" was wrong
   GET  /api/wishes/exit-reports            those reports, counted per station, line and direction
+  GET  /api/wishes/contacts                e-mail addresses left with wishes; only with
+                                            "Authorization: Bearer <token>" (file contacts-token next to the db)
 
 Exit reports (the apps' "Not right?" under "Board at the front/middle/back") hold only public facts
 about the station: its name and position (rounded to about 100 m), the line, its direction, what
@@ -22,12 +24,15 @@ memory, and only to limit how often one address can post or vote.
 
 Contact: whoever suggests a wish may leave an e-mail address so Elija can ask what was meant. It goes
 into its own table, is never part of any API answer (the listing only says "contact": true), and is
-deleted after CONTACT_DAYS or with the wish. Read it on the server with `wishes.py contacts`.
+deleted after CONTACT_DAYS or with the wish. Read it on the server with `wishes.py contacts`, or with the
+token (`wishes.py contacts-token`) from GET /api/wishes/contacts, which the "Wishes to issues" workflow
+in elija-7580/Publit uses to copy them into Elija's private Notion database.
 
 Admin (on the server):
   wishes.py serve [--port 8787] [--db /var/lib/publit-wishes/wishes.db]
   wishes.py list | hide <id> | show <id> | status <id> <open|planned|doing|done> | delete <id>
   wishes.py contacts | forget <id>          e-mail addresses left with wishes | delete one
+  wishes.py contacts-token                  the token for GET /api/wishes/contacts (made on first use)
 """
 import argparse, hashlib, json, os, re, secrets, sqlite3, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -38,7 +43,7 @@ DB = os.environ.get("WISHES_DB", "/var/lib/publit-wishes/wishes.db")
 OVERLAY = os.environ.get("WISHES_OVERLAY", "https://publit.eu/wuensche/status.json")
 _ov_cache = {"at": 0.0, "data": {}}
 STATUSES = ("open", "planned", "doing", "done")
-LIMITS = {"post": (3, 3600), "vote": (60, 3600), "report": (20, 3600)}
+LIMITS = {"post": (3, 3600), "vote": (60, 3600), "report": (20, 3600), "token": (10, 3600)}
 PARTS = ("front", "middle", "back")     # per hashed address: count per seconds
 MAX_BODY = 4000
 CONTACT_DAYS = 365                      # e-mail addresses are deleted after a year at the latest
@@ -112,6 +117,30 @@ def email_of(data):
 
 def purge_contacts(c, now=None):
     c.execute("delete from contacts where created < ?", (int((now or time.time()) - CONTACT_DAYS * 86400),))
+
+
+def contacts_token():
+    """The secret for GET /api/wishes/contacts, kept next to the database (made once, mode 600)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(DB)), "contacts-token")
+    try:
+        with open(path) as f:
+            t = f.read().strip()
+        if len(t) >= 32:
+            return t
+    except OSError:
+        pass
+    t = secrets.token_urlsafe(32)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f:
+        f.write(t + "\n")
+    return t
+
+
+def contact_list(c):
+    purge_contacts(c)
+    rows = c.execute("""select k.wish, k.email, k.created, w.title from contacts k join wishes w on w.id = k.wish
+                        order by k.wish""").fetchall()
+    return [dict(r) for r in rows]
 
 
 def overlay():
@@ -221,6 +250,15 @@ class Handler(BaseHTTPRequestHandler):
         if path.rstrip("/") == "/api/wishes/exit-reports":
             with db() as c:
                 return self._send(200, {"reports": exit_summary(c)})
+        if path.rstrip("/") == "/api/wishes/contacts":
+            given = (self.headers.get("Authorization") or "").removeprefix("Bearer ").strip()
+            key = addr_key(self._ip())
+            if not allowed("token", key):          # 10 tries an hour per address: no guessing
+                return self._send(429, {"error": "slow down"})
+            if not given or not secrets.compare_digest(given.encode(), contacts_token().encode()):
+                return self._send(404, {"error": "not found"})
+            with db() as c:
+                return self._send(200, {"contacts": contact_list(c)})
         if path.rstrip("/") != "/api/wishes":
             return self._send(404, {"error": "not found"})
         args = dict(p.split("=", 1) for p in q.split("&") if "=" in p)
@@ -304,6 +342,7 @@ def main():
     sub.add_parser("list")
     sub.add_parser("exit-reports")
     sub.add_parser("contacts")
+    sub.add_parser("contacts-token")
     for name in ("hide", "show", "delete", "forget"):
         sub.add_parser(name).add_argument("id", type=int)
     st = sub.add_parser("status"); st.add_argument("id", type=int); st.add_argument("status", choices=STATUSES)
@@ -312,16 +351,17 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(DB)), exist_ok=True)
     if a.cmd == "serve":
         db().close()
+        contacts_token()
         print(f"wishes on {a.host}:{a.port}, db {DB}", flush=True)
         ThreadingHTTPServer((a.host, a.port), Handler).serve_forever()
     with db() as c:
         if a.cmd == "list":
             for r in c.execute("select w.*, (select count(*) from votes v where v.wish=w.id) n from wishes w order by n desc"):
                 print(f"{r['id']:4} {r['n']:4} {r['status']:8} {'HIDDEN ' if r['hidden'] else ''}{r['title']}")
+        elif a.cmd == "contacts-token":
+            print(contacts_token())
         elif a.cmd == "contacts":
-            purge_contacts(c)
-            for r in c.execute("""select k.wish, k.email, k.created, w.title from contacts k join wishes w on w.id = k.wish
-                                  order by k.created desc"""):
+            for r in reversed(contact_list(c)):
                 print(f"{r['wish']:4} {time.strftime('%Y-%m-%d', time.gmtime(r['created']))} {r['email']}  {r['title']}")
         elif a.cmd == "forget":
             c.execute("delete from contacts where wish = ?", (a.id,))

@@ -85,7 +85,24 @@ def main():
         cli = [sys.executable, os.path.join(HERE, "wishes.py"), "--db", os.path.join(d, "w.db"), "--overlay", ovp]
         out = subprocess.run(cli + ["contacts"], capture_output=True, text=True, check=True).stdout
         assert "fahrgast@example.org" in out and "Wunsch mit Kontakt" in out, out
+        # the private list for the Notion copy: only with the token, and never more than 10 tries an hour
+        tok = subprocess.run(cli + ["contacts-token"], capture_output=True, text=True, check=True).stdout.strip()
+        assert len(tok) >= 32 and open(os.path.join(d, "contacts-token")).read().strip() == tok
+        def contacts(t, ip="198.51.100.40"):
+            req = urllib.request.Request(f"http://127.0.0.1:{PORT}/api/wishes/contacts",
+                                         headers={"Authorization": f"Bearer {t}", "X-Forwarded-For": ip})
+            try:
+                r = urllib.request.urlopen(req); return r.status, json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                return e.code, json.loads(e.read())
+        assert contacts("wrong")[0] == 404 and contacts("")[0] == 404
+        s, r = contacts(tok)
+        assert s == 200 and [(x["wish"], x["email"], x["title"]) for x in r["contacts"]] == [(cid, "fahrgast@example.org", "Wunsch mit Kontakt")], r
+        for _ in range(10):
+            contacts("wrong", ip="198.51.100.41")
+        assert contacts(tok, ip="198.51.100.41")[0] == 429
         subprocess.run(cli + ["forget", str(cid)], check=True)
+        assert contacts(tok)[1]["contacts"] == []
         assert "fahrgast@" not in subprocess.run(cli + ["contacts"], capture_output=True, text=True, check=True).stdout
         print("ok")
     finally:
