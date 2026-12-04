@@ -56,6 +56,17 @@ sudo -u publit-wishes python3 /opt/publit-wishes/wishes.py --db /var/lib/publit-
 ... forget <id>      # delete the address left with wish <id>
 ```
 
+Copy into Notion: `GET /api/wishes/contacts` returns them with `Authorization: Bearer <token>` (10 calls an
+hour per address, 404 without the right token). The token is made on the first start, in
+`/var/lib/publit-wishes/contacts-token`. The workflow "Wishes to issues" in elija-7580/Publit
+(`tools/wishes/contacts_to_notion.py`) copies them hourly into the private Notion database
+"Wunsch-Kontakte (privat)" and removes rows whose address was deleted here. Set it up once (on the Mac):
+
+```sh
+ssh <server> "sudo -u publit-wishes python3 /opt/publit-wishes/wishes.py --db /var/lib/publit-wishes/wishes.db contacts-token" \
+  | gh secret set WISHES_CONTACTS_TOKEN -R elija-7580/Publit
+```
+
 The server must run this version of `wishes.py` (see "Update the installed service" above); an older one
 ignores the field and stores no address.
 
