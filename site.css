@@ -649,6 +649,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   .phone-front{transform:none}.phone-back{display:none}
   .cta .key{flex:1 1 100%}
   .cycle-tabs button{padding:7px 9px;font-size:12.5px}
+  .hero-tools{max-width:calc(100vw - 2*var(--pad))}
+  .hero-tools .theme{display:none}
   .vcards{grid-template-columns:1fr}
   .door,.community>div,.support>div{padding:24px}
   .vision>p,.partner>p,.future p:not(.status),.team p:not(.credit),.partner.has-photo>div>p,.b2b-sec>p{font-size:16.5px}

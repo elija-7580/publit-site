@@ -137,7 +137,7 @@ html = f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
 
   <div class="stats" style="padding:56px 0 0">
     <ul>
-      <li><b>2.500</b>{t("n1")}</li>
+      <li><b>3.000</b>{t("n1")}</li>
       <li><b>1.400</b>{t("n2")}</li>
       <li><b data-t="n3n">Platz 19</b>{t("n3")}</li>
       <li><b>15</b>{t("n4")}</li>

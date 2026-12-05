@@ -140,7 +140,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - Data: timetables and real-time data from Transitous (an open, volunteer-run routing service with more than 1,000 sources in 49 countries). Extra live sources on iPhone: Wiener Linien (departures, disruptions, elevators), ÖBB, search.ch (Switzerland), several German transit networks, ACTV Venice, SL Stockholm, TfL London.
 - Languages: the app is available in 15 languages.
 - Buying tickets in the app: planned, not live yet. Publit plans to sell tickets on behalf of transport operators for a commission; fares and prices stay with the operators.
-- Numbers (November 2026): about 2,500 users, 1,400 downloads in a single day, at times No. 19 in the Austrian App Store travel charts, about 120,000 views of a Reddit post.
+- Numbers (December 2026): about 3,000 users, 1,400 downloads in a single day, at times No. 19 in the Austrian App Store travel charts, about 200,000 views, starting with Reddit posts.
 - Developer: Elija Friedrich-Ulrich, Vienna (https://friedrich-ulrich.com/). Contact: support@publit.eu
 
 ## What makes Publit different
