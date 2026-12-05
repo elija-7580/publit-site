@@ -34,7 +34,7 @@ const TXT = {
     geoT: 'Standort nicht verfügbar.', geoErr: 'Der Standort konnte nicht bestimmt werden. Versuch es noch einmal oder gib den Start von Hand ein.', geoDenied: 'Der Browser darf den Standort nicht verwenden. Erlaube ihn in den Website-Einstellungen (am Mac auch unter Systemeinstellungen, Datenschutz, Ortungsdienste) oder gib den Start von Hand ein.',
     sameT: 'Start und Ziel sind gleich.', sameX: 'Bitte wähl ein anderes Ziel.', dateT: 'Für dieses Datum gibt es keinen Fahrplan.', dateX: 'Fahrpläne sind meist für die nächsten Monate veröffentlicht. Bitte wähl ein Datum, das näher liegt.',
     offT: 'Keine Internetverbindung.', offX: 'Sobald du wieder online bist, such einfach noch einmal.', retry: 'Noch einmal versuchen',
-    open: 'In Publit öffnen', buy: p => `Ticket kaufen · ${p}`, buyN: (n, p) => p ? `${n} Tickets · ${p}` : `${n} Tickets kaufen`, share: 'Link teilen', copied: 'Link kopiert', arrive: 'Ankunft', mapA: 'Karte mit der gewählten Verbindung', wait: 'Umsteigezeit', fastest: 'Schnellste', fewest: 'Wenigste Umstiege',
+    open: 'In Publit öffnen', buy: p => `Ticket kaufen · ${p}`, buyN: (n, p) => p ? `${n} Tickets · ${p}` : `${n} Tickets kaufen`, share: 'Link teilen', copied: 'Link kopiert', arrive: 'Ankunft', mapA: 'Karte mit der gewählten Verbindung', noMap: 'Die Karte braucht WebGL, und dein Browser stellt es gerade nicht bereit. In Firefox hilft meist: Einstellungen → Allgemein → Leistung → Hardwarebeschleunigung einschalten. Die Verbindungen funktionieren auch ohne Karte.', wait: 'Umsteigezeit', fastest: 'Schnellste', fewest: 'Wenigste Umstiege',
     appT: 'Unterwegs begleitet dich die App.', appX: 'Publit zeigt Verspätungen live, erinnert dich ans Aussteigen und findet einen neuen Anschluss, wenn einer platzt.', appB: 'App laden',
     i1: 'Nah- und Fernverkehr in einer Suche', i1x: 'Straßenbahn, Regionalzug und Nachtzug stehen in derselben Verbindung, auch wenn mehrere Betriebe fahren.',
     i2: 'Über Ländergrenzen hinweg', i2x: 'Der Routenplaner nutzt offene Fahrpläne aus ganz Europa. Wo es sie gibt, zeigt die Abdeckungskarte.',
@@ -58,7 +58,7 @@ const TXT = {
     geoT: 'Location not available.', geoErr: 'Your location could not be determined. Try again or type your origin.', geoDenied: 'The browser is not allowed to use your location. Allow it in the site settings (on a Mac also in System Settings, Privacy, Location Services) or type your origin.',
     sameT: 'Origin and destination are the same.', sameX: 'Please pick another destination.', dateT: 'There is no timetable for this date.', dateX: 'Timetables are usually published for the coming months. Please pick a closer date.',
     offT: 'No internet connection.', offX: 'Search again as soon as you are back online.', retry: 'Try again',
-    open: 'Open in Publit', buy: p => `Buy ticket · ${p}`, buyN: (n, p) => p ? `${n} tickets · ${p}` : `Buy ${n} tickets`, share: 'Share link', copied: 'Link copied', arrive: 'Arrival', mapA: 'Map with the selected connection', wait: 'Transfer time', fastest: 'Fastest', fewest: 'Fewest changes',
+    open: 'Open in Publit', buy: p => `Buy ticket · ${p}`, buyN: (n, p) => p ? `${n} tickets · ${p}` : `Buy ${n} tickets`, share: 'Share link', copied: 'Link copied', arrive: 'Arrival', mapA: 'Map with the selected connection', noMap: 'The map needs WebGL, which your browser is not providing right now. In Firefox this usually helps: Settings → General → Performance → turn on hardware acceleration. Connections work without the map too.', wait: 'Transfer time', fastest: 'Fastest', fewest: 'Fewest changes',
     appT: 'On the way, the app guides you.', appX: 'Publit shows delays live, reminds you to get off and finds a new connection when one breaks.', appB: 'Get the app',
     i1: 'Local and long distance in one search', i1x: 'Tram, regional train and night train appear in the same connection, even when several operators run it.',
     i2: 'Across borders', i2x: 'The route planner uses open timetables from all over Europe. The coverage map shows where they exist.',
@@ -410,7 +410,17 @@ const loadMap = () => mapLib || (mapLib = new Promise((ok, fail) => {
   const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js'; s.onload = ok; s.onerror = fail; document.head.appendChild(s);
 }));
 // One map for the page. On wide screens it opens with Europe once the browser is idle, on phones with the first result.
-const initMap = () => mapReady || (mapReady = loadMap().then(() => new Promise(ok => {
+// Without WebGL (hardware acceleration off, strict privacy modes such as Firefox resistFingerprinting or LibreWolf)
+// MapLibre cannot draw. Then the map area says so once instead of staying an empty box.
+const hasGL = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } };
+function noMap() {
+  mapReady = Promise.resolve(null);
+  if (!mapWrap || mapWrap.classList.contains('nogl')) return null;
+  mapWrap.hidden = false; mapWrap.classList.add('nogl');
+  const p = document.createElement('p'); p.className = 'rp-nomap'; p.textContent = L.noMap; mapWrap.appendChild(p);
+  return null;
+}
+const initMap = () => mapReady || (!hasGL() ? (noMap(), mapReady) : mapReady = loadMap().then(() => new Promise((ok, fail) => {
   mapWrap.hidden = false; mapWrap.classList.add('live');
   map = new maplibregl.Map({ container: mapBox, style: `https://tiles.openfreemap.org/styles/${dark() ? 'dark' : 'positron'}`, center: [12.5, 48.6], zoom: innerWidth < 1000 ? 2.6 : 3.5, attributionControl: { compact: true }, cooperativeGestures: true, fadeDuration: calm ? 0 : 200 });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -426,7 +436,13 @@ const initMap = () => mapReady || (mapReady = loadMap().then(() => new Promise(o
     const at = $('.maplibregl-ctrl-attrib', mapBox); if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
     ok(map);
   });
-})).catch(() => { mapWrap.hidden = true; mapReady = null; return null; }));
+  // a WebGL context that is lost or refused after the start
+  map.on('error', e => { if (/webgl/i.test(String(e && e.error && e.error.message))) fail(e.error); });
+})).catch(e => {
+  if (window.maplibregl && !hasGL()) return noMap();
+  if (e && /webgl/i.test(String(e.message))) { try { map && map.remove(); } catch (_) {} map = null; mapWrap.classList.remove('live', 'on'); return noMap(); }
+  mapWrap.hidden = true; mapReady = null; return null;
+}));
 function clearRoute() {
   drawRun++; pins.forEach(p => p.remove()); pins = [];
   if (map && map.getSource('route')) { map.getSource('route').setData({ type: 'FeatureCollection', features: [] }); map.getSource('stops').setData({ type: 'FeatureCollection', features: [] }); }
