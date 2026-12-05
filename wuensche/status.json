@@ -507,7 +507,7 @@
       "enX": "Set a reminder for any stop of a ride, and hear the live trip's cues with VoiceOver.",
       "area": "go"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/300"
     ]
@@ -544,7 +544,7 @@
     ]
   },
   "47": {
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/324"
     ]
@@ -566,13 +566,13 @@
     ]
   },
   "51": {
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/335"
     ]
   },
   "52": {
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/337"
     ]
