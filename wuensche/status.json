@@ -417,7 +417,7 @@
       "enX": "Plan via a station with a stay there, and leave out long-distance buses.",
       "area": "plan"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/285"
     ]
@@ -455,7 +455,7 @@
       "enX": "Hide a stop from Nearby and bring it back in Settings.",
       "area": "go"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/287"
     ]
@@ -468,7 +468,7 @@
       "enX": "Move one kind of transport down in Nearby without losing it in routes.",
       "area": "go"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/288"
     ]
@@ -481,7 +481,7 @@
       "enX": "Regional, intercity and long-distance trains get different colours; orange is for delays only.",
       "area": "go"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/298"
     ]
@@ -494,7 +494,7 @@
       "enX": "Show both directions of a stop together in the “Departures nearby” widget.",
       "area": "dev"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/299"
     ]
@@ -520,7 +520,7 @@
       "enX": "If you keep no tickets in Publit, hide the tab in Settings.",
       "area": "tix"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/301"
     ]
@@ -533,7 +533,7 @@
       "enX": "Take a connection you built earlier or later, without building it again.",
       "area": "plan"
     },
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/302"
     ]
