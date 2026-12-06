@@ -539,6 +539,7 @@
     ]
   },
   "46": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/325"
     ]
@@ -550,17 +551,19 @@
     ]
   },
   "48": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/323"
     ]
   },
   "49": {
-    "status": "doing",
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/322"
     ]
   },
   "50": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/334"
     ]
@@ -577,23 +580,32 @@
       "https://github.com/elija-7580/publit/issues/337"
     ]
   },
-  "54": {
+  "53": {
     "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/360"
+    ]
+  },
+  "54": {
+    "status": "done",
     "issues": [
       "https://github.com/elija-7580/publit/issues/344"
     ]
   },
   "55": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/345"
     ]
   },
   "56": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/346"
     ]
   },
   "57": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/348"
     ]
