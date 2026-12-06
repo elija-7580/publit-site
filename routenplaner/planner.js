@@ -87,6 +87,7 @@ function applyLang() {
   $$('[data-l-ph]').forEach(e => { e.placeholder = L[e.dataset.lPh]; });
   $$('[data-l-aria]').forEach(e => { e.setAttribute('aria-label', L[e.dataset.lAria]); e.title = L[e.dataset.lAria]; });
   if (last) render(); else if (!busy) showEmpty();
+  relabel();
 }
 if (HOME) {
   // site.js switches the language and writes it to <html lang>
@@ -417,20 +418,54 @@ function noMap() {
   mapReady = Promise.resolve(null);
   if (!mapWrap || mapWrap.classList.contains('nogl')) return null;
   mapWrap.hidden = false; mapWrap.classList.add('nogl');
-  const p = document.createElement('p'); p.className = 'rp-nomap'; p.textContent = L.noMap; mapWrap.appendChild(p);
+  const p = document.createElement('p'); p.className = 'rp-nomap'; p.dataset.l = 'noMap'; p.textContent = L.noMap; mapWrap.appendChild(p);
+  if (last && last.drawn) sketch(last.drawn);
   return null;
+}
+// Without WebGL the chosen connection is still drawn: its lines on a plain background, scaled like a map
+// (Web Mercator), with start and destination named. No tiles, no library, works in every browser.
+function sketch(it) {
+  if (!mapWrap.classList.contains('nogl')) return;
+  let box = $('.rp-sketch', mapWrap);
+  if (!box) { box = document.createElement('div'); box.className = 'rp-sketch'; mapWrap.prepend(box); }
+  const legs = it.legs.filter(l => l.legGeometry && l.legGeometry.points).map(l => ({ walk: isWalk(l), color: !isWalk(l) && l.routeColor ? '#' + l.routeColor : null, pts: decode(l.legGeometry.points, l.legGeometry.precision) })).filter(l => l.pts.length > 1);
+  const A = it.legs[0].from, B = it.legs[it.legs.length - 1].to;
+  if (!legs.length) legs.push({ walk: false, color: null, pts: [[A.lon, A.lat], [B.lon, B.lat]] });
+  const merc = ([lon, lat]) => [lon, -Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, lat)) * Math.PI / 360)) * 180 / Math.PI];
+  const all = legs.flatMap(l => l.pts.map(merc));
+  const xs = all.map(c => c[0]), ys = all.map(c => c[1]);
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const span = Math.max(x1 - x0, y1 - y0, .004);
+  const W = Math.round(Math.max(300, Math.min(900, mapWrap.clientWidth || 600))), H = Math.round(Math.max(220, Math.min(460, W * .62))), pad = W < 500 ? 34 : 50, k = Math.min((W - 2 * pad) / Math.max(x1 - x0, span * .35), (H - 2 * pad) / Math.max(y1 - y0, span * .35));
+  const ox = (W - (x1 - x0) * k) / 2, oy = (H - (y1 - y0) * k) / 2;
+  const xy = c => { const m = merc(c); return [(ox + (m[0] - x0) * k).toFixed(1), (oy + (m[1] - y0) * k).toFixed(1)]; };
+  const path = pts => pts.map((c, i) => (i ? 'L' : 'M') + xy(c).join(' ')).join('');
+  const [ax, ay] = xy([A.lon, A.lat]), [bx, by] = xy([B.lon, B.lat]);
+  // names sit above their dot (below it near the top edge), reaching inwards, so they never cover each other or the dot
+  const label = (x, y, text, east, below) => `<text x="${east ? Math.max(+x + 8, 160) : Math.min(+x - 8, W - 160)}" y="${below || +y < 40 ? +y + 26 : +y - 15}" text-anchor="${east ? 'end' : 'start'}">${esc(short(text).slice(0, 30))}</text>`;
+  // two names on one height that would run into each other: the destination goes under its dot
+  const clash = Math.abs(ay - by) < 22 && Math.abs(ax - bx) < (short(nameOf(A)).length + short(nameOf(B)).length) * 7.6 + 16;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L.mapA)}">
+    ${legs.filter(l => !l.walk).map(l => `<path class="case" d="${path(l.pts)}"/>`).join('')}
+    ${legs.map(l => `<path class="${l.walk ? 'walk' : 'ride'}" d="${path(l.pts)}"${l.color ? ` style="stroke:${esc(l.color)}"` : ''}/>`).join('')}
+    <circle class="a" cx="${ax}" cy="${ay}" r="7"/><circle class="b" cx="${bx}" cy="${by}" r="7"/>
+    ${label(ax, ay, nameOf(A), A.lon > B.lon)}${label(bx, by, nameOf(B), B.lon >= A.lon, clash)}
+  </svg>`;
 }
 const initMap = () => mapReady || (!hasGL() ? (noMap(), mapReady) : mapReady = loadMap().then(() => new Promise((ok, fail) => {
   mapWrap.hidden = false; mapWrap.classList.add('live');
   map = new maplibregl.Map({ container: mapBox, style: `https://tiles.openfreemap.org/styles/${dark() ? 'dark' : 'positron'}`, center: [12.5, 48.6], zoom: innerWidth < 1000 ? 2.6 : 3.5, attributionControl: { compact: true }, cooperativeGestures: true, fadeDuration: calm ? 0 : 200 });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   map.on('load', () => {
+    relabel();
+    // the route runs under the place names, like in the apps, so towns along the way stay readable
+    const under = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
     map.addSource('route', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     map.addSource('stops', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     const ink = dark() ? '#f2f2f0' : '#111111', ground = dark() ? '#111111' : '#ffffff';
-    map.addLayer({ id: 'route-case', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ground, 'line-width': 8, 'line-opacity': .9 } });
-    map.addLayer({ id: 'route-walk', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], true], paint: { 'line-color': '#8b8b85', 'line-width': 3, 'line-dasharray': [1, 2] } });
-    map.addLayer({ id: 'route', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], ink], 'line-width': 4.5 } });
+    map.addLayer({ id: 'route-case', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ground, 'line-width': 8, 'line-opacity': .9 } }, under);
+    map.addLayer({ id: 'route-walk', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], true], paint: { 'line-color': '#8b8b85', 'line-width': 3, 'line-dasharray': [1, 2] } }, under);
+    map.addLayer({ id: 'route', type: 'line', source: 'route', filter: ['==', ['get', 'walk'], false], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], ink], 'line-width': 4.5 } }, under);
     map.addLayer({ id: 'stops', type: 'circle', source: 'stops', paint: { 'circle-radius': 4.5, 'circle-color': ground, 'circle-stroke-color': ink, 'circle-stroke-width': 2 } });
     mapWrap.classList.add('on');
     const at = $('.maplibregl-ctrl-attrib', mapBox); if (at) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
@@ -443,7 +478,19 @@ const initMap = () => mapReady || (!hasGL() ? (noMap(), mapReady) : mapReady = l
   if (e && /webgl/i.test(String(e.message))) { try { map && map.remove(); } catch (_) {} map = null; mapWrap.classList.remove('live', 'on'); return noMap(); }
   mapWrap.hidden = true; mapReady = null; return null;
 }));
+// Countries, regions and capitals carry the page's language (Österreich, Wien / Austria, Vienna). Towns keep their
+// local name, the one on the station signs and tickets (Sopron, not Ödenburg).
+function relabel() {
+  if (!map || !map.isStyleLoaded()) return;
+  const field = ['coalesce', ['get', 'name:' + lang], ['get', 'name:latin'], ['get', 'name']];
+  map.getStyle().layers.forEach(l => {
+    if (l.type !== 'symbol' || !/country|continent|state|capital/.test(l.id)) return;
+    const f = map.getLayoutProperty(l.id, 'text-field');
+    if (f && /name/.test(JSON.stringify(f))) map.setLayoutProperty(l.id, 'text-field', field);
+  });
+}
 function clearRoute() {
+  const sk = $('.rp-sketch', mapWrap); if (sk) sk.remove();
   drawRun++; pins.forEach(p => p.remove()); pins = [];
   if (map && map.getSource('route')) { map.getSource('route').setData({ type: 'FeatureCollection', features: [] }); map.getSource('stops').setData({ type: 'FeatureCollection', features: [] }); }
 }
@@ -455,7 +502,8 @@ function pin(p, cls, text, east) {
 // Draws the connection leg by leg: the line grows from origin to destination while the map moves to it.
 async function drawRoute(it, fast) {
   const run = ++drawRun;
-  if (!await initMap() || run !== drawRun) return;
+  if (!await initMap()) { if (run === drawRun) sketch(it); return; }
+  if (run !== drawRun) return;
   pins.forEach(p => p.remove()); pins = [];
   const legs = it.legs.filter(l => l.legGeometry && l.legGeometry.points).map(l => ({ walk: isWalk(l), color: !isWalk(l) && l.routeColor ? '#' + l.routeColor : null, pts: decode(l.legGeometry.points, l.legGeometry.precision) })).filter(l => l.pts.length > 1);
   const b = new maplibregl.LngLatBounds(); legs.forEach(l => l.pts.forEach(c => b.extend(c)));
