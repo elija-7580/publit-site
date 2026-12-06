@@ -40,11 +40,13 @@
   var de = (navigator.language || "").toLowerCase().indexOf("de") === 0;
   var t = de ? {
     open: "In Publit öffnen", route: "Verbindung", stop: "Abfahrten", leaves: "Abfahrt",
+    here: "Mein Standort", now: "Abfahrt jetzt", web: "Im Web-Routenplaner",
     apple: "In Apple Karten", google: "In Google Maps",
     note: "In Publit siehst du die Verbindung mit Live-Zeiten. Ohne Publit hilft die Karte weiter.",
     empty: "Dieser Link ist unvollständig."
   } : {
     open: "Open in Publit", route: "Route", stop: "Departures", leaves: "Leaves",
+    here: "My location", now: "Leaving now", web: "In the web route planner",
     apple: "In Apple Maps", google: "In Google Maps",
     note: "Publit shows the route with live times. Without Publit, the map still helps.",
     empty: "This link is incomplete."
@@ -83,6 +85,16 @@
       mapLink(t.apple, "https://maps.apple.com/?saddr=" + a + "&daddr=" + b + "&dirflg=r");
       mapLink(t.google, "https://www.google.com/maps/dir/?api=1&origin=" + a + "&destination=" + b + "&travelmode=transit");
     }
+  } else if (kind === "plan") {
+    // publit://plan?to=…[&from=…] (Shortcuts): names or lat,lon; without from, from where you are
+    var pf = params.get("from") || params.get("origin") || "", pt = params.get("to") || params.get("destination") || "";
+    document.title = el("title").textContent = (pf || t.here) + " → " + pt;
+    el("subtitle").textContent = t.now;
+    var web = new URLSearchParams({ to: pt });
+    if (pf) web.set("from", pf);
+    mapLink(t.web, "/routenplaner/?" + web);
+    mapLink(t.google, "https://www.google.com/maps/dir/?api=1" + (pf ? "&origin=" + encodeURIComponent(pf) : "") +
+      "&destination=" + encodeURIComponent(pt) + "&travelmode=transit");
   } else if (kind === "stop") {
     var name = params.get("name") || "";
     var ll = latlon(params.get("lat") + "," + params.get("lon"));

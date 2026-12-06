@@ -800,7 +800,9 @@ if (innerWidth >= 1000 && mapBox) (window.requestIdleCallback || (f => setTimeou
 
 /* ---------- Start: a link or the home page form may bring origin and destination ---------- */
 applyLang();
-let qFrom = qs.get('from'), qTo = qs.get('to');
+// from/to (also origin/destination as in Google Maps links, for Shortcuts): a name or "lat,lon"
+let qFrom = qs.get('from') || qs.get('origin'), qTo = qs.get('to') || qs.get('destination');
+const linkTo = !!qTo && !qFrom;
 // ?q= takes one line, as typed into a browser's address bar: "Wien nach Graz", "Vienna to Graz", "Wien - Graz"
 const q = (qs.get('q') || '').trim().slice(0, 200);
 if (q && !qFrom && !qTo) {
@@ -808,7 +810,25 @@ if (q && !qFrom && !qTo) {
   if (m) { qFrom = m[1].trim(); qTo = m[2].trim(); } else qTo = q;
 }
 if (!qFrom && !qTo && RP.dataset.from) { qFrom = RP.dataset.from; qTo = RP.dataset.to; }
-if (qFrom) $('#rp-from').value = qFrom;
-if (qTo) $('#rp-to').value = qTo;
-if (qFrom && qTo) search(); else showEmpty();
+const coord = v => { const p = String(v || '').replace(/\s/g, '').split(',').map(Number); return p.length === 2 && p.every(n => isFinite(n)) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180 ? p : null; };
+function fill(which, v) {
+  const c = coord(v);
+  if (!c) { $(`#rp-${which}`).value = v; return; }
+  const p = { name: c.join(', '), id: '', lat: c[0], lon: c[1], type: 'PLACE' };
+  F[which].set(p);
+  nearest(p.lat, p.lon).then(n => { if (n && place[which] === p) { p.name = n; $(`#rp-${which}`).value = n; } }).catch(() => {});
+}
+if (qFrom) fill('from', qFrom);
+if (qTo) fill('to', qTo);
+if (qFrom && qTo) search();
+else if (linkTo && navigator.geolocation) {
+  // Only a destination in the link: from where the person is, as in the app
+  showEmpty();
+  navigator.geolocation.getCurrentPosition(p => {
+    if (place.from || $('#rp-from').value.trim()) return;
+    const me = { name: L.here, id: '', lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5), type: 'PLACE', here: true };
+    F.from.set(me);
+    search();
+  }, () => {}, { timeout: 15000, maximumAge: 60000 });
+} else showEmpty();
 })();
