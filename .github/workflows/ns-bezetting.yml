@@ -1,6 +1,12 @@
-# Erwartete Auslastung und Zuglaenge der NS-Zuege (Niederlande) fuer die Apps: holt jede Nacht die
-# offenen NDOV-Daten (CC0, data.ndovloket.nl), schreibt ns/data/<tag>.txt.gz fuer heute und die
-# naechsten zwei Tage (tools/ns_bezetting.py) und deployt. Ablauf wie "Verspaetungsdaten aktualisieren".
+# Erwartete Auslastung fuer die Apps: holt jede Nacht die offenen Prognosen und schreibt je Tag eine
+# kleine Datei fuer heute und die naechsten zwei Tage, dann deployt.
+#  - NS (Niederlande, mit Zuglaenge): NDOV-Daten (CC0, data.ndovloket.nl) -> ns/data/<tag>.txt.gz
+#    (tools/ns_bezetting.py)
+#  - Schweiz (SBB, BLS, SOB, zb, Thurbo): Occupancy Forecast von opentransportdata.swiss (offen,
+#    Quellenangabe) -> ch/data/<tag>.txt.gz (tools/ch_belegung.py)
+# Veroeffentlichen wie "Wishes sync": mit WISHES_DEPLOY_KEY (auf der Bypass-Liste des main-Rulesets)
+# direkt nach main, sonst ein Pull Request, den eine Person mergt (github-actions darf unter dem
+# Ruleset nicht mergen; daran scheiterte der fruehere Ablauf seit dem 04.12.2026).
 name: NS-Auslastung aktualisieren
 on:
   schedule:
@@ -18,30 +24,51 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Laden und umrechnen
+      - name: NS laden und umrechnen
+        id: ns
+        continue-on-error: true
         run: python3 tools/ns_bezetting.py
-      - name: Speichern, pruefen, mergen, deployen
+      - name: Schweiz laden und umrechnen
+        id: ch
+        continue-on-error: true
+        run: python3 tools/ch_belegung.py
+      - name: Speichern, pruefen, veroeffentlichen
         env:
           GH_TOKEN: ${{ github.token }}
+          WISHES_DEPLOY_KEY: ${{ secrets.WISHES_DEPLOY_KEY }}
         run: |
           set -e
+          [ "${{ steps.ns.outcome }}" = success ] || echo "::warning::NS-Daten nicht aktualisiert"
+          [ "${{ steps.ch.outcome }}" = success ] || echo "::warning::Schweizer Daten nicht aktualisiert"
+          git add -A ns/data ch/data
+          git diff --cached --quiet && { echo "Keine Aenderungen"; exit 0; }
+          python3 tools/check_site.py
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add -A ns/data
-          git diff --cached --quiet && { echo "Keine Aenderungen"; exit 0; }
           day=$(date -u +%Y-%m-%d)
-          branch="generated/ns-bezetting-$day-$GITHUB_RUN_ID"
-          git commit -m "NS-Auslastung aktualisiert ($day)"
-          git push origin "HEAD:refs/heads/$branch"
-          pr=$(gh pr create --base main --head "$branch" --title "NS-Auslastung aktualisiert ($day)" \
-                 --body "Automatisch aus den offenen NDOV-Daten (CC0) erzeugt. Wird nach dem Website-Check selbst gemergt.")
-          sha=$(git rev-parse HEAD)
+          git commit -m "Auslastung aktualisiert ($day)"
+          if [ -n "$WISHES_DEPLOY_KEY" ]; then
+            # Wie wishes-sync.yml: Schluessel normalisieren, nie ausgeben.
+            key="$RUNNER_TEMP/deploy_key"
+            printf '%s\n' "$WISHES_DEPLOY_KEY" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v '^$' > "$key"
+            chmod 600 "$key"
+            ssh-keygen -y -f "$key" > /dev/null || { echo "::error::WISHES_DEPLOY_KEY ist kein lesbarer SSH-Schluessel."; exit 1; }
+            # Der Push mit dem Deploy-Key startet Website-Check und Deploy selbst.
+            GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+              git push "git@github.com:${GITHUB_REPOSITORY}.git" HEAD:main
+            exit 0
+          fi
+          # Ein Branch und ein Pull Request, den jeder Lauf aktualisiert.
+          branch="generated/auslastung"
+          git push -f origin "HEAD:refs/heads/$branch"
+          pr=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url')
+          [ -n "$pr" ] || pr=$(gh pr create --base main --head "$branch" --title "Auslastung aktualisiert" \
+                 --body "Automatisch aus den offenen Daten von NDOV (CC0) und opentransportdata.swiss erzeugt. Mergen, um sie zu veroeffentlichen.")
+          echo "PR: $pr" >> "$GITHUB_STEP_SUMMARY"
           gh workflow run website-check.yml --ref "$branch"
-          for i in $(seq 1 60); do
-            sleep 10
-            st=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?check_name=Website%20check" --jq '.check_runs[0].conclusion // ""')
-            [ -n "$st" ] && break
-          done
-          test "$st" = success
-          gh pr merge "$pr" --squash --delete-branch
-          gh workflow run deploy.yml --ref main
+          sleep 60
+          if gh pr merge "$pr" --squash; then
+            gh workflow run deploy.yml --ref main
+          else
+            echo "::notice::Nicht automatisch gemergt (Regeln von main). $pr mergen, um zu veroeffentlichen."
+          fi
