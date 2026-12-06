@@ -40,6 +40,10 @@ const TXT = {
     i2: 'Über Ländergrenzen hinweg', i2x: 'Der Routenplaner nutzt offene Fahrpläne aus ganz Europa. Wo es sie gibt, zeigt die Abdeckungskarte.',
     i3: 'Konto freiwillig, keine Werbung', i3x: 'Suchen geht ohne Anmeldung. Ein Konto brauchst du nur, wenn deine Tickets auf mehreren Geräten liegen sollen. Keine Werbung, die Suche wird nicht gespeichert.',
     infoT: 'Ein Routenplaner, der nicht an der Grenze endet.', cov: 'Abdeckung ansehen', biz: 'Für Verkehrsunternehmen',
+    changeAt: 'Umstieg', spare: d => `${d} Zeit`, tight: 'Sehr knapp', missed: 'Geht sich nicht aus', station: n => `Bahnhofswechsel: weiter ab ${n}`,
+    samePlat: (p, g) => `Am selben ${g ? 'Gleis' : 'Steig'} ${p}`, platTo: (a, b, g) => g ? `Von Gleis ${a} zu Gleis ${b}` : `Von Steig ${a} zu Steig ${b}`, toPlat: (p, g) => `Weiter ab ${g ? 'Gleis' : 'Steig'} ${p}`, fromPlat: (p, g) => `Ankunft ${g ? 'Gleis' : 'Steig'} ${p}`,
+    gleis: 'Gleis', platWas: w => `Geändert, geplant war ${w}`, planned: 'Fahrplanzeit', access: 'barrierefrei', reserve: 'Reservierung nötig', bikes: 'Fahrrad erlaubt', more: 'Mehr beim Betrieb', stopX: 'Halt entfällt',
+    inter: n => n === 1 ? '1 Zwischenhalt' : n + ' Zwischenhalte', tix: 'Tickets', tixX: 'Direkt bei den Betrieben. Bei der Deutschen Bahn ist die Suche schon ausgefüllt.',
     types: { STOP: 'Haltestelle', ADDRESS: 'Adresse', PLACE: 'Ort' },
   },
   en: {
@@ -64,6 +68,10 @@ const TXT = {
     i2: 'Across borders', i2x: 'The route planner uses open timetables from all over Europe. The coverage map shows where they exist.',
     i3: 'Account optional, no ads', i3x: 'Searching needs no sign-up. You only need an account if you want your tickets on more than one device. No advertising, and your search is not stored.',
     infoT: 'A route planner that does not stop at the border.', cov: 'See the coverage', biz: 'For transit operators',
+    changeAt: 'Change', spare: d => `${d} to spare`, tight: 'Very tight', missed: 'Will not work', station: n => `Station change: go on from ${n}`,
+    samePlat: (p, g) => `Same platform ${p}`, platTo: (a, b) => `From platform ${a} to platform ${b}`, toPlat: p => `Go on from platform ${p}`, fromPlat: p => `Arrive at platform ${p}`,
+    gleis: 'Platform', platWas: w => `Changed, was ${w}`, planned: 'Timetable', access: 'step-free', reserve: 'Reservation required', bikes: 'Bikes allowed', more: 'More from the operator', stopX: 'Stop cancelled',
+    inter: n => n === 1 ? '1 stop in between' : n + ' stops in between', tix: 'Tickets', tixX: 'Straight from the operators. For Deutsche Bahn the search is already filled in.',
     types: { STOP: 'Stop', ADDRESS: 'Address', PLACE: 'Place' },
   },
 };
@@ -114,8 +122,201 @@ const isWalk = l => l.mode === 'WALK';
 const ICON = {
   STOP: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3.5" width="12" height="14" rx="3"/><path d="M6 11.5h12M9 20.5l1.5-3M15 20.5l-1.5-3"/><circle cx="9.5" cy="14.5" r=".6" fill="currentColor"/><circle cx="14.5" cy="14.5" r=".6" fill="currentColor"/></svg>',
   PLACE: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6.5-5.6 6.5-10.5a6.5 6.5 0 0 0-13 0C5.500 15.400 12 21 12 21z"/><circle cx="12" cy="10.500" r="2.300"/></svg>',
+  SWAP: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>',
   WALK: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.500" r="1.600"/><path d="M9.500 21l2-6-2.500-2.500 1-5 3 3 3.500 1.500M14 21l-1.500-4.500M7 11.500l3-4"/></svg>',
 };
+
+/* ---------- Lines, colours and operators, as the apps show them (Publit: ModeStyle.swift, TicketShopDirectory.swift) ---------- */
+const MODE = {
+  de: { HIGHSPEED_RAIL: 'Hochgeschwindigkeitszug', LONG_DISTANCE: 'Fernzug', NIGHT_RAIL: 'Nachtzug', REGIONAL_RAIL: 'Regionalzug', REGIONAL_FAST_RAIL: 'Regionalzug', RAIL: 'Zug', SUBURBAN: 'S-Bahn', METRO: 'S-Bahn', SUBWAY: 'U-Bahn', TRAM: 'Straßenbahn', BUS: 'Bus', COACH: 'Fernbus', FLEX: 'Rufbus', FERRY: 'Fähre', AIRPLANE: 'Flug', FUNICULAR: 'Standseilbahn', AERIAL_LIFT: 'Seilbahn', CABLE_CAR: 'Seilbahn', ODM: 'Rufbus' },
+  en: { HIGHSPEED_RAIL: 'High-speed train', LONG_DISTANCE: 'Long-distance train', NIGHT_RAIL: 'Night train', REGIONAL_RAIL: 'Regional train', REGIONAL_FAST_RAIL: 'Regional train', RAIL: 'Train', SUBURBAN: 'S-Bahn', METRO: 'S-Bahn', SUBWAY: 'Metro', TRAM: 'Tram', BUS: 'Bus', COACH: 'Coach', FLEX: 'On-demand bus', FERRY: 'Ferry', AIRPLANE: 'Flight', FUNICULAR: 'Funicular', AERIAL_LIFT: 'Cable car', CABLE_CAR: 'Cable car', ODM: 'On-demand' },
+};
+const modeName = m => MODE[lang][m] || MODE[lang].RAIL;
+// Category codes at the start of a train name ("RJX 161" → Railjet Xpress)
+const CATS = { RJX: 'Railjet Xpress', RJ: 'Railjet', ICE: 'ICE', ECE: 'EuroCity-Express', IC: 'Intercity', EC: 'EuroCity', EN: 'EuroNight', NJ: 'Nightjet', CJX: 'Cityjet Xpress', REX: 'Regionalexpress', RE: 'Regional-Express', RB: 'Regionalbahn', WB: 'Westbahn', FLX: 'Flixtrain', TGV: 'TGV', OUIGO: 'OUIGO', IRE: 'Interregio-Express', IR: 'InterRegio', FR: 'Frecciarossa', FA: 'Frecciargento', FB: 'Frecciabianca', RV: 'Regionale Veloce', AVE: 'AVE', ALVIA: 'Alvia', EST: 'Eurostar', TER: 'TER', INTERCITY: 'Intercity', INOUI: 'TGV INOUI', TL: 'Transilien', SC: 'SuperCity', EX: 'Express', RR: 'Rychlík', OS: 'Osobní vlak' };
+const RAIL = new Set(['HIGHSPEED_RAIL', 'LONG_DISTANCE', 'REGIONAL_RAIL', 'REGIONAL_FAST_RAIL', 'NIGHT_RAIL', 'RAIL', 'SUBURBAN']);
+const clean = v => { const s = String(v ?? '').trim(); return s || null; };
+const ident = v => v.toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
+const code = v => (v.match(/^\p{L}+/u) || [''])[0].toUpperCase();
+// "ICE 1006" → "1006", "DRF (968)" → "968"; leading zeros of trip numbers ("000492") go
+const trainNo = v => { const m = v.split(' ').pop().replace(/\W+$/, '').match(/(\d+)$/); return m && m[1].length >= 2 ? m[1].replace(/^0+(?=\d)/, '') : null; };
+const category = v => { const s = clean(v); if (!s) return null; const c = code(s); return c && (c.length < s.length || CATS[c]) ? CATS[c] || null : null; };
+// The Austrian rail feed has the train number as short name ("R 6046"); the public line ("R 44") is only in the route ID
+function lineFromRouteId(id) {
+  if (!id || !id.startsWith('at-Railway-') || !id.includes('_')) return null;
+  const parts = id.slice(id.indexOf('_') + 1).split('-');
+  if (parts.length < 3 || !/^\d+$/.test(parts[0])) return null;
+  for (const [c, label] of [['RX', 'REX'], ['R', 'R']]) {
+    if (!parts[1].startsWith(c)) continue;
+    const n = parts[1].slice(c.length);
+    return /^\d{1,3}$/.test(n) ? `${label} ${n}` : null;
+  }
+  return null;
+}
+// A train's name as on the departure board (DB: "29" + "ICE 1006", MÁV: "xpress 66" + "rjx 66")
+function trainName(short, display, long) {
+  short = clean(short); display = clean(display);
+  if (!display) return null;
+  const n = trainNo(display), lc = clean(long) && code(clean(long));
+  if (n && !category(display) && lc && CATS[lc]) return `${lc} ${n}`;
+  if (!short) return display;
+  if (/^\d+$/.test(short) && /\p{L}/u.test(display) && n && short !== n) return display;
+  return null;
+}
+function lineName(l) {
+  if (l._line && l._lang === lang) return l._line;
+  l._lang = lang;
+  let name = lineFromRouteId(l.routeId);
+  if (!name && RAIL.has(l.mode)) name = trainName(l.routeShortName, l.displayName, l.routeLongName);
+  if (!name) name = clean(l.routeShortName) || clean(l.displayName);
+  if (name && (l.mode === 'SUBWAY' || l.mode === 'METRO') && /^\d+B$/.test(name)) name = name.slice(0, -1) + 'bis';
+  // an internal code instead of a line ("91N" for a Nightjet in the German feed): the kind of train and its number
+  const no = clean(l.tripShortName) && trainNo(clean(l.tripShortName));
+  if (name && RAIL.has(l.mode) && l.mode !== 'SUBURBAN' && /^\d+[A-Z]?$/.test(name) && no) name = `${CATS[code(clean(l.tripShortName))] ? code(clean(l.tripShortName)) : (lang === 'de' ? 'Zug' : 'Train')} ${no}`;
+  if (name && /^westbahn$/i.test(clean(l.agencyName) || '') && !CATS[code(name)]) name = no ? `WB ${no}` : 'WB';
+  return (l._line = name || modeName(l.mode));
+}
+// The train number next to a badge that shows only the line or category ("RE6 · 2625", "ICE · 1006")
+function serviceDetail(l) {
+  if (!RAIL.has(l.mode)) return null;
+  const line = lineName(l), d = clean(l.displayName);
+  if (d && ident(d) !== ident(line) && trainNo(d) && trainNo(d) !== trainNo(line) && category(d)) return d;
+  const no = clean(l.tripShortName) && trainNo(clean(l.tripShortName).replace(/_/g, ' '));
+  if (!no || no.length < 3 || trainNo(line) === no || (d && trainNo(d) === no && ident(d) === ident(line))) return null;
+  return no;
+}
+// Colours: the feed's own, else the brand riders know (ÖBB red, S-Bahn Wien blue), else by kind of train or mode
+const isOebb = a => /\b(oebb|öbb|obb)\b/i.test(a || '') || /österreichische bundesbahnen/i.test(a || '');
+function country(l) {
+  for (const id of [l.routeId, l.tripId, l.from && l.from.stopId]) for (const part of String(id || '').split('_')) { const m = part.match(/^([a-z]{2})-/); if (m) return m[1]; }
+  return null;
+}
+function brandHex(l) {
+  if (!RAIL.has(l.mode) && l.mode !== 'METRO') return null;
+  const c = country(l), s = lineName(l).toUpperCase().replace(/ /g, ''), w = code(s);
+  const isS = l.mode === 'SUBURBAN' || l.mode === 'METRO' || /^S\d+[A-Z]?$/.test(s);
+  if (c === 'at' || isOebb(l.agencyName)) {
+    if (isS) return s === 'S45' ? '6CB33F' : '0067B3';
+    if (w === 'RJ' || w === 'RJX') return 'E2002A';
+    if (w === 'NJ' || w === 'EN' || l.mode === 'NIGHT_RAIL') return '1B2A5B';
+    return null;
+  }
+  return c === 'de' && isS ? '008D4F' : null;
+}
+const TIER = { hi: ['ICE', 'ECE', 'RJ', 'RJX', 'TGV', 'INOUI', 'OUIGO', 'FR', 'FA', 'AVE', 'EST', 'ES', 'THA', 'EUROSTAR', 'RAILJET', 'FRECCIAROSSA'], ic: ['IC', 'ICD', 'INTERCITY', 'EC', 'IR', 'IRE', 'INTERREGIO', 'WB', 'FLX', 'FB', 'ALVIA', 'SC', 'EX', 'ICN', 'ICL', 'EIC', 'TLK'], night: ['NJ', 'EN', 'NIGHTJET', 'EURONIGHT'] };
+function fallbackHex(l) {
+  const b = brandHex(l); if (b) return b;
+  if (l.mode === 'HIGHSPEED_RAIL') return '9E1B32';
+  if (l.mode === 'NIGHT_RAIL') return '33308C';
+  if (RAIL.has(l.mode) && l.mode !== 'SUBURBAN') {
+    for (const v of [l.routeShortName, l.displayName, l.tripShortName, lineName(l)]) {
+      const w = clean(v) && code(clean(v));
+      if (!w) continue;
+      if (TIER.hi.includes(w)) return '9E1B32';
+      if (TIER.night.includes(w)) return '33308C';
+      if (TIER.ic.includes(w)) return '1D3F8F';
+    }
+    return l.mode === 'LONG_DISTANCE' ? '1D3F8F' : '17707F';
+  }
+  return { BUS: '2973CC', COACH: '2973CC', FLEX: '2973CC', TRAM: 'CC2633', SUBWAY: '5940B3', FERRY: '0D8CA6', SUBURBAN: '1A8C4D', METRO: '1A8C4D', FUNICULAR: 'A15C0F', AERIAL_LIFT: 'A15C0F', CABLE_CAR: 'A15C0F', AIRPLANE: '1F6FA8', ODM: '7A3DB8' }[l.mode] || '17707F';
+}
+const rgb = h => { const v = parseInt(h, 16); return [(v >> 16) & 255, (v >> 8) & 255, v & 255]; };
+const lum = h => { const [r, g, b] = rgb(h).map(c => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const hex6 = v => { const s = String(v || '').replace('#', ''); return /^[0-9a-f]{6}$/i.test(s) ? s.toUpperCase() : null; };
+// Badge colours with legible text (WCAG 4.5:1), as LineColors.resolve in the apps
+function colors(l) {
+  if (l._col) return l._col;
+  const own = hex6(l.routeColor), bg = own || fallbackHex(l), given = own && hex6(l.routeTextColor);
+  const fg = given && contrast(given, bg) >= 4.5 ? given : contrast('FFFFFF', bg) >= contrast('000000', bg) ? 'FFFFFF' : '000000';
+  return (l._col = { bg: '#' + bg, fg: '#' + fg, raw: bg });
+}
+// For rails and map lines: a near-black line in dark mode (or a pale one in light mode) is lifted until it stands out
+function stroke(l) {
+  const c = colors(l).raw, surf = dark() ? '1A1A1C' : 'FFFFFF';
+  if (contrast(c, surf) >= 1.8) return '#' + c;
+  const [r, g, b] = rgb(c), t = dark() ? 255 : 0;
+  for (let k = 1; k <= 20; k++) {
+    const m = [r, g, b].map(x => Math.round(x + (t - x) * k / 20)).map(x => x.toString(16).padStart(2, '0')).join('');
+    if (contrast(m, surf) >= 1.8) return '#' + m;
+  }
+  return dark() ? '#ffffff' : '#000000';
+}
+// Shops and short names of operators (TicketShopDirectory in the apps). Words without accents, the most specific alias wins.
+const SHOPS = [
+  ['DB', 'https://int.bahn.de/', ['db', 'deutsche bahn']], ['ÖBB', 'https://tickets.oebb.at/', ['obb', 'oebb', 'osterreichische bundesbahnen', 'nightjet']],
+  ['WESTbahn', 'https://westbahn.at/', ['westbahn']], ['SBB', 'https://www.sbb.ch/en/tickets-offers/buy.html', ['sbb', 'cff', 'ffs', 'schweizerische bundesbahnen']],
+  ['BLS', 'https://www.bls.ch/en', ['bls']], ['RhB', 'https://www.rhb.ch/en/', ['rhb', 'rhatische bahn']],
+  ['Trenitalia', 'https://www.trenitalia.com/en.html', ['trenitalia']], ['Italo', 'https://www.italotreno.com/en', ['italo', 'italotreno', 'nuovo trasporto viaggiatori']],
+  ['Trenord', 'https://www.trenord.it/', ['trenord']], ['SNCF Connect', 'https://www.sncf-connect.com/', ['sncf', 'ter', 'intercites', 'tgv inoui']],
+  ['OUIGO', 'https://www.ouigo.com/', ['ouigo']], ['Renfe', 'https://www.renfe.com/es/en', ['renfe']], ['iryo', 'https://iryo.eu/', ['iryo']],
+  ['CP', 'https://www.cp.pt/passageiros/en', ['cp', 'comboios de portugal']], ['NS', 'https://www.ns.nl/en/tickets', ['ns', 'nederlandse spoorwegen']],
+  ['SNCB', 'https://www.belgiantrain.be/', ['sncb', 'nmbs']], ['CFL', 'https://www.cfl.lu/en-gb/', ['cfl']], ['Iarnród Éireann', 'https://www.irishrail.ie/en-ie/', ['irish rail', 'iarnrod eireann']],
+  ['DSB', 'https://www.dsb.dk/en/', ['dsb']], ['SJ', 'https://www.sj.se/en', ['sj']], ['Vy', 'https://www.vy.no/en', ['vy']], ['VR', 'https://www.vr.fi/en', ['vr']],
+  ['PKP Intercity', 'https://www.intercity.pl/en/', ['pkp intercity']], ['Polregio', 'https://polregio.pl/pl/', ['polregio']], ['České dráhy', 'https://www.cd.cz/en/', ['cd', 'ceske drahy']],
+  ['RegioJet', 'https://regiojet.com/', ['regiojet']], ['Leo Express', 'https://www.leoexpress.com/en', ['leo express']], ['ZSSK', 'https://www.zssk.sk/en/', ['zssk', 'zeleznicna spolocnost slovensko']],
+  ['MÁV', 'https://jegy.mav.hu/', ['mav']], ['Slovenske železnice', 'https://potniski.sz.si/', ['slovenske zeleznice']], ['HŽPP', 'https://www.hzpp.hr/en', ['hzpp', 'hz putnicki prijevoz']],
+  ['CFR Călători', 'https://www.cfrcalatori.ro/en/', ['cfr calatori']], ['Hellenic Train', 'https://www.hellenictrain.gr/en', ['hellenic train']], ['Srbijavoz', 'https://srbijavoz.rs/', ['srbijavoz']],
+  ['Elron', 'https://elron.ee/en', ['elron']], ['Vivi', 'https://www.vivi.lv/en/', ['vivi', 'pasazieru vilciens']], ['LTG Link', 'https://ltglink.lt/en', ['ltg link', 'ltg']],
+  ['Eurostar', 'https://www.eurostar.com/', ['eurostar', 'thalys']], ['FlixBus', 'https://www.flixbus.com/', ['flixbus', 'flixtrain']],
+  ['Wiener Linien', 'https://shop.wienerlinien.at/', ['wiener linien']], ['MVG', 'https://www.mvg.de/abos-tickets.html', ['u bahn munchen', 'munchner verkehrsgesellschaft']],
+  ['MVV', 'https://www.mvv-muenchen.de/tickets-abos-preise/rund-um-tickets/ticket-und-preisuebersicht/', ['mvv', 's bahn munchen']], ['BVG', 'https://www.bvg.de/en/subscriptions-and-tickets', ['bvg', 'berliner verkehrsbetriebe']],
+  ['HVV', 'https://www.hvv.de/en', ['hvv', 'hochbahn']], ['KVB', 'https://www.kvb.koeln/', ['kolner verkehrs betriebe']], ['Rheinbahn', 'https://www.rheinbahn.de/', ['rheinbahn']],
+  ['SSB', 'https://www.ssb-ag.de/', ['stuttgarter strassenbahnen']], ['DVB', 'https://www.dvb.de/de-de/', ['dresdner verkehrsbetriebe']], ['BSAG', 'https://www.bsag.de/', ['bsag', 'bremer strassenbahn']],
+  ['ÜSTRA', 'https://www.uestra.de/', ['ustra']], ['Linz AG', 'https://www.linzag.at/portal/de/home', ['linz ag']], ['IVB', 'https://www.ivb.at/', ['innsbrucker verkehrsbetriebe']],
+  ['ZVV', 'https://www.zvv.ch/en/travelcards-and-tickets.html', ['zvv', 'vbz', 'verkehrsbetriebe zurich']], ['BVB', 'https://www.bvb.ch/de/', ['basler verkehrs betriebe']], ['Bernmobil', 'https://www.bernmobil.ch/en', ['bernmobil']],
+  ['tl', 'https://www.t-l.ch/en/', ['transports publics de la region lausannoise']], ['TfL', 'https://tfl.gov.uk/fares', ['tfl', 'london underground', 'transport for london']],
+  ['TMB', 'https://www.tmb.cat/en/barcelona-fares-metro-bus', ['tmb', 'transports metropolitans de barcelona']], ['Metro de Madrid', 'https://www.metromadrid.es/es', ['metro de madrid']],
+  ['STIB', 'https://www.stib-mivb.be/home', ['stib', 'mivb']], ['De Lijn', 'https://www.delijn.be/en/', ['de lijn']], ['GVB', 'https://www.gvb.nl/en/travel-products', ['gvb']],
+  ['RET', 'https://www.ret.nl/en/', ['ret', 'rotterdamse elektrische tram']], ['HTM', 'https://www.htm.nl/en/', ['htm', 'haagsche tramweg maatschappij']],
+  ['SL', 'https://sl.se/en/in-english/fares--tickets', ['storstockholms lokaltrafik']], ['Ruter', 'https://ruter.no/en/', ['ruter']], ['HSL', 'https://www.hsl.fi/en', ['helsingin seudun liikenne']],
+  ['Västtrafik', 'https://www.vasttrafik.se/en/', ['vasttrafik']], ['Skånetrafiken', 'https://www.skanetrafiken.se/', ['skanetrafiken']], ['DPP', 'https://pid.cz/en/tickets-and-fare/', ['dpp', 'dopravni podnik hl m prahy']],
+  ['BKK', 'https://bkk.hu/en/', ['bkk', 'budapesti kozlekedesi kozpont', 'bkv']], ['ZTM Warszawa', 'https://www.wtp.waw.pl/en/', ['ztm warszawa', 'metro warszawskie']], ['MPK Kraków', 'https://www.mpk.krakow.pl/', ['mpk krakow']],
+  ['DPB', 'https://dpb.sk/en', ['dopravny podnik bratislava']], ['LPP', 'https://www.lpp.si/en', ['ljubljanski potniski promet']], ['ZET', 'https://www.zet.hr/en', ['zagrebacki elektricni tramvaj']],
+  ['ATM', 'https://nuovosistematariffario.atm.it/en/', ['azienda trasporti milanesi']], ['ATAC', 'https://www.atac.roma.it/en/tickets', ['atac']], ['ACTV', 'https://www.veneziaunica.it/en/e-commerce/services', ['actv']],
+  ['GTT', 'https://www.gtt.to.it/cms/en/', ['gruppo torinese trasporti']], ['ANM', 'https://www.anm.it/', ['azienda napoletana mobilita']], ['TPER', 'https://www.tper.it/en', ['tper', 'trasporto passeggeri emilia romagna']],
+  ['Autolinee Toscane', 'https://www.at-bus.it/en', ['autolinee toscane']], ['RTM', 'https://www.rtm.fr/en', ['regie des transports metropolitains']], ['Tisséo', 'https://www.tisseo.fr/', ['tisseo']],
+  ['TBM', 'https://www.infotbm.com/en', ['transports bordeaux metropole']], ['CTS', 'https://www.cts-strasbourg.eu/en/', ['compagnie des transports strasbourgeois']],
+  ['Metro Lisboa', 'https://www.metrolisboa.pt/en/', ['metropolitano de lisboa', 'metro lisboa']], ['Metro do Porto', 'https://www.metrodoporto.pt/', ['metro do porto']], ['OASA', 'https://www.oasa.gr/en/', ['oasa', 'stasy']],
+  ['Sofia Urban Mobility', 'https://www.sofiatraffic.bg/en', ['sofia urban mobility', 'sofiatraffic']], ['Dublin Bus', 'https://www.dublinbus.ie/', ['dublin bus']], ['TFI', 'https://www.transportforireland.ie/fares/', ['luas', 'transport for ireland']],
+  ['TfGM', 'https://tfgm.com/tickets-and-passes', ['tfgm', 'metrolink']], ['Lothian', 'https://www.lothianbuses.com/tickets/', ['lothian']], ['SPT', 'https://www.spt.co.uk/', ['strathclyde partnership for transport', 'glasgow subway']],
+  ['TfWM', 'https://www.tfwm.org.uk/tickets-and-passes/', ['tfwm', 'west midlands metro']],
+];
+const NATIONAL = { at: 'ÖBB', de: 'DB', ch: 'SBB', li: 'SBB', it: 'Trenitalia', fr: 'SNCF Connect', es: 'Renfe', pt: 'CP', nl: 'NS', be: 'SNCB', lu: 'CFL', ie: 'Iarnród Éireann', dk: 'DSB', se: 'SJ', no: 'Vy', fi: 'VR', pl: 'PKP Intercity', cz: 'České dráhy', sk: 'ZSSK', hu: 'MÁV', si: 'Slovenske železnice', hr: 'HŽPP', ro: 'CFR Călători', gr: 'Hellenic Train', rs: 'Srbijavoz', ee: 'Elron', lv: 'Vivi', lt: 'LTG Link' };
+const TZ_CC = { 'Europe/Vienna': 'at', 'Europe/Berlin': 'de', 'Europe/Zurich': 'ch', 'Europe/Vaduz': 'li', 'Europe/Rome': 'it', 'Europe/Paris': 'fr', 'Europe/Madrid': 'es', 'Europe/Lisbon': 'pt', 'Europe/Amsterdam': 'nl', 'Europe/Brussels': 'be', 'Europe/Luxembourg': 'lu', 'Europe/Dublin': 'ie', 'Europe/Copenhagen': 'dk', 'Europe/Stockholm': 'se', 'Europe/Oslo': 'no', 'Europe/Helsinki': 'fi', 'Europe/Warsaw': 'pl', 'Europe/Prague': 'cz', 'Europe/Bratislava': 'sk', 'Europe/Budapest': 'hu', 'Europe/Ljubljana': 'si', 'Europe/Zagreb': 'hr', 'Europe/Bucharest': 'ro', 'Europe/Athens': 'gr', 'Europe/Belgrade': 'rs', 'Europe/Tallinn': 'ee', 'Europe/Riga': 'lv', 'Europe/Vilnius': 'lt' };
+const words = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+function shopOf(agency) {
+  const w = new Set(words(agency));
+  if (!w.size || w.has('nicht') || w.has('not')) return null;
+  let best = null, score = -1;
+  for (const s of SHOPS) for (const a of s[2]) { const aw = words(a); const k = aw.length * 1000 + a.length; if (aw.every(x => w.has(x)) && k > score) { best = s; score = k; } }
+  return best;
+}
+// The shop for a ride: its operator's, else the national railway of the country a train runs in
+const shopFor = l => shopOf(l.agencyName) || (RAIL.has(l.mode) ? SHOPS.find(s => s[0] === NATIONAL[TZ_CC[l.from.tz] || '']) : null);
+// "OEBB Personenverkehr AG Kundenservice" → "ÖBB", "DB Fernverkehr AG" → "DB Fernverkehr"
+function operator(l) {
+  const a = clean(l.agencyName);
+  if (!a) return null;
+  if (isOebb(a)) return 'ÖBB';
+  return a.replace(/\b(Kundenservice|Kundendienst|GmbH|mbH|AG|SE|S\.?p\.?A\.?|S\.?A\.?|S\.?r\.?l\.?|Ltd\.?|B\.?V\.?|N\.?V\.?|a\.?s\.?|Co\.?\s*KG|KG)(?=\s|$|,)/g, '').replace(/\s*[,&]\s*$/, '').replace(/\s{2,}/g, ' ').trim() || a;
+}
+// bahn.de search with origin, destination and departure filled in (ShopSearch in the apps, checked by hand in November 2026)
+function dbLink(from, to, iso, tz) {
+  const t = new Intl.DateTimeFormat('sv-SE', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: tz || 'Europe/Berlin' }).format(new Date(iso)).replace(' ', 'T');
+  const e = s => encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase()), id = n => e(`A=1@O=${n}@`);
+  return 'https://www.bahn.de/buchung/fahrplan/suche#' + [`sts=true`, `so=${e(from)}`, `zo=${e(to)}`, 'kl=2', 'r=13:16:KLASSENLOS:1', `soid=${id(from)}`, `zoid=${id(to)}`, 'sot=ST', 'zot=ST', `hd=${t}:00`, 'hza=D', 'ar=false', 's=false', 'd=false', 'fm=false', 'bp=false'].join('&');
+}
+// One link per shop along the way; DB opens on this very search
+function shopLinks(it) {
+  const by = new Map();
+  for (const l of it.legs) {
+    if (isWalk(l)) continue;
+    const s = shopFor(l); if (!s) continue;
+    const g = by.get(s[0]) || { shop: s, first: l, last: l }; g.last = l; by.set(s[0], g);
+  }
+  return [...by.values()].map(g => ({ name: g.shop[0], url: g.shop[0] === 'DB' ? dbLink(g.first.from.name, g.last.to.name, g.first.scheduledStartTime || g.first.startTime, g.first.from.tz) : g.shop[1] }));
+}
 
 /* ---------- Stop search ---------- */
 const cache = new Map();
@@ -282,26 +483,88 @@ $('#rp-form').addEventListener('submit', e => { e.preventDefault(); search(); })
 /* ---------- Results ---------- */
 function chip(l) {
   if (isWalk(l)) return `<span class="rp-chip walk">${ICON.WALK}${Math.max(1, Math.round(l.duration / 60))}</span>`;
-  const bg = l.routeColor ? `#${l.routeColor}` : '', fg = l.routeTextColor ? `#${l.routeTextColor}` : (bg ? '#fff' : '');
-  return `<span class="rp-chip"${bg ? ` style="background:${esc(bg)};color:${esc(fg)}"` : ''}>${esc(l.displayName || l.routeShortName || l.mode)}</span>`;
+  const c = colors(l);
+  return `<span class="rp-chip" style="background:${c.bg};color:${c.fg}">${esc(lineName(l))}</span>`;
 }
-function step(l, isLast) {
-  const tz = l.from.tz, dep = delayMin(l.startTime, l.scheduledStartTime);
-  const color = !isWalk(l) && l.routeColor ? ` style="--lc:#${esc(l.routeColor)}"` : '';
-  const track = l.from.track ? `<span class="rp-plat">${L.plat} ${esc(l.from.track)}</span>` : '';
-  let line;
-  if (isWalk(l)) line = `<div class="rp-line">${L.walk}, ${dur(l.duration)}${l.distance ? ` · ${l.distance < 1000 ? Math.round(l.distance / 10) * 10 + ' m' : (l.distance / 1000).toFixed(1).replace('.', lang === 'de' ? ',' : '.') + ' km'}` : ''}</div>`;
-  else {
-    const inter = l.intermediateStops || [];
-    const stops = inter.length ? `<details class="rp-stops"><summary>${L.stops(inter.length + 1)} · ${dur(l.duration)}</summary><ol>${inter.map(s => `<li><span>${hm(s.arrival || s.departure, s.tz)}</span>${esc(s.name)}</li>`).join('')}</ol></details>` : `<div class="rp-stops">${dur(l.duration)}</div>`;
-    line = `<div class="rp-line">${chip(l)}<span>${l.headsign ? `${L.dir} ${esc(l.headsign)}` : ''}${l.agencyName ? ` · ${esc(l.agencyName)}` : ''}</span></div>${l.cancelled ? `<div class="rp-alert">${L.cancelled}</div>` : ''}${stops}`;
-  }
-  let html = `<li class="rp-step${isWalk(l) ? ' walk' : ''}"${color}><time>${hm(l.startTime, tz)}${delayTag(dep, l.realTime)}</time><span class="rp-rail"></span><div><b>${esc(nameOf(l.from, true))}${track}</b>${line}</div></li>`;
-  if (isLast) {
-    const arr = delayMin(l.endTime, l.scheduledEndTime), tr = l.to.track ? `<span class="rp-plat">${L.plat} ${esc(l.to.track)}</span>` : '';
-    html += `<li class="rp-step end"${color}><time>${hm(l.endTime, l.to.tz)}${delayTag(arr, l.realTime)}</time><span class="rp-rail"></span><div><b>${esc(nameOf(l.to, false))}${tr}</b></div></li>`;
-  }
-  return html;
+const fmtDist = m => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', lang === 'de' ? ',' : '.') + ' km';
+// Platform with a change against the timetable ("Gleis 9, statt 8")
+function plat(p, l) {
+  const tr = clean(p.track), was = clean(p.scheduledTrack);
+  if (!tr) return '';
+  const moved = was && ident(was) !== ident(tr);
+  return `<span class="rp-plat${moved ? ' moved' : ''}"${moved ? ` title=${attr(L.platWas(was))}` : ''}>${RAIL.has(l.mode) || l.mode === 'SUBWAY' ? L.gleis : L.plat} ${esc(tr)}${moved ? ` <s>${esc(was)}</s>` : ''}</span>`;
+}
+const distM = (a, b) => { const r = Math.PI / 180, x = (b.lon - a.lon) * r * Math.cos((a.lat + b.lat) / 2 * r), y = (b.lat - a.lat) * r; return Math.sqrt(x * x + y * y) * 6371000; };
+// Operator notices on a ride (MOTIS alerts): the headline shows, the text opens
+function alerts(l) {
+  const seen = new Set(), list = (l.alerts || []).filter(a => { const k = (a.headerText || '') + (a.descriptionText || ''); return k && !seen.has(k) && seen.add(k); }).slice(0, 4);
+  return list.map(a => {
+    const head = clean(a.headerText) || short(clean(a.descriptionText) || ''), body = clean(a.descriptionText) && clean(a.descriptionText) !== head ? a.descriptionText : '';
+    const url = /^https:\/\//.test(a.url || '') ? `<a href=${attr(a.url)} rel="noopener" target="_blank">${L.more} ↗</a>` : '';
+    return body || url ? `<details class="rp-note"><summary>${esc(head)}</summary><p>${esc(body)}</p>${url}</details>` : `<div class="rp-note">${esc(head)}</div>`;
+  }).join('');
+}
+// One ride: where it starts, the line, its direction and kind, notices and the stops on the way, then where to get off
+function ride(l) {
+  const c = colors(l), dep = delayMin(l.startTime, l.scheduledStartTime), arr = delayMin(l.endTime, l.scheduledEndTime);
+  const detail = serviceDetail(l), op = operator(l), cat = RAIL.has(l.mode) ? [lineName(l), clean(l.displayName), clean(l.tripShortName)].map(category).find(Boolean) : null;
+  const kind = [cat && ident(cat) !== ident(lineName(l)) ? cat : null, modeName(l.mode), op].filter(Boolean);
+  const extras = [l.wheelchairAccessible === 'ACCESSIBLE' ? L.access : null, /MANDATORY|REQUIRED/i.test(l.reservation || '') ? L.reserve : null, l.bikesAllowed === true ? L.bikes : null].filter(Boolean);
+  const inter = l.intermediateStops || [];
+  const stopRow = s => { const d = delayMin(s.arrival || s.departure, s.scheduledArrival || s.scheduledDeparture); return `<li${s.cancelled ? ' class="x"' : ''}><span>${hm(s.arrival || s.departure, s.tz)}${d > 0 ? `<small class="rp-late"> +${d}</small>` : ''}</span>${esc(s.name)}</li>`; };
+  const live = l.realTime ? `<span class="rp-live">${L.live}</span>` : `<span class="rp-plan">${L.planned}</span>`;
+  const info = `${inter.length ? L.inter(inter.length) + ' · ' : ''}${dur(l.duration)}`;
+  const stops = inter.length ? `<details class="rp-stops"><summary>${info}${live}</summary><ol>${inter.map(stopRow).join('')}</ol></details>` : `<div class="rp-stops">${info}${live}</div>`;
+  return `<li class="rp-step" style="--lc:${stroke(l)}"><time>${hm(l.startTime, l.from.tz)}${delayTag(dep, l.realTime)}</time><span class="rp-rail"></span><div>
+      <b>${esc(nameOf(l.from, true))}${plat(l.from, l)}</b>
+      <div class="rp-line"><span class="rp-chip" style="background:${c.bg};color:${c.fg}">${esc(lineName(l))}</span>${detail ? `<span class="rp-no">${esc(detail)}</span>` : ''}${clean(l.headsign) ? `<span class="rp-dir">${L.dir} ${esc(l.headsign)}</span>` : ''}</div>
+      <div class="rp-kind">${esc(kind.join(' · '))}${extras.length ? ` · ${esc(extras.join(' · '))}` : ''}</div>
+      ${l.cancelled ? `<div class="rp-alert">${L.cancelled}</div>` : ''}${alerts(l)}${stops}
+    </div></li>
+    <li class="rp-step arr" style="--lc:${stroke(l)}"><time>${hm(l.endTime, l.to.tz)}${delayTag(arr, l.realTime)}</time><span class="rp-rail"></span><div><b>${esc(nameOf(l.to, false))}${plat(l.to, l)}</b>${l.to.cancelled ? `<div class="rp-alert">${L.stopX}</div>` : ''}</div></li>`;
+}
+// The change between two rides, as the apps' transfer card: how much time is left after walking, platforms, a station change
+function change(a, b, walks) {
+  const walk = walks.reduce((n, w) => n + w.duration, 0), dist = walks.reduce((n, w) => n + (w.distance || 0), 0);
+  const spare = Math.round((new Date(b.startTime) - new Date(a.endTime)) / 1000) - walk;
+  const moves = distM(a.to, b.from) > 400 && ident(a.to.name) !== ident(b.from.name);
+  const cls = a.cancelled || b.cancelled || spare < 0 ? 'bad' : spare < 120 ? 'tight' : '';
+  const head = spare < 0 ? L.missed : spare < 60 ? L.tight : L.spare(dur(spare));
+  const p1 = clean(a.to.track), p2 = clean(b.from.track);
+  const g = RAIL.has(b.mode) || b.mode === 'SUBWAY';
+  const plats = p1 && p2 ? (ident(p1) === ident(p2) && !moves ? L.samePlat(p2, g) : L.platTo(p1, p2, g)) : p2 ? L.toPlat(p2, g) : p1 ? L.fromPlat(p1, g) : '';
+  const bits = [plats, walk > 0 ? `${L.walk} ${dur(Math.max(60, walk))}${dist ? ` · ${fmtDist(dist)}` : ''}` : null].filter(Boolean);
+  return `<li class="rp-step chg"><time></time><span class="rp-rail"></span><div class="rp-change ${cls}">
+      <b>${ICON.SWAP}${L.changeAt}<em>${head}</em></b>
+      ${moves ? `<span class="rp-alert">${L.station(esc(b.from.name))}</span>` : ''}${bits.length ? `<span>${esc(bits.join(' · '))}</span>` : ''}
+    </div></li>`;
+}
+// A walk at the start or the end, or the only way
+function walkStep(l) {
+  return `<li class="rp-step walk"><time>${hm(l.startTime, l.from.tz)}</time><span class="rp-rail"></span><div><b>${esc(nameOf(l.from, true))}</b><div class="rp-line">${ICON.WALK}${L.walk} ${dur(l.duration)}${l.distance ? ` · ${fmtDist(l.distance)}` : ''}</div></div></li>`;
+}
+function steps(it) {
+  const legs = it.legs, out = [];
+  let prev = -1;
+  legs.forEach((l, k) => {
+    if (isWalk(l)) {
+      const next = legs.findIndex((x, j) => j > k && !isWalk(x));
+      if (prev >= 0 && next > 0) return; // part of a change
+      out.push(walkStep(l));
+      return;
+    }
+    if (prev >= 0) out.push(change(legs[prev], l, legs.slice(prev + 1, k)));
+    out.push(ride(l));
+    prev = k;
+  });
+  const lastLeg = legs[legs.length - 1];
+  if (isWalk(lastLeg)) out.push(`<li class="rp-step end"><time>${hm(lastLeg.endTime, lastLeg.to.tz)}</time><span class="rp-rail"></span><div><b>${esc(nameOf(lastLeg.to, false))}</b></div></li>`);
+  return out.join('');
+}
+function tickets(it) {
+  const list = shopLinks(it);
+  if (!list.length) return '';
+  return `<div class="rp-tix"><b>${L.tix}</b><span>${list.map(s => `<a class="key" href=${attr(s.url)} rel="noopener" target="_blank">${esc(s.name)} ↗</a>`).join('')}</span><small>${L.tixX}</small></div>`;
 }
 // The app link for one connection, in the format the apps share (SharedRoute): `i` is the MOTIS itinerary ID as
 // `b` + base64url, so the app opens exactly this connection with live times. Values use %20, never `+` (the apps
@@ -326,15 +589,15 @@ function render() {
   const few = its.length > 1 && its.some(it => it.transfers !== its[0].transfers) ? its.reduce((a, b) => b.transfers < a.transfers ? b : a) : null;
   let fresh = 0;
   const items = its.map((it, i) => {
-    const bar = it.legs.map(l => { const a = +new Date(l.startTime), b = +new Date(l.endTime); return `<i class="${isWalk(l) ? 'w' : ''}" style="left:${pct(a - t0)}%;width:${pct(b - a)}%${!isWalk(l) && l.routeColor ? `;background:#${esc(l.routeColor)}` : ''}"></i>`; }).join('');
+    const bar = it.legs.map(l => { const a = +new Date(l.startTime), b = +new Date(l.endTime); return `<i class="${isWalk(l) ? 'w' : ''}" style="left:${pct(a - t0)}%;width:${pct(b - a)}%${!isWalk(l) ? `;background:${stroke(l)}` : ''}"></i>`; }).join('');
     const badge = it === quick ? `<em class="rp-badge">${L.fastest}</em>` : it === few ? `<em class="rp-badge">${L.fewest}</em>` : '';
     // short walks at both ends are part of the stop, not worth a chip
     const legs = it.legs.filter(l => !(isWalk(l) && l.duration < 120));
     const first = it.legs[0], lastLeg = it.legs[it.legs.length - 1];
     const tz1 = first.from.tz, tz2 = lastLeg.to.tz;
-    const rt = it.legs.some(l => l.realTime), dDep = delayMin(first.startTime, first.scheduledStartTime);
+    const rt = first.realTime, dDep = delayMin(first.startTime, first.scheduledStartTime);
     const date = dayOf(it.startTime, tz1) !== day0 ? new Intl.DateTimeFormat(lang === 'de' ? 'de-AT' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz1 }).format(new Date(it.startTime)) + ' · ' : '';
-    const ops = [...new Set(it.legs.filter(l => !isWalk(l) && l.agencyName).map(l => l.agencyName))];
+    const ops = [...new Set(it.legs.filter(l => !isWalk(l)).map(operator).filter(Boolean))];
     const deep = `${BASE}open/#route?${appQuery(it, from, to)}`;
     const open = last.open === it || (i === 0 && its.length === 1);
     return `<li${it.seen ? ' class="seen"' : ` style="--n:${fresh++}"`}><details class="rp-it" data-i="${i}"${open ? ' open' : ''}><summary>
@@ -344,7 +607,7 @@ function render() {
       <span class="rp-legs">${legs.map(chip).join('<span class="rp-sep">›</span>')}</span>
       <span class="rp-meta">${date}${esc(ops.slice(0, 3).join(', '))}${ops.length > 3 ? ' …' : ''}</span>
     </summary><div class="rp-detail">
-      <ol class="rp-steps">${it.legs.map((l, k) => step(l, k === it.legs.length - 1)).join('')}</ol>
+      <ol class="rp-steps">${steps(it)}</ol>${tickets(it)}
       <div class="rp-actions">${buyKey(it)}<a class="key key-ink" href=${attr(deep)}>${L.open}</a><button class="key" type="button" data-share>${L.share}</button></div>
     </div></details></li>`;
   }).join('');
@@ -428,7 +691,7 @@ function sketch(it) {
   if (!mapWrap.classList.contains('nogl')) return;
   let box = $('.rp-sketch', mapWrap);
   if (!box) { box = document.createElement('div'); box.className = 'rp-sketch'; mapWrap.prepend(box); }
-  const legs = it.legs.filter(l => l.legGeometry && l.legGeometry.points).map(l => ({ walk: isWalk(l), color: !isWalk(l) && l.routeColor ? '#' + l.routeColor : null, pts: decode(l.legGeometry.points, l.legGeometry.precision) })).filter(l => l.pts.length > 1);
+  const legs = it.legs.filter(l => l.legGeometry && l.legGeometry.points).map(l => ({ walk: isWalk(l), color: !isWalk(l) ? stroke(l) : null, pts: decode(l.legGeometry.points, l.legGeometry.precision) })).filter(l => l.pts.length > 1);
   const A = it.legs[0].from, B = it.legs[it.legs.length - 1].to;
   if (!legs.length) legs.push({ walk: false, color: null, pts: [[A.lon, A.lat], [B.lon, B.lat]] });
   const merc = ([lon, lat]) => [lon, -Math.log(Math.tan(Math.PI / 4 + Math.max(-85, Math.min(85, lat)) * Math.PI / 360)) * 180 / Math.PI];
@@ -505,7 +768,7 @@ async function drawRoute(it, fast) {
   if (!await initMap()) { if (run === drawRun) sketch(it); return; }
   if (run !== drawRun) return;
   pins.forEach(p => p.remove()); pins = [];
-  const legs = it.legs.filter(l => l.legGeometry && l.legGeometry.points).map(l => ({ walk: isWalk(l), color: !isWalk(l) && l.routeColor ? '#' + l.routeColor : null, pts: decode(l.legGeometry.points, l.legGeometry.precision) })).filter(l => l.pts.length > 1);
+  const legs = it.legs.filter(l => l.legGeometry && l.legGeometry.points).map(l => ({ walk: isWalk(l), color: !isWalk(l) ? stroke(l) : null, pts: decode(l.legGeometry.points, l.legGeometry.precision) })).filter(l => l.pts.length > 1);
   const b = new maplibregl.LngLatBounds(); legs.forEach(l => l.pts.forEach(c => b.extend(c)));
   if (b.isEmpty()) { [it.legs[0].from, it.legs[it.legs.length - 1].to].forEach(p => b.extend([p.lon, p.lat])); }
   const wide = innerWidth >= 1000, ms = calm ? 0 : fast ? 450 : 1100;
