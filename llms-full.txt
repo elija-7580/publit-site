@@ -131,7 +131,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Support Publit](https://publit.eu/unterstuetzen/): voluntary, from €1.50 a month or via GitHub Sponsors; every feature stays free.
 - [Press](https://publit.eu/presse/): press release, numbers, images, logo, contact.
 - [Privacy](https://publit.eu/privacy/)
-- Source code iOS: https://github.com/elija-7580/Publit · Android: https://github.com/elija-7580/Publit-Android (licence AGPL-3.0)
+- Source code (iOS, watchOS, Android and Wear OS in one repository): https://github.com/elija-7580/Publit (licence AGPL-3.0)
 - Wikidata: https://www.wikidata.org/wiki/Q142351135
 
 ## Facts

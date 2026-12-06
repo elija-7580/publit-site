@@ -124,7 +124,7 @@ def footer(prefix):
       <b data-t="fProj">Projekt</b>
       <a href="{prefix}unterstuetzen/" data-t="navSupport">Publit unterstützen</a>
       <a href="https://github.com/elija-7580/Publit">GitHub iOS</a>
-      <a href="https://github.com/elija-7580/Publit-Android">GitHub Android</a>
+      <a href="https://github.com/elija-7580/Publit/tree/main/android">GitHub Android</a>
       <a href="{prefix}privacy/" data-t="footPrivacy">Datenschutz</a>
       <a href="{prefix}agb/" data-t="footTerms">AGB</a>
       <a href="{prefix}impressum/" data-t="footImprint">Impressum</a>
