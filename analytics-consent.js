@@ -1,3 +1,9 @@
+// www.publit.eu serves the same pages as publit.eu, and Google indexed the www copy of the home page.
+// Until the server redirects www itself (Caddy: www.publit.eu { redir https://publit.eu{uri} permanent }),
+// send visitors and crawlers to the one canonical host.
+if (location.hostname === "www.publit.eu") {
+  location.replace("https://publit.eu" + location.pathname + location.search + location.hash);
+}
 (function () {
   "use strict";
 
