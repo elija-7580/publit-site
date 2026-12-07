@@ -17,6 +17,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Public transport across Europe](https://publit.eu/oeffis-europa/): one app for cross-border trips and city breaks.
 - [KlimaTicket and Deutschlandticket](https://publit.eu/klimaticket-deutschlandticket/): store your own tickets, show them at checks, and plan only routes they cover.
 - [Android test](https://publit.eu/android/): closed test for Google Play.
+- [iPhone beta](https://publit.eu/iphone/): public TestFlight beta for iPhone and Apple Watch, new features before the App Store.
 
 ## Route planner by country and connection
 - [Public transport in Europe by country](https://publit.eu/public-transport/): route planner pages in English for 29 countries; German versions under https://publit.eu/oeffis/.
@@ -165,7 +166,7 @@ The website is in German by default. The English home page is https://publit.eu/
 ## Community and user support
 - Wish list without sign-up: anyone can suggest features and vote. Wishes with enough votes automatically become public GitHub issues, and their status (planned, in progress, released) shows on the wish list again. Several features of the app came about this way.
 - Support: e-mail support@publit.eu; a real person reads every message. Bug reports also as GitHub issues. Community forum on Reddit: https://www.reddit.com/r/Publit/
-- Get involved: Android testers wanted (https://publit.eu/android/), code contributions on GitHub, add missing cities as open data to Transitous (https://transitous.org/).
+- Get involved: Android testers wanted (https://publit.eu/android/), iPhone beta via TestFlight (https://publit.eu/iphone/), code contributions on GitHub, add missing cities as open data to Transitous (https://transitous.org/).
 - Funded by the community: voluntary contributions in the app or via GitHub Sponsors pay for servers, developer accounts and development. No data selling.
 - Open data: Publit builds on Transitous and gives back, e.g. with a real-time converter for the city buses in Bari (AMTAB).
 
