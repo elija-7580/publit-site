@@ -26,7 +26,7 @@ EN = {
     "footImprint": "Imprint", "footTerms": "Terms",
     "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.",
     "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project",
-    "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android",
+    "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footIphone": "iPhone beta",
     "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket",
     "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press",
     "footData": "Timetable data: Transitous and open data sources",
@@ -102,6 +102,7 @@ def footer(prefix):
       <a href="{prefix}routenplaner/" data-t="navRoute">Routenplaner</a>
       <a href="{prefix}abdeckung/" data-t="navCov">Abdeckung</a>
       <a href="{prefix}android/" data-t="footAndroid">Android</a>
+      <a href="{prefix}iphone/" data-t="footIphone">iPhone-Beta</a>
       <a href="{prefix}wuensche/" data-t="navWishes">Wünsche</a>
       <a href="{TICKETS}#/konto" data-t="navAccount">Konto</a>
     </nav>
