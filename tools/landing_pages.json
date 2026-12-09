@@ -340,5 +340,230 @@
         "t_en": "All features →"
       }
     ]
+  },
+  {
+    "slug": "oeffis-ab-wien-ueber-grenzen",
+    "crumb": "Ab Wien über die Grenze",
+    "title": "Von Wien nach Bratislava, Budapest, Prag und München: eine App für die ganze Fahrt | Publit",
+    "title_en": "Vienna to Bratislava, Budapest, Prague and Munich: one app for the whole trip | Publit",
+    "description": "Mit den Öffis von Wien über die Grenze: Publit plant Bim, U-Bahn und Zug bis Bratislava, Budapest, Prag oder München in einer Route, live und ohne Konto.",
+    "kicker": "Grenzenlos ab Wien",
+    "kicker_en": "Across borders from Vienna",
+    "h1": "Von der Bim in Wien bis zur Tram in Bratislava.",
+    "h1_en": "From a Vienna tram to a Bratislava tram.",
+    "lead": "Die ÖBB-App hört an der Grenze auf, die App der Wiener Linien an der Stadtgrenze. Publit plant die ganze Strecke in einer Route: vom Haustor in Wien über den Zug bis zur Haltestelle am Ziel.",
+    "lead_en": "The ÖBB app stops at the border, the Wiener Linien app at the city limit. Publit plans the whole way in one route: from your door in Vienna, on the train, to the stop at your destination.",
+    "sections": [
+      {
+        "h": "Beliebte Strecken ab Wien",
+        "h_en": "Popular routes from Vienna",
+        "cards": [
+          {
+            "t": "Wien – Bratislava",
+            "x": "Rund eine Stunde mit dem Regionalzug, mehrmals pro Stunde. Publit zeigt auch die Tram und den Bus in Bratislava.",
+            "t_en": "Vienna – Bratislava",
+            "x_en": "About an hour by regional train, several times an hour. Publit also shows the tram and bus in Bratislava."
+          },
+          {
+            "t": "Wien – Budapest",
+            "x": "Railjet und EuroCity direkt, dazu Metro und Straßenbahn in Budapest in derselben Route.",
+            "t_en": "Vienna – Budapest",
+            "x_en": "Direct Railjet and EuroCity trains, plus the metro and trams in Budapest in the same route."
+          },
+          {
+            "t": "Wien – Prag und Brünn",
+            "x": "Über Brünn nach Prag, mit Umstiegen, Gleisen und Live-Verspätungen, wo Daten vorliegen.",
+            "t_en": "Vienna – Prague and Brno",
+            "x_en": "Via Brno to Prague, with changes, platforms and live delays where data exists."
+          },
+          {
+            "t": "Wien – München",
+            "x": "Mit dem Railjet, und am Ziel gleich weiter mit S-Bahn, U-Bahn oder Tram.",
+            "t_en": "Vienna – Munich",
+            "x_en": "By Railjet, and straight on with S-Bahn, U-Bahn or tram at your destination."
+          }
+        ]
+      },
+      {
+        "h": "Was unterwegs hilft",
+        "h_en": "What helps on the way",
+        "cards": [
+          {
+            "t": "Live-Fahrt bis zum Ziel",
+            "x": "Publit begleitet dich Halt für Halt und erinnert dich rechtzeitig ans Aussteigen, auch auf dem Sperrbildschirm.",
+            "t_en": "Live trip to the end",
+            "x_en": "Publit follows you stop by stop and reminds you in time to get off, also on the lock screen."
+          },
+          {
+            "t": "Umstieg verpasst?",
+            "x": "Ein Tipp sucht den nächstbesten Weg von dort, wo du gerade bist.",
+            "t_en": "Missed a change?",
+            "x_en": "One tap finds the next best way from where you are."
+          },
+          {
+            "t": "In deiner Sprache",
+            "x": "Publit spricht 15 Sprachen, darunter Ungarisch und Tschechisch.",
+            "t_en": "In your language",
+            "x_en": "Publit speaks 15 languages, including Hungarian and Czech."
+          },
+          {
+            "t": "Ohne Konto, ohne Werbung",
+            "x": "Planen und Live-Fahrt funktionieren ohne Anmeldung. Publit enthält keine Tracker.",
+            "t_en": "No account, no ads",
+            "x_en": "Planning and live trips work without signing in. Publit contains no trackers."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann ich in Publit Tickets nach Bratislava oder Budapest kaufen?",
+        "a": "Noch nicht. Publit plant die Fahrt und verlinkt, wo möglich, zum Ticket des Betreibers. Deine eigenen Tickets kannst du in Publit ablegen.",
+        "q_en": "Can I buy tickets to Bratislava or Budapest in Publit?",
+        "a_en": "Not yet. Publit plans the trip and links to the operator's ticket where possible. You can store your own tickets in Publit."
+      },
+      {
+        "q": "Gibt es Live-Daten im Nachbarland?",
+        "a": "Das hängt von den offenen Daten des Landes ab. Für Züge der ÖBB und viele Verbindungen gibt es Echtzeit, sonst zeigt Publit den Fahrplan und sagt es dazu.",
+        "q_en": "Is there live data in the neighbouring country?",
+        "a_en": "That depends on the country's open data. ÖBB trains and many connections have real time; otherwise Publit shows the timetable and says so."
+      }
+    ],
+    "links": [
+      {
+        "href": "../verbindungen/wien-bratislava/",
+        "t": "Wien – Bratislava →",
+        "t_en": "Vienna – Bratislava →"
+      },
+      {
+        "href": "../verbindungen/wien-budapest/",
+        "t": "Wien – Budapest →",
+        "t_en": "Vienna – Budapest →"
+      },
+      {
+        "href": "../verbindungen/prag-wien/",
+        "t": "Prag – Wien →",
+        "t_en": "Prague – Vienna →"
+      },
+      {
+        "href": "../verbindungen/wien-muenchen/",
+        "t": "Wien – München →",
+        "t_en": "Vienna – Munich →"
+      }
+    ]
+  },
+  {
+    "slug": "oeffi-app-ohne-tracking",
+    "crumb": "Öffi-App ohne Tracking",
+    "title": "Öffi-App ohne Tracking: Publit im Vergleich mit Moovit, DB Navigator, ÖBB und wegfinder | Publit",
+    "title_en": "Transit app without tracking: Publit compared with Moovit, DB Navigator, ÖBB and wegfinder | Publit",
+    "description": "Wie viele Tracker stecken in Öffi-Apps? Moovit 14, DB Navigator 5, wegfinder 4, ÖBB Tickets 2 laut Exodus Privacy. Publit hat keine: kein Konto, keine Werbung, Code offen.",
+    "kicker": "Privatsphäre",
+    "kicker_en": "Privacy",
+    "h1": "Eine Öffi-App, die nicht mitliest.",
+    "h1_en": "A transit app that doesn't watch you.",
+    "lead": "Wo du hinfährst, verrät viel über dich. Trotzdem stecken in vielen Öffi-Apps Werbe- und Analyse-Bausteine. Hier steht, was Exodus Privacy in bekannten Apps findet, und wie Publit es anders macht.",
+    "lead_en": "Where you travel says a lot about you. Still, many transit apps ship advertising and analytics code. Here is what Exodus Privacy finds in well-known apps, and how Publit does it differently.",
+    "sections": [
+      {
+        "h": "Tracker in Öffi-Apps (Android, laut Exodus Privacy)",
+        "h_en": "Trackers in transit apps (Android, per Exodus Privacy)",
+        "cards": [
+          {
+            "t": "Moovit: 14 Tracker",
+            "x": "Version 5.205.0.1815 (Bericht vom 24.11.2026), darunter Google AdMob, Facebook Ads, AppsFlyer und Google Firebase Analytics; 52 Berechtigungen.",
+            "t_en": "Moovit: 14 trackers",
+            "x_en": "Version 5.205.0.1815 (report of 24 Nov 2026), including Google AdMob, Facebook Ads, AppsFlyer and Google Firebase Analytics; 52 permissions."
+          },
+          {
+            "t": "DB Navigator: 5 Tracker",
+            "x": "Version 26.23.2 (Bericht vom 9.12.2026): Adjust, Google CrashLytics, Optimizely, Qualtrics, Tealium; 20 Berechtigungen.",
+            "t_en": "DB Navigator: 5 trackers",
+            "x_en": "Version 26.23.2 (report of 9 Dec 2026): Adjust, Google CrashLytics, Optimizely, Qualtrics, Tealium; 20 permissions."
+          },
+          {
+            "t": "wegfinder: 4 Tracker",
+            "x": "Version 26.23.0 (Bericht vom 23.11.2026): Google CrashLytics, Google Firebase Analytics, Matomo, OpenTelemetry; 19 Berechtigungen.",
+            "t_en": "wegfinder: 4 trackers",
+            "x_en": "Version 26.23.0 (report of 23 Nov 2026): Google CrashLytics, Google Firebase Analytics, Matomo, OpenTelemetry; 19 permissions."
+          },
+          {
+            "t": "ÖBB Tickets: 2 Tracker",
+            "x": "Version 5.2641.0 (Bericht vom 20.10.2026): Matomo und Sentry; 19 Berechtigungen.",
+            "t_en": "ÖBB Tickets: 2 trackers",
+            "x_en": "Version 5.2641.0 (report of 20 Oct 2026): Matomo and Sentry; 19 permissions."
+          }
+        ],
+        "note": "Quelle: Berichte von Exodus Privacy (reports.exodus-privacy.eu.org), abgerufen am 9. Dezember 2026. Exodus prüft die Android-App aus Google Play statisch auf bekannte Code-Signaturen; ein Fund zeigt, dass der Code enthalten ist, nicht, dass er Daten sendet.",
+        "note_en": "Source: Exodus Privacy reports (reports.exodus-privacy.eu.org), retrieved 9 December 2026. Exodus scans the Android app from Google Play for known code signatures; a finding shows the code is included, not that it sends data."
+      },
+      {
+        "h": "Wie Publit es macht",
+        "h_en": "How Publit does it",
+        "cards": [
+          {
+            "t": "Keine Tracker, keine Werbung",
+            "x": "Publit enthält keine Werbe- oder Analyse-Bibliotheken. Die Android-App kommt ohne Google-Dienste aus; der Build bricht ab, sobald eine Google-Bibliothek hineinrutscht.",
+            "t_en": "No trackers, no ads",
+            "x_en": "Publit contains no advertising or analytics libraries. The Android app works without Google services; the build fails as soon as a Google library slips in."
+          },
+          {
+            "t": "Kein Konto nötig",
+            "x": "Abfahrten, Routen und Live-Fahrt funktionieren ohne Anmeldung. Ein Konto brauchst du nur, wenn du es selbst willst.",
+            "t_en": "No account needed",
+            "x_en": "Departures, routes and live trips work without signing in. You only need an account if you want one."
+          },
+          {
+            "t": "Nachprüfbar",
+            "x": "Der Code ist offen (AGPL-3.0) auf GitHub. Jede und jeder kann nachsehen, was die App tut, statt uns zu glauben.",
+            "t_en": "Verifiable",
+            "x_en": "The code is open (AGPL-3.0) on GitHub. Anyone can check what the app does instead of taking our word for it."
+          },
+          {
+            "t": "Standort bleibt am Gerät",
+            "x": "Dein Standort dient nur der Suche nach Abfahrten und Routen. Publit speichert ihn nicht und nutzt ihn nie für Werbung.",
+            "t_en": "Location stays on the phone",
+            "x_en": "Your location is only used to find departures and routes. Publit does not store it and never uses it for ads."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Warum steht Publit nicht bei Exodus Privacy?",
+        "a": "Exodus prüft Apps, die öffentlich auf Google Play stehen. Publit für Android ist dort noch im geschlossenen Test. Bis dahin kannst du den offenen Code auf GitHub prüfen.",
+        "q_en": "Why is Publit not listed on Exodus Privacy?",
+        "a_en": "Exodus checks apps that are public on Google Play. Publit for Android is still in a closed test there. Until then you can check the open code on GitHub."
+      },
+      {
+        "q": "Ist ein Tracker immer schlimm?",
+        "a": "Nicht jeder Fund sendet Daten, und Absturzberichte helfen Entwicklern. Aber jeder Baustein eines Drittanbieters ist eine Stelle, an der Daten das Gerät verlassen können. Publit verzichtet ganz darauf.",
+        "q_en": "Is every tracker bad?",
+        "a_en": "Not every finding sends data, and crash reports help developers. But every third-party component is a place where data can leave your phone. Publit does without them."
+      },
+      {
+        "q": "Wie verdient Publit dann Geld?",
+        "a": "Publit ist kostenlos und wird von Unterstützerinnen und Unterstützern getragen. Später sollen Tickets und Angebote für Verkehrsbetriebe dazukommen, nie Werbung oder Datenverkauf.",
+        "q_en": "How does Publit make money then?",
+        "a_en": "Publit is free and supported by its backers. Later, tickets and services for transport operators are planned, never ads or selling data."
+      }
+    ],
+    "links": [
+      {
+        "href": "../privacy/",
+        "t": "Datenschutzerklärung →",
+        "t_en": "Privacy policy →"
+      },
+      {
+        "href": "../open/",
+        "t": "Open Source →",
+        "t_en": "Open source →"
+      },
+      {
+        "href": "../oeffi-app-wien/",
+        "t": "Publit in Wien →",
+        "t_en": "Publit in Vienna →"
+      }
+    ]
   }
 ]
