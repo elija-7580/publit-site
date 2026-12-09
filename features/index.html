@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=a45075c">
+<link rel="stylesheet" href="../site.css?v=4f45e16">
 <meta name="description" content="Entdecke Publit: Abfahrten in der Nähe, Routenplanung, Live-Fahrt, Karten und Tickets für öffentliche Verkehrsmittel in Europa.">
 <link rel="canonical" href="https://publit.eu/features/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -64,20 +64,43 @@
 <section class="fpage">
   <p class="kicker"><span class="dot"></span><span>Publit</span></p>
   <h1 data-t="title">Alle Funktionen.</h1>
-  <p class="lead" data-t="lead">Alles, was Publit heute kann, und was als Nächstes kommt. Kostenlos, made in EU, ohne Konto und ohne Tracking.</p>
+  <p class="lead" data-t="lead">Alles, was Publit heute kann, und was als Nächstes kommt. Kostenlos, made in EU, Konto freiwillig und ohne Tracking.</p>
+  <section class="whatsnew" id="neu" aria-labelledby="neuT">
+    <p class="kicker"><span class="dot"></span><span data-t="nKick">Neu in Publit 1.3 für iPhone</span></p>
+    <h2 id="neuT" data-t="nT">Was in 1.3 neu ist.</h2>
+    <p data-t="nX">30 Testversionen seit 1.2, vieles davon aus euren Wünschen. Das Wichtigste:</p>
+    <ul>
+    <li><b data-t="n1">Live-Fahrt in Kacheln</b><span data-t="n1x">Jede Fahrt und jeder Umstieg ist eine Kachel: deine Haltestellen, die Minuten bis zum Ziel und der Steig auf einen Blick.</span></li>
+    <li><b data-t="n2">Die ganze Stadt live</b><span data-t="n2x">Über einer Stadt zeigt die Karte jede Bus- und Bimlinie in ihrer eigenen Farbe, mit den Fahrzeugen in Bewegung, nach Live-Zeiten, wo das Netz sie liefert.</span></li>
+    <li><b data-t="n3">Störungen auf der Karte</b><span data-t="n3x">Gesperrte Abschnitte sind rote Striche auf Route, Linie und Live-Fahrt, betroffene Haltestellen tragen ein Warnzeichen.</span></li>
+    <li><b data-t="n4">Planen in Abschnitten</b><span data-t="n4x">Über Nacht bleiben, bis zu einer Uhrzeit irgendwo sein, einen Anschluss festhalten und für jeden Teil der Reise eigene Optionen wählen.</span></li>
+    <li><b data-t="n5">CarPlay</b><span data-t="n5x">Mit dem Auto zum Bahnhof: Abfahrten an deinen Haltestellen und die Fahrt, der du folgst, mit Steig und Verspätung.</span></li>
+    <li><b data-t="n6">Siri und Kontrollzentrum</b><span data-t="n6x">„Route nach Hause mit Publit“ öffnet direkt deine Verbindungen. Zuhause oder Arbeit als Knopf im Kontrollzentrum.</span></li>
+    <li><b data-t="n7">Schon eingestiegen?</b><span data-t="n7x">Du sitzt schon in Bim, Bus oder Zug? Wähl dein Fahrzeug aus denen in der Nähe und gib dein Ziel ein.</span></li>
+    <li><b data-t="n8">Sync mit iCloud, verlorene Zeit</b><span data-t="n8x">Orte, Einstellungen und Tickets auf Wunsch auf iPhone und iPad gleich. Unter Gespeichert: wie viel Zeit dich Verspätungen gekostet haben.</span></li>
+    </ul>
+  </section>
+<style>
+.whatsnew{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px;margin-top:36px;scroll-margin-top:90px}
+.whatsnew h2{font-size:26px;letter-spacing:-.02em;margin:6px 0 6px}
+.whatsnew>p:not(.kicker){color:var(--soft);font-size:15.5px}
+.whatsnew ul{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px 22px}
+.whatsnew li b{display:block;font-size:16px;margin-bottom:3px}
+.whatsnew li span{display:block;color:var(--soft);font-size:14.5px;line-height:1.45}
+</style>
   <div class="tiles">
   <h2 class="tile-group" data-t="gPlan">Abfahrten und Planen</h2>
   <article class="tile">
     <p class="n">01</p><h3 data-t="t1">Abfahrten in der Nähe</h3><p data-t="t1x">Die nächsten Abfahrten um dich herum, mit Linie, Richtung, Steig und Live-Zeiten.</p>
-    <div class="tph"><div class="phone"><img src="../assets/app/web-nearby.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-nearby-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
+    <div class="tph"><div class="phone"><img data-lang-src src="../assets/app/web-nearby.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-nearby-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <article class="tile">
     <p class="n">02</p><h3 data-t="t2">Alle Wege auf einer Zeitachse</h3><p data-t="t2x">Verbindungen nebeneinander vergleichen: wer früher ankommt, wo du umsteigst, wo es knapp wird.</p>
-    <div class="tph"><div class="phone"><img src="../assets/app/web-plan.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-plan-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
+    <div class="tph"><div class="phone"><img data-lang-src src="../assets/app/web-plan.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-plan-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <article class="tile">
     <p class="n">03</p><h3 data-t="t3">Jeder Schritt der Route</h3><p data-t="t3x">Karte und Schritte in den Farben der Linien, mit Steig, Haltestellen und Verspätungen.</p>
-    <div class="tph"><div class="phone"><img src="../assets/app/web-route.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-route-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
+    <div class="tph"><div class="phone"><img data-lang-src src="../assets/app/web-route.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-lang-src src="../assets/app/web-route-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <article class="tile">
     <p class="n">04</p><h3 data-t="t4">Smart Routing</h3><p data-t="t4x">Publit bewertet, wie sicher ein Umstieg klappt und wie lange du wartest und gehst. Die Route, die sich am kürzesten anfühlt, steht oben.</p>
@@ -89,7 +112,7 @@
   </article>
   <h2 class="tile-group" data-t="gGo">Unterwegs</h2>
   <article class="tile">
-    <p class="n">06</p><h3 data-t="t5">Live-Fahrt</h3><p data-t="t5x">Groß und klar: deine Linie, die Minuten bis zum Ziel und wo du aussteigst. Auch als Live-Aktivität und in der Dynamic Island.</p>
+    <p class="n">06</p><h3 data-t="t5">Live-Fahrt</h3><p data-t="t5x">Jede Fahrt und jeder Umstieg als Kachel: deine Linie, die Minuten bis zum Ziel und wo du aussteigst. Auch als Live-Aktivität, in der Dynamic Island und in CarPlay.</p>
     <div class="tph"><div class="phone"><img src="../assets/app/web-live-up.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-live-up-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <article class="tile">
@@ -102,20 +125,20 @@
   </article>
   <article class="tile">
     <p class="n">09</p><h3 data-t="t8">Erinnerung zum Aussteigen</h3><p data-t="t8x">Kurz vor deinem Halt meldet sich Publit, auf Wunsch mit Ansage.</p>
-    <div class="tph"><div class="phone"><img src="../assets/app/web-live.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-live-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
+    <div class="tph"><div class="phone"><img data-lang-src src="../assets/app/web-live.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-live-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <h2 class="tile-group" data-t="gMap">Karte</h2>
   <article class="tile">
-    <p class="n">10</p><h3 data-t="t9">Karte mit allen Stationen</h3><p data-t="t9x">Haltestellen und Linien auf der Karte, mit den Abfahrten direkt an der Station.</p>
-    <div class="tph"><div class="phone"><img src="../assets/app/web-map.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-map-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
+    <p class="n">10</p><h3 data-t="t9">Karte mit allen Stationen</h3><p data-t="t9x">Jede Linie in ihrer Farbe, Fahrzeuge live und Sperren als rote Striche. Die Abfahrten direkt an der Station.</p>
+    <div class="tph"><div class="phone"><img src="../assets/app/web-map-city.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-map-city-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <article class="tile">
     <p class="n">11</p><h3 data-t="t10">Orte, Adressen, Haltestellen</h3><p data-t="t10x">Eine Suche für alles. Auch Links aus Apple Karten und Google Maps landen am richtigen Ort.</p>
-    <div class="tph"><div class="phone"><img src="../assets/app/web-map-find.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-map-find-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
+    <div class="tph"><div class="phone"><img src="../assets/app/web-map.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-map-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <article class="tile">
     <p class="n">12</p><h3 data-t="t11">Cafés, Apotheken, Supermärkte</h3><p data-t="t11x">Finde auf der Karte, was in der Nähe ist, und fahr mit einem Tipp hin.</p>
-    <div class="tph"><div class="phone"><img src="../assets/app/web-map-cafes.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-map-cafes-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
+    <div class="tph"><div class="phone"><img src="../assets/app/web-map-find.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-map-find-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <h2 class="tile-group" data-t="gTix">Tickets und Gespeichertes</h2>
   <article class="tile">
@@ -123,7 +146,7 @@
     <div class="tph"><div class="phone"><img src="../assets/app/web-passes.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <article class="tile">
-    <p class="n">14</p><h3 data-t="t13">Zuhause, Arbeit, Gespeichert</h3><p data-t="t13x">Deine Orte und geplanten Fahrten auf einen Blick, gespeichert nur auf deinem Gerät.</p>
+    <p class="n">14</p><h3 data-t="t13">Zuhause, Arbeit, Gespeichert</h3><p data-t="t13x">Deine Orte und geplanten Fahrten auf einen Blick. Gespeichert auf deinem Gerät, auf Wunsch per iCloud synchronisiert.</p>
     <div class="tph"><div class="phone"><img src="../assets/app/web-saved.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" src="../assets/app/web-saved-dark.webp" alt="" loading="lazy" width="600" height="1305"></div></div>
   </article>
   <h2 class="tile-group" data-t="gDev">Geräte und Darstellung</h2>
@@ -156,7 +179,7 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=a45075c" defer></script>
+  <script src="/account.js?v=4f45e16" defer></script>
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="brand" href="../" aria-label="Publit"><svg viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><g transform="translate(-38 -18)"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/><circle cx="550" cy="420" r="58" fill="#ffc531"/></g></svg><span>publit</span></a>
@@ -168,6 +191,7 @@
       <a href="../routenplaner/" data-t="navRoute">Routenplaner</a>
       <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
       <a href="../android/" data-t="footAndroid">Android</a>
+      <a href="../iphone/" data-t="footIphone">iPhone-Beta</a>
       <a href="../wuensche/" data-t="navWishes">Wünsche</a>
       <a href="https://tickets.publit.eu/#/konto" data-t="navAccount">Konto</a>
     </nav>
@@ -190,7 +214,7 @@
       <b data-t="fProj">Projekt</b>
       <a href="../unterstuetzen/" data-t="navSupport">Publit unterstützen</a>
       <a href="https://github.com/elija-7580/Publit">GitHub iOS</a>
-      <a href="https://github.com/elija-7580/Publit-Android">GitHub Android</a>
+      <a href="https://github.com/elija-7580/Publit/tree/main/android">GitHub Android</a>
       <a href="../privacy/" data-t="footPrivacy">Datenschutz</a>
       <a href="../agb/" data-t="footTerms">AGB</a>
       <a href="../impressum/" data-t="footImprint">Impressum</a>
@@ -203,7 +227,7 @@
 </footer>
 <script>
 (() => {
-const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account", "footImprint": "Imprint", "footTerms": "Terms", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/"gPlan": "Departures and planning", "gGo": "On the way", "gMap": "Map", "gTix": "Tickets and saved", "gDev": "Devices and display", "gNext": "Coming next", "navSupport": "Support", "bT": "What is coming, what is here.", "bX": "Every feature at a glance, in the open and without dates. Vote for ideas or suggest something – Publit is a community project.", "bSuggest": "Suggest a feature", "bSupport": "Support Publit ♥", "navApp": "The app", "navFeat": "Features", "navCov": "Coverage", "navWishes": "Wishes", "navCities": "For cities", "footPrivacy": "Privacy", "footData": "Timetable data: Transitous and open data sources", "t1": "Departures nearby", "t1x": "The next departures around you, with line, direction, platform and live times.", "t2": "Every route on one timeline", "t2x": "Compare connections side by side: which arrives first, where you change, where it gets tight.", "t3": "Every step of the route", "t3x": "Map and steps in the colours of the lines, with platforms, stops and delays.", "t4": "Smart routing", "t4x": "Publit rates how safe each change is and how long you wait and walk. The route that feels shortest comes first.", "t5": "Live trip", "t5x": "Big and clear: your line, the minutes left and where to get off. Also as a Live Activity and in the Dynamic Island.", "t6": "Trip overview", "t6x": "One map with every remaining leg and the live times of each one.", "t7": "New connection from here", "t7x": "Missed a connection? One tap and Publit finds the best way from where you are now.", "t8": "Reminder to get off", "t8x": "Just before your stop Publit lets you know, with a spoken announcement if you like.", "t9": "Map with every station", "t9x": "Stops and lines on the map, with departures right at the station.", "t10": "Places, addresses, stops", "t10x": "One search for everything. Links from Apple Maps and Google Maps land in the right place, too.", "t11": "Cafés, pharmacies, supermarkets", "t11x": "Find what is nearby on the map and get there with one tap.", "t12": "Tickets in the app", "t12x": "Tickets from a PDF, a photo or a screenshot. Publit reads them on your iPhone and uploads nothing.", "t13": "Home, work, saved", "t13x": "Your places and planned trips at a glance, stored only on your device.", "t14": "Calendar and sharing", "t14x": "Add trips to your calendar or share them as a link, with your arrival time for others.", "t15": "Light and dark", "t15x": "Every screen is designed for day and night and easy to read at midnight.", "t16": "Widgets", "t16x": "Next departures on the home screen, your trip live on the lock screen.", "t17": "Apple Watch", "t17x": "Departures and your live trip on your wrist, with a nudge to get off.", "roadT": "Coming next", "roadX": "What we are working on. No dates, but in this order.", "r1": "Apple Watch", "r1x": "Departures and your live trip on your wrist.", "r2": "CarPlay", "r2x": "Your route and the next change on the car screen, for park and ride.", "r3": "More live cities", "r3x": "Live times wherever operators publish GTFS-RT. Your city too?", "r3l": "For cities and operators →", "title": "All features.", "lead": "Everything Publit does today, and what comes next. Free, made in the EU, without an account and without tracking.", "back": "← Back to the start page", "soon": "Soon", "footData": "Timetable data: Transitous and open data sources", "footPrivacy": "Privacy", "navHome": "Start"};
+const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account", "footImprint": "Imprint", "footTerms": "Terms", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footIphone": "iPhone beta", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/"gPlan": "Departures and planning", "gGo": "On the way", "gMap": "Map", "gTix": "Tickets and saved", "gDev": "Devices and display", "gNext": "Coming next", "navSupport": "Support", "bT": "What is coming, what is here.", "bX": "Every feature at a glance, in the open and without dates. Vote for ideas or suggest something – Publit is a community project.", "bSuggest": "Suggest a feature", "bSupport": "Support Publit ♥", "navApp": "The app", "navFeat": "Features", "navCov": "Coverage", "navWishes": "Wishes", "navCities": "For cities", "footPrivacy": "Privacy", "footData": "Timetable data: Transitous and open data sources", "t1": "Departures nearby", "t1x": "The next departures around you, with line, direction, platform and live times.", "t2": "Every route on one timeline", "t2x": "Compare connections side by side: which arrives first, where you change, where it gets tight.", "t3": "Every step of the route", "t3x": "Map and steps in the colours of the lines, with platforms, stops and delays.", "t4": "Smart routing", "t4x": "Publit rates how safe each change is and how long you wait and walk. The route that feels shortest comes first.", "t5": "Live trip", "t5x": "Each ride and each change as a tile: your line, the minutes left and where to get off. Also as a Live Activity, in the Dynamic Island and in CarPlay.", "t6": "Trip overview", "t6x": "One map with every remaining leg and the live times of each one.", "t7": "New connection from here", "t7x": "Missed a connection? One tap and Publit finds the best way from where you are now.", "t8": "Reminder to get off", "t8x": "Just before your stop Publit lets you know, with a spoken announcement if you like.", "t9": "Map with every station", "t9x": "Every line in its own colour, vehicles live and closures as red dashes. Departures right at the station.", "t10": "Places, addresses, stops", "t10x": "One search for everything. Links from Apple Maps and Google Maps land in the right place, too.", "t11": "Cafés, pharmacies, supermarkets", "t11x": "Find what is nearby on the map and get there with one tap.", "t12": "Tickets in the app", "t12x": "Tickets from a PDF, a photo or a screenshot. Publit reads them on your iPhone and uploads nothing.", "t13": "Home, work, saved", "t13x": "Your places and planned trips at a glance. Stored on your device, synced through iCloud if you want.", "t14": "Calendar and sharing", "t14x": "Add trips to your calendar or share them as a link, with your arrival time for others.", "t15": "Light and dark", "t15x": "Every screen is designed for day and night and easy to read at midnight.", "t16": "Widgets", "t16x": "Next departures on the home screen, your trip live on the lock screen.", "t17": "Apple Watch", "t17x": "Departures and your live trip on your wrist, with a nudge to get off.", "roadT": "Coming next", "roadX": "What we are working on. No dates, but in this order.", "r1": "Apple Watch", "r1x": "Departures and your live trip on your wrist.", "r2": "CarPlay", "r2x": "Your route and the next change on the car screen, for park and ride.", "r3": "More live cities", "r3x": "Live times wherever operators publish GTFS-RT. Your city too?", "r3l": "For cities and operators →", "title": "All features.", "lead": "Everything Publit does today, and what comes next. Free, made in the EU, account optional and without tracking.", "back": "← Back to the start page", "soon": "Soon", "footData": "Timetable data: Transitous and open data sources", "footPrivacy": "Privacy", "navHome": "Start", "n1": "Live trip in tiles", "n1x": "Each ride and each change is one tile: your stops, the minutes left and the platform at a glance.", "n2": "The whole city, live", "n2x": "Over a city the map shows every bus and tram line in its own colour, with the vehicles moving by live times where the network shares them.", "n3": "Disruptions on the map", "n3x": "Closed stretches show as red dashes on routes, lines and your live trip, with a warning sign at affected stops.", "n4": "Plan in sections", "n4x": "Stay overnight, be somewhere by a set time, keep a connection and pick options for each part of the trip.", "n5": "CarPlay", "n5x": "Driving to the station: departures at your stops and the trip you follow, with platform and delay.", "n6": "Siri and Control Center", "n6x": "\"Route home with Publit\" opens straight on your routes. Home or Work as a button in Control Center.", "n7": "Already on board?", "n7x": "Already sitting in a tram, bus or train? Pick yours from the vehicles around you and enter where you are going.", "n8": "iCloud sync, lost time", "n8x": "Places, settings and tickets the same on your iPhone and iPad, if you switch it on. In Saved: how much time delays cost you.", "nKick": "New in Publit 1.3 for iPhone", "nT": "What is new in 1.3.", "nX": "30 test builds since 1.2, many of them from your wishes. The main changes:"};
 const els = [...document.querySelectorAll('[data-t]')], DE = {};
 els.forEach(e => DE[e.dataset.t] = e.textContent);
 let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
@@ -242,14 +266,21 @@ const F = [
   ['ship','plan','iA',['Klare Umstiege','Clear changes'],['Zeit, Steig und Puffer jedes Umstiegs auf einen Blick.','Time, platform and buffer of every change at a glance.']],
   ['ship','plan','iA',['Kalender und Teilen','Calendar and sharing'],['Fahrten teilen – Links funktionieren auf iPhone und Android.','Share trips – links work on iPhone and Android.']],
   ['ship','go','iAW',['Live-Fahrt','Live trip'],['Linie, Minuten bis zum Ziel, wo du aussteigst – auch am Sperrbildschirm.','Line, minutes left, where to get off – on the lock screen too.']],
+  ['ship','plan','i',['Planen in Abschnitten','Plan in sections'],['Übernachten, bis zu einer Uhrzeit da sein, Anschluss festhalten.','Stay overnight, be there by a set time, keep a connection.']],
+  ['ship','go','i',['Schon eingestiegen?','Already on board?'],['Dein Fahrzeug aus denen in der Nähe wählen und das Ziel eingeben.','Pick your vehicle from those nearby and enter where you are going.']],
+  ['ship','go','i',['CarPlay','CarPlay'],['Abfahrten an deinen Haltestellen und deine Fahrt im Auto, mit Steig und Verspätung.','Departures at your stops and your trip in the car, with platform and delay.']],
   ['ship','go','iA',['Neue Verbindung ab hier','New connection from here'],['Anschluss verpasst? Ein Tipp, und Publit findet den besten Weg.','Missed it? One tap and Publit finds the best way.']],
   ['ship','go','iA',['Erinnerung zum Aussteigen','Reminder to get off'],['Kurz vor deinem Halt, auf Wunsch mit Ansage.','Just before your stop, spoken if you like.']],
   ['ship','go','iA',['Umstiegshilfe und Ausgänge','Change guide and exits'],['Von Steig zu Steig mit Treppen, Aufzügen und Ausgangsnummer.','Platform to platform with stairs, lifts and exit numbers.']],
   ['ship','go','iA',['Live-Daten von mehr Betreibern','Live data from more operators'],['ÖBB, Wiener Linien, search.ch, deutsche Verbünde, TfL und mehr.','ÖBB, Wiener Linien, search.ch, German networks, TfL and more.']],
-  ['ship','map','iA',['Karte mit allen Stationen','Map with every station'],['Haltestellen, Linien und Fahrzeuge, mit Abfahrten an der Station.','Stops, lines and vehicles, with departures at the station.']],
+  ['ship','map','iA',['Karte mit allen Stationen','Map with every station'],['Jede Linie in ihrer Farbe, Fahrzeuge live, Abfahrten an der Station.','Every line in its colour, vehicles live, departures at the station.']],
+  ['ship','map','iA',['Störungen auf der Karte','Disruptions on the map'],['Gesperrte Abschnitte als rote Striche, Warnzeichen an Haltestellen.','Closed stretches as red dashes, warning signs at stops.']],
   ['ship','map','iA',['Orte, Adressen, Haltestellen','Places, addresses, stops'],['Eine Suche für alles, auch Links aus Karten-Apps.','One search for everything, links from map apps too.']],
   ['ship','tix','iA',['Tickets in der App','Tickets in the app'],['Aus PDF, Foto oder Screenshot – ausgelesen auf dem Gerät.','From a PDF, photo or screenshot – read on the device.']],
   ['ship','dev','iA',['Widgets','Widgets'],['Nächste Abfahrten am Homescreen.','Next departures on the home screen.']],
+  ['ship','dev','i',['Siri und Kontrollzentrum','Siri and Control Center'],['„Route nach Hause mit Publit“, Zuhause oder Arbeit als Knopf.','"Route home with Publit", Home or Work as a button.']],
+  ['ship','dev','i',['Sync mit iCloud','iCloud sync'],['Orte, Einstellungen und Tickets auf iPhone und iPad, wenn du willst.','Places, settings and tickets on your iPhone and iPad, if you want.']],
+  ['ship','go','i',['Verlorene Zeit','Lost time'],['Wie viel Zeit dich Verspätungen gekostet haben, nur auf dem Gerät.','How much time delays cost you, on your device only.']],
   ['ship','dev','W',['Apple Watch und Wear OS','Apple Watch and Wear OS'],['Abfahrten und Live-Fahrt am Handgelenk, Tickets auf der Apple Watch.','Departures and your live trip on your wrist, tickets on Apple Watch.']],
   ['ship','dev','iA',['15 Sprachen, hell und dunkel','15 languages, light and dark'],['Jeder Bildschirm für Tag und Nacht.','Every screen for day and night.']],
   ['ship','com','iA',['Wünsche und Abstimmung','Wishes and voting'],['Direkt in der App und hier auf publit.eu, ohne Konto.','Right in the app and here on publit.eu, no account.']],
@@ -257,7 +288,6 @@ const F = [
   ['ship','com','iA',['Was ist neu','What is new'],['Nach jedem Update ein kurzer Überblick.','A short overview after every update.']],
   ['now','dev','A',['Android im Google Play Store','Android on Google Play'],['Die native Android-App kommt in den Play Store.','The native Android app is coming to the Play Store.']],
   ['next','tix','iA',['Tickets weltweit','Tickets worldwide'],['Für jede Fahrt automatisch zum richtigen Ticketshop, wo möglich mit der Fahrt vorausgefüllt.','For every trip straight to the right ticket shop, prefilled with the trip where possible.']],
-  ['next','go','i',['CarPlay','CarPlay'],['Route und nächster Umstieg im Auto, für Park and Ride.','Route and next change in the car, for park and ride.']],
   ['next','map','iA',['Mehr Live-Städte','More live cities'],['Live-Zeiten überall, wo Betriebe GTFS-RT veröffentlichen.','Live times wherever operators publish GTFS-RT.']],
 ];
 const P = {i: 'iPhone', A: 'Android', W: 'Watch'};

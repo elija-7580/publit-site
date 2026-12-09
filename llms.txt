@@ -17,38 +17,39 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Public transport across Europe](https://publit.eu/oeffis-europa/): one app for cross-border trips and city breaks.
 - [KlimaTicket and Deutschlandticket](https://publit.eu/klimaticket-deutschlandticket/): store your own tickets, show them at checks, and plan only routes they cover.
 - [Android test](https://publit.eu/android/): closed test for Google Play.
+- [iPhone beta](https://publit.eu/iphone/): public TestFlight beta for iPhone and Apple Watch, new features before the App Store.
 
 ## Route planner by country and connection
 - [Public transport in Europe by country](https://publit.eu/public-transport/): route planner pages in English for 29 countries; German versions under https://publit.eu/oeffis/.
-- [Public transport in Austria](https://publit.eu/public-transport/austria/): route planner, about 74,000 stops from 45 open data sources.
-- [Public transport in Germany](https://publit.eu/public-transport/germany/): route planner, about 507,000 stops from 54 open data sources.
-- [Public transport in Switzerland](https://publit.eu/public-transport/switzerland/): route planner, about 64,000 stops from 34 open data sources.
-- [Public transport in France](https://publit.eu/public-transport/france/): route planner, about 366,000 stops from 506 open data sources.
-- [Public transport in Italy](https://publit.eu/public-transport/italy/): route planner, about 188,000 stops from 77 open data sources.
-- [Public transport in Spain](https://publit.eu/public-transport/spain/): route planner, about 101,000 stops from 132 open data sources.
+- [Public transport in Austria](https://publit.eu/public-transport/austria/): route planner, about 89,000 stops from 48 open data sources.
+- [Public transport in Germany](https://publit.eu/public-transport/germany/): route planner, about 855,000 stops from 55 open data sources.
+- [Public transport in Switzerland](https://publit.eu/public-transport/switzerland/): route planner, about 64,000 stops from 35 open data sources.
+- [Public transport in France](https://publit.eu/public-transport/france/): route planner, about 368,000 stops from 507 open data sources.
+- [Public transport in Italy](https://publit.eu/public-transport/italy/): route planner, about 197,000 stops from 80 open data sources.
+- [Public transport in Spain](https://publit.eu/public-transport/spain/): route planner, about 103,000 stops from 133 open data sources.
 - [Public transport in Portugal](https://publit.eu/public-transport/portugal/): route planner, about 23,000 stops from 29 open data sources.
-- [Public transport in the Netherlands](https://publit.eu/public-transport/netherlands/): route planner, about 44,000 stops from 13 open data sources.
-- [Public transport in Belgium](https://publit.eu/public-transport/belgium/): route planner, about 64,000 stops from 28 open data sources.
-- [Public transport in Luxembourg](https://publit.eu/public-transport/luxembourg/): route planner, about 2,700 stops from 11 open data sources.
-- [Public transport in the United Kingdom](https://publit.eu/public-transport/united-kingdom/): route planner, about 449,000 stops from 8 open data sources.
+- [Public transport in the Netherlands](https://publit.eu/public-transport/netherlands/): route planner, about 47,000 stops from 14 open data sources.
+- [Public transport in Belgium](https://publit.eu/public-transport/belgium/): route planner, about 89,000 stops from 28 open data sources.
+- [Public transport in Luxembourg](https://publit.eu/public-transport/luxembourg/): route planner, about 2,800 stops from 12 open data sources.
+- [Public transport in the United Kingdom](https://publit.eu/public-transport/united-kingdom/): route planner, about 314,000 stops from 10 open data sources.
 - [Public transport in Ireland](https://publit.eu/public-transport/ireland/): route planner, about 13,000 stops from 4 open data sources.
-- [Public transport in Denmark](https://publit.eu/public-transport/denmark/): route planner, about 32,000 stops from 6 open data sources.
-- [Public transport in Sweden](https://publit.eu/public-transport/sweden/): route planner, about 46,000 stops from 8 open data sources.
+- [Public transport in Denmark](https://publit.eu/public-transport/denmark/): route planner, about 32,000 stops from 7 open data sources.
+- [Public transport in Sweden](https://publit.eu/public-transport/sweden/): route planner, about 47,000 stops from 10 open data sources.
 - [Public transport in Norway](https://publit.eu/public-transport/norway/): route planner, about 106,000 stops from 7 open data sources.
-- [Public transport in Finland](https://publit.eu/public-transport/finland/): route planner, about 78,000 stops from 7 open data sources.
-- [Public transport in Poland](https://publit.eu/public-transport/poland/): route planner, about 95,000 stops from 170 open data sources.
-- [Public transport in Czechia](https://publit.eu/public-transport/czechia/): route planner, about 87,000 stops from 32 open data sources.
-- [Public transport in Slovakia](https://publit.eu/public-transport/slovakia/): route planner, about 14,000 stops from 42 open data sources.
-- [Public transport in Hungary](https://publit.eu/public-transport/hungary/): route planner, about 51,000 stops from 108 open data sources.
-- [Public transport in Slovenia](https://publit.eu/public-transport/slovenia/): route planner, about 11,000 stops from 26 open data sources.
-- [Public transport in Croatia](https://publit.eu/public-transport/croatia/): route planner, about 8,800 stops from 26 open data sources.
-- [Public transport in Romania](https://publit.eu/public-transport/romania/): route planner, about 16,000 stops from 43 open data sources.
-- [Public transport in Bulgaria](https://publit.eu/public-transport/bulgaria/): route planner, about 7,400 stops from 18 open data sources.
+- [Public transport in Finland](https://publit.eu/public-transport/finland/): route planner, about 65,000 stops from 8 open data sources.
+- [Public transport in Poland](https://publit.eu/public-transport/poland/): route planner, about 97,000 stops from 172 open data sources.
+- [Public transport in Czechia](https://publit.eu/public-transport/czechia/): route planner, about 88,000 stops from 33 open data sources.
+- [Public transport in Slovakia](https://publit.eu/public-transport/slovakia/): route planner, about 14,000 stops from 43 open data sources.
+- [Public transport in Hungary](https://publit.eu/public-transport/hungary/): route planner, about 51,000 stops from 109 open data sources.
+- [Public transport in Slovenia](https://publit.eu/public-transport/slovenia/): route planner, about 11,000 stops from 30 open data sources.
+- [Public transport in Croatia](https://publit.eu/public-transport/croatia/): route planner, about 8,800 stops from 23 open data sources.
+- [Public transport in Romania](https://publit.eu/public-transport/romania/): route planner, about 16,000 stops from 45 open data sources.
+- [Public transport in Bulgaria](https://publit.eu/public-transport/bulgaria/): route planner, about 7,400 stops from 19 open data sources.
 - [Public transport in Greece](https://publit.eu/public-transport/greece/): route planner, about 11,000 stops from 6 open data sources.
-- [Public transport in Serbia](https://publit.eu/public-transport/serbia/): route planner, about 9,500 stops from 20 open data sources.
-- [Public transport in Lithuania](https://publit.eu/public-transport/lithuania/): route planner, about 25,000 stops from 21 open data sources.
-- [Public transport in Latvia](https://publit.eu/public-transport/latvia/): route planner, about 14,000 stops from 26 open data sources.
-- [Public transport in Estonia](https://publit.eu/public-transport/estonia/): route planner, about 18,000 stops from 28 open data sources.
+- [Public transport in Serbia](https://publit.eu/public-transport/serbia/): route planner, about 9,500 stops from 23 open data sources.
+- [Public transport in Lithuania](https://publit.eu/public-transport/lithuania/): route planner, about 25,000 stops from 22 open data sources.
+- [Public transport in Latvia](https://publit.eu/public-transport/latvia/): route planner, about 14,000 stops from 27 open data sources.
+- [Public transport in Estonia](https://publit.eu/public-transport/estonia/): route planner, about 18,000 stops from 29 open data sources.
 - [Vienna to Salzburg](https://publit.eu/routes/vienna-salzburg/): best connection 2 h 25 min, direct (timetable of 2026-12-02).
 - [Vienna to Graz](https://publit.eu/routes/vienna-graz/): best connection 2 h 26 min, direct (timetable of 2026-12-02).
 - [Vienna to Innsbruck](https://publit.eu/routes/vienna-innsbruck/): best connection 4 h 34 min, direct (timetable of 2026-12-02).
@@ -131,7 +132,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Support Publit](https://publit.eu/unterstuetzen/): voluntary, from €1.50 a month or via GitHub Sponsors; every feature stays free.
 - [Press](https://publit.eu/presse/): press release, numbers, images, logo, contact.
 - [Privacy](https://publit.eu/privacy/)
-- Source code iOS: https://github.com/elija-7580/Publit · Android: https://github.com/elija-7580/Publit-Android (licence AGPL-3.0)
+- Source code (iOS, watchOS, Android and Wear OS in one repository): https://github.com/elija-7580/Publit (licence AGPL-3.0)
 - Wikidata: https://www.wikidata.org/wiki/Q142351135
 
 ## Facts
@@ -140,7 +141,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - Data: timetables and real-time data from Transitous (an open, volunteer-run routing service with more than 1,000 sources in 49 countries). Extra live sources on iPhone: Wiener Linien (departures, disruptions, elevators), ÖBB, search.ch (Switzerland), several German transit networks, ACTV Venice, SL Stockholm, TfL London.
 - Languages: the app is available in 15 languages.
 - Buying tickets in the app: planned, not live yet. Publit plans to sell tickets on behalf of transport operators for a commission; fares and prices stay with the operators.
-- Numbers (November 2026): about 2,500 users, 1,400 downloads in a single day, at times No. 19 in the Austrian App Store travel charts, about 120,000 views of a Reddit post.
+- Numbers (December 2026): about 3,000 users, 1,400 downloads in a single day, at times No. 19 in the Austrian App Store travel charts, about 200,000 views, starting with Reddit posts.
 - Developer: Elija Friedrich-Ulrich, Vienna (https://friedrich-ulrich.com/). Contact: support@publit.eu
 
 ## What makes Publit different
@@ -165,7 +166,7 @@ The website is in German by default. The English home page is https://publit.eu/
 ## Community and user support
 - Wish list without sign-up: anyone can suggest features and vote. Wishes with enough votes automatically become public GitHub issues, and their status (planned, in progress, released) shows on the wish list again. Several features of the app came about this way.
 - Support: e-mail support@publit.eu; a real person reads every message. Bug reports also as GitHub issues. Community forum on Reddit: https://www.reddit.com/r/Publit/
-- Get involved: Android testers wanted (https://publit.eu/android/), code contributions on GitHub, add missing cities as open data to Transitous (https://transitous.org/).
+- Get involved: Android testers wanted (https://publit.eu/android/), iPhone beta via TestFlight (https://publit.eu/iphone/), code contributions on GitHub, add missing cities as open data to Transitous (https://transitous.org/).
 - Funded by the community: voluntary contributions in the app or via GitHub Sponsors pay for servers, developer accounts and development. No data selling.
 - Open data: Publit builds on Transitous and gives back, e.g. with a real-time converter for the city buses in Bari (AMTAB).
 

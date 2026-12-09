@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# Private or technical paths: not meant for search results
+Disallow: /intern/
+Disallow: /services/
 
 # Kurzinfo für KI-Assistenten / summary for AI assistants: https://publit.eu/llms.txt
 Sitemap: https://publit.eu/sitemap.xml

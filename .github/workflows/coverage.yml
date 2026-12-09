@@ -55,6 +55,7 @@ jobs:
       - name: Speichern, pruefen, mergen, deployen
         env:
           GH_TOKEN: ${{ github.token }}
+          WISHES_DEPLOY_KEY: ${{ secrets.WISHES_DEPLOY_KEY }}
         run: |
           set -e
           git config user.name "github-actions[bot]"
@@ -62,8 +63,21 @@ jobs:
           git add -A abdeckung/data public-transport oeffis routes verbindungen sitemap.xml llms.txt llms-full.txt
           git diff --cached --quiet && { echo "Keine Aenderungen"; exit 0; }
           day=$(date -u +%Y-%m-%d)
-          branch="generated/coverage-$day-$GITHUB_RUN_ID"
           git commit -m "Abdeckungsdaten aktualisiert ($day)"
+          if [ -n "$WISHES_DEPLOY_KEY" ]; then
+            # Wie ns-bezetting.yml und wishes-sync.yml: der Deploy-Key steht auf der Bypass-Liste des main-Rulesets.
+            # Die Laeufe ab 16.11.2026 scheiterten im Pull-Request-Schritt; die Daten blieben auf dem Stand vom 29.11.
+            python3 tools/check_site.py
+            key="$RUNNER_TEMP/deploy_key"
+            printf '%s\n' "$WISHES_DEPLOY_KEY" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v '^$' > "$key"
+            chmod 600 "$key"
+            ssh-keygen -y -f "$key" > /dev/null || { echo "::error::WISHES_DEPLOY_KEY ist kein lesbarer SSH-Schluessel."; exit 1; }
+            # Der Push mit dem Deploy-Key startet Website-Check und Deploy selbst.
+            GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+              git push "git@github.com:${GITHUB_REPOSITORY}.git" HEAD:main
+            exit 0
+          fi
+          branch="generated/coverage-$day-$GITHUB_RUN_ID"
           git push origin "HEAD:refs/heads/$branch"
           pr=$(gh pr create --base main --head "$branch" --title "Abdeckungsdaten aktualisiert ($day)" \
                  --body "Automatisch aus den Transitous-Daten erzeugt (Workflow Abdeckung aktualisieren). Wird nach dem Website-Check selbst gemergt.") || {

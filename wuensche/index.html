@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=a45075c">
+<link rel="stylesheet" href="../site.css?v=4f45e16">
 <meta name="description" content="Schlage Funktionen für Publit vor und stimme ab, was als Nächstes kommt. Ohne Anmeldung.">
 <link rel="canonical" href="https://publit.eu/wuensche/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -85,6 +85,7 @@
 .wstack .bcol.ship{grid-column:auto}
 .wstack .bcol.ship .bitems{grid-template-columns:minmax(0,1fr)}
 .wish-form .key{justify-content:center}
+.bcol .done-toggle{display:block;margin:12px auto 0;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface)}
 @media (max-width:900px){.wstack{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.wish-row{grid-template-columns:1fr}.wish-top{grid-template-columns:1fr}}
 </style>
@@ -136,7 +137,7 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=a45075c" defer></script>
+  <script src="/account.js?v=4f45e16" defer></script>
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="brand" href="../" aria-label="Publit"><svg viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><g transform="translate(-38 -18)"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/><circle cx="550" cy="420" r="58" fill="#ffc531"/></g></svg><span>publit</span></a>
@@ -148,6 +149,7 @@
       <a href="../routenplaner/" data-t="navRoute">Routenplaner</a>
       <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
       <a href="../android/" data-t="footAndroid">Android</a>
+      <a href="../iphone/" data-t="footIphone">iPhone-Beta</a>
       <a href="../wuensche/" data-t="navWishes">Wünsche</a>
       <a href="https://tickets.publit.eu/#/konto" data-t="navAccount">Konto</a>
     </nav>
@@ -170,7 +172,7 @@
       <b data-t="fProj">Projekt</b>
       <a href="../unterstuetzen/" data-t="navSupport">Publit unterstützen</a>
       <a href="https://github.com/elija-7580/Publit">GitHub iOS</a>
-      <a href="https://github.com/elija-7580/Publit-Android">GitHub Android</a>
+      <a href="https://github.com/elija-7580/Publit/tree/main/android">GitHub Android</a>
       <a href="../privacy/" data-t="footPrivacy">Datenschutz</a>
       <a href="../agb/" data-t="footTerms">AGB</a>
       <a href="../impressum/" data-t="footImprint">Impressum</a>
@@ -183,7 +185,7 @@
 </footer>
 <script>
 (() => {
-const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account", "footImprint": "Imprint", "footTerms": "Terms", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/vbK: 'Where Publit is going', vbT: 'One app for local and long-distance transport across Europe.', vbX: 'Find the route, buy the ticket, get on. Today Publit plans your trip and guides you until you get off, and ticket sales are coming step by step.', vbApp: 'Download on the App Store', vbHome: 'More about the idea →', kick: 'A community project', cityHint: 'Also wanted: which city or transit operator should be the first to get tickets in Publit? Post it as a wish.', navSupport: 'Support', navApp: 'The app', navFeat: 'Features', navCov: 'Coverage', navWishes: 'Wishes', navCities: 'For cities', footPrivacy: 'Privacy', footData: 'Timetable data: Transitous and open data sources', navHome: 'Home', title: 'What should Publit do next?', lead: 'Publit is built with its community. Suggest a feature or vote for what others asked for, with no sign-up and no cookies. What many people want comes sooner.',
+const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account", "footImprint": "Imprint", "footTerms": "Terms", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footIphone": "iPhone beta", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/vbK: 'Where Publit is going', vbT: 'One app for local and long-distance transport across Europe.', vbX: 'Find the route, buy the ticket, get on. Today Publit plans your trip and guides you until you get off, and ticket sales are coming step by step.', vbApp: 'Download on the App Store', vbHome: 'More about the idea →', kick: 'A community project', cityHint: 'Also wanted: which city or transit operator should be the first to get tickets in Publit? Post it as a wish.', navSupport: 'Support', navApp: 'The app', navFeat: 'Features', navCov: 'Coverage', navWishes: 'Wishes', navCities: 'For cities', footPrivacy: 'Privacy', footData: 'Timetable data: Transitous and open data sources', navHome: 'Home', title: 'What should Publit do next?', lead: 'Publit is built with its community. Suggest a feature or vote for what others asked for, with no sign-up and no cookies. What many people want comes sooner.',
   sortTop: 'Popular', sortNew: 'New', toBoard: 'What is already here →', toSupport: 'Support Publit ♥', formT: 'New wish', fTitle: 'What would you like?', fBody: 'Description (optional)', fBodyPh: 'How should it work, and when would you use it?', fSend: 'Send wish',
   fMail: 'Your e-mail (optional)', fMailPh: 'Only if I may ask what you mean', fMailNote: 'Not public: only Elija sees it (on his server and in his private Notion) and writes to you at most to understand your wish. No newsletter; deleted after 12 months at the latest, or any time on request to support@publit.eu.', fMailMore: 'Privacy',
   fNote: 'Wishes are public (your e-mail is not). We store no IP addresses and no account; your browser only keeps a random ID so you cannot vote twice.',
@@ -191,10 +193,10 @@ const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCo
 const MSG = {
   de: {empty: 'Noch keine Wünsche. Schreib den ersten!', down: 'Die Wunschliste ist gerade nicht erreichbar. Versuch es bitte später noch einmal.', sent: 'Danke! Dein Wunsch ist eingetragen.',
        title: 'Bitte beschreib den Wunsch in mindestens 6 Zeichen.', exists: 'Diesen Wunsch gibt es schon – stimm einfach dafür ab.', slow: 'Zu viele Anfragen. Bitte warte ein bisschen.', links: 'Bitte höchstens zwei Links.', email: 'Diese E-Mail-Adresse sieht nicht richtig aus. Lass das Feld leer oder prüf sie bitte.', fail: 'Das hat nicht geklappt. Bitte versuch es noch einmal.',
-       vote: 'Stimme', votes: 'Stimmen', more: 'mehr', none: 'Noch nichts hier – was viele Stimmen hat, wandert hierher.', st: {open: 'Ideen', planned: 'Geplant', doing: 'In Arbeit', done: 'Erledigt'}, sub: {open: 'Von euch vorgeschlagen – stimm ab.', planned: 'Kommt als Nächstes.', doing: 'Wird gerade gebaut.', done: 'In der App.'}},
+       vote: 'Stimme', votes: 'Stimmen', more: 'mehr', all: n => `Alle ${n} anzeigen`, less: 'Weniger anzeigen', none: 'Noch nichts hier – was viele Stimmen hat, wandert hierher.', st: {open: 'Ideen', planned: 'Geplant', doing: 'In Arbeit', done: 'Erledigt'}, sub: {open: 'Von euch vorgeschlagen – stimm ab.', planned: 'Kommt als Nächstes.', doing: 'Wird gerade gebaut.', done: 'In der App.'}},
   en: {empty: 'No wishes yet. Be the first!', down: 'The wish list is not reachable right now. Please try again later.', sent: 'Thanks! Your wish is in.',
        title: 'Please describe the wish in at least 6 characters.', exists: 'This wish already exists – just vote for it.', slow: 'Too many requests. Please wait a moment.', links: 'At most two links, please.', email: 'This e-mail address does not look right. Leave the field empty or check it, please.', fail: 'That did not work. Please try again.',
-       vote: 'vote', votes: 'votes', more: 'more', none: 'Nothing here yet – what gets many votes moves here.', st: {open: 'Ideas', planned: 'Planned', doing: 'In progress', done: 'Done'}, sub: {open: 'Suggested by you – vote.', planned: 'Coming next.', doing: 'Being built now.', done: 'In the app.'}}};
+       vote: 'vote', votes: 'votes', more: 'more', all: n => `Show all ${n}`, less: 'Show fewer', none: 'Nothing here yet – what gets many votes moves here.', st: {open: 'Ideas', planned: 'Planned', doing: 'In progress', done: 'Done'}, sub: {open: 'Suggested by you – vote.', planned: 'Coming next.', doing: 'Being built now.', done: 'In the app.'}}};
 const API = '/api/wishes';
 // Status and wording set in the repo (wuensche/status.json), so the board can be updated with a normal deploy.
 const ov = fetch('/wuensche/status.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
@@ -219,6 +221,9 @@ const attr = s => '"' + esc(s) + '"';
 const M = () => MSG[lang];
 const up = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const open = new Set();
+// The done column grows with every release: show the newest few, the rest behind a button.
+const DONE_MAX = 6;
+let doneAll = false;
 function item(w) {
   const long = w.body && w.body.length > 120 && !open.has(w.id);
   const body = w.body ? `<small>${esc(long ? w.body.slice(0, 110).trimEnd() + '… ' : w.body)}${long ? `<button type="button" class="more" data-more="${w.id}">${M().more}</button>` : ''}</small>` : '';
@@ -244,7 +249,8 @@ function render() {
   const col = st => {
     const ws = list.filter(w => keep.has(w.id) && (M().st[w.status] ? w.status : 'open') === st);
     return `<section class="bcol ${st === 'open' ? 'ideas' : st === 'done' ? 'ship' : st}"><h3>${M().st[st]} <i>${ws.length}</i></h3><p>${M().sub[st]}</p><ul class="bitems">`
-      + (ws.length ? ws.map(item).join('') : `<li class="bitem"><div><small>${M().none}</small></div></li>`) + '</ul></section>';
+      + (ws.length ? (st === 'done' && !doneAll ? ws.slice(0, DONE_MAX) : ws).map(item).join('') : `<li class="bitem"><div><small>${M().none}</small></div></li>`) + '</ul>'
+      + (st === 'done' && ws.length > DONE_MAX ? `<button type="button" class="more done-toggle" data-done="1" aria-expanded="${doneAll}">${doneAll ? M().less : M().all(ws.length)}</button>` : '') + '</section>';
   };
   box.innerHTML = col('open') + `<div class="wstack">${['planned', 'doing', 'done'].map(col).join('')}</div>`;
 }
@@ -257,6 +263,7 @@ async function load() {
   render();
 }
 $('#wishes').addEventListener('click', async e => {
+  const d = e.target.closest('[data-done]'); if (d) { doneAll = !doneAll; render(); if (!doneAll) document.querySelector('.bcol.ship').scrollIntoView({block: 'nearest'}); return; }
   const m = e.target.closest('.more'); if (m) { open.add(+m.dataset.more); render(); return; }
   const b = e.target.closest('.bvote'); if (!b) return;
   const w = list.find(x => x.id === +b.dataset.id); if (!w) return;

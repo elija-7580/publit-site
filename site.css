@@ -500,8 +500,18 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .rp-note a{text-decoration:underline;text-underline-offset:2px}
 .rp-out{grid-area:out;min-width:0}
 /* The map stays in view while the list scrolls */
-.rp-mapwrap{grid-area:map;position:sticky;top:84px;height:calc(100vh - 108px);height:calc(100dvh - 108px);min-height:420px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--fill)}
+.rp-mapwrap{grid-area:map;position:sticky;top:84px;height:min(calc(100vh - 108px),960px);height:min(calc(100dvh - 108px),960px);min-height:420px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--fill)}
 .rp-mapwrap[hidden]{display:none}
+.rp-mapwrap.nogl{display:flex;align-items:center;justify-content:center;height:auto;min-height:0;position:relative;top:0}
+.rp-nomap{margin:0;padding:18px 20px;font-size:14px;line-height:1.5;color:var(--soft);max-width:440px}
+.rp-mapwrap.nogl:has(.rp-sketch){flex-direction:column;align-items:stretch}
+.rp-mapwrap.nogl:has(.rp-sketch) .rp-nomap{max-width:none;padding:10px 16px 14px;font-size:12.5px;color:var(--faint);border-top:1px solid var(--line)}
+.rp-sketch{background:var(--surface)}.rp-sketch svg{display:block;width:100%;height:auto;max-height:70vh}
+.rp-sketch path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rp-sketch .case{stroke:var(--ground);stroke-width:9}.rp-sketch .ride{stroke:var(--ink);stroke-width:5}
+.rp-sketch .walk{stroke:var(--faint);stroke-width:3;stroke-dasharray:2 6}
+.rp-sketch circle{stroke:var(--ink);stroke-width:3;fill:var(--ground)}.rp-sketch circle.b{fill:var(--dot)}
+.rp-sketch text{font-size:14px;font-weight:650;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
 #rp-map{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
 .rp-mapwrap.on #rp-map{opacity:1}
 .rp-pin{display:flex;align-items:center;gap:7px;pointer-events:none;animation:pin .45s cubic-bezier(.2,.9,.3,1.3) both}
@@ -578,6 +588,39 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .rp-stops ol{list-style:none;margin-top:6px;display:grid;gap:3px;color:var(--soft)}
 .rp-stops ol span{display:inline-block;min-width:44px;font-variant-numeric:tabular-nums;color:var(--faint)}
 .rp-alert{margin-top:6px;font-size:13.5px;color:var(--warn)}
+/* Route detail as in the apps: arrival row per ride, change card, operator notices, platforms that moved, tickets */
+.rp-step.arr{padding-bottom:14px}
+.rp-step.arr .rp-rail{background:none}
+.rp-step.arr b{font-weight:600}
+.rp-step.chg{padding-bottom:14px}
+.rp-step.chg .rp-rail{background:repeating-linear-gradient(to bottom,var(--faint) 0 4px,transparent 4px 9px);width:3px;margin:-6px 0 -8px}
+.rp-step.chg .rp-rail::before{display:none}
+.rp-change{display:grid;gap:4px;padding:10px 12px;border-radius:10px;background:var(--fill);font-size:13.5px;color:var(--soft);line-height:1.4}
+.rp-change b{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;color:var(--ink)}
+.rp-change b svg{width:16px;height:16px;flex:none}
+.rp-change em{margin-left:auto;padding:1px 8px;border-radius:999px;background:var(--surface);font-style:normal;font-size:12.5px;font-weight:650;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rp-change.tight em,.rp-change.bad em{background:var(--warn);color:var(--surface)}
+.rp-change .rp-alert{margin:0;font-weight:600}
+.rp-step .rp-line .rp-chip{height:24px;font-size:13px}
+.rp-no{font-size:13px;font-weight:650;color:var(--ink)}
+.rp-dir{color:var(--soft)}
+.rp-step.walk .rp-line svg{width:16px;height:16px;flex:none}
+.rp-kind{margin-top:4px;font-size:13px;color:var(--faint);line-height:1.4}
+.rp-step .rp-plat.moved{border-color:var(--warn);color:var(--warn)}
+.rp-plat s{opacity:.7;font-weight:500}
+.rp-live,.rp-plan{display:inline-block;margin-left:8px;padding:0 6px;border-radius:5px;font-size:11.5px;font-weight:650;vertical-align:1px}
+.rp-live{background:var(--ok);color:var(--surface)}
+.rp-plan{border:1px solid var(--line-strong);color:var(--faint)}
+.rp-stops li.x{text-decoration:line-through;opacity:.6}
+.rp-note{margin-top:8px;padding:7px 10px;border-left:3px solid var(--warn);border-radius:4px 8px 8px 4px;background:var(--fill);font-size:13.5px;color:var(--ink);line-height:1.4}
+.rp-note summary{cursor:pointer;font-weight:600}
+.rp-note p{margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--soft);white-space:pre-line}
+.rp-note a{display:inline-block;margin-top:6px;font-weight:600;text-decoration:underline}
+.rp-tix{display:grid;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.rp-tix b{font-size:15px}
+.rp-tix span{display:flex;flex-wrap:wrap;gap:8px}
+.rp-tix .key{min-height:38px;padding:7px 13px;font-size:14px}
+.rp-tix small{font-size:12.5px;color:var(--faint)}
 .rp-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .rp-actions .key{min-height:42px;padding:9px 14px;font-size:14.5px}
 .rp-more{display:flex;gap:8px;margin-top:12px}
@@ -595,7 +638,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .rp-info{margin-top:72px}
 .rp-info .cards{margin-top:28px}
 
-@media (max-width:1000px){.tiles{grid-template-columns:1fr 1fr}.rp-grid{grid-template-columns:1fr;grid-template-areas:"form" "map" "out";grid-template-rows:auto}.rp-mapwrap{position:relative;top:0;height:250px;min-height:0;scroll-margin-top:70px}.rp-mapwrap:not(.live){display:none}.rp-pin span{max-width:112px;font-size:12px}}
+@media (max-width:1000px){.tiles{grid-template-columns:1fr 1fr}.rp-grid{grid-template-columns:1fr;grid-template-areas:"form" "map" "out";grid-template-rows:auto}.rp-mapwrap{position:relative;top:0;height:clamp(240px,46vh,500px);height:clamp(240px,46svh,500px);min-height:0;scroll-margin-top:70px}.rp-mapwrap:not(.live){display:none}.rp-pin span{max-width:140px;font-size:12px}}
+@media (max-width:1000px) and (orientation:landscape) and (max-height:560px){.rp-mapwrap{height:calc(100svh - 96px)}}
 @media (max-width:900px){
   :root{--pad:20px}
   section{padding:72px var(--pad)}
@@ -649,6 +693,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   .phone-front{transform:none}.phone-back{display:none}
   .cta .key{flex:1 1 100%}
   .cycle-tabs button{padding:7px 9px;font-size:12.5px}
+  .hero-tools{max-width:calc(100vw - 2*var(--pad))}
+  .hero-tools .theme{display:none}
   .vcards{grid-template-columns:1fr}
   .door,.community>div,.support>div{padding:24px}
   .vision>p,.partner>p,.future p:not(.status),.team p:not(.credit),.partner.has-photo>div>p,.b2b-sec>p{font-size:16.5px}

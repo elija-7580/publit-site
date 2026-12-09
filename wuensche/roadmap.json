@@ -2,7 +2,7 @@
   {
     "ref": "elija-7580/Publit#221",
     "url": "https://github.com/elija-7580/Publit/issues/221",
-    "status": "doing",
+    "status": "done",
     "area": "com",
     "platforms": "iA",
     "de": "Route details: show where you change on the map, and tap a step to jump there",
@@ -13,7 +13,7 @@
   {
     "ref": "elija-7580/Publit#222",
     "url": "https://github.com/elija-7580/Publit/issues/222",
-    "status": "doing",
+    "status": "done",
     "area": "com",
     "platforms": "iA",
     "de": "Watch complication: next departure from my usual stop, tap opens the trip",
@@ -24,7 +24,7 @@
   {
     "ref": "elija-7580/Publit#224",
     "url": "https://github.com/elija-7580/Publit/issues/224",
-    "status": "doing",
+    "status": "done",
     "area": "com",
     "platforms": "iA",
     "de": "Station map: lines without track shapes look like spaghetti (Metrovalencia)",
@@ -35,7 +35,7 @@
   {
     "ref": "elija-7580/Publit#226",
     "url": "https://github.com/elija-7580/Publit/issues/226",
-    "status": "doing",
+    "status": "done",
     "area": "com",
     "platforms": "iA",
     "de": "Android: one build without Google services, also on Google Play (drop the play/foss split)",

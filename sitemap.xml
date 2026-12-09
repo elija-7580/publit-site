@@ -13,41 +13,42 @@
   <url><loc>https://publit.eu/wuensche/</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/unterstuetzen/</loc><lastmod>2026-11-27</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/presse/</loc><lastmod>2026-11-27</lastmod><priority>0.6</priority></url>
-  <url><loc>https://publit.eu/android/</loc><lastmod>2026-11-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://publit.eu/android/</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority></url>
+  <url><loc>https://publit.eu/iphone/</loc><lastmod>2026-12-07</lastmod><priority>0.5</priority></url>
   <url><loc>https://publit.eu/privacy/</loc><lastmod>2026-11-30</lastmod><priority>0.3</priority></url>
   <url><loc>https://publit.eu/impressum/</loc><lastmod>2026-11-30</lastmod><priority>0.2</priority></url>
   <url><loc>https://publit.eu/agb/</loc><lastmod>2026-11-30</lastmod><priority>0.2</priority></url>
   <!-- places:start -->
-  <url><loc>https://publit.eu/public-transport/</loc><lastmod>2026-11-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://publit.eu/public-transport/austria/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/germany/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/switzerland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/france/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/italy/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/spain/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/portugal/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/netherlands/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/belgium/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/luxembourg/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/united-kingdom/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/ireland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/denmark/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/sweden/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/norway/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/finland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/poland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/czechia/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/slovakia/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/hungary/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/slovenia/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/croatia/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/romania/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/bulgaria/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/greece/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/serbia/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/lithuania/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/latvia/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/public-transport/estonia/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://publit.eu/public-transport/austria/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/germany/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/switzerland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/france/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/italy/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/spain/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/portugal/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/netherlands/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/belgium/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/luxembourg/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/united-kingdom/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/ireland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/denmark/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/sweden/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/norway/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/finland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/poland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/czechia/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/slovakia/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/hungary/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/slovenia/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/croatia/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/romania/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/bulgaria/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/greece/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/serbia/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/lithuania/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/latvia/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/estonia/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/routes/vienna-salzburg/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/vienna-graz/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/vienna-innsbruck/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
@@ -122,36 +123,36 @@
   <url><loc>https://publit.eu/routes/vilnius-klaipeda/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/riga-daugavpils/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/tallinn-tartu/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
-  <url><loc>https://publit.eu/oeffis/</loc><lastmod>2026-11-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://publit.eu/oeffis/oesterreich/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/deutschland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/schweiz/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/frankreich/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/italien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/spanien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/portugal/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/niederlande/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/belgien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/luxemburg/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/grossbritannien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/irland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/daenemark/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/schweden/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/norwegen/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/finnland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/polen/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/tschechien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/slowakei/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/ungarn/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/slowenien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/kroatien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/rumaenien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/bulgarien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/griechenland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/serbien/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/litauen/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/lettland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis/estland/</loc><lastmod>2026-11-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://publit.eu/oeffis/oesterreich/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/deutschland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/schweiz/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/frankreich/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/italien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/spanien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/portugal/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/niederlande/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/belgien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/luxemburg/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/grossbritannien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/irland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/daenemark/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/schweden/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/norwegen/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/finnland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/polen/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/tschechien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/slowakei/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/ungarn/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/slowenien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/kroatien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/rumaenien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/bulgarien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/griechenland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/serbien/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/litauen/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/lettland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/estland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/verbindungen/wien-salzburg/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/wien-graz/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/wien-innsbruck/</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>

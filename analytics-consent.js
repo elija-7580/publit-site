@@ -1,3 +1,9 @@
+// www.publit.eu serves the same pages as publit.eu, and Google indexed the www copy of the home page.
+// Until the server redirects www itself (Caddy: www.publit.eu { redir https://publit.eu{uri} permanent }),
+// send visitors and crawlers to the one canonical host.
+if (location.hostname === "www.publit.eu") {
+  location.replace("https://publit.eu" + location.pathname + location.search + location.hash);
+}
 (function () {
   "use strict";
 
@@ -45,11 +51,26 @@
     panel.id = "publit-analytics-consent";
     panel.setAttribute("aria-label", "Privacy settings");
 
+    var footLink = document.getElementById("pc-consent-foot");
+    if (footLink) footLink.remove();
+    var reopen = function () { consent = null; try { localStorage.removeItem(key); } catch (_) {} render(); };
+    // After a choice, the way back lives quietly in the footer instead of a button floating over the page.
+    var base = consent && document.querySelector(".foot-base");
+    if (base) {
+      footLink = document.createElement("button");
+      footLink.type = "button";
+      footLink.id = "pc-consent-foot";
+      footLink.className = "pc-consent-foot";
+      footLink.textContent = document.documentElement.lang === "de" ? "Datenschutzeinstellungen" : "Privacy settings";
+      footLink.addEventListener("click", reopen);
+      base.appendChild(footLink);
+      return;
+    }
     if (consent) {
       panel.className = "pc-consent-settings";
       panel.appendChild(makeButton(
         document.documentElement.lang === "de" ? "Datenschutzeinstellungen" : "Privacy settings",
-        function () { consent = null; try { localStorage.removeItem(key); } catch (_) {} render(); },
+        reopen,
         false
       ));
     } else {
