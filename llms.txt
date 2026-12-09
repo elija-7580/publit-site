@@ -15,6 +15,8 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Coverage](https://publit.eu/abdeckung/): map of where timetable and real-time data are available (data from Transitous).
 - [Transit app for Vienna](https://publit.eu/oeffi-app-wien/): Wiener Linien, ÖBB, S-Bahn and regional buses in one app, with live data.
 - [Public transport across Europe](https://publit.eu/oeffis-europa/): one app for cross-border trips and city breaks.
+- [Across borders from Vienna](https://publit.eu/oeffis-ab-wien-ueber-grenzen/): Vienna to Bratislava, Budapest, Prague and Munich in one route, door to door.
+- [Transit app without tracking](https://publit.eu/oeffi-app-ohne-tracking/): trackers in Moovit, DB Navigator, wegfinder and ÖBB per Exodus Privacy, and how Publit avoids them.
 - [KlimaTicket and Deutschlandticket](https://publit.eu/klimaticket-deutschlandticket/): store your own tickets, show them at checks, and plan only routes they cover.
 - [Android test](https://publit.eu/android/): closed test for Google Play.
 - [iPhone beta](https://publit.eu/iphone/): public TestFlight beta for iPhone and Apple Watch, new features before the App Store.

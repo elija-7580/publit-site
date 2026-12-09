@@ -15,6 +15,8 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Coverage](https://publit.eu/abdeckung/): map of where timetable and real-time data are available (data from Transitous).
 - [Transit app for Vienna](https://publit.eu/oeffi-app-wien/): Wiener Linien, ÖBB, S-Bahn and regional buses in one app, with live data.
 - [Public transport across Europe](https://publit.eu/oeffis-europa/): one app for cross-border trips and city breaks.
+- [Across borders from Vienna](https://publit.eu/oeffis-ab-wien-ueber-grenzen/): Vienna to Bratislava, Budapest, Prague and Munich in one route, door to door.
+- [Transit app without tracking](https://publit.eu/oeffi-app-ohne-tracking/): trackers in Moovit, DB Navigator, wegfinder and ÖBB per Exodus Privacy, and how Publit avoids them.
 - [KlimaTicket and Deutschlandticket](https://publit.eu/klimaticket-deutschlandticket/): store your own tickets, show them at checks, and plan only routes they cover.
 - [Android test](https://publit.eu/android/): closed test for Google Play.
 - [iPhone beta](https://publit.eu/iphone/): public TestFlight beta for iPhone and Apple Watch, new features before the App Store.
@@ -291,3 +293,53 @@ No, the City Airport Train (CAT) and Vienna Airport Lines are not included in th
 
 ### Can I buy tickets in Publit?
 Not yet. Buying tickets in the app is planned and will start step by step with individual operators. You can already store tickets bought elsewhere.
+
+# From a Vienna tram to a Bratislava tram. (https://publit.eu/oeffis-ab-wien-ueber-grenzen/)
+
+The ÖBB app stops at the border, the Wiener Linien app at the city limit. Publit plans the whole way in one route: from your door in Vienna, on the train, to the stop at your destination.
+
+## Popular routes from Vienna
+- Vienna – Bratislava: About an hour by regional train, several times an hour. Publit also shows the tram and bus in Bratislava.
+- Vienna – Budapest: Direct Railjet and EuroCity trains, plus the metro and trams in Budapest in the same route.
+- Vienna – Prague and Brno: Via Brno to Prague, with changes, platforms and live delays where data exists.
+- Vienna – Munich: By Railjet, and straight on with S-Bahn, U-Bahn or tram at your destination.
+
+## What helps on the way
+- Live trip to the end: Publit follows you stop by stop and reminds you in time to get off, also on the lock screen.
+- Missed a change?: One tap finds the next best way from where you are.
+- In your language: Publit speaks 15 languages, including Hungarian and Czech.
+- No account, no ads: Planning and live trips work without signing in. Publit contains no trackers.
+
+## Frequently asked questions
+### Can I buy tickets to Bratislava or Budapest in Publit?
+Not yet. Publit plans the trip and links to the operator's ticket where possible. You can store your own tickets in Publit.
+
+### Is there live data in the neighbouring country?
+That depends on the country's open data. ÖBB trains and many connections have real time; otherwise Publit shows the timetable and says so.
+
+# A transit app that doesn't watch you. (https://publit.eu/oeffi-app-ohne-tracking/)
+
+Where you travel says a lot about you. Still, many transit apps ship advertising and analytics code. Here is what Exodus Privacy finds in well-known apps, and how Publit does it differently.
+
+## Trackers in transit apps (Android, per Exodus Privacy)
+- Moovit: 14 trackers: Version 5.205.0.1815 (report of 24 Nov 2026), including Google AdMob, Facebook Ads, AppsFlyer and Google Firebase Analytics; 52 permissions.
+- DB Navigator: 5 trackers: Version 26.23.2 (report of 9 Dec 2026): Adjust, Google CrashLytics, Optimizely, Qualtrics, Tealium; 20 permissions.
+- wegfinder: 4 trackers: Version 26.23.0 (report of 23 Nov 2026): Google CrashLytics, Google Firebase Analytics, Matomo, OpenTelemetry; 19 permissions.
+- ÖBB Tickets: 2 trackers: Version 5.2641.0 (report of 20 Oct 2026): Matomo and Sentry; 19 permissions.
+Source: Exodus Privacy reports (reports.exodus-privacy.eu.org), retrieved 9 December 2026. Exodus scans the Android app from Google Play for known code signatures; a finding shows the code is included, not that it sends data.
+
+## How Publit does it
+- No trackers, no ads: Publit contains no advertising or analytics libraries. The Android app works without Google services; the build fails as soon as a Google library slips in.
+- No account needed: Departures, routes and live trips work without signing in. You only need an account if you want one.
+- Verifiable: The code is open (AGPL-3.0) on GitHub. Anyone can check what the app does instead of taking our word for it.
+- Location stays on the phone: Your location is only used to find departures and routes. Publit does not store it and never uses it for ads.
+
+## Frequently asked questions
+### Why is Publit not listed on Exodus Privacy?
+Exodus checks apps that are public on Google Play. Publit for Android is still in a closed test there. Until then you can check the open code on GitHub.
+
+### Is every tracker bad?
+Not every finding sends data, and crash reports help developers. But every third-party component is a place where data can leave your phone. Publit does without them.
+
+### How does Publit make money then?
+Publit is free and supported by its backers. Later, tickets and services for transport operators are planned, never ads or selling data.
