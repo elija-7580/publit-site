@@ -655,5 +655,34 @@
     "issues": [
       "https://github.com/elija-7580/publit/issues/390"
     ]
+  },
+  "65": {
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/403"
+    ]
+  },
+  "66": {
+    "status": "done",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/402"
+    ]
+  },
+  "67": {
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/401"
+    ]
+  },
+  "68": {
+    "status": "done",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/400"
+    ]
+  },
+  "69": {
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/399"
+    ]
   }
 }
