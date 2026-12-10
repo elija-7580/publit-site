@@ -72,6 +72,8 @@ def departures(hub, day):
         g = GROUP.get(st["mode"])
         if not g:
             continue
+        if g == "tram" and re.fullmatch(r"U\d+", (st.get("displayName") or "").strip()):
+            g = "metro"  # Nuremberg's U2/U3 come as TRAM in the feed
         e = groups.setdefault(g, {"count": 0, "lines": {}, "operators": {}})
         e["count"] += 1
         n = line_name(st, g)

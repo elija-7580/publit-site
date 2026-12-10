@@ -110,6 +110,16 @@
         "href": "../klimaticket-deutschlandticket/",
         "t": "KlimaTicket in der App →",
         "t_en": "KlimaTicket in the app →"
+      },
+      {
+        "href": "../oeffis/oesterreich/wien/",
+        "t": "Öffis in Wien: Linien und Abfahrten →",
+        "t_en": "Public transport in Vienna: lines and departures →"
+      },
+      {
+        "href": "../nachtzug-ab-wien/",
+        "t": "Nachtzug ab Wien →",
+        "t_en": "Night trains from Vienna →"
       }
     ]
   },
@@ -224,6 +234,16 @@
         "href": "../oeffi-app-wien/",
         "t": "Publit in Wien →",
         "t_en": "Publit in Vienna →"
+      },
+      {
+        "href": "../ratgeber/",
+        "t": "Ratgeber →",
+        "t_en": "Guides →"
+      },
+      {
+        "href": "../alternativen/",
+        "t": "Alternativen und Vergleiche →",
+        "t_en": "Alternatives and comparisons →"
       }
     ]
   },
@@ -338,6 +358,11 @@
         "href": "../features/",
         "t": "Alle Funktionen →",
         "t_en": "All features →"
+      },
+      {
+        "href": "../mit-oeffis-zum-skifahren/",
+        "t": "Mit Öffis zum Skifahren →",
+        "t_en": "Skiing by public transport →"
       }
     ]
   },
@@ -449,6 +474,21 @@
         "href": "../verbindungen/wien-muenchen/",
         "t": "Wien – München →",
         "t_en": "Vienna – Munich →"
+      },
+      {
+        "href": "../oeffis/slowakei/bratislava/",
+        "t": "Öffis in Bratislava →",
+        "t_en": "Public transport in Bratislava →"
+      },
+      {
+        "href": "../oeffis/ungarn/budapest/",
+        "t": "Öffis in Budapest →",
+        "t_en": "Public transport in Budapest →"
+      },
+      {
+        "href": "../nachtzug-ab-wien/",
+        "t": "Nachtzug ab Wien →",
+        "t_en": "Night trains from Vienna →"
       }
     ]
   },
@@ -563,6 +603,11 @@
         "href": "../oeffi-app-wien/",
         "t": "Publit in Wien →",
         "t_en": "Publit in Vienna →"
+      },
+      {
+        "href": "../alternativen/",
+        "t": "Öffi-Apps im Vergleich →",
+        "t_en": "Transit apps compared →"
       }
     ]
   },
@@ -1226,7 +1271,7 @@
     "crumb": "Ratgeber",
     "title": "Ratgeber: Reisen mit Öffis in Europa | Publit",
     "title_en": "Guides: travelling by public transport in Europe | Publit",
-    "description": "Ratgeber für Reisen mit Bus und Bahn: Interrail-Route planen, mit Öffis zum Flughafen, über die Grenze ab Wien. Mit echten Fahrplandaten und kostenlosem Routenplaner.",
+    "description": "Ratgeber für Reisen mit Bus und Bahn: Interrail-Route planen, mit Öffis zum Flughafen oder zum Skifahren, Nachtzug ab Wien. Mit echten Fahrplandaten und kostenlosem Routenplaner.",
     "kicker": "Ratgeber",
     "kicker_en": "Guides",
     "h1": "Mit Öffis durch Europa: Ratgeber.",
@@ -1251,6 +1296,20 @@
             "t_en": "To the airport by public transport",
             "x_en": "How long it takes from the main station to the airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.",
             "href": "../oeffis-zum-flughafen/"
+          },
+          {
+            "t": "Mit Öffis zum Skifahren",
+            "x": "Fahrzeiten ab Wien, München und Innsbruck zu sieben Skiorten mit Bahnhof.",
+            "t_en": "Skiing by public transport",
+            "x_en": "Travel times from Vienna, Munich and Innsbruck to seven ski resorts with a station.",
+            "href": "../mit-oeffis-zum-skifahren/"
+          },
+          {
+            "t": "Nachtzug ab Wien",
+            "x": "Welche Nachtzüge an einem Abend ab Wien Hauptbahnhof fahren, von Hamburg bis Rom.",
+            "t_en": "Night trains from Vienna",
+            "x_en": "Which night trains leave Wien Hauptbahnhof on one evening, from Hamburg to Rome.",
+            "href": "../nachtzug-ab-wien/"
           },
           {
             "t": "Ab Wien über die Grenze",
@@ -1582,6 +1641,261 @@
         "href": "../oeffis/",
         "t": "Öffis nach Land →",
         "t_en": "Public transport by country →"
+      },
+      {
+        "href": "../routenplaner/",
+        "t": "Routenplaner →",
+        "t_en": "Route planner →"
+      }
+    ]
+  },
+  {
+    "slug": "mit-oeffis-zum-skifahren",
+    "crumb": "Mit Öffis zum Skifahren",
+    "title": "Mit Öffis zum Skifahren: Bahn ab Wien, München, Innsbruck | Publit",
+    "title_en": "Skiing by train: from Vienna, Munich and Innsbruck to the slopes | Publit",
+    "description": "Mit dem Zug zum Skifahren: Fahrzeiten ab Wien, München und Innsbruck nach Schladming, Zell am See, Kitzbühel, St. Anton, Bad Gastein, Seefeld und auf den Semmering, laut Fahrplan.",
+    "kicker": "Ratgeber",
+    "kicker_en": "Guides",
+    "h1": "Mit Öffis zum Skifahren.",
+    "h1_en": "Skiing by public transport.",
+    "lead": "Viele Skiorte in den Alpen haben einen Bahnhof. Hier steht, wie lange die Fahrt ab Wien, München und Innsbruck dauert: die beste Verbindung laut Fahrplan für Dienstag, 15. Dezember 2026, mit Abfahrt ab 7 Uhr. Für deinen Tag rechnet der Routenplaner live.",
+    "lead_en": "Many ski resorts in the Alps have a railway station. Here is how long the trip takes from Vienna, Munich and Innsbruck: the best connection in the timetable for Tuesday, 15 December 2026, leaving from 7 am. For your own day, the route planner works it out live.",
+    "sections": [
+      {
+        "h": "Fahrzeiten zu Skiorten",
+        "h_en": "Travel times to ski resorts",
+        "cards": [
+          {
+            "t": "Schladming",
+            "x": "Ab Wien 3 Std. 55 Min. (1 Umstieg, RJ 752 + IR 514); ab München 3 Std. 22 Min. (1 Umstieg, ICE 117 + EC 163); ab Innsbruck 3 Std. 17 Min. (direkt, EC 163).",
+            "t_en": "Schladming",
+            "x_en": "From Vienna 3 h 55 min (1 change, RJ 752 + IR 514); from Munich 3 h 22 min (1 change, ICE 117 + EC 163); from Innsbruck 3 h 17 min (direct, EC 163)."
+          },
+          {
+            "t": "Zell am See",
+            "x": "Ab Wien 4 Std. 16 Min. (1 Umstieg, RJX 662 + IR 716); ab München 2 Std. 37 Min. (1 Umstieg, ICE 85 + EC 163); ab Innsbruck 2 Std. 02 Min. (direkt, IR 513).",
+            "t_en": "Zell am See",
+            "x_en": "From Vienna 4 h 16 min (1 change, RJX 662 + IR 716); from Munich 2 h 37 min (1 change, ICE 85 + EC 163); from Innsbruck 2 h 02 min (direct, IR 513)."
+          },
+          {
+            "t": "Kitzbühel",
+            "x": "Ab Wien 4 Std. 31 Min. (1 Umstieg, RJX 560 + S8); ab München 1 Std. 48 Min. (1 Umstieg, ICE 85 + EC 163); ab Innsbruck 1 Std. 12 Min. (direkt, IR 513).",
+            "t_en": "Kitzbühel",
+            "x_en": "From Vienna 4 h 31 min (1 change, RJX 560 + S8); from Munich 1 h 48 min (1 change, ICE 85 + EC 163); from Innsbruck 1 h 12 min (direct, IR 513)."
+          },
+          {
+            "t": "St. Anton am Arlberg",
+            "x": "Ab Wien 5 Std. 27 Min. (direkt, RJX 160); ab München 3 Std. 16 Min. (1 Umstieg, ICE 83 + WB 970); ab Innsbruck 1 Std. 08 Min. (direkt, RJX 160).",
+            "t_en": "St. Anton am Arlberg",
+            "x_en": "From Vienna 5 h 27 min (direct, RJX 160); from Munich 3 h 16 min (1 change, ICE 83 + WB 970); from Innsbruck 1 h 08 min (direct, RJX 160)."
+          },
+          {
+            "t": "Bad Gastein",
+            "x": "Ab Wien 4 Std. 00 Min. (1 Umstieg, RJX 560 + RJ 113); ab München 3 Std. 01 Min. (1 Umstieg, IC 63 + IC 793); ab Innsbruck 3 Std. 07 Min. (1 Umstieg, EC 163 + ICE 117).",
+            "t_en": "Bad Gastein",
+            "x_en": "From Vienna 4 h 00 min (1 change, RJX 560 + RJ 113); from Munich 3 h 01 min (1 change, IC 63 + IC 793); from Innsbruck 3 h 07 min (1 change, EC 163 + ICE 117)."
+          },
+          {
+            "t": "Seefeld in Tirol",
+            "x": "Ab Wien 5 Std. 16 Min. (1 Umstieg, RJX + S6); ab München 2 Std. 19 Min. (direkt, R6); ab Innsbruck 36 Min. (direkt, S6).",
+            "t_en": "Seefeld in Tirol",
+            "x_en": "From Vienna 5 h 16 min (1 change, RJX + S6); from Munich 2 h 19 min (direct, R6); from Innsbruck 36 min (direct, S6)."
+          },
+          {
+            "t": "Semmering",
+            "x": "Ab Wien 1 Std. 15 Min. (direkt, RJ 754).",
+            "t_en": "Semmering",
+            "x_en": "From Vienna 1 h 15 min (direct, RJ 754)."
+          }
+        ],
+        "note": "Quelle: offene Fahrplandaten über Transitous. Ziel ist jeweils der Bahnhof des Orts; zum Lift geht es oft mit dem Skibus weiter. Fahrzeit inklusive Umstiegen; bei mehreren Möglichkeiten zählt die schnellste mit wenig Umstiegen.",
+        "note_en": "Source: open timetable data via Transitous. The destination is the town's railway station; the lift is often a ski bus ride further. Travel time includes changes; where there are several options, the fastest one with few changes counts."
+      },
+      {
+        "h": "Tipps für den Skitag mit Öffis",
+        "h_en": "Tips for a ski day by public transport",
+        "cards": [
+          {
+            "t": "Ski mitnehmen",
+            "x": "In Fernzügen und Regionalzügen fahren Ski als Handgepäck mit. Früh am Morgen sind die Züge in die Skiorte an Wochenenden voll, ein Zug früher lohnt sich.",
+            "t_en": "Bring your skis",
+            "x_en": "Skis travel as hand luggage on long-distance and regional trains. Early-morning trains to ski resorts are full at weekends, so one train earlier pays off."
+          },
+          {
+            "t": "Skibus vom Bahnhof",
+            "x": "Gib im Routenplaner statt des Bahnhofs die Talstation ein, dann plant Publit den Skibus oder Fußweg dazu, soweit er im Fahrplan steht.",
+            "t_en": "Ski bus from the station",
+            "x_en": "Enter the valley station instead of the railway station, and Publit adds the ski bus or the walk, as far as it is in the timetable.",
+            "href": "../routenplaner/"
+          },
+          {
+            "t": "Rückfahrt im Blick",
+            "x": "Die Live-Fahrt zeigt Verspätungen, wo Betriebe Echtzeit veröffentlichen, und sucht eine neue Verbindung, wenn ein Umstieg nicht mehr klappt.",
+            "t_en": "Keep an eye on the way back",
+            "x_en": "The live trip shows delays where operators publish real-time data and looks for a new connection when a change no longer works."
+          },
+          {
+            "t": "Mit deinem Ticket",
+            "x": "Mit KlimaTicket oder Deutschlandticket zeigt Publit auf Wunsch nur Fahrten, die dein Ticket abdeckt.",
+            "t_en": "With your ticket",
+            "x_en": "With a KlimaTicket or Deutschlandticket, Publit can show only trips your ticket covers.",
+            "href": "../klimaticket-deutschlandticket/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Welche Skiorte erreicht man mit dem Zug direkt?",
+        "a": "Laut Fahrplan vom 15.12.2026 direkt ohne Umstieg: St. Anton am Arlberg ab Wien und ab Innsbruck, der Semmering ab Wien, Seefeld ab München und Innsbruck sowie Kitzbühel, Zell am See und Schladming ab Innsbruck.",
+        "q_en": "Which ski resorts can you reach by train without changing?",
+        "a_en": "According to the timetable of 15 Dec 2026, direct with no change: St. Anton am Arlberg from Vienna and Innsbruck, Semmering from Vienna, Seefeld from Munich and Innsbruck, and Kitzbühel, Zell am See and Schladming from Innsbruck."
+      },
+      {
+        "q": "Plant Publit auch den Skibus?",
+        "a": "Wenn der Skibus im offenen Fahrplan des Verkehrsverbunds steht, ja. Manche Gemeinde- und Hotel-Skibusse fehlen dort; dann zeigt Publit den Weg bis zum Bahnhof oder Ortszentrum.",
+        "q_en": "Does Publit plan the ski bus too?",
+        "a_en": "If the ski bus is in the transport authority's open timetable, yes. Some municipal and hotel ski buses are missing there; Publit then shows the way to the station or town centre."
+      }
+    ],
+    "links": [
+      {
+        "href": "../ratgeber/",
+        "t": "Alle Ratgeber →",
+        "t_en": "All guides →"
+      },
+      {
+        "href": "../oeffis/oesterreich/innsbruck/",
+        "t": "Öffis in Innsbruck →",
+        "t_en": "Public transport in Innsbruck →"
+      },
+      {
+        "href": "../verbindungen/wien-innsbruck/",
+        "t": "Wien – Innsbruck →",
+        "t_en": "Vienna – Innsbruck →"
+      }
+    ]
+  },
+  {
+    "slug": "nachtzug-ab-wien",
+    "crumb": "Nachtzug ab Wien",
+    "title": "Nachtzug ab Wien: alle Ziele an einem Abend | Publit",
+    "title_en": "Night trains from Vienna: every destination on one evening | Publit",
+    "description": "Nachtzüge ab Wien Hauptbahnhof laut Fahrplan: Hamburg, Amsterdam, Brüssel, Rom, Venedig, Zürich, Berlin, Bregenz, Warschau und Stuttgart. Mit Tipps zu Buchung und Anreise.",
+    "kicker": "Ratgeber",
+    "kicker_en": "Guides",
+    "h1": "Nachtzug ab Wien.",
+    "h1_en": "Night trains from Vienna.",
+    "lead": "Abends einsteigen, morgens in einer anderen Stadt aufwachen. Diese Nachtzüge fuhren laut Fahrplan am Dienstag, 15. Dezember 2026, zwischen 18 und 24 Uhr ab Wien Hauptbahnhof. Nicht jeder Zug fährt jeden Tag; der Routenplaner zeigt deinen Termin.",
+    "lead_en": "Board in the evening, wake up in another city. These night trains left Wien Hauptbahnhof between 6 pm and midnight on Tuesday, 15 December 2026, according to the timetable. Not every train runs every day; the route planner shows your date.",
+    "sections": [
+      {
+        "h": "Ziele an einem Abend",
+        "h_en": "Destinations on one evening",
+        "cards": [
+          {
+            "t": "Hamburg und Amsterdam: NJ 490 / NJ 40490",
+            "x": "Ein Zug, zwei Zugteile: nach Hamburg-Altona und nach Amsterdam Centraal.",
+            "t_en": "Hamburg and Amsterdam: NJ 490 / NJ 40490",
+            "x_en": "One train, two portions: to Hamburg-Altona and to Amsterdam Centraal."
+          },
+          {
+            "t": "Brüssel: NJ 468",
+            "x": "Über Aachen nach Bruxelles-Midi.",
+            "t_en": "Brussels: NJ 468",
+            "x_en": "Via Aachen to Bruxelles-Midi."
+          },
+          {
+            "t": "Rom: NJ 235",
+            "x": "Bis Roma Tiburtina.",
+            "t_en": "Rome: NJ 235",
+            "x_en": "To Roma Tiburtina."
+          },
+          {
+            "t": "Zürich und Venedig: NJ 466 / NJ 40466",
+            "x": "Zugteile nach Zürich HB und Venezia Santa Lucia.",
+            "t_en": "Zurich and Venice: NJ 466 / NJ 40466",
+            "x_en": "Portions to Zürich HB and Venezia Santa Lucia."
+          },
+          {
+            "t": "Berlin: NJ 456",
+            "x": "Bis Berlin Hauptbahnhof.",
+            "t_en": "Berlin: NJ 456",
+            "x_en": "To Berlin Hauptbahnhof."
+          },
+          {
+            "t": "Bregenz: NJ 446",
+            "x": "Quer durch Österreich bis an den Bodensee.",
+            "t_en": "Bregenz: NJ 446",
+            "x_en": "Right across Austria to Lake Constance."
+          },
+          {
+            "t": "Warschau: EN 40416",
+            "x": "Bis Warszawa Wschodnia.",
+            "t_en": "Warsaw: EN 40416",
+            "x_en": "To Warszawa Wschodnia."
+          },
+          {
+            "t": "Zürich und Stuttgart: EN 40462 / EN 50462",
+            "x": "Aus Budapest kommend, mit Zugteilen nach Zürich HB und Stuttgart.",
+            "t_en": "Zurich and Stuttgart: EN 40462 / EN 50462",
+            "x_en": "Coming from Budapest, with portions to Zürich HB and Stuttgart."
+          }
+        ],
+        "note": "Quelle: offene Fahrplandaten über Transitous. Wo zwei Ziele stehen, wird der Zug unterwegs geteilt; steig in den richtigen Wagen.",
+        "note_en": "Source: open timetable data via Transitous. Where two destinations are given, the train splits on the way; board the right carriage."
+      },
+      {
+        "h": "Tipps",
+        "h_en": "Tips",
+        "cards": [
+          {
+            "t": "Früh buchen",
+            "x": "Liege- und Schlafwagen sind oft Wochen vorher ausgebucht. Plätze buchst du beim Betreiber des Zugs; Publit zeigt die Verbindung.",
+            "t_en": "Book early",
+            "x_en": "Couchettes and sleepers often sell out weeks ahead. You book seats with the train's operator; Publit shows the connection."
+          },
+          {
+            "t": "Zum Bahnhof und weiter",
+            "x": "Plane die Fahrt von Tür zu Tür: mit Bim oder U-Bahn zum Hauptbahnhof und am Morgen mit den Öffis am Ziel weiter, in derselben Suche.",
+            "t_en": "To the station and beyond",
+            "x_en": "Plan door to door: by tram or metro to the main station and on by local transport at your destination in the morning, in the same search.",
+            "href": "../oeffis/oesterreich/wien/"
+          },
+          {
+            "t": "Verspätung am Morgen",
+            "x": "Wenn der Zug spät ankommt, zeigt die Live-Fahrt, welcher Anschluss noch klappt, wo Betriebe Echtzeit veröffentlichen.",
+            "t_en": "Delays in the morning",
+            "x_en": "If the train arrives late, the live trip shows which connection still works, where operators publish real-time data."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Welche Nachtzüge fahren ab Wien?",
+        "a": "Laut Fahrplan vom 15.12.2026 fuhren ab Wien Hauptbahnhof Nachtzüge nach Hamburg, Amsterdam, Brüssel, Rom, Zürich, Venedig, Berlin, Bregenz, Warschau und Stuttgart.",
+        "q_en": "Which night trains leave Vienna?",
+        "a_en": "According to the timetable of 15 Dec 2026, night trains left Wien Hauptbahnhof for Hamburg, Amsterdam, Brussels, Rome, Zurich, Venice, Berlin, Bregenz, Warsaw and Stuttgart."
+      },
+      {
+        "q": "Kann ich den Nachtzug in Publit buchen?",
+        "a": "Noch nicht. Publit zeigt die Verbindung; Sitz-, Liege- oder Schlafwagenplatz buchst du beim Betreiber.",
+        "q_en": "Can I book the night train in Publit?",
+        "a_en": "Not yet. Publit shows the connection; you book a seat, couchette or sleeper with the operator."
+      }
+    ],
+    "links": [
+      {
+        "href": "../ratgeber/",
+        "t": "Alle Ratgeber →",
+        "t_en": "All guides →"
+      },
+      {
+        "href": "../oeffis-ab-wien-ueber-grenzen/",
+        "t": "Ab Wien über die Grenze →",
+        "t_en": "Across borders from Vienna →"
       },
       {
         "href": "../routenplaner/",

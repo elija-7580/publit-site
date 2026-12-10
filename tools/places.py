@@ -474,10 +474,10 @@ def city_page(city, lang, snap_date, versions, all_cities):
         opsg = ", ".join(operators(e["operators"], 3))
         if en:
             x = (f"Lines {', '.join(ls)}. " if ls and g not in ("regional", "long") else f"{', '.join(ls)}. " if ls else "") + sentence(f"Run by {opsg}")
-            mode_cards.append((f"{MODES[lang][g]}: {e['count']} departures", x))
+            mode_cards.append((f"{MODES[lang][g]}: {e['count']} departure{'' if e['count'] == 1 else 's'}", x))
         else:
             x = (f"Linien {', '.join(ls)}. " if ls and g not in ("regional", "long") else f"{', '.join(ls)}. " if ls else "") + sentence(f"Betrieb: {opsg}")
-            mode_cards.append((f"{MODES[lang][g]}: {e['count']} Abfahrten", x))
+            mode_cards.append((f"{MODES[lang][g]}: {e['count']} Abfahrt{'' if e['count'] == 1 else 'en'}", x))
     if city["app_live"]:
         app_live = city["app_live"][0 if en else 1]
         live_t = ("Live times in the app" if en else "Live-Zeiten in der App")

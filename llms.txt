@@ -25,6 +25,8 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Guides](https://publit.eu/ratgeber/): travelling by public transport in Europe.
 - [Plan an Interrail route](https://publit.eu/interrail-route-planen/): find cross-border connections, check reservations, replan live.
 - [To the airport by public transport](https://publit.eu/oeffis-zum-flughafen/): main station to airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest, from the timetable.
+- [Skiing by public transport](https://publit.eu/mit-oeffis-zum-skifahren/): travel times from Vienna, Munich and Innsbruck to ski resorts in the Alps, from the timetable.
+- [Night trains from Vienna](https://publit.eu/nachtzug-ab-wien/): Nightjet and EuroNight destinations from Vienna and how to plan the trip.
 - [KlimaTicket and Deutschlandticket](https://publit.eu/klimaticket-deutschlandticket/): store your own tickets, show them at checks, and plan only routes they cover.
 - [Android test](https://publit.eu/android/): closed test for Google Play.
 - [iPhone beta](https://publit.eu/iphone/): public TestFlight beta for iPhone and Apple Watch, new features before the App Store.
@@ -65,21 +67,40 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Public transport in Linz](https://publit.eu/public-transport/austria/linz/): route planner, what leaves Linz/Donau Hauptbahnhof on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Salzburg](https://publit.eu/public-transport/austria/salzburg/): route planner, what leaves Salzburg Hbf on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Innsbruck](https://publit.eu/public-transport/austria/innsbruck/): route planner, what leaves Innsbruck Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Klagenfurt](https://publit.eu/public-transport/austria/klagenfurt/): route planner, what leaves Klagenfurt Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Villach](https://publit.eu/public-transport/austria/villach/): route planner, what leaves Villach Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in St. Pölten](https://publit.eu/public-transport/austria/st-poelten/): route planner, what leaves St.Pölten Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Wiener Neustadt](https://publit.eu/public-transport/austria/wiener-neustadt/): route planner, what leaves Wiener Neustadt Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Bregenz](https://publit.eu/public-transport/austria/bregenz/): route planner, what leaves Bregenz Bahnhof on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Munich](https://publit.eu/public-transport/germany/munich/): route planner, what leaves München Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Nuremberg](https://publit.eu/public-transport/germany/nuremberg/): route planner, what leaves Nürnberg Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Berlin](https://publit.eu/public-transport/germany/berlin/): route planner, what leaves Berlin Hauptbahnhof on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Regensburg](https://publit.eu/public-transport/germany/regensburg/): route planner, what leaves Regensburg Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Bolzano](https://publit.eu/public-transport/italy/bolzano/): route planner, what leaves Bolzano/Bozen on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Prague](https://publit.eu/public-transport/czechia/prague/): route planner, what leaves Praha hl.n. on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Brno](https://publit.eu/public-transport/czechia/brno/): route planner, what leaves Brno hl.n. on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Ostrava](https://publit.eu/public-transport/czechia/ostrava/): route planner, what leaves Ostrava hl.n. on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Olomouc](https://publit.eu/public-transport/czechia/olomouc/): route planner, what leaves Olomouc hl.n. on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Bratislava](https://publit.eu/public-transport/slovakia/bratislava/): route planner, what leaves Bratislava hl st on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Budapest](https://publit.eu/public-transport/hungary/budapest/): route planner, what leaves Budapest-Keleti on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Győr](https://publit.eu/public-transport/hungary/gyor/): route planner, what leaves Győr on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Debrecen](https://publit.eu/public-transport/hungary/debrecen/): route planner, what leaves Debrecen on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Zagreb](https://publit.eu/public-transport/croatia/zagreb/): route planner, what leaves Zagreb Glavni kolodvor on a weekday morning, example trips (timetable of 2026-12-15).
 - [Vienna to Salzburg](https://publit.eu/routes/vienna-salzburg/): best connection 2 h 25 min, direct (timetable of 2026-12-15).
 - [Vienna to Graz](https://publit.eu/routes/vienna-graz/): best connection 2 h 26 min, direct (timetable of 2026-12-15).
 - [Vienna to Innsbruck](https://publit.eu/routes/vienna-innsbruck/): best connection 4 h 15 min, direct (timetable of 2026-12-15).
 - [Vienna to Munich](https://publit.eu/routes/vienna-munich/): best connection 4 h 03 min, direct (timetable of 2026-12-15).
 - [Vienna to Linz](https://publit.eu/routes/vienna-linz/): best connection 1 h 15 min, direct (timetable of 2026-12-15).
+- [Vienna to Klagenfurt](https://publit.eu/routes/vienna-klagenfurt/): best connection 3 h 10 min, direct (timetable of 2026-12-15).
+- [Graz to Klagenfurt](https://publit.eu/routes/graz-klagenfurt/): best connection 41 min, direct (timetable of 2026-12-15).
+- [Salzburg to Munich](https://publit.eu/routes/salzburg-munich/): best connection 1 h 31 min, direct (timetable of 2026-12-15).
+- [Vienna to St. Pölten](https://publit.eu/routes/vienna-st-poelten/): best connection 29 min, direct (timetable of 2026-12-15).
+- [Linz to Salzburg](https://publit.eu/routes/linz-salzburg/): best connection 1 h 07 min, direct (timetable of 2026-12-15).
 - [Berlin to Hamburg](https://publit.eu/routes/berlin-hamburg/): best connection 1 h 46 min, direct (timetable of 2026-12-15).
 - [Munich to Berlin](https://publit.eu/routes/munich-berlin/): best connection 3 h 53 min, direct (timetable of 2026-12-15).
 - [Frankfurt to Cologne](https://publit.eu/routes/frankfurt-cologne/): best connection 1 h 03 min, direct (timetable of 2026-12-15).
 - [Berlin to Prague](https://publit.eu/routes/berlin-prague/): best connection 3 h 57 min, direct (timetable of 2026-12-15).
+- [Munich to Nuremberg](https://publit.eu/routes/munich-nuremberg/): best connection 1 h 03 min, direct (timetable of 2026-12-15).
 - [Zurich to Bern](https://publit.eu/routes/zurich-bern/): best connection 56 min, direct (timetable of 2026-12-15).
 - [Geneva to Zurich](https://publit.eu/routes/geneva-zurich/): best connection 6 h 25 min, 4 changes (timetable of 2026-12-15).
 - [Zurich to Milan](https://publit.eu/routes/zurich-milan/): best connection 3 h 18 min, direct (timetable of 2026-12-15).
@@ -92,6 +113,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Milan to Venice](https://publit.eu/routes/milan-venice/): best connection 2 h 31 min, direct (timetable of 2026-12-15).
 - [Rome to Naples](https://publit.eu/routes/rome-naples/): best connection 1 h 12 min, direct (timetable of 2026-12-15).
 - [Verona to Innsbruck](https://publit.eu/routes/verona-innsbruck/): best connection 3 h 31 min, direct (timetable of 2026-12-15).
+- [Innsbruck to Bolzano](https://publit.eu/routes/innsbruck-bolzano/): best connection 1 h 59 min, direct (timetable of 2026-12-15).
 - [Barcelona to Madrid](https://publit.eu/routes/barcelona-madrid/): best connection 3 h 02 min, direct (timetable of 2026-12-15).
 - [Madrid to Seville](https://publit.eu/routes/madrid-seville/): best connection 2 h 38 min, direct (timetable of 2026-12-15).
 - [Madrid to Valencia](https://publit.eu/routes/madrid-valencia/): best connection 2 h 00 min, direct (timetable of 2026-12-15).
@@ -130,16 +152,22 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Prague to Ostrava](https://publit.eu/routes/prague-ostrava/): best connection 3 h 14 min, direct (timetable of 2026-12-15).
 - [Vienna to Brno](https://publit.eu/routes/vienna-brno/): best connection 1 h 31 min, direct (timetable of 2026-12-15).
 - [Brno to Bratislava](https://publit.eu/routes/brno-bratislava/): best connection 1 h 46 min, direct (timetable of 2026-12-15).
+- [Vienna to Ostrava](https://publit.eu/routes/vienna-ostrava/): best connection 3 h 08 min, direct (timetable of 2026-12-15).
+- [Linz to České Budějovice](https://publit.eu/routes/linz-ceske-budejovice/): best connection 1 h 58 min, direct (timetable of 2026-12-15).
+- [Prague to Olomouc](https://publit.eu/routes/prague-olomouc/): best connection 2 h 21 min, direct (timetable of 2026-12-15).
 - [Bratislava to Košice](https://publit.eu/routes/bratislava-kosice/): best connection 5 h 18 min, direct (timetable of 2026-12-02).
 - [Vienna to Bratislava](https://publit.eu/routes/vienna-bratislava/): best connection 47 min, direct (timetable of 2026-12-15).
 - [Bratislava to Budapest](https://publit.eu/routes/bratislava-budapest/): best connection 2 h 43 min, 1 change (timetable of 2026-12-15).
 - [Budapest to Győr](https://publit.eu/routes/budapest-gyor/): best connection 1 h 30 min, direct (timetable of 2026-12-15).
 - [Budapest to Szeged](https://publit.eu/routes/budapest-szeged/): best connection 2 h 25 min, direct (timetable of 2026-12-15).
 - [Vienna to Budapest](https://publit.eu/routes/vienna-budapest/): best connection 2 h 47 min, direct (timetable of 2026-12-15).
+- [Vienna to Győr](https://publit.eu/routes/vienna-gyor/): best connection 1 h 12 min, direct (timetable of 2026-12-15).
+- [Budapest to Debrecen](https://publit.eu/routes/budapest-debrecen/): best connection 2 h 36 min, direct (timetable of 2026-12-15).
 - [Ljubljana to Maribor](https://publit.eu/routes/ljubljana-maribor/): best connection 2 h 50 min, 2 changes (timetable of 2026-12-15).
 - [Ljubljana to Zagreb](https://publit.eu/routes/ljubljana-zagreb/): best connection 2 h 57 min, 1 change (timetable of 2026-12-15).
 - [Vienna to Ljubljana](https://publit.eu/routes/vienna-ljubljana/): best connection 5 h 45 min, 2 changes (timetable of 2026-12-15).
 - [Graz to Ljubljana](https://publit.eu/routes/graz-ljubljana/): best connection 3 h 16 min, 2 changes (timetable of 2026-12-15).
+- [Graz to Maribor](https://publit.eu/routes/graz-maribor/): best connection 1 h 36 min, 1 change (timetable of 2026-12-15).
 - [Zagreb to Split](https://publit.eu/routes/zagreb-split/): best connection 5 h 22 min, 1 change (timetable of 2026-12-15).
 - [Zagreb to Rijeka](https://publit.eu/routes/zagreb-rijeka/): best connection 2 h 35 min, 1 change (timetable of 2026-12-15).
 - [Bucharest to Brașov](https://publit.eu/routes/bucharest-brasov/): best connection 2 h 10 min, direct (timetable of 2026-12-15).

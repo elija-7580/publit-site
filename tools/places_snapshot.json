@@ -143,6 +143,142 @@
     "Österreichische Bundesbahnen"
    ]
   },
+  "Wien Hauptbahnhof|Vienna|Wien > Klagenfurt Hbf|Klagenfurt|Klagenfurt": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hauptbahnhof",
+    "lat": 48.18519,
+    "lon": 16.37641
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3642",
+    "name": "Klagenfurt Hbf",
+    "lat": 46.61621,
+    "lon": 14.31314
+   },
+   "found": 25,
+   "fastest": 190,
+   "slowest": 213,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "RJX 133"
+   ],
+   "operators": [
+    "OEBB Personenverkehr AG Kundenservice",
+    "WESTbahn Management GmbH"
+   ]
+  },
+  "Graz Hauptbahnhof|Graz|Graz > Klagenfurt Hbf|Klagenfurt|Klagenfurt": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+    "name": "Graz Hbf",
+    "lat": 47.07248,
+    "lon": 15.41751
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3642",
+    "name": "Klagenfurt Hbf",
+    "lat": 46.61621,
+    "lon": 14.31314
+   },
+   "found": 24,
+   "fastest": 41,
+   "slowest": 54,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "RJX 531"
+   ],
+   "operators": [
+    "OEBB Personenverkehr AG Kundenservice",
+    "WESTbahn Management GmbH"
+   ]
+  },
+  "Salzburg Hauptbahnhof|Salzburg|Salzburg > München Hauptbahnhof|Munich|München": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:45:50002",
+    "name": "Salzburg Hbf",
+    "lat": 47.81306,
+    "lon": 13.04513
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+    "name": "München Hbf",
+    "lat": 48.13988,
+    "lon": 11.55749
+   },
+   "found": 38,
+   "fastest": 91,
+   "slowest": 132,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "RJX 64"
+   ],
+   "operators": [
+    "Bayerische Regiobahn",
+    "DB Fernverkehr AG",
+    "DB RegioNetz Verkehrs GmbH Südostbayernbahn",
+    "Deutsche Bahn AG",
+    "OEBB Personenverkehr AG Kundenservice",
+    "U-Bahn München"
+   ]
+  },
+  "Wien Hauptbahnhof|Vienna|Wien > St. Pölten Hbf|St. Pölten|St. Pölten": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hauptbahnhof",
+    "lat": 48.18519,
+    "lon": 16.37641
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:43:4848",
+    "name": "St.Pölten Hbf",
+    "lat": 48.2082,
+    "lon": 15.62404
+   },
+   "found": 46,
+   "fastest": 29,
+   "slowest": 56,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "RJX 560"
+   ],
+   "operators": [
+    "OEBB Personenverkehr AG Kundenservice",
+    "Wiener Linien GmbH & Co KG",
+    "Österreichische Bundesbahnen"
+   ]
+  },
+  "Linz Hauptbahnhof|Linz|Linz > Salzburg Hauptbahnhof|Salzburg|Salzburg": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+    "name": "Linz Hbf",
+    "lat": 48.29068,
+    "lon": 14.29117
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:45:50002",
+    "name": "Salzburg Hbf",
+    "lat": 47.81306,
+    "lon": 13.04513
+   },
+   "found": 49,
+   "fastest": 67,
+   "slowest": 79,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "RJX 660"
+   ],
+   "operators": [
+    "OEBB Personenverkehr AG Kundenservice",
+    "WESTbahn",
+    "WESTbahn Management GmbH"
+   ]
+  },
   "Berlin Hauptbahnhof|Berlin|Berlin > Hamburg Hauptbahnhof|Hamburg|Hamburg": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
@@ -255,6 +391,31 @@
     "FlixBus-eu",
     "FlixTrain-de",
     "MÁV Személyszállítási Zrt."
+   ]
+  },
+  "München Hauptbahnhof|Munich|München > Nürnberg Hauptbahnhof|Nuremberg|Nürnberg": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+    "name": "München Hbf",
+    "lat": 48.13988,
+    "lon": 11.55749
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:09564:510:1",
+    "name": "Nürnberg Hbf",
+    "lat": 49.44582,
+    "lon": 11.08214
+   },
+   "found": 46,
+   "fastest": 63,
+   "slowest": 74,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "ICE 726"
+   ],
+   "operators": [
+    "DB Fernverkehr AG"
    ]
   },
   "Zürich HB|Zurich|Zürich > Bern|Bern|Bern": {
@@ -595,6 +756,34 @@
     "OEBB Personenverkehr AG Kundenservice",
     "TRENITALIA",
     "altoadigemobilità"
+   ]
+  },
+  "Innsbruck Hauptbahnhof|Innsbruck|Innsbruck > Bolzano/Bozen|Bolzano|Bozen": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:47:1187",
+    "name": "Innsbruck Hbf",
+    "lat": 47.26354,
+    "lon": 11.40028
+   },
+   "to": {
+    "id": "de-DELFI_it:22021:468",
+    "name": "Bolzano/Bozen",
+    "lat": 46.49638,
+    "lon": 11.35879
+   },
+   "found": 23,
+   "fastest": 119,
+   "slowest": 247,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "89"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "OEBB Personenverkehr AG Kundenservice",
+    "altoadigemobilità",
+    "Österreichische Bundesbahnen"
    ]
   },
   "Barcelona Sants|Barcelona|Barcelona > Madrid-Puerta de Atocha|Madrid|Madrid": {
@@ -1656,6 +1845,96 @@
     "OEBB Personenverkehr AG Kundenservice"
    ]
   },
+  "Wien Hauptbahnhof|Vienna|Wien > Ostrava hl.n.|Ostrava|Ostrava": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hauptbahnhof",
+    "lat": 48.18519,
+    "lon": 16.37641
+   },
+   "to": {
+    "id": "de-DELFI_000005400026",
+    "name": "Ostrava hl.n.",
+    "lat": 49.85208,
+    "lon": 18.26726
+   },
+   "found": 15,
+   "fastest": 188,
+   "slowest": 268,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IC 306 Porta Moravica (P56)"
+   ],
+   "operators": [
+    "ARRIVA autobusy a.s.",
+    "Ceske Drahy",
+    "FlixBus-eu",
+    "OEBB Personenverkehr AG Kundenservice",
+    "PKP Intercity",
+    "RegioJet a.s."
+   ]
+  },
+  "Linz Hauptbahnhof|Linz|Linz > České Budějovice|České Budějovice|Budweis": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
+    "name": "Linz Hbf",
+    "lat": 48.29068,
+    "lon": 14.29117
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_cz:0:5473282:0:1",
+    "name": "České Budějovice",
+    "lat": 48.97442,
+    "lon": 14.48839
+   },
+   "found": 15,
+   "fastest": 118,
+   "slowest": 244,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "EC 334"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Leitner Adelheid GmbH",
+    "Linz Linien GmbH",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Wilhelm Welser Verkehrsbetriebe GmbH",
+    "Österreichische Postbus AG"
+   ]
+  },
+  "Praha hl.n.|Prague|Prag > Olomouc hl.n.|Olomouc|Olmütz": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_cz:0:5457076:0:1",
+    "name": "Praha hl.n.",
+    "lat": 50.08348,
+    "lon": 14.43588
+   },
+   "to": {
+    "id": "sk-zsr_5434362",
+    "name": "Olomouc hl.n.",
+    "lat": 49.59353,
+    "lon": 17.27849
+   },
+   "found": 44,
+   "fastest": 141,
+   "slowest": 157,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "LEO 1257"
+   ],
+   "operators": [
+    "Dopravní podnik města Olomouce, a.s.",
+    "Integrovaná doprava Zlínského kraje",
+    "Leo Express",
+    "PKP Intercity",
+    "RegioJet a.s.",
+    "České dráhy, a.s."
+   ]
+  },
   "Wien Hauptbahnhof|Vienna|Wien > Bratislava hl.st.|Bratislava|Bratislava": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
@@ -1801,6 +2080,60 @@
     "Schweizerische Bundesbahnen SBB"
    ]
   },
+  "Wien Hauptbahnhof|Vienna|Wien > Győr|Győr|Győr": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hauptbahnhof",
+    "lat": 48.18519,
+    "lon": 16.37641
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_hu:28007:51761:0:27000407",
+    "name": "Győr",
+    "lat": 47.68218,
+    "lon": 17.63556
+   },
+   "found": 18,
+   "fastest": 72,
+   "slowest": 111,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "EC 143"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "MÁV Személyszállítási Zrt.",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Wiener Linien GmbH & Co KG"
+   ]
+  },
+  "Budapest-Nyugati|Budapest|Budapest > Debrecen|Debrecen|Debrecen": {
+   "from": {
+    "id": "de-DELFI_000005500728",
+    "name": "Budapest-Nyugati",
+    "lat": 47.51071,
+    "lon": 19.05747
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_hu:15130:27001786:27001452",
+    "name": "Debrecen",
+    "lat": 47.51994,
+    "lon": 21.62966
+   },
+   "found": 25,
+   "fastest": 156,
+   "slowest": 178,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "34"
+   ],
+   "operators": [
+    "MAV",
+    "MÁV Személyszállítási Zrt."
+   ]
+  },
   "Ljubljana|Ljubljana|Ljubljana > Maribor|Maribor|Maribor": {
    "from": {
     "id": "ua-vdexpress_33633",
@@ -1926,6 +2259,37 @@
     "Graz Linien",
     "Graz-Köflacher Bahn und Busbetrieb GmbH",
     "Ljubljanski Potniški Promet"
+   ]
+  },
+  "Graz Hauptbahnhof|Graz|Graz > Maribor|Maribor|Maribor": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+    "name": "Graz Hbf",
+    "lat": 47.07248,
+    "lon": 15.41751
+   },
+   "to": {
+    "id": "ua-vdexpress_33632",
+    "name": "Maribor",
+    "lat": 46.52243,
+    "lon": 15.66029
+   },
+   "found": 16,
+   "fastest": 96,
+   "slowest": 126,
+   "transfers": 1,
+   "fastest_transfers": 1,
+   "lines": [
+    "EC 71",
+    "P17"
+   ],
+   "operators": [
+    "Arriva d.o.o.",
+    "FlixBus-eu",
+    "Graz Linien",
+    "Marprom",
+    "OEBB Personenverkehr AG Kundenservice",
+    "ÖBB"
    ]
   },
   "Zagreb Glavni kolodvor|Zagreb|Zagreb > Split|Split|Split": {

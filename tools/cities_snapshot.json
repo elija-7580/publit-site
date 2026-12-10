@@ -780,6 +780,653 @@
     }
    ]
   },
+  "klagenfurt": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3642",
+    "name": "Klagenfurt Hbf",
+    "lat": 46.61621,
+    "lon": 14.31314
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T10:53:00Z",
+    "total": 401,
+    "groups": {
+     "bus": {
+      "count": 339,
+      "lines": [
+       "A",
+       "C",
+       "4",
+       "6",
+       "X2",
+       "401",
+       "701",
+       "511",
+       "500",
+       "642",
+       "510",
+       "65",
+       "710",
+       "641"
+      ],
+      "operators": [
+       "KMG Klagenfurt Mobil GmbH",
+       "Österreichische Postbus AG",
+       "Dr. Richard Kärnten GmbH & CO KG"
+      ]
+     },
+     "long": {
+      "count": 16,
+      "lines": [
+       "RJ",
+       "RJX",
+       "ICE",
+       "NJ",
+       "IC"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "Österreichische Bundesbahnen"
+      ]
+     },
+     "suburban": {
+      "count": 31,
+      "lines": [
+       "S4",
+       "S1",
+       "S3",
+       "S2"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice"
+      ]
+     },
+     "regional": {
+      "count": 14,
+      "lines": [
+       "IR",
+       "REX",
+       "WB",
+       "S"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "WESTbahn Management GmbH"
+      ]
+     },
+     "coach": {
+      "count": 1,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3642",
+      "name": "Klagenfurt Hbf",
+      "lat": 46.61621,
+      "lon": 14.31314
+     },
+     "to": {
+      "id": "at-PTA-Carinthia-Flex-2026_at:42:9108:0:1",
+      "name": "Klagenfurt Heiligengeistplatz",
+      "lat": 46.62414,
+      "lon": 14.30449
+     },
+     "minutes": 5,
+     "transfers": 0,
+     "lines": [
+      "X2"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 29,
+     "key": "Klagenfurt Heiligengeistplatz"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3642",
+      "name": "Klagenfurt Hbf",
+      "lat": 46.61621,
+      "lon": 14.31314
+     },
+     "to": {
+      "id": "at-PTA-Carinthia-Flex-2026_at:42:6433:0:1",
+      "name": "Klagenfurt Flughafen",
+      "lat": 46.65027,
+      "lon": 14.32545
+     },
+     "minutes": 17,
+     "transfers": 0,
+     "lines": [
+      "IR 889"
+     ],
+     "modes": [
+      "regional"
+     ],
+     "found": 8,
+     "key": "Klagenfurt Flughafen"
+    }
+   ]
+  },
+  "villach": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3654",
+    "name": "Villach Hbf",
+    "lat": 46.61824,
+    "lon": 13.84857
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T12:40:00Z",
+    "total": 402,
+    "groups": {
+     "bus": {
+      "count": 320,
+      "lines": [
+       "7",
+       "1",
+       "2",
+       "8",
+       "4",
+       "6",
+       "3",
+       "9",
+       "332",
+       "5C",
+       "270",
+       "350",
+       "5A",
+       "M1"
+      ],
+      "operators": [
+       "Dr. Richard - Villach",
+       "Österreichische Postbus AG",
+       "Kärnten Bus - 270",
+       "Mobilbüro & Verkehrsmanagement GmbH",
+       "Dr. Richard Kärnten GmbH & CO KG"
+      ]
+     },
+     "suburban": {
+      "count": 45,
+      "lines": [
+       "S4",
+       "S1",
+       "S6",
+       "S5",
+       "S2"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice"
+      ]
+     },
+     "long": {
+      "count": 24,
+      "lines": [
+       "RJ",
+       "RJX",
+       "ICE",
+       "IC",
+       "EC"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "Österreichische Bundesbahnen"
+      ]
+     },
+     "regional": {
+      "count": 10,
+      "lines": [
+       "IR",
+       "WB",
+       "RG",
+       "S",
+       "MV",
+       "EC"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "ÖBB",
+       "WESTbahn Management GmbH",
+       "HŽ Putnički prijevoz"
+      ]
+     },
+     "coach": {
+      "count": 3,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3654",
+      "name": "Villach Hbf",
+      "lat": 46.61824,
+      "lon": 13.84857
+     },
+     "to": {
+      "id": "46.6138709,13.8467837",
+      "name": "Hauptplatz 17",
+      "lat": 46.61387,
+      "lon": 13.84678
+     },
+     "minutes": 5,
+     "transfers": 0,
+     "lines": [
+      "4"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 30,
+     "key": "Villach Hauptplatz"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3654",
+      "name": "Villach Hbf",
+      "lat": 46.61824,
+      "lon": 13.84857
+     },
+     "to": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3657",
+      "name": "Villach Warmbad",
+      "lat": 46.58833,
+      "lon": 13.8283
+     },
+     "minutes": 6,
+     "transfers": 0,
+     "lines": [
+      "S5"
+     ],
+     "modes": [
+      "suburban"
+     ],
+     "found": 10,
+     "key": "Villach Warmbad"
+    }
+   ]
+  },
+  "st-poelten": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:43:4848",
+    "name": "St.Pölten Hbf",
+    "lat": 48.2082,
+    "lon": 15.62404
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T10:06:00Z",
+    "total": 408,
+    "groups": {
+     "bus": {
+      "count": 290,
+      "lines": [
+       "8",
+       "7",
+       "2",
+       "4",
+       "6",
+       "12",
+       "9",
+       "1",
+       "5",
+       "3",
+       "13",
+       "475",
+       "491",
+       "680"
+      ],
+      "operators": [
+       "ZuklinBus GmbH",
+       "Dr. Richard NÖ GmbH & Co KG",
+       "Österreichische Postbus AG",
+       "N-Bus GmbH"
+      ]
+     },
+     "regional": {
+      "count": 59,
+      "lines": [
+       "R",
+       "WB",
+       "CJX",
+       "REX",
+       "DRF"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "WESTbahn Management GmbH",
+       "NÖVOG",
+       "WESTbahn"
+      ]
+     },
+     "long": {
+      "count": 55,
+      "lines": [
+       "RJX",
+       "NJ",
+       "IC",
+       "ICE",
+       "xpress"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "Österreichische Bundesbahnen",
+       "MÁV Személyszállítási Zrt.",
+       "NS International",
+       "NMBS/SNCB"
+      ]
+     },
+     "suburban": {
+      "count": 4,
+      "lines": [
+       "S40"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:43:4848",
+      "name": "St.Pölten Hbf",
+      "lat": 48.2082,
+      "lon": 15.62404
+     },
+     "to": {
+      "id": "at-PTA-Eastern-Region-Flex-2026_at:43:8666:0:1",
+      "name": "St. Pölten Landhaus Süd",
+      "lat": 48.19902,
+      "lon": 15.63278
+     },
+     "minutes": 8,
+     "transfers": 0,
+     "lines": [
+      "9"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 17,
+     "key": "St. Pölten Landhaus"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:43:4848",
+      "name": "St.Pölten Hbf",
+      "lat": 48.2082,
+      "lon": 15.62404
+     },
+     "to": {
+      "id": "48.2047785,15.6215428",
+      "name": "Tiefgarage Rathausplatz",
+      "lat": 48.20478,
+      "lon": 15.62154
+     },
+     "minutes": 5,
+     "transfers": 0,
+     "lines": [
+      "12"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 29,
+     "key": "St. Pölten Rathausplatz"
+    }
+   ]
+  },
+  "wiener-neustadt": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:43:5210",
+    "name": "Wiener Neustadt Hbf",
+    "lat": 47.81131,
+    "lon": 16.23362
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T10:30:00Z",
+    "total": 394,
+    "groups": {
+     "bus": {
+      "count": 320,
+      "lines": [
+       "6",
+       "4",
+       "3",
+       "5B",
+       "7",
+       "5A",
+       "9",
+       "1B",
+       "2A",
+       "2B",
+       "1A",
+       "8",
+       "10",
+       "325"
+      ],
+      "operators": [
+       "Wr. Neustädter Stadtwerke u. Kommunal Service GmbH",
+       "Verkehrsbetriebe Burgenland GmbH",
+       "Dr. Richard Verkehrsbetrieb GmbH & Co KG",
+       "Oberger",
+       "Retter"
+      ]
+     },
+     "regional": {
+      "count": 56,
+      "lines": [
+       "R",
+       "REX",
+       "CJX",
+       "WB"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "WESTbahn Management GmbH"
+      ]
+     },
+     "long": {
+      "count": 11,
+      "lines": [
+       "RJ",
+       "IC"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice"
+      ]
+     },
+     "suburban": {
+      "count": 7,
+      "lines": [
+       "S3",
+       "S1",
+       "S60"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:43:5210",
+      "name": "Wiener Neustadt Hbf",
+      "lat": 47.81131,
+      "lon": 16.23362
+     },
+     "to": {
+      "id": "at-PTA-Eastern-Region-Flex-2026_at:43:5220:0:4",
+      "name": "Wiener Neustadt Hauptplatz",
+      "lat": 47.8131,
+      "lon": 16.24471
+     },
+     "minutes": 6,
+     "transfers": 0,
+     "lines": [
+      "6"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 27,
+     "key": "Wiener Neustadt Hauptplatz"
+    }
+   ]
+  },
+  "bregenz": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:48:452",
+    "name": "Bregenz Bahnhof",
+    "lat": 47.50237,
+    "lon": 9.73977
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T10:05:00Z",
+    "total": 401,
+    "groups": {
+     "bus": {
+      "count": 335,
+      "lines": [
+       "105",
+       "104",
+       "151",
+       "150",
+       "145",
+       "131",
+       "820",
+       "840",
+       "830",
+       "118",
+       "119",
+       "141",
+       "101",
+       "102"
+      ],
+      "operators": [
+       "Landbus Unterland",
+       "Stadtbus Bregenz",
+       "Landbus Bregenzerwald"
+      ]
+     },
+     "long": {
+      "count": 13,
+      "lines": [
+       "EC",
+       "RJX"
+      ],
+      "operators": [
+       "Schweizerische Bundesbahnen SBB",
+       "Österreichische Bundesbahnen",
+       "OEBB Personenverkehr AG Kundenservice"
+      ]
+     },
+     "regional": {
+      "count": 17,
+      "lines": [
+       "REX",
+       "R"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "Österreichische Bundesbahnen"
+      ]
+     },
+     "suburban": {
+      "count": 36,
+      "lines": [
+       "S1",
+       "S3",
+       "R 25844",
+       "REX 5562",
+       "REX 5564",
+       "1 (5564)",
+       "REX 25885",
+       "7 (25885)",
+       "REX 5568"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "THURBO",
+       "Montafoner Bahn",
+       "Österreichische Bundesbahnen"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:48:452",
+      "name": "Bregenz Bahnhof",
+      "lat": 47.50237,
+      "lon": 9.73977
+     },
+     "to": {
+      "id": "47.5050874,9.7374387",
+      "name": "Festspielhaus Bregenz",
+      "lat": 47.50509,
+      "lon": 9.73744
+     },
+     "minutes": 9,
+     "transfers": 0,
+     "lines": [
+      "102"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 9,
+     "key": "Bregenz Festspielhaus"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_Pat:48:452",
+      "name": "Bregenz Bahnhof",
+      "lat": 47.50237,
+      "lon": 9.73977
+     },
+     "to": {
+      "id": "at-Railway-Current-Reference-Data-2026_at:48:585:0:3",
+      "name": "Dornbirn Bahnhof",
+      "lat": 47.41723,
+      "lon": 9.73784
+     },
+     "minutes": 9,
+     "transfers": 0,
+     "lines": [
+      "REX 5559"
+     ],
+     "modes": [
+      "regional"
+     ],
+     "found": 9,
+     "key": "Dornbirn Bahnhof"
+    }
+   ]
+  },
   "munich": {
    "hub": {
     "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
@@ -929,6 +1576,475 @@
      "key": "Marienplatz"
     }
    ]
+  },
+  "nuremberg": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:09564:510:1",
+    "name": "Nürnberg Hbf",
+    "lat": 49.44582,
+    "lon": 11.08214
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T08:05:00Z",
+    "total": 405,
+    "groups": {
+     "long": {
+      "count": 23,
+      "lines": [
+       "ICE",
+       "IC"
+      ],
+      "operators": [
+       "DB Fernverkehr AG",
+       "Deutsche Bahn AG"
+      ]
+     },
+     "suburban": {
+      "count": 38,
+      "lines": [
+       "S1",
+       "S2",
+       "S4",
+       "S3",
+       "S5",
+       "S6"
+      ],
+      "operators": [
+       "DB Regio AG Bayern"
+      ]
+     },
+     "metro": {
+      "count": 175,
+      "lines": [
+       "U1",
+       "U2",
+       "U3"
+      ],
+      "operators": [
+       "U-Bahn Nürnberg"
+      ]
+     },
+     "tram": {
+      "count": 127,
+      "lines": [
+       "8",
+       "11",
+       "7",
+       "5",
+       "44",
+       "43"
+      ],
+      "operators": [
+       "Tram Nürnberg",
+       "Bus Nürnberg"
+      ]
+     },
+     "coach": {
+      "count": 5,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     },
+     "regional": {
+      "count": 37,
+      "lines": [
+       "RE",
+       "RB",
+       "S"
+      ],
+      "operators": [
+       "DB Regio AG Bayern",
+       "agilis-Schnellzug",
+       "Arverio Baden-Württemberg GmbH"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_de:09564:510:1",
+      "name": "Nürnberg Hbf",
+      "lat": 49.44582,
+      "lon": 11.08214
+     },
+     "to": {
+      "id": "de-DELFI_de:09564:1391:3:6",
+      "name": "Nürnberg Flughafen",
+      "lat": 49.49386,
+      "lon": 11.07893
+     },
+     "minutes": 15,
+     "transfers": 0,
+     "lines": [
+      "U2"
+     ],
+     "modes": [
+      "tram"
+     ],
+     "found": 13,
+     "key": "Nürnberg Flughafen"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_de:09564:510:1",
+      "name": "Nürnberg Hbf",
+      "lat": 49.44582,
+      "lon": 11.08214
+     },
+     "to": {
+      "id": "de-DELFI_de:09564:704",
+      "name": "Nürnberg Plärrer",
+      "lat": 49.44809,
+      "lon": 11.0648
+     },
+     "minutes": 4,
+     "transfers": 0,
+     "lines": [
+      "U1"
+     ],
+     "modes": [
+      "metro"
+     ],
+     "found": 55,
+     "key": "Nürnberg Plärrer"
+    }
+   ]
+  },
+  "berlin": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+    "name": "Berlin Hauptbahnhof",
+    "lat": 52.52498,
+    "lon": 13.36911
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T08:05:00Z",
+    "total": 405,
+    "groups": {
+     "regional": {
+      "count": 87,
+      "lines": [
+       "RE",
+       "RB",
+       "FEX"
+      ],
+      "operators": [
+       "DB Regio AG",
+       "ODEG Ostdeutsche Eisenbahn GmbH",
+       "Ostdeutsche Eisenbahn GmbH",
+       "DB Regio AG Nordost"
+      ]
+     },
+     "bus": {
+      "count": 116,
+      "lines": [
+       "M41",
+       "142",
+       "123",
+       "147",
+       "245",
+       "M85",
+       "120"
+      ],
+      "operators": [
+       "Berliner Verkehrsbetriebe"
+      ]
+     },
+     "tram": {
+      "count": 51,
+      "lines": [
+       "M8",
+       "M5"
+      ],
+      "operators": [
+       "Berliner Verkehrsbetriebe"
+      ]
+     },
+     "suburban": {
+      "count": 98,
+      "lines": [
+       "S5",
+       "S3",
+       "S7",
+       "S15",
+       "S9"
+      ],
+      "operators": [
+       "S-Bahn Berlin GmbH"
+      ]
+     },
+     "metro": {
+      "count": 26,
+      "lines": [
+       "U5"
+      ],
+      "operators": [
+       "Berliner Verkehrsbetriebe"
+      ]
+     },
+     "long": {
+      "count": 27,
+      "lines": [
+       "ICE",
+       "IC",
+       "EIC",
+       "FlixTrain"
+      ],
+      "operators": [
+       "DB Fernverkehr AG",
+       "PKP Intercity",
+       "SNCF VOYAGEURS",
+       "FlixTrain-eu",
+       "Schweizerische Bundesbahnen SBB"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+      "name": "Berlin Hauptbahnhof",
+      "lat": 52.52498,
+      "lon": 13.36911
+     },
+     "to": {
+      "id": "de-DELFI_de:12061:900260009",
+      "name": "Flughafen BER",
+      "lat": 52.3648,
+      "lon": 13.51195
+     },
+     "minutes": 23,
+     "transfers": 0,
+     "lines": [
+      "IC 2173"
+     ],
+     "modes": [
+      "long"
+     ],
+     "found": 13,
+     "key": "Flughafen BER"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_de:11000:900003200:1:51",
+      "name": "Berlin Hauptbahnhof",
+      "lat": 52.52498,
+      "lon": 13.36911
+     },
+     "to": {
+      "id": "eu-flixbus_dcbc32c3-9603-11e6-9066-549f350fcb0c",
+      "name": "Berlin Alexanderplatz",
+      "lat": 52.5232,
+      "lon": 13.41453
+     },
+     "minutes": 11,
+     "transfers": 0,
+     "lines": [
+      "RE1 (73759)"
+     ],
+     "modes": [
+      "regional"
+     ],
+     "found": 51,
+     "key": "Berlin Alexanderplatz"
+    }
+   ]
+  },
+  "regensburg": {
+   "hub": {
+    "id": "de-DELFI_de:09362:11090",
+    "name": "Regensburg Hbf",
+    "lat": 49.01167,
+    "lon": 12.09962
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T07:40:00Z",
+    "total": 409,
+    "groups": {
+     "bus": {
+      "count": 388,
+      "lines": [
+       "6",
+       "10",
+       "7",
+       "5",
+       "3",
+       "2",
+       "8",
+       "1",
+       "11",
+       "C1",
+       "C6",
+       "18",
+       "34",
+       "9"
+      ],
+      "operators": [
+       "Regensburger Verkehrsbetrieb",
+       "Regionalbuslinien",
+       "RVV-VLC für EFA"
+      ]
+     },
+     "regional": {
+      "count": 19,
+      "lines": [
+       "RE",
+       "RB"
+      ],
+      "operators": [
+       "agilis",
+       "DB Regio AG Bayern",
+       "alex - Die Länderbahn GmbH DLB",
+       "agilis-Schnellzug",
+       "oberpfalzbahn - Die Länderbahn GmbH DLB"
+      ]
+     },
+     "long": {
+      "count": 1,
+      "lines": [
+       "ICE"
+      ],
+      "operators": [
+       "DB Fernverkehr AG"
+      ]
+     },
+     "coach": {
+      "count": 1,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "de-DELFI_de:09362:11090",
+      "name": "Regensburg Hbf",
+      "lat": 49.01167,
+      "lon": 12.09962
+     },
+     "to": {
+      "id": "de-extra-realtime_785895",
+      "name": "Universität, Regensburg",
+      "lat": 48.99851,
+      "lon": 12.09135
+     },
+     "minutes": 7,
+     "transfers": 0,
+     "lines": [
+      "6"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 25,
+     "key": "Universität Regensburg"
+    },
+    {
+     "from": {
+      "id": "de-DELFI_de:09362:11090",
+      "name": "Regensburg Hbf",
+      "lat": 49.01167,
+      "lon": 12.09962
+     },
+     "to": {
+      "id": "de-extra-realtime_785715",
+      "name": "Arnulfsplatz, Regensburg",
+      "lat": 49.01959,
+      "lon": 12.08961
+     },
+     "minutes": 8,
+     "transfers": 0,
+     "lines": [
+      "6"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 43,
+     "key": "Regensburg Arnulfsplatz"
+    }
+   ]
+  },
+  "bolzano": {
+   "hub": {
+    "id": "de-DELFI_it:22021:468",
+    "name": "Bolzano/Bozen",
+    "lat": 46.49638,
+    "lon": 11.35879
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T09:20:00Z",
+    "total": 223,
+    "groups": {
+     "bus": {
+      "count": 216,
+      "lines": [
+       "8",
+       "110",
+       "111",
+       "131",
+       "201",
+       "170",
+       "6",
+       "7B",
+       "180",
+       "150",
+       "132",
+       "120",
+       "350",
+       "204"
+      ],
+      "operators": [
+       "altoadigemobilità"
+      ]
+     },
+     "long": {
+      "count": 2,
+      "lines": [
+       "FR"
+      ],
+      "operators": [
+       "TRENITALIA"
+      ]
+     },
+     "regional": {
+      "count": 1,
+      "lines": [
+       "REX"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice"
+      ]
+     },
+     "suburban": {
+      "count": 4,
+      "lines": [
+       "SFM 26736",
+       "SFM 26788",
+       "SFM 26738",
+       "SFM 26790"
+      ],
+      "operators": [
+       "TRENITALIA"
+      ]
+     }
+    }
+   },
+   "trips": []
   },
   "prague": {
    "hub": {
@@ -1193,6 +2309,274 @@
     }
    ]
   },
+  "ostrava": {
+   "hub": {
+    "id": "de-DELFI_000005400026",
+    "name": "Ostrava hl.n.",
+    "lat": 49.85208,
+    "lon": 18.26726
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T13:41:00Z",
+    "total": 400,
+    "groups": {
+     "regional": {
+      "count": 84,
+      "lines": [
+       "S",
+       "R",
+       "Ex"
+      ],
+      "operators": [
+       "České dráhy, a.s.",
+       "RegioJet a.s."
+      ]
+     },
+     "bus": {
+      "count": 129,
+      "lines": [
+       "101",
+       "106",
+       "102",
+       "108",
+       "553",
+       "543"
+      ],
+      "operators": [
+       "Dopravní podnik Ostrava a.s.",
+       "Transdev Slezsko a.s."
+      ]
+     },
+     "tram": {
+      "count": 143,
+      "lines": [
+       "8",
+       "1",
+       "2",
+       "14"
+      ],
+      "operators": [
+       "Dopravní podnik Ostrava a.s."
+      ]
+     },
+     "long": {
+      "count": 44,
+      "lines": [
+       "IC",
+       "Ex",
+       "RJ",
+       "SC",
+       "EC",
+       "LE",
+       "rj"
+      ],
+      "operators": [
+       "České dráhy, a.s.",
+       "PKP Intercity",
+       "RegioJet a.s.",
+       "MÁV Személyszállítási Zrt.",
+       "Leo Express s.r.o."
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "de-DELFI_000005400026",
+      "name": "Ostrava hl.n.",
+      "lat": 49.85208,
+      "lon": 18.26726
+     },
+     "to": {
+      "id": "cz-IDZK_44965",
+      "name": "Ostrava, Mor.Ostrava, náměstí Republiky",
+      "lat": 49.83169,
+      "lon": 18.28016
+     },
+     "minutes": 20,
+     "transfers": 0,
+     "lines": [
+      "S8 (Sp 3361)"
+     ],
+     "modes": [
+      "regional"
+     ],
+     "found": 35,
+     "key": "Ostrava Náměstí Republiky"
+    },
+    {
+     "from": {
+      "id": "de-DELFI_000005400026",
+      "name": "Ostrava hl.n.",
+      "lat": 49.85208,
+      "lon": 18.26726
+     },
+     "to": {
+      "id": "cz-CZPTT_czptt:stop:CZ:34434",
+      "name": "Ostrava-Svinov",
+      "lat": 49.82081,
+      "lon": 18.21016
+     },
+     "minutes": 6,
+     "transfers": 0,
+     "lines": [
+      "LE 1256"
+     ],
+     "modes": [
+      "long"
+     ],
+     "found": 13,
+     "key": "Ostrava-Svinov"
+    }
+   ]
+  },
+  "olomouc": {
+   "hub": {
+    "id": "sk-zsr_5434362",
+    "name": "Olomouc hl.n.",
+    "lat": 49.59353,
+    "lon": 17.27849
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T09:48:00Z",
+    "total": 402,
+    "groups": {
+     "bus": {
+      "count": 154,
+      "lines": [
+       "11",
+       "19",
+       "14",
+       "302",
+       "12",
+       "364",
+       "25",
+       "21",
+       "13",
+       "15",
+       "31",
+       "340",
+       "341",
+       "921"
+      ],
+      "operators": [
+       "Dopravní podnik města Olomouce, a.s.",
+       "ARRIVA autobusy a.s.",
+       "VOJTILA TRANS BUS s.r.o.",
+       "Transdev Morava s.r.o.",
+       "RETROBUS Line, s.r.o."
+      ]
+     },
+     "tram": {
+      "count": 180,
+      "lines": [
+       "3",
+       "2",
+       "7",
+       "1",
+       "4",
+       "5",
+       "6"
+      ],
+      "operators": [
+       "Dopravní podnik města Olomouce, a.s."
+      ]
+     },
+     "regional": {
+      "count": 40,
+      "lines": [
+       "M",
+       "R",
+       "Ex"
+      ],
+      "operators": [
+       "České dráhy, a.s.",
+       "Integrovaná doprava Zlínského kraje"
+      ]
+     },
+     "long": {
+      "count": 15,
+      "lines": [
+       "RJ",
+       "Ex",
+       "IC",
+       "SC",
+       "rj",
+       "LE"
+      ],
+      "operators": [
+       "České dráhy, a.s.",
+       "RegioJet a.s.",
+       "PKP Intercity",
+       "Leo Express s.r.o."
+      ]
+     },
+     "coach": {
+      "count": 13,
+      "lines": [],
+      "operators": [
+       "ARRIVA autobusy a.s.",
+       "STUDENT AGENCY k.s."
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "sk-zsr_5434362",
+      "name": "Olomouc hl.n.",
+      "lat": 49.59353,
+      "lon": 17.27849
+     },
+     "to": {
+      "id": "cz-DPMO_000000001500001",
+      "name": "Náměstí Hrdinů",
+      "lat": 49.59526,
+      "lon": 17.24725
+     },
+     "minutes": 13,
+     "transfers": 0,
+     "lines": [
+      "7"
+     ],
+     "modes": [
+      "tram"
+     ],
+     "found": 39,
+     "key": "Olomouc Náměstí Hrdinů"
+    },
+    {
+     "from": {
+      "id": "sk-zsr_5434362",
+      "name": "Olomouc hl.n.",
+      "lat": 49.59353,
+      "lon": 17.27849
+     },
+     "to": {
+      "id": "49.5951404,17.2519851",
+      "name": "U sv. Mořice",
+      "lat": 49.59514,
+      "lon": 17.25199
+     },
+     "minutes": 16,
+     "transfers": 0,
+     "lines": [
+      "6"
+     ],
+     "modes": [
+      "tram"
+     ],
+     "found": 42,
+     "key": "Olomouc U Sv. Mořice"
+    }
+   ]
+  },
   "bratislava": {
    "hub": {
     "id": "hu-mav_1:005613206",
@@ -1440,6 +2824,214 @@
      ],
      "found": 59,
      "key": "Deák Ferenc tér"
+    }
+   ]
+  },
+  "gyor": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_hu:28007:51761:0:27000407",
+    "name": "Győr",
+    "lat": 47.68218,
+    "lon": 17.63556
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T09:04:00Z",
+    "total": 401,
+    "groups": {
+     "bus": {
+      "count": 292,
+      "lines": [
+       "2",
+       "19",
+       "1A",
+       "6",
+       "9",
+       "7",
+       "22",
+       "5",
+       "22A",
+       "1",
+       "11",
+       "29",
+       "2B",
+       "17B"
+      ],
+      "operators": [
+       "MÁV Személyszállítási Zrt. - Győr"
+      ]
+     },
+     "coach": {
+      "count": 63,
+      "lines": [],
+      "operators": [
+       "MÁV Személyszállítási Zrt. - Helyközi busz",
+       "FlixBus-eu"
+      ]
+     },
+     "long": {
+      "count": 32,
+      "lines": [
+       "InterCity",
+       "EC",
+       "RJX",
+       "EuroNight",
+       "xpress",
+       "D",
+       "EN",
+       "gyorsvonat",
+       "IC"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "MÁV Személyszállítási Zrt.",
+       "GYSEV Zrt.",
+       "MAV",
+       "ÖBB-Personenverkehr AG"
+      ]
+     },
+     "regional": {
+      "count": 14,
+      "lines": [
+       "SZ",
+       "IR",
+       "EuroRegio",
+       "ER"
+      ],
+      "operators": [
+       "MÁV Személyszállítási Zrt.",
+       "GYSEV Zrt.",
+       "OEBB Personenverkehr AG Kundenservice"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_hu:28007:51761:0:27000407",
+      "name": "Győr",
+      "lat": 47.68218,
+      "lon": 17.63556
+     },
+     "to": {
+      "id": "47.6883487,17.6336457",
+      "name": "Széchenyi tér",
+      "lat": 47.68835,
+      "lon": 17.63365
+     },
+     "minutes": 11,
+     "transfers": 0,
+     "lines": [
+      "29"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 31,
+     "key": "Győr Széchenyi tér"
+    }
+   ]
+  },
+  "debrecen": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_hu:15130:27001786:27001452",
+    "name": "Debrecen",
+    "lat": 47.51994,
+    "lon": 21.62966
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T08:53:00Z",
+    "total": 398,
+    "groups": {
+     "bus": {
+      "count": 209,
+      "lines": [
+       "5",
+       "44",
+       "47Y",
+       "30H",
+       "14Y",
+       "18Y",
+       "14",
+       "60",
+       "30A",
+       "R1",
+       "48",
+       "15YH",
+       "43",
+       "10"
+      ],
+      "operators": [
+       "DKV Debreceni Közlekedési Zrt."
+      ]
+     },
+     "coach": {
+      "count": 118,
+      "lines": [],
+      "operators": [
+       "MÁV Személyszállítási Zrt. - Helyközi busz"
+      ]
+     },
+     "tram": {
+      "count": 49,
+      "lines": [
+       "1",
+       "2"
+      ],
+      "operators": [
+       "DKV Debreceni Közlekedési Zrt."
+      ]
+     },
+     "regional": {
+      "count": 15,
+      "lines": [
+       "SZ",
+       "IR"
+      ],
+      "operators": [
+       "MÁV Személyszállítási Zrt."
+      ]
+     },
+     "long": {
+      "count": 7,
+      "lines": [
+       "InterCity"
+      ],
+      "operators": [
+       "MÁV Személyszállítási Zrt.",
+       "MAV"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_hu:15130:27001786:27001452",
+      "name": "Debrecen",
+      "lat": 47.51994,
+      "lon": 21.62966
+     },
+     "to": {
+      "id": "hu-dkv_debrecen:SP343",
+      "name": "Debrecen, Kossuth tér",
+      "lat": 47.5313,
+      "lon": 21.6247
+     },
+     "minutes": 9,
+     "transfers": 0,
+     "lines": [
+      "1"
+     ],
+     "modes": [
+      "tram"
+     ],
+     "found": 31,
+     "key": "Debrecen Kossuth tér"
     }
    ]
   },

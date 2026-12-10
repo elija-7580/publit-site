@@ -292,6 +292,9 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .community h2{font-size:clamp(24px,2.4vw,30px)}
 .community p{margin-top:12px;font-size:16px}
 .community .key{margin-top:22px}
+.community .hub-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.community .hub-links .key{margin-top:0}
+.hubs{margin-top:16px}
 .wish-top{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
 .wish-top[hidden]{display:none}
 .wish-top li{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-weight:550;font-size:15px}
