@@ -17,6 +17,14 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Public transport across Europe](https://publit.eu/oeffis-europa/): one app for cross-border trips and city breaks.
 - [Across borders from Vienna](https://publit.eu/oeffis-ab-wien-ueber-grenzen/): Vienna to Bratislava, Budapest, Prague and Munich in one route, door to door.
 - [Transit app without tracking](https://publit.eu/oeffi-app-ohne-tracking/): trackers in Moovit, DB Navigator, wegfinder and ÖBB per Exodus Privacy, and how Publit avoids them.
+- [Transit apps compared](https://publit.eu/alternativen/): honest comparisons of Publit with Moovit, Öffi, Citymapper and Google Maps, including where they are ahead.
+- [Moovit alternative](https://publit.eu/moovit-alternative/): Publit vs Moovit on ads, trackers, open code, tickets and coverage.
+- [Öffi for iPhone](https://publit.eu/oeffi-app-iphone/): Öffi is Android only; Publit is an open-source transit app for iPhone and Apple Watch.
+- [Citymapper alternative](https://publit.eu/citymapper-alternative/): Publit covers whole countries and cross-border trips, Citymapper selected big cities.
+- [Google Maps alternative for transit](https://publit.eu/google-maps-alternative-oeffis/): transit-only planner with change checks, live trip and no account.
+- [Guides](https://publit.eu/ratgeber/): travelling by public transport in Europe.
+- [Plan an Interrail route](https://publit.eu/interrail-route-planen/): find cross-border connections, check reservations, replan live.
+- [To the airport by public transport](https://publit.eu/oeffis-zum-flughafen/): main station to airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest, from the timetable.
 - [KlimaTicket and Deutschlandticket](https://publit.eu/klimaticket-deutschlandticket/): store your own tickets, show them at checks, and plan only routes they cover.
 - [Android test](https://publit.eu/android/): closed test for Google Play.
 - [iPhone beta](https://publit.eu/iphone/): public TestFlight beta for iPhone and Apple Watch, new features before the App Store.
@@ -52,80 +60,97 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Public transport in Lithuania](https://publit.eu/public-transport/lithuania/): route planner, about 25,000 stops from 22 open data sources.
 - [Public transport in Latvia](https://publit.eu/public-transport/latvia/): route planner, about 14,000 stops from 27 open data sources.
 - [Public transport in Estonia](https://publit.eu/public-transport/estonia/): route planner, about 18,000 stops from 29 open data sources.
-- [Vienna to Salzburg](https://publit.eu/routes/vienna-salzburg/): best connection 2 h 25 min, direct (timetable of 2026-12-02).
-- [Vienna to Graz](https://publit.eu/routes/vienna-graz/): best connection 2 h 26 min, direct (timetable of 2026-12-02).
-- [Vienna to Innsbruck](https://publit.eu/routes/vienna-innsbruck/): best connection 4 h 34 min, direct (timetable of 2026-12-02).
-- [Vienna to Munich](https://publit.eu/routes/vienna-munich/): best connection 4 h 15 min, direct (timetable of 2026-12-02).
-- [Berlin to Hamburg](https://publit.eu/routes/berlin-hamburg/): best connection 1 h 47 min, direct (timetable of 2026-12-02).
-- [Munich to Berlin](https://publit.eu/routes/munich-berlin/): best connection 4 h 35 min, 1 change (timetable of 2026-12-02).
-- [Frankfurt to Cologne](https://publit.eu/routes/frankfurt-cologne/): best connection 1 h 05 min, direct (timetable of 2026-12-02).
-- [Berlin to Prague](https://publit.eu/routes/berlin-prague/): best connection 4 h 23 min, direct (timetable of 2026-12-02).
-- [Zurich to Bern](https://publit.eu/routes/zurich-bern/): best connection 56 min, direct (timetable of 2026-12-02).
-- [Geneva to Zurich](https://publit.eu/routes/geneva-zurich/): best connection 2 h 53 min, direct (timetable of 2026-12-02).
-- [Zurich to Milan](https://publit.eu/routes/zurich-milan/): best connection 3 h 12 min, 1 change (timetable of 2026-12-02).
-- [Basel to Zurich](https://publit.eu/routes/basel-zurich/): best connection 53 min, direct (timetable of 2026-12-02).
-- [Paris to Lyon](https://publit.eu/routes/paris-lyon/): best connection 1 h 56 min, direct (timetable of 2026-12-02).
-- [Paris to Marseille](https://publit.eu/routes/paris-marseille/): best connection 3 h 11 min, 1 change (timetable of 2026-12-02).
-- [Paris to Brussels](https://publit.eu/routes/paris-brussels/): best connection 1 h 23 min, direct (timetable of 2026-12-02).
-- [Strasbourg to Paris](https://publit.eu/routes/strasbourg-paris/): best connection 1 h 43 min, direct (timetable of 2026-12-02).
-- [Rome to Florence](https://publit.eu/routes/rome-florence/): best connection 1 h 44 min, direct (timetable of 2026-12-02).
-- [Milan to Venice](https://publit.eu/routes/milan-venice/): best connection 2 h 32 min, direct (timetable of 2026-12-02).
-- [Rome to Naples](https://publit.eu/routes/rome-naples/): best connection 1 h 08 min, direct (timetable of 2026-12-02).
-- [Verona to Innsbruck](https://publit.eu/routes/verona-innsbruck/): best connection 3 h 31 min, direct (timetable of 2026-12-02).
-- [Barcelona to Madrid](https://publit.eu/routes/barcelona-madrid/): best connection 3 h 02 min, direct (timetable of 2026-12-02).
-- [Madrid to Seville](https://publit.eu/routes/madrid-seville/): best connection 2 h 38 min, direct (timetable of 2026-12-02).
-- [Madrid to Valencia](https://publit.eu/routes/madrid-valencia/): best connection 2 h 00 min, direct (timetable of 2026-12-02).
-- [Lisbon to Porto](https://publit.eu/routes/lisbon-porto/): best connection 2 h 48 min, direct (timetable of 2026-12-02).
-- [Lisbon to Faro](https://publit.eu/routes/lisbon-faro/): best connection 3 h 07 min, direct (timetable of 2026-12-02).
-- [Amsterdam to Rotterdam](https://publit.eu/routes/amsterdam-rotterdam/): best connection 43 min, 1 change (timetable of 2026-12-02).
-- [Amsterdam to Utrecht](https://publit.eu/routes/amsterdam-utrecht/): best connection 23 min, direct (timetable of 2026-12-02).
-- [Amsterdam to Brussels](https://publit.eu/routes/amsterdam-brussels/): best connection 1 h 56 min, direct (timetable of 2026-12-02).
-- [Amsterdam to Cologne](https://publit.eu/routes/amsterdam-cologne/): best connection 2 h 33 min, direct (timetable of 2026-12-02).
-- [Brussels to Antwerp](https://publit.eu/routes/brussels-antwerp/): best connection 37 min, direct (timetable of 2026-12-02).
-- [Brussels to Bruges](https://publit.eu/routes/brussels-bruges/): best connection 53 min, direct (timetable of 2026-12-02).
-- [Brussels to Cologne](https://publit.eu/routes/brussels-cologne/): best connection 1 h 49 min, direct (timetable of 2026-12-02).
-- [Luxembourg to Trier](https://publit.eu/routes/luxembourg-trier/): best connection 50 min, direct (timetable of 2026-12-02).
-- [Luxembourg to Brussels](https://publit.eu/routes/luxembourg-brussels/): best connection 3 h 15 min, direct (timetable of 2026-12-02).
-- [London to Edinburgh](https://publit.eu/routes/london-edinburgh/): best connection 4 h 12 min, direct (timetable of 2026-12-02).
-- [London to Manchester](https://publit.eu/routes/london-manchester/): best connection 2 h 06 min, direct (timetable of 2026-12-02).
-- [London to Bristol](https://publit.eu/routes/london-bristol/): best connection 1 h 28 min, direct (timetable of 2026-12-02).
-- [Dublin to Cork](https://publit.eu/routes/dublin-cork/): best connection 2 h 28 min, direct (timetable of 2026-12-02).
-- [Dublin to Galway](https://publit.eu/routes/dublin-galway/): best connection 2 h 20 min, direct (timetable of 2026-12-02).
-- [Copenhagen to Aarhus](https://publit.eu/routes/copenhagen-aarhus/): best connection 2 h 38 min, direct (timetable of 2026-12-02).
-- [Copenhagen to Odense](https://publit.eu/routes/copenhagen-odense/): best connection 1 h 11 min, direct (timetable of 2026-12-02).
-- [Copenhagen to Malmö](https://publit.eu/routes/copenhagen-malmoe/): best connection 39 min, direct (timetable of 2026-12-02).
-- [Copenhagen to Hamburg](https://publit.eu/routes/copenhagen-hamburg/): best connection 4 h 39 min, direct (timetable of 2026-12-02).
-- [Stockholm to Gothenburg](https://publit.eu/routes/stockholm-gothenburg/): best connection 3 h 28 min, direct (timetable of 2026-12-02).
-- [Stockholm to Malmö](https://publit.eu/routes/stockholm-malmoe/): best connection 4 h 28 min, direct (timetable of 2026-12-02).
-- [Stockholm to Oslo](https://publit.eu/routes/stockholm-oslo/): best connection 5 h 39 min, direct (timetable of 2026-12-02).
-- [Oslo to Bergen](https://publit.eu/routes/oslo-bergen/): best connection 6 h 35 min, direct (timetable of 2026-12-02).
-- [Oslo to Trondheim](https://publit.eu/routes/oslo-trondheim/): best connection 6 h 38 min, direct (timetable of 2026-12-02).
-- [Helsinki to Tampere](https://publit.eu/routes/helsinki-tampere/): best connection 2 h 15 min, 2 changes (timetable of 2026-12-02).
-- [Helsinki to Turku](https://publit.eu/routes/helsinki-turku/): best connection 2 h 19 min, 2 changes (timetable of 2026-12-02).
-- [Warsaw to Kraków](https://publit.eu/routes/warsaw-krakow/): best connection 2 h 27 min, direct (timetable of 2026-12-02).
-- [Warsaw to Gdańsk](https://publit.eu/routes/warsaw-gdansk/): best connection 2 h 24 min, direct (timetable of 2026-12-02).
-- [Warsaw to Berlin](https://publit.eu/routes/warsaw-berlin/): best connection 6 h 35 min, 1 change (timetable of 2026-12-02).
-- [Prague to Brno](https://publit.eu/routes/prague-brno/): best connection 2 h 36 min, direct (timetable of 2026-12-02).
-- [Prague to Vienna](https://publit.eu/routes/prague-vienna/): best connection 4 h 12 min, direct (timetable of 2026-12-02).
-- [Prague to Ostrava](https://publit.eu/routes/prague-ostrava/): best connection 3 h 19 min, direct (timetable of 2026-12-02).
+- [Public transport in Vienna](https://publit.eu/public-transport/austria/vienna/): route planner, what leaves Wien Hauptbahnhof on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Graz](https://publit.eu/public-transport/austria/graz/): route planner, what leaves Graz Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Linz](https://publit.eu/public-transport/austria/linz/): route planner, what leaves Linz/Donau Hauptbahnhof on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Salzburg](https://publit.eu/public-transport/austria/salzburg/): route planner, what leaves Salzburg Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Innsbruck](https://publit.eu/public-transport/austria/innsbruck/): route planner, what leaves Innsbruck Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Munich](https://publit.eu/public-transport/germany/munich/): route planner, what leaves München Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Prague](https://publit.eu/public-transport/czechia/prague/): route planner, what leaves Praha hl.n. on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Brno](https://publit.eu/public-transport/czechia/brno/): route planner, what leaves Brno hl.n. on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Bratislava](https://publit.eu/public-transport/slovakia/bratislava/): route planner, what leaves Bratislava hl st on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Budapest](https://publit.eu/public-transport/hungary/budapest/): route planner, what leaves Budapest-Keleti on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Zagreb](https://publit.eu/public-transport/croatia/zagreb/): route planner, what leaves Zagreb Glavni kolodvor on a weekday morning, example trips (timetable of 2026-12-15).
+- [Vienna to Salzburg](https://publit.eu/routes/vienna-salzburg/): best connection 2 h 25 min, direct (timetable of 2026-12-15).
+- [Vienna to Graz](https://publit.eu/routes/vienna-graz/): best connection 2 h 26 min, direct (timetable of 2026-12-15).
+- [Vienna to Innsbruck](https://publit.eu/routes/vienna-innsbruck/): best connection 4 h 15 min, direct (timetable of 2026-12-15).
+- [Vienna to Munich](https://publit.eu/routes/vienna-munich/): best connection 4 h 03 min, direct (timetable of 2026-12-15).
+- [Vienna to Linz](https://publit.eu/routes/vienna-linz/): best connection 1 h 15 min, direct (timetable of 2026-12-15).
+- [Berlin to Hamburg](https://publit.eu/routes/berlin-hamburg/): best connection 1 h 46 min, direct (timetable of 2026-12-15).
+- [Munich to Berlin](https://publit.eu/routes/munich-berlin/): best connection 3 h 53 min, direct (timetable of 2026-12-15).
+- [Frankfurt to Cologne](https://publit.eu/routes/frankfurt-cologne/): best connection 1 h 03 min, direct (timetable of 2026-12-15).
+- [Berlin to Prague](https://publit.eu/routes/berlin-prague/): best connection 3 h 57 min, direct (timetable of 2026-12-15).
+- [Zurich to Bern](https://publit.eu/routes/zurich-bern/): best connection 56 min, direct (timetable of 2026-12-15).
+- [Geneva to Zurich](https://publit.eu/routes/geneva-zurich/): best connection 6 h 25 min, 4 changes (timetable of 2026-12-15).
+- [Zurich to Milan](https://publit.eu/routes/zurich-milan/): best connection 3 h 18 min, direct (timetable of 2026-12-15).
+- [Basel to Zurich](https://publit.eu/routes/basel-zurich/): best connection 53 min, direct (timetable of 2026-12-15).
+- [Paris to Lyon](https://publit.eu/routes/paris-lyon/): best connection 1 h 53 min, direct (timetable of 2026-12-15).
+- [Paris to Marseille](https://publit.eu/routes/paris-marseille/): best connection 3 h 15 min, 1 change (timetable of 2026-12-15).
+- [Paris to Brussels](https://publit.eu/routes/paris-brussels/): best connection 1 h 22 min, direct (timetable of 2026-12-15).
+- [Strasbourg to Paris](https://publit.eu/routes/strasbourg-paris/): best connection 1 h 44 min, direct (timetable of 2026-12-15).
+- [Rome to Florence](https://publit.eu/routes/rome-florence/): best connection 1 h 48 min, direct (timetable of 2026-12-15).
+- [Milan to Venice](https://publit.eu/routes/milan-venice/): best connection 2 h 31 min, direct (timetable of 2026-12-15).
+- [Rome to Naples](https://publit.eu/routes/rome-naples/): best connection 1 h 12 min, direct (timetable of 2026-12-15).
+- [Verona to Innsbruck](https://publit.eu/routes/verona-innsbruck/): best connection 3 h 31 min, direct (timetable of 2026-12-15).
+- [Barcelona to Madrid](https://publit.eu/routes/barcelona-madrid/): best connection 3 h 02 min, direct (timetable of 2026-12-15).
+- [Madrid to Seville](https://publit.eu/routes/madrid-seville/): best connection 2 h 38 min, direct (timetable of 2026-12-15).
+- [Madrid to Valencia](https://publit.eu/routes/madrid-valencia/): best connection 2 h 00 min, direct (timetable of 2026-12-15).
+- [Lisbon to Porto](https://publit.eu/routes/lisbon-porto/): best connection 2 h 59 min, direct (timetable of 2026-12-15).
+- [Lisbon to Faro](https://publit.eu/routes/lisbon-faro/): best connection 14 h 05 min, 5 changes (timetable of 2026-12-15).
+- [Amsterdam to Rotterdam](https://publit.eu/routes/amsterdam-rotterdam/): best connection 43 min, direct (timetable of 2026-12-15).
+- [Amsterdam to Utrecht](https://publit.eu/routes/amsterdam-utrecht/): best connection 23 min, direct (timetable of 2026-12-15).
+- [Amsterdam to Brussels](https://publit.eu/routes/amsterdam-brussels/): best connection 1 h 56 min, direct (timetable of 2026-12-15).
+- [Amsterdam to Cologne](https://publit.eu/routes/amsterdam-cologne/): best connection 2 h 33 min, direct (timetable of 2026-12-15).
+- [Brussels to Antwerp](https://publit.eu/routes/brussels-antwerp/): best connection 37 min, direct (timetable of 2026-12-15).
+- [Brussels to Bruges](https://publit.eu/routes/brussels-bruges/): best connection 53 min, direct (timetable of 2026-12-15).
+- [Brussels to Cologne](https://publit.eu/routes/brussels-cologne/): best connection 1 h 50 min, direct (timetable of 2026-12-15).
+- [Luxembourg to Trier](https://publit.eu/routes/luxembourg-trier/): best connection 50 min, direct (timetable of 2026-12-15).
+- [Luxembourg to Brussels](https://publit.eu/routes/luxembourg-brussels/): best connection 3 h 15 min, direct (timetable of 2026-12-15).
+- [London to Edinburgh](https://publit.eu/routes/london-edinburgh/): best connection 4 h 12 min, direct (timetable of 2026-12-15).
+- [London to Manchester](https://publit.eu/routes/london-manchester/): best connection 2 h 06 min, direct (timetable of 2026-12-15).
+- [London to Bristol](https://publit.eu/routes/london-bristol/): best connection 1 h 28 min, direct (timetable of 2026-12-15).
+- [Dublin to Cork](https://publit.eu/routes/dublin-cork/): best connection 2 h 28 min, direct (timetable of 2026-12-15).
+- [Dublin to Galway](https://publit.eu/routes/dublin-galway/): best connection 2 h 20 min, direct (timetable of 2026-12-15).
+- [Copenhagen to Aarhus](https://publit.eu/routes/copenhagen-aarhus/): best connection 2 h 46 min, direct (timetable of 2026-12-15).
+- [Copenhagen to Odense](https://publit.eu/routes/copenhagen-odense/): best connection 1 h 07 min, direct (timetable of 2026-12-15).
+- [Copenhagen to Malmö](https://publit.eu/routes/copenhagen-malmoe/): best connection 40 min, direct (timetable of 2026-12-15).
+- [Copenhagen to Hamburg](https://publit.eu/routes/copenhagen-hamburg/): best connection 4 h 48 min, direct (timetable of 2026-12-15).
+- [Stockholm to Gothenburg](https://publit.eu/routes/stockholm-gothenburg/): best connection 3 h 29 min, direct (timetable of 2026-12-15).
+- [Stockholm to Malmö](https://publit.eu/routes/stockholm-malmoe/): best connection 4 h 27 min, direct (timetable of 2026-12-15).
+- [Stockholm to Oslo](https://publit.eu/routes/stockholm-oslo/): best connection 5 h 39 min, direct (timetable of 2026-12-15).
+- [Oslo to Bergen](https://publit.eu/routes/oslo-bergen/): best connection 6 h 35 min, direct (timetable of 2026-12-15).
+- [Oslo to Trondheim](https://publit.eu/routes/oslo-trondheim/): best connection 6 h 38 min, direct (timetable of 2026-12-15).
+- [Helsinki to Tampere](https://publit.eu/routes/helsinki-tampere/): best connection 2 h 17 min, 2 changes (timetable of 2026-12-15).
+- [Helsinki to Turku](https://publit.eu/routes/helsinki-turku/): best connection 2 h 19 min, 2 changes (timetable of 2026-12-15).
+- [Warsaw to Kraków](https://publit.eu/routes/warsaw-krakow/): best connection 2 h 14 min, direct (timetable of 2026-12-15).
+- [Warsaw to Gdańsk](https://publit.eu/routes/warsaw-gdansk/): best connection 2 h 27 min, direct (timetable of 2026-12-15).
+- [Warsaw to Berlin](https://publit.eu/routes/warsaw-berlin/): best connection 5 h 09 min, direct (timetable of 2026-12-15).
+- [Prague to Brno](https://publit.eu/routes/prague-brno/): best connection 2 h 37 min, direct (timetable of 2026-12-15).
+- [Prague to Vienna](https://publit.eu/routes/prague-vienna/): best connection 4 h 13 min, direct (timetable of 2026-12-15).
+- [Prague to Ostrava](https://publit.eu/routes/prague-ostrava/): best connection 3 h 14 min, direct (timetable of 2026-12-15).
+- [Vienna to Brno](https://publit.eu/routes/vienna-brno/): best connection 1 h 31 min, direct (timetable of 2026-12-15).
+- [Brno to Bratislava](https://publit.eu/routes/brno-bratislava/): best connection 1 h 46 min, direct (timetable of 2026-12-15).
 - [Bratislava to Košice](https://publit.eu/routes/bratislava-kosice/): best connection 5 h 18 min, direct (timetable of 2026-12-02).
-- [Vienna to Bratislava](https://publit.eu/routes/vienna-bratislava/): best connection 56 min, direct (timetable of 2026-12-02).
-- [Budapest to Győr](https://publit.eu/routes/budapest-gyor/): best connection 1 h 30 min, direct (timetable of 2026-12-02).
-- [Budapest to Szeged](https://publit.eu/routes/budapest-szeged/): best connection 2 h 26 min, direct (timetable of 2026-12-02).
-- [Vienna to Budapest](https://publit.eu/routes/vienna-budapest/): best connection 2 h 47 min, direct (timetable of 2026-12-02).
-- [Ljubljana to Maribor](https://publit.eu/routes/ljubljana-maribor/): best connection 1 h 50 min, direct (timetable of 2026-12-02).
-- [Ljubljana to Zagreb](https://publit.eu/routes/ljubljana-zagreb/): best connection 2 h 20 min, direct (timetable of 2026-12-02).
-- [Zagreb to Split](https://publit.eu/routes/zagreb-split/): best connection 5 h 22 min, 1 change (timetable of 2026-12-02).
-- [Zagreb to Rijeka](https://publit.eu/routes/zagreb-rijeka/): best connection 2 h 35 min, 1 change (timetable of 2026-12-02).
-- [Bucharest to Brașov](https://publit.eu/routes/bucharest-brasov/): best connection 2 h 15 min, direct (timetable of 2026-12-02).
-- [Bucharest to Cluj-Napoca](https://publit.eu/routes/bucharest-cluj-napoca/): best connection 8 h 06 min, 2 changes (timetable of 2026-12-02).
-- [Sofia to Plovdiv](https://publit.eu/routes/sofia-plovdiv/): best connection 2 h 16 min, direct (timetable of 2026-12-02).
-- [Athens to Thessaloniki](https://publit.eu/routes/athens-thessaloniki/): best connection 5 h 12 min, direct (timetable of 2026-12-02).
-- [Belgrade to Novi Sad](https://publit.eu/routes/belgrade-novi-sad/): best connection 1 h 00 min, 1 change (timetable of 2026-12-02).
-- [Vilnius to Kaunas](https://publit.eu/routes/vilnius-kaunas/): best connection 1 h 10 min, direct (timetable of 2026-12-02).
-- [Vilnius to Klaipėda](https://publit.eu/routes/vilnius-klaipeda/): best connection 3 h 50 min, direct (timetable of 2026-12-02).
-- [Riga to Daugavpils](https://publit.eu/routes/riga-daugavpils/): best connection 3 h 08 min, direct (timetable of 2026-12-02).
-- [Tallinn to Tartu](https://publit.eu/routes/tallinn-tartu/): best connection 1 h 17 min, 1 change (timetable of 2026-12-02).
+- [Vienna to Bratislava](https://publit.eu/routes/vienna-bratislava/): best connection 47 min, direct (timetable of 2026-12-15).
+- [Bratislava to Budapest](https://publit.eu/routes/bratislava-budapest/): best connection 2 h 43 min, 1 change (timetable of 2026-12-15).
+- [Budapest to Győr](https://publit.eu/routes/budapest-gyor/): best connection 1 h 30 min, direct (timetable of 2026-12-15).
+- [Budapest to Szeged](https://publit.eu/routes/budapest-szeged/): best connection 2 h 25 min, direct (timetable of 2026-12-15).
+- [Vienna to Budapest](https://publit.eu/routes/vienna-budapest/): best connection 2 h 47 min, direct (timetable of 2026-12-15).
+- [Ljubljana to Maribor](https://publit.eu/routes/ljubljana-maribor/): best connection 2 h 50 min, 2 changes (timetable of 2026-12-15).
+- [Ljubljana to Zagreb](https://publit.eu/routes/ljubljana-zagreb/): best connection 2 h 57 min, 1 change (timetable of 2026-12-15).
+- [Vienna to Ljubljana](https://publit.eu/routes/vienna-ljubljana/): best connection 5 h 45 min, 2 changes (timetable of 2026-12-15).
+- [Graz to Ljubljana](https://publit.eu/routes/graz-ljubljana/): best connection 3 h 16 min, 2 changes (timetable of 2026-12-15).
+- [Zagreb to Split](https://publit.eu/routes/zagreb-split/): best connection 5 h 22 min, 1 change (timetable of 2026-12-15).
+- [Zagreb to Rijeka](https://publit.eu/routes/zagreb-rijeka/): best connection 2 h 35 min, 1 change (timetable of 2026-12-15).
+- [Bucharest to Brașov](https://publit.eu/routes/bucharest-brasov/): best connection 2 h 10 min, direct (timetable of 2026-12-15).
+- [Bucharest to Cluj-Napoca](https://publit.eu/routes/bucharest-cluj-napoca/): best connection 7 h 53 min, direct (timetable of 2026-12-15).
+- [Sofia to Plovdiv](https://publit.eu/routes/sofia-plovdiv/): best connection 2 h 19 min, direct (timetable of 2026-12-15).
+- [Athens to Thessaloniki](https://publit.eu/routes/athens-thessaloniki/): best connection 5 h 12 min, direct (timetable of 2026-12-15).
+- [Belgrade to Novi Sad](https://publit.eu/routes/belgrade-novi-sad/): best connection 1 h 41 min, 2 changes (timetable of 2026-12-15).
+- [Vilnius to Kaunas](https://publit.eu/routes/vilnius-kaunas/): best connection 59 min, direct (timetable of 2026-12-15).
+- [Vilnius to Klaipėda](https://publit.eu/routes/vilnius-klaipeda/): best connection 3 h 50 min, direct (timetable of 2026-12-15).
+- [Riga to Daugavpils](https://publit.eu/routes/riga-daugavpils/): best connection 2 h 58 min, direct (timetable of 2026-12-15).
+- [Tallinn to Tartu](https://publit.eu/routes/tallinn-tartu/): best connection 1 h 40 min, 2 changes (timetable of 2026-12-15).
 
 ## Project and community
 - [Wish list](https://publit.eu/wuensche/): suggest features and vote, no sign-up.
@@ -343,3 +368,222 @@ Not every finding sends data, and crash reports help developers. But every third
 
 ### How does Publit make money then?
 Publit is free and supported by its backers. Later, tickets and services for transport operators are planned, never ads or selling data.
+
+# Transit apps, compared honestly. (https://publit.eu/alternativen/)
+
+There are many good apps for buses and trains. Here is what the well-known apps do, where they are ahead of Publit and when Publit is the better choice: independent, ad-free and open.
+
+## Comparisons
+- Moovit alternative: Moovit knows a great many cities and sells tickets. Publit works without ads and trackers.
+- Öffi for iPhone: Öffi is Android only. Publit is open source too and runs on iPhone and Apple Watch.
+- Citymapper alternative: Citymapper is strong in selected big cities. Publit also plans in the countryside and across borders.
+- Google Maps alternative for transit: Google Maps does a bit of everything. Publit is built only for public transport, with no account.
+- Transit apps and trackers: How many trackers are in Moovit, DB Navigator, wegfinder and ÖBB? The figures from Exodus Privacy.
+Facts about other apps as of December 2026, from their store listings and websites. Something missing or changed? Write to support@publit.eu.
+
+## What Publit does differently
+- Independent: Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too.
+- No ads, no tracking: No ads, no analytics libraries, no account needed. Your location is only used for the search.
+- Open: The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.
+- Local and long distance together: Tram, bus, metro, regional and long-distance trains in one connection, door to door.
+
+## Frequently asked questions
+### Which transit app is the best?
+It depends on where you travel. For a single city, the operator's own app is often good. Publit is for everyone who wants local and long-distance transport all over Europe in one app, without ads and without an account.
+
+### Is Publit free?
+Yes. The apps for iPhone, Apple Watch and Android and the route planner in the browser are free, without ads and without a subscription.
+
+### Can I buy tickets in Publit?
+Not yet. Publit shows the connection; for now you buy the ticket from the operator. Ticket sales are planned and will start operator by operator.
+
+# The Moovit alternative without ads. (https://publit.eu/moovit-alternative/)
+
+Moovit is one of the biggest transit apps in the world. If you want the same job done without ads, trackers or an account, Publit is an open alternative for local and long-distance transport in Europe.
+
+## Moovit and Publit compared
+- Ads: Moovit shows ads in the free version; a subscription removes them. Publit has no ads and no subscription.
+- Trackers: Exodus Privacy found 14 trackers in Moovit for Android, including Google AdMob, Facebook Ads and AppsFlyer (report of 24 Nov 2026). Publit has none.
+- Open code: Moovit is not open source. Publit's code is on GitHub under AGPL-3.0, so anyone can check what the app does.
+- Across borders: Publit plans tram, bus and long-distance train in one connection across borders, for example from Vienna to Bratislava or Budapest.
+
+## Where Moovit is ahead
+- Tickets: Since 2025 Moovit sells long-distance tickets in more than 40 European countries. In Publit, ticket sales are still planned.
+- Cities worldwide: Moovit lists more than 3,200 cities worldwide. Publit focuses on Europe and uses open timetable data; where an operator publishes none, its lines are missing.
+Facts about Moovit from its App Store listing, moovit.com and Exodus Privacy, as of December 2026.
+
+## What Publit does differently
+- Independent: Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too.
+- No ads, no tracking: No ads, no analytics libraries, no account needed. Your location is only used for the search.
+- Open: The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.
+- Local and long distance together: Tram, bus, metro, regional and long-distance trains in one connection, door to door.
+
+## Frequently asked questions
+### Is Publit a good Moovit alternative?
+For Europe yes, if you care about no ads and privacy: Publit shows departures, routes and live trips without ads, trackers or an account. You cannot buy tickets in Publit yet.
+
+### Is Publit available for Android?
+Yes, Publit for Android is in testing on Google Play and available as an APK on GitHub. For iPhone, Publit is on the App Store.
+
+### Where does Publit get its timetables?
+From operators' open timetable and real-time data, bundled by the community project Transitous. In Vienna, live data from Wiener Linien is added directly.
+
+# Öffi for iPhone? Publit. (https://publit.eu/oeffi-app-iphone/)
+
+Öffi by Andreas Schildbach has been a favourite of many Android users for years: open, simple, ad-free. There is no Öffi for iPhone. Publit shares the same values and runs on iPhone, Apple Watch and Android.
+
+## Öffi and Publit compared
+- Platforms: Öffi runs on Android only. The app called “Öffis” on the App Store comes from a different maker. Publit is available for iPhone, Apple Watch, Android and in the browser.
+- Both open: Öffi is licensed under GPL-3.0, Publit under AGPL-3.0. You can read the code of both.
+- One network instead of many: In Öffi you pick the network (transport authority). Publit plans all of Europe in one search, including trips across several countries.
+- Watch and lock screen: Publit follows the trip stop by stop as a Live Activity and on the Apple Watch and reminds you to get off.
+
+## Where Öffi is ahead
+- Official interfaces: Öffi uses the transport authorities' journey planners (HAFAS/EFA) and so has very good real-time data in Germany, Austria and Switzerland. Publit uses open data; where an operator publishes no real-time data, it shows the timetable.
+- Over ten years: Öffi is long established with a loyal community. Publit is young and grows with its users' wishes.
+Facts about Öffi from oeffi.schildbach.de and F-Droid, as of December 2026.
+
+## What Publit does differently
+- Independent: Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too.
+- No ads, no tracking: No ads, no analytics libraries, no account needed. Your location is only used for the search.
+- Open: The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.
+- Local and long distance together: Tram, bus, metro, regional and long-distance trains in one connection, door to door.
+
+## Frequently asked questions
+### Is Öffi available for iPhone?
+No. Öffi by Andreas Schildbach is Android only. An open, ad-free transit app for iPhone is Publit.
+
+### Does Publit work on the Apple Watch?
+Yes. The watch shows departures nearby and follows the live trip until you get off.
+
+### Do I need an account?
+No. Departures, routes and live trips work without signing in.
+
+# A Citymapper alternative for all of Europe. (https://publit.eu/citymapper-alternative/)
+
+Citymapper is at home in the big metropolitan areas. Once your trip leaves the city, for a smaller town or across a border, Publit takes over: one route planner for local and long-distance transport across Europe.
+
+## Citymapper and Publit compared
+- Coverage: Citymapper picks individual big cities, among them London, Paris, Madrid and about a dozen German cities. Publit uses the open timetables of whole countries, small towns and villages included.
+- Long distance: Publit plans long-distance trains and buses in the same search as trams and buses, also across borders.
+- Ads and subscription: Citymapper is funded partly by ads and the CLUB subscription that removes them. Publit has neither ads nor a subscription.
+- Open code: Citymapper is not open source. Publit's code is on GitHub under AGPL-3.0.
+
+## Where Citymapper is ahead
+- Polish in big cities: In its cities, Citymapper curates data itself, such as exits and carriage tips, and has been refined for years.
+Facts about Citymapper from its App Store listing and citymapper.com, as of December 2026.
+
+## What Publit does differently
+- Independent: Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too.
+- No ads, no tracking: No ads, no analytics libraries, no account needed. Your location is only used for the search.
+- Open: The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.
+- Local and long distance together: Tram, bus, metro, regional and long-distance trains in one connection, door to door.
+
+## Frequently asked questions
+### Is Citymapper available in my city?
+Citymapper lists the cities it covers on citymapper.com. Publit plans wherever operators publish open timetables, in 29 European countries.
+
+### Is Publit free?
+Yes, without ads and without a subscription.
+
+# A Google Maps alternative, just for public transport. (https://publit.eu/google-maps-alternative-oeffis/)
+
+Google Maps is on every phone and does a little of everything. Publit does one thing thoroughly: buses and trains all over Europe, from the departure outside your door to the long-distance train across the border, with no account and no ads.
+
+## What Publit does differently for transit riders
+- Changes that work: Publit rates every change: how tight is it, how far do you walk? The connection that actually works wins.
+- Live trip until you get off: Publit follows you stop by stop, also on the lock screen and the watch, and reminds you in time to get off.
+- Your tickets: Add your KlimaTicket, Deutschlandticket or annual pass, and Publit can show only trips your ticket covers.
+- No account, no ads: Google is funded by advertising. Publit has no ads, no trackers and needs no account.
+
+## Where Google Maps is ahead
+- One map for everything: Google Maps combines transit with driving, cycling, shops and reviews, and comes preinstalled on many phones.
+Facts about Google Maps from google.com/maps, as of December 2026.
+
+## What Publit does differently
+- Independent: Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too.
+- No ads, no tracking: No ads, no analytics libraries, no account needed. Your location is only used for the search.
+- Open: The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.
+- Local and long distance together: Tram, bus, metro, regional and long-distance trains in one connection, door to door.
+
+## Frequently asked questions
+### Does Publit show walking and addresses?
+Yes. Type an address instead of a stop and Publit adds the way to the stop and from the last stop to your destination.
+
+### Is there a browser version?
+Yes, the route planner on publit.eu runs in the browser, without signing in.
+
+# Across Europe by public transport: guides. (https://publit.eu/ratgeber/)
+
+Practical guides for travelling by bus and train, from the ride to the airport to an Interrail tour. Every page links the matching connections in the route planner.
+
+## Guides
+- Plan an Interrail route: How to plan an Interrail trip with Publit: find routes, check reservations, replan on the way.
+- To the airport by public transport: How long it takes from the main station to the airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.
+- Across borders from Vienna: Bratislava, Budapest, Prague and Munich in one route, door to door.
+- KlimaTicket and Deutschlandticket: How Publit shows only trips your ticket covers.
+
+## Cities
+- Public transport in Vienna: What leaves Wien Hauptbahnhof, with example trips.
+- Public transport in Budapest: What leaves Keleti station and how to get to the airport.
+- Public transport in Prague: What leaves the main station and how to get to the airport.
+- All countries and cities: Route planner for 29 European countries.
+
+## Frequently asked questions
+### Where do the figures in the guides come from?
+From operators' open timetable data via Transitous, each with the date it was checked. The route planner always shows current connections.
+
+# Plan an Interrail route, step by step. (https://publit.eu/interrail-route-planen/)
+
+With an Interrail pass you can travel all over Europe. The only question is: which train, when? Publit searches connections across borders in one search and guides you on the way. You manage the pass itself in the official Interrail app.
+
+## Your route in four steps
+- 1. Sketch the route: Enter start and destination, say Vienna and Venice. Publit shows connections with all changes, even when several railways run them.
+- 2. Check reservations: Many high-speed and night trains require an extra reservation with Interrail. The Interrail app and the operator show whether a train does.
+- 3. Regional trains as plan B: Regional trains usually need no reservation. With Earlier/Later you find alternatives when a train is fully booked.
+- 4. Replan live on the way: Publit shows delays where operators publish real-time data, checks your changes and finds a new connection when one breaks.
+
+## Popular routes
+- Vienna – Salzburg: Railjet and Westbahn on the western line.
+- Vienna – Budapest: Direct Railjets in about two and a half hours.
+- Munich – Berlin: ICE across Germany.
+- Zurich – Milan: Through the Gotthard to Italy.
+- Paris – Lyon: TGV to the south.
+- Barcelona – Madrid: High speed across Spain.
+
+## Frequently asked questions
+### Is Publit an Interrail app?
+No. Publit is a route planner for buses and trains all over Europe. You activate and show your pass in the official Interrail app (Rail Planner). Publit helps you find and replan connections.
+
+### Does Publit show whether I need a reservation?
+Not reliably for every train. Check reservation requirements in the Interrail app or with the operator.
+
+### Is the Interrail pass valid on city buses and trams?
+Usually not. For city transport you normally need a separate ticket from the local operator.
+
+# To the airport by public transport. (https://publit.eu/oeffis-zum-flughafen/)
+
+How long does it take from the main station to the airport, and on which line? The best connection in the timetable for Tuesday, 15 December 2026, from 8 am. For your own departure, the route planner works it out live.
+
+## From the main station to the airport
+- Vienna: 14 min: Wien Hauptbahnhof → Vienna Airport, direct, with IC 541.
+- Graz: 38 min: Graz Hbf → Graz Airport, 1 change, with S1, 671.
+- Salzburg: 27 min: Salzburg Hbf → Salzburg Airport, direct, with 2.
+- Innsbruck: 17 min: Innsbruck Hbf → Innsbruck Airport, direct, with F.
+- Munich: 49 min: München Hbf → Munich Airport, direct, with S8.
+- Prague: 34 min: Praha hl.n. → Prague Airport, direct, with AE.
+- Bratislava: 24 min: Bratislava hl st → Bratislava Airport, direct, with 61.
+- Budapest: 42 min: Budapest-Keleti → Budapest Airport, 1 change, with M4, 100E.
+Source: open timetable data via Transitous. Travel time includes walking; where there are several options, the fastest one with few changes counts.
+
+## Tips for the ride
+- Sort out the ticket first: Airport trains and buses often have their own fares or zones. Check the ticket with the operator before you board.
+- Leave a buffer: Publit checks every change and shows delays where operators publish real-time data. For a flight, taking one connection earlier still pays off.
+- Door to door: Enter your address instead of the main station and Publit plans the whole way to the terminal.
+
+## Frequently asked questions
+### How do I get to Vienna Airport by public transport?
+From Wien Hauptbahnhof the best connection in the timetable took 14 min (direct, with IC 541). From elsewhere, the route planner shows the fastest connection.
+
+### Does Publit plan flights?
+No. Publit plans buses, trains and ferries, not flights. It gets you to the airport and onwards from it.

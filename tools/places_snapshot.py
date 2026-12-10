@@ -74,6 +74,14 @@ def main():
                 "operators": sorted({l["agencyName"] for i in its for l in i["legs"] if l.get("agencyName")})[:6],
             }
             print(r, out["routes"][r]["fastest"], out["routes"][r]["lines"])
+    # a route that finds nothing this time (e.g. a feed is missing for a while) keeps its last result with that date
+    try:
+        old = json.loads((ROOT / "tools" / "places_snapshot.json").read_text())
+        for r, v in old["routes"].items():
+            if r not in out["routes"] and any(r in c["routes"] for c in data["countries"]):
+                out["routes"][r] = dict(v, date=v.get("date", old["date"]))
+    except (OSError, ValueError, KeyError):
+        pass
     (ROOT / "tools" / "places_snapshot.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
 
 

@@ -74,8 +74,9 @@ def render(p, version):
         cards = []
         for ci, c in enumerate(s["cards"]):
             ck = f"{k}c{ci}"
-            en[ck], en[ck + "x"] = c["t_en"], c["x_en"]
-            cards.append(f'      <div class="card"><h3 data-t="{ck}">{esc(c["t"])}</h3><p data-t="{ck}x">{esc(c["x"])}</p></div>')
+            en[ck], en[ck + "x"] = c["t_en"] + (" →" if c.get("href") else ""), c["x_en"]
+            title = f'<a href="{esc(c["href"])}" data-t="{ck}">{esc(c["t"])} →</a>' if c.get("href") else f'<span data-t="{ck}">{esc(c["t"])}</span>'
+            cards.append(f'      <div class="card"><h3>{title}</h3><p data-t="{ck}x">{esc(c["x"])}</p></div>')
         note = ""
         if s.get("note"):
             en[k + "n"] = s["note_en"]

@@ -565,5 +565,1029 @@
         "t_en": "Publit in Vienna →"
       }
     ]
+  },
+  {
+    "slug": "alternativen",
+    "crumb": "Alternativen und Vergleiche",
+    "title": "Öffi-Apps im Vergleich: Alternativen zu Moovit, Google Maps & Co. | Publit",
+    "title_en": "Transit apps compared: alternatives to Moovit, Google Maps and more | Publit",
+    "description": "Öffi-Apps ehrlich verglichen: Publit als Alternative zu Moovit, Citymapper, Google Maps und Öffi fürs iPhone. Was jede App besser kann und wo Publit anders ist.",
+    "kicker": "Alternativen und Vergleiche",
+    "kicker_en": "Alternatives and comparisons",
+    "h1": "Öffi-Apps im ehrlichen Vergleich.",
+    "h1_en": "Transit apps, compared honestly.",
+    "lead": "Es gibt viele gute Apps für Bus und Bahn. Hier steht, was die bekannten Apps können, wo sie Publit voraus sind und wann Publit die bessere Wahl ist: unabhängig, werbefrei und offen.",
+    "lead_en": "There are many good apps for buses and trains. Here is what the well-known apps do, where they are ahead of Publit and when Publit is the better choice: independent, ad-free and open.",
+    "sections": [
+      {
+        "h": "Vergleiche",
+        "h_en": "Comparisons",
+        "cards": [
+          {
+            "t": "Moovit-Alternative",
+            "x": "Moovit kennt sehr viele Städte und verkauft Tickets. Publit kommt ohne Werbung und Tracker aus.",
+            "t_en": "Moovit alternative",
+            "x_en": "Moovit knows a great many cities and sells tickets. Publit works without ads and trackers.",
+            "href": "../moovit-alternative/"
+          },
+          {
+            "t": "Öffi fürs iPhone",
+            "x": "Öffi gibt es nur für Android. Publit ist ebenfalls offen und läuft auf iPhone und Apple Watch.",
+            "t_en": "Öffi for iPhone",
+            "x_en": "Öffi is Android only. Publit is open source too and runs on iPhone and Apple Watch.",
+            "href": "../oeffi-app-iphone/"
+          },
+          {
+            "t": "Citymapper-Alternative",
+            "x": "Citymapper ist stark in ausgewählten Großstädten. Publit plant auch auf dem Land und über die Grenze.",
+            "t_en": "Citymapper alternative",
+            "x_en": "Citymapper is strong in selected big cities. Publit also plans in the countryside and across borders.",
+            "href": "../citymapper-alternative/"
+          },
+          {
+            "t": "Google-Maps-Alternative für Öffis",
+            "x": "Google Maps kann alles ein bisschen. Publit ist nur für Öffis gebaut, ohne Konto.",
+            "t_en": "Google Maps alternative for transit",
+            "x_en": "Google Maps does a bit of everything. Publit is built only for public transport, with no account.",
+            "href": "../google-maps-alternative-oeffis/"
+          },
+          {
+            "t": "Öffi-Apps und Tracker",
+            "x": "Wie viele Tracker stecken in Moovit, DB Navigator, wegfinder und ÖBB? Die Zahlen von Exodus Privacy.",
+            "t_en": "Transit apps and trackers",
+            "x_en": "How many trackers are in Moovit, DB Navigator, wegfinder and ÖBB? The figures from Exodus Privacy.",
+            "href": "../oeffi-app-ohne-tracking/"
+          }
+        ],
+        "note": "Stand der Angaben über andere Apps: Dezember 2026, aus deren Store-Einträgen und Websites. Fehlt etwas oder hat sich etwas geändert? Schreib an support@publit.eu.",
+        "note_en": "Facts about other apps as of December 2026, from their store listings and websites. Something missing or changed? Write to support@publit.eu."
+      },
+      {
+        "h": "Was Publit anders macht",
+        "h_en": "What Publit does differently",
+        "cards": [
+          {
+            "t": "Unabhängig",
+            "x": "Publit gehört keinem Verkehrsunternehmen und keinem Konzern. Es zeigt alle Betriebe in einer Suche, auch über die Grenze.",
+            "t_en": "Independent",
+            "x_en": "Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too."
+          },
+          {
+            "t": "Werbefrei und ohne Tracking",
+            "x": "Keine Werbung, keine Analyse-Bibliotheken, kein Konto nötig. Dein Standort dient nur der Suche.",
+            "t_en": "No ads, no tracking",
+            "x_en": "No ads, no analytics libraries, no account needed. Your location is only used for the search.",
+            "href": "../oeffi-app-ohne-tracking/"
+          },
+          {
+            "t": "Offen",
+            "x": "Der Code ist offen (AGPL-3.0). Die Fahrpläne kommen aus offenen Daten der Verkehrsbetriebe über Transitous.",
+            "t_en": "Open",
+            "x_en": "The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.",
+            "href": "../open/"
+          },
+          {
+            "t": "Nah- und Fernverkehr zusammen",
+            "x": "Bim, Bus, U-Bahn, Regionalzug und Fernzug in einer Verbindung, von Tür zu Tür.",
+            "t_en": "Local and long distance together",
+            "x_en": "Tram, bus, metro, regional and long-distance trains in one connection, door to door.",
+            "href": "../oeffis/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Welche Öffi-App ist die beste?",
+        "a": "Das hängt davon ab, wo du fährst. Für eine einzelne Stadt ist oft die App des Verkehrsbetriebs gut. Publit ist für alle gedacht, die Nah- und Fernverkehr in ganz Europa in einer App wollen, ohne Werbung und ohne Konto.",
+        "q_en": "Which transit app is the best?",
+        "a_en": "It depends on where you travel. For a single city, the operator's own app is often good. Publit is for everyone who wants local and long-distance transport all over Europe in one app, without ads and without an account."
+      },
+      {
+        "q": "Ist Publit kostenlos?",
+        "a": "Ja. Die Apps für iPhone, Apple Watch und Android und der Routenplaner im Browser sind kostenlos, ohne Werbung und ohne Abo.",
+        "q_en": "Is Publit free?",
+        "a_en": "Yes. The apps for iPhone, Apple Watch and Android and the route planner in the browser are free, without ads and without a subscription."
+      },
+      {
+        "q": "Kann ich in Publit Tickets kaufen?",
+        "a": "Noch nicht. Publit zeigt die Verbindung, das Ticket kaufst du vorerst beim Verkehrsunternehmen. Der Ticketkauf ist geplant und startet Betrieb für Betrieb.",
+        "q_en": "Can I buy tickets in Publit?",
+        "a_en": "Not yet. Publit shows the connection; for now you buy the ticket from the operator. Ticket sales are planned and will start operator by operator."
+      }
+    ],
+    "links": [
+      {
+        "href": "../oeffis/",
+        "t": "Öffis nach Land →",
+        "t_en": "Public transport by country →"
+      },
+      {
+        "href": "../ratgeber/",
+        "t": "Ratgeber →",
+        "t_en": "Guides →"
+      },
+      {
+        "href": "../routenplaner/",
+        "t": "Routenplaner →",
+        "t_en": "Route planner →"
+      }
+    ]
+  },
+  {
+    "slug": "moovit-alternative",
+    "crumb": "Moovit-Alternative",
+    "title": "Moovit-Alternative ohne Werbung und Tracking | Publit",
+    "title_en": "Moovit alternative without ads or tracking | Publit",
+    "description": "Publit als Moovit-Alternative: Öffi-App für Europa ohne Werbung, ohne Tracker und ohne Konto, mit offenem Code. Ehrlicher Vergleich, auch wo Moovit vorne liegt.",
+    "kicker": "Alternativen",
+    "kicker_en": "Alternatives",
+    "h1": "Die Moovit-Alternative ohne Werbung.",
+    "h1_en": "The Moovit alternative without ads.",
+    "lead": "Moovit ist eine der größten Öffi-Apps der Welt. Wer dieselbe Aufgabe ohne Werbung, ohne Tracker und ohne Konto erledigen will, findet in Publit eine offene Alternative für Nah- und Fernverkehr in Europa.",
+    "lead_en": "Moovit is one of the biggest transit apps in the world. If you want the same job done without ads, trackers or an account, Publit is an open alternative for local and long-distance transport in Europe.",
+    "sections": [
+      {
+        "h": "Moovit und Publit im Vergleich",
+        "h_en": "Moovit and Publit compared",
+        "cards": [
+          {
+            "t": "Werbung",
+            "x": "Moovit zeigt in der kostenlosen Version Werbung, ein Abo entfernt sie. Publit hat keine Werbung und kein Abo.",
+            "t_en": "Ads",
+            "x_en": "Moovit shows ads in the free version; a subscription removes them. Publit has no ads and no subscription."
+          },
+          {
+            "t": "Tracker",
+            "x": "Exodus Privacy fand in Moovit für Android 14 Tracker, darunter Google AdMob, Facebook Ads und AppsFlyer (Bericht vom 24.11.2026). Publit enthält keine.",
+            "t_en": "Trackers",
+            "x_en": "Exodus Privacy found 14 trackers in Moovit for Android, including Google AdMob, Facebook Ads and AppsFlyer (report of 24 Nov 2026). Publit has none.",
+            "href": "../oeffi-app-ohne-tracking/"
+          },
+          {
+            "t": "Offener Code",
+            "x": "Moovit ist nicht quelloffen. Publits Code steht unter AGPL-3.0 auf GitHub, jede und jeder kann nachprüfen, was die App tut.",
+            "t_en": "Open code",
+            "x_en": "Moovit is not open source. Publit's code is on GitHub under AGPL-3.0, so anyone can check what the app does.",
+            "href": "../open/"
+          },
+          {
+            "t": "Über die Grenze",
+            "x": "Publit plant Bim, Bus und Fernzug in einer Verbindung über Ländergrenzen, zum Beispiel von Wien nach Bratislava oder Budapest.",
+            "t_en": "Across borders",
+            "x_en": "Publit plans tram, bus and long-distance train in one connection across borders, for example from Vienna to Bratislava or Budapest.",
+            "href": "../oeffis-ab-wien-ueber-grenzen/"
+          }
+        ]
+      },
+      {
+        "h": "Wo Moovit vorne liegt",
+        "h_en": "Where Moovit is ahead",
+        "cards": [
+          {
+            "t": "Tickets",
+            "x": "Moovit verkauft seit 2025 Fernverkehrstickets in über 40 Ländern Europas. In Publit ist der Ticketkauf erst geplant.",
+            "t_en": "Tickets",
+            "x_en": "Since 2025 Moovit sells long-distance tickets in more than 40 European countries. In Publit, ticket sales are still planned."
+          },
+          {
+            "t": "Städte weltweit",
+            "x": "Moovit nennt über 3.200 Städte weltweit. Publit konzentriert sich auf Europa und nutzt offene Fahrplandaten; wo ein Betrieb keine veröffentlicht, fehlen seine Linien.",
+            "t_en": "Cities worldwide",
+            "x_en": "Moovit lists more than 3,200 cities worldwide. Publit focuses on Europe and uses open timetable data; where an operator publishes none, its lines are missing.",
+            "href": "../abdeckung/"
+          }
+        ],
+        "note": "Angaben zu Moovit aus dem App-Store-Eintrag, von moovit.com und Exodus Privacy, Stand Dezember 2026.",
+        "note_en": "Facts about Moovit from its App Store listing, moovit.com and Exodus Privacy, as of December 2026."
+      },
+      {
+        "h": "Was Publit anders macht",
+        "h_en": "What Publit does differently",
+        "cards": [
+          {
+            "t": "Unabhängig",
+            "x": "Publit gehört keinem Verkehrsunternehmen und keinem Konzern. Es zeigt alle Betriebe in einer Suche, auch über die Grenze.",
+            "t_en": "Independent",
+            "x_en": "Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too."
+          },
+          {
+            "t": "Werbefrei und ohne Tracking",
+            "x": "Keine Werbung, keine Analyse-Bibliotheken, kein Konto nötig. Dein Standort dient nur der Suche.",
+            "t_en": "No ads, no tracking",
+            "x_en": "No ads, no analytics libraries, no account needed. Your location is only used for the search.",
+            "href": "../oeffi-app-ohne-tracking/"
+          },
+          {
+            "t": "Offen",
+            "x": "Der Code ist offen (AGPL-3.0). Die Fahrpläne kommen aus offenen Daten der Verkehrsbetriebe über Transitous.",
+            "t_en": "Open",
+            "x_en": "The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.",
+            "href": "../open/"
+          },
+          {
+            "t": "Nah- und Fernverkehr zusammen",
+            "x": "Bim, Bus, U-Bahn, Regionalzug und Fernzug in einer Verbindung, von Tür zu Tür.",
+            "t_en": "Local and long distance together",
+            "x_en": "Tram, bus, metro, regional and long-distance trains in one connection, door to door.",
+            "href": "../oeffis/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ist Publit eine gute Moovit-Alternative?",
+        "a": "Für Europa ja, wenn dir Werbefreiheit und Datenschutz wichtig sind: Publit zeigt Abfahrten, Routen und Live-Fahrt ohne Werbung, ohne Tracker und ohne Konto. Tickets kaufen kannst du in Publit noch nicht.",
+        "q_en": "Is Publit a good Moovit alternative?",
+        "a_en": "For Europe yes, if you care about no ads and privacy: Publit shows departures, routes and live trips without ads, trackers or an account. You cannot buy tickets in Publit yet."
+      },
+      {
+        "q": "Gibt es Publit auch für Android?",
+        "a": "Ja, Publit für Android ist im Test bei Google Play und als APK auf GitHub. Für das iPhone gibt es Publit im App Store.",
+        "q_en": "Is Publit available for Android?",
+        "a_en": "Yes, Publit for Android is in testing on Google Play and available as an APK on GitHub. For iPhone, Publit is on the App Store."
+      },
+      {
+        "q": "Woher hat Publit seine Fahrpläne?",
+        "a": "Aus offenen Fahrplan- und Echtzeitdaten der Verkehrsbetriebe, gebündelt vom Community-Projekt Transitous. In Wien kommen Live-Daten der Wiener Linien direkt dazu.",
+        "q_en": "Where does Publit get its timetables?",
+        "a_en": "From operators' open timetable and real-time data, bundled by the community project Transitous. In Vienna, live data from Wiener Linien is added directly."
+      }
+    ],
+    "links": [
+      {
+        "href": "../alternativen/",
+        "t": "Alle Vergleiche →",
+        "t_en": "All comparisons →"
+      },
+      {
+        "href": "../oeffi-app-ohne-tracking/",
+        "t": "Öffi-Apps und Tracker →",
+        "t_en": "Transit apps and trackers →"
+      },
+      {
+        "href": "../oeffis/",
+        "t": "Öffis nach Land →",
+        "t_en": "Public transport by country →"
+      }
+    ]
+  },
+  {
+    "slug": "oeffi-app-iphone",
+    "crumb": "Öffi fürs iPhone",
+    "title": "Öffi fürs iPhone? Die offene Alternative für iOS | Publit",
+    "title_en": "Öffi for iPhone? The open-source alternative for iOS | Publit",
+    "description": "Öffi gibt es nur für Android. Publit ist die offene Öffi-App fürs iPhone und die Apple Watch: Abfahrten, Routen und Live-Fahrt in ganz Europa, ohne Konto und ohne Werbung.",
+    "kicker": "Alternativen",
+    "kicker_en": "Alternatives",
+    "h1": "Öffi fürs iPhone? Publit.",
+    "h1_en": "Öffi for iPhone? Publit.",
+    "lead": "Öffi von Andreas Schildbach ist seit Jahren die Lieblings-App vieler Android-Nutzer: offen, schlicht, ohne Werbung. Fürs iPhone gibt es Öffi nicht. Publit verfolgt dieselben Werte und läuft auf iPhone, Apple Watch und Android.",
+    "lead_en": "Öffi by Andreas Schildbach has been a favourite of many Android users for years: open, simple, ad-free. There is no Öffi for iPhone. Publit shares the same values and runs on iPhone, Apple Watch and Android.",
+    "sections": [
+      {
+        "h": "Öffi und Publit im Vergleich",
+        "h_en": "Öffi and Publit compared",
+        "cards": [
+          {
+            "t": "Plattformen",
+            "x": "Öffi läuft nur auf Android. Die App „Öffis“ im App Store stammt von einem anderen Anbieter. Publit gibt es für iPhone, Apple Watch, Android und im Browser.",
+            "t_en": "Platforms",
+            "x_en": "Öffi runs on Android only. The app called “Öffis” on the App Store comes from a different maker. Publit is available for iPhone, Apple Watch, Android and in the browser."
+          },
+          {
+            "t": "Beide offen",
+            "x": "Öffi steht unter GPL-3.0, Publit unter AGPL-3.0. Bei beiden kannst du den Code lesen.",
+            "t_en": "Both open",
+            "x_en": "Öffi is licensed under GPL-3.0, Publit under AGPL-3.0. You can read the code of both.",
+            "href": "../open/"
+          },
+          {
+            "t": "Ein Netz statt vieler",
+            "x": "In Öffi wählst du das Netz (Verbund) aus. Publit plant ganz Europa in einer Suche, auch Fahrten, die über mehrere Länder gehen.",
+            "t_en": "One network instead of many",
+            "x_en": "In Öffi you pick the network (transport authority). Publit plans all of Europe in one search, including trips across several countries."
+          },
+          {
+            "t": "Uhr und Sperrbildschirm",
+            "x": "Publit begleitet die Fahrt Halt für Halt als Live-Aktivität und auf der Apple Watch und erinnert dich ans Aussteigen.",
+            "t_en": "Watch and lock screen",
+            "x_en": "Publit follows the trip stop by stop as a Live Activity and on the Apple Watch and reminds you to get off."
+          }
+        ]
+      },
+      {
+        "h": "Wo Öffi vorne liegt",
+        "h_en": "Where Öffi is ahead",
+        "cards": [
+          {
+            "t": "Amtliche Schnittstellen",
+            "x": "Öffi nutzt die Auskunftssysteme der Verbünde (HAFAS/EFA) und hat dadurch in Deutschland, Österreich und der Schweiz sehr gute Echtzeit. Publit nutzt offene Daten; wo ein Betrieb keine Echtzeit veröffentlicht, zeigt es den Fahrplan.",
+            "t_en": "Official interfaces",
+            "x_en": "Öffi uses the transport authorities' journey planners (HAFAS/EFA) and so has very good real-time data in Germany, Austria and Switzerland. Publit uses open data; where an operator publishes no real-time data, it shows the timetable."
+          },
+          {
+            "t": "Seit über zehn Jahren",
+            "x": "Öffi ist lange eingeführt und hat eine treue Gemeinde. Publit ist jung und wächst mit den Wünschen seiner Nutzer.",
+            "t_en": "Over ten years",
+            "x_en": "Öffi is long established with a loyal community. Publit is young and grows with its users' wishes.",
+            "href": "../wuensche/"
+          }
+        ],
+        "note": "Angaben zu Öffi von oeffi.schildbach.de und F-Droid, Stand Dezember 2026.",
+        "note_en": "Facts about Öffi from oeffi.schildbach.de and F-Droid, as of December 2026."
+      },
+      {
+        "h": "Was Publit anders macht",
+        "h_en": "What Publit does differently",
+        "cards": [
+          {
+            "t": "Unabhängig",
+            "x": "Publit gehört keinem Verkehrsunternehmen und keinem Konzern. Es zeigt alle Betriebe in einer Suche, auch über die Grenze.",
+            "t_en": "Independent",
+            "x_en": "Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too."
+          },
+          {
+            "t": "Werbefrei und ohne Tracking",
+            "x": "Keine Werbung, keine Analyse-Bibliotheken, kein Konto nötig. Dein Standort dient nur der Suche.",
+            "t_en": "No ads, no tracking",
+            "x_en": "No ads, no analytics libraries, no account needed. Your location is only used for the search.",
+            "href": "../oeffi-app-ohne-tracking/"
+          },
+          {
+            "t": "Offen",
+            "x": "Der Code ist offen (AGPL-3.0). Die Fahrpläne kommen aus offenen Daten der Verkehrsbetriebe über Transitous.",
+            "t_en": "Open",
+            "x_en": "The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.",
+            "href": "../open/"
+          },
+          {
+            "t": "Nah- und Fernverkehr zusammen",
+            "x": "Bim, Bus, U-Bahn, Regionalzug und Fernzug in einer Verbindung, von Tür zu Tür.",
+            "t_en": "Local and long distance together",
+            "x_en": "Tram, bus, metro, regional and long-distance trains in one connection, door to door.",
+            "href": "../oeffis/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Gibt es Öffi für das iPhone?",
+        "a": "Nein. Öffi von Andreas Schildbach gibt es nur für Android. Eine offene, werbefreie Öffi-App fürs iPhone ist Publit.",
+        "q_en": "Is Öffi available for iPhone?",
+        "a_en": "No. Öffi by Andreas Schildbach is Android only. An open, ad-free transit app for iPhone is Publit."
+      },
+      {
+        "q": "Funktioniert Publit auch auf der Apple Watch?",
+        "a": "Ja. Die Uhr zeigt Abfahrten in der Nähe und begleitet die Live-Fahrt bis zum Aussteigen.",
+        "q_en": "Does Publit work on the Apple Watch?",
+        "a_en": "Yes. The watch shows departures nearby and follows the live trip until you get off."
+      },
+      {
+        "q": "Brauche ich ein Konto?",
+        "a": "Nein. Abfahrten, Routen und Live-Fahrt funktionieren ohne Anmeldung.",
+        "q_en": "Do I need an account?",
+        "a_en": "No. Departures, routes and live trips work without signing in."
+      }
+    ],
+    "links": [
+      {
+        "href": "../alternativen/",
+        "t": "Alle Vergleiche →",
+        "t_en": "All comparisons →"
+      },
+      {
+        "href": "../features/",
+        "t": "Alle Funktionen →",
+        "t_en": "All features →"
+      },
+      {
+        "href": "../oeffi-app-wien/",
+        "t": "Publit in Wien →",
+        "t_en": "Publit in Vienna →"
+      }
+    ]
+  },
+  {
+    "slug": "citymapper-alternative",
+    "crumb": "Citymapper-Alternative",
+    "title": "Citymapper-Alternative für ganz Europa, auch auf dem Land | Publit",
+    "title_en": "Citymapper alternative for all of Europe, countryside included | Publit",
+    "description": "Citymapper deckt ausgewählte Großstädte ab. Publit plant Öffis in ganz Europa, auch auf dem Land und über die Grenze, ohne Werbung, ohne Abo und mit offenem Code.",
+    "kicker": "Alternativen",
+    "kicker_en": "Alternatives",
+    "h1": "Citymapper-Alternative für ganz Europa.",
+    "h1_en": "A Citymapper alternative for all of Europe.",
+    "lead": "Citymapper ist in den großen Metropolen zu Hause. Sobald die Fahrt aus der Stadt hinausführt, in eine kleinere Stadt oder über die Grenze, hilft Publit weiter: ein Routenplaner für Nah- und Fernverkehr in ganz Europa.",
+    "lead_en": "Citymapper is at home in the big metropolitan areas. Once your trip leaves the city, for a smaller town or across a border, Publit takes over: one route planner for local and long-distance transport across Europe.",
+    "sections": [
+      {
+        "h": "Citymapper und Publit im Vergleich",
+        "h_en": "Citymapper and Publit compared",
+        "cards": [
+          {
+            "t": "Abdeckung",
+            "x": "Citymapper wählt einzelne Großstädte aus, darunter London, Paris, Madrid und rund ein Dutzend deutsche Städte. Publit nutzt die offenen Fahrpläne ganzer Länder, auch Kleinstädte und Dörfer.",
+            "t_en": "Coverage",
+            "x_en": "Citymapper picks individual big cities, among them London, Paris, Madrid and about a dozen German cities. Publit uses the open timetables of whole countries, small towns and villages included.",
+            "href": "../abdeckung/"
+          },
+          {
+            "t": "Fernverkehr",
+            "x": "Publit plant Fernzug und Fernbus in derselben Suche wie Bim und Bus, auch über Ländergrenzen.",
+            "t_en": "Long distance",
+            "x_en": "Publit plans long-distance trains and buses in the same search as trams and buses, also across borders.",
+            "href": "../oeffis/"
+          },
+          {
+            "t": "Werbung und Abo",
+            "x": "Citymapper finanziert sich auch über Werbung und das Abo CLUB, das sie entfernt. Publit hat weder Werbung noch Abo.",
+            "t_en": "Ads and subscription",
+            "x_en": "Citymapper is funded partly by ads and the CLUB subscription that removes them. Publit has neither ads nor a subscription."
+          },
+          {
+            "t": "Offener Code",
+            "x": "Citymapper ist nicht quelloffen. Publits Code steht unter AGPL-3.0 auf GitHub.",
+            "t_en": "Open code",
+            "x_en": "Citymapper is not open source. Publit's code is on GitHub under AGPL-3.0.",
+            "href": "../open/"
+          }
+        ]
+      },
+      {
+        "h": "Wo Citymapper vorne liegt",
+        "h_en": "Where Citymapper is ahead",
+        "cards": [
+          {
+            "t": "Feinschliff in Metropolen",
+            "x": "In seinen Städten bereitet Citymapper Daten selbst auf, etwa Ausgänge und Waggon-Empfehlungen, und ist seit Jahren poliert.",
+            "t_en": "Polish in big cities",
+            "x_en": "In its cities, Citymapper curates data itself, such as exits and carriage tips, and has been refined for years."
+          }
+        ],
+        "note": "Angaben zu Citymapper aus dem App-Store-Eintrag und von citymapper.com, Stand Dezember 2026.",
+        "note_en": "Facts about Citymapper from its App Store listing and citymapper.com, as of December 2026."
+      },
+      {
+        "h": "Was Publit anders macht",
+        "h_en": "What Publit does differently",
+        "cards": [
+          {
+            "t": "Unabhängig",
+            "x": "Publit gehört keinem Verkehrsunternehmen und keinem Konzern. Es zeigt alle Betriebe in einer Suche, auch über die Grenze.",
+            "t_en": "Independent",
+            "x_en": "Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too."
+          },
+          {
+            "t": "Werbefrei und ohne Tracking",
+            "x": "Keine Werbung, keine Analyse-Bibliotheken, kein Konto nötig. Dein Standort dient nur der Suche.",
+            "t_en": "No ads, no tracking",
+            "x_en": "No ads, no analytics libraries, no account needed. Your location is only used for the search.",
+            "href": "../oeffi-app-ohne-tracking/"
+          },
+          {
+            "t": "Offen",
+            "x": "Der Code ist offen (AGPL-3.0). Die Fahrpläne kommen aus offenen Daten der Verkehrsbetriebe über Transitous.",
+            "t_en": "Open",
+            "x_en": "The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.",
+            "href": "../open/"
+          },
+          {
+            "t": "Nah- und Fernverkehr zusammen",
+            "x": "Bim, Bus, U-Bahn, Regionalzug und Fernzug in einer Verbindung, von Tür zu Tür.",
+            "t_en": "Local and long distance together",
+            "x_en": "Tram, bus, metro, regional and long-distance trains in one connection, door to door.",
+            "href": "../oeffis/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ist Citymapper in meiner Stadt verfügbar?",
+        "a": "Welche Städte Citymapper abdeckt, steht auf citymapper.com. Publit plant überall dort, wo Verkehrsbetriebe offene Fahrpläne veröffentlichen, in 29 Ländern Europas.",
+        "q_en": "Is Citymapper available in my city?",
+        "a_en": "Citymapper lists the cities it covers on citymapper.com. Publit plans wherever operators publish open timetables, in 29 European countries."
+      },
+      {
+        "q": "Ist Publit kostenlos?",
+        "a": "Ja, ohne Werbung und ohne Abo.",
+        "q_en": "Is Publit free?",
+        "a_en": "Yes, without ads and without a subscription."
+      }
+    ],
+    "links": [
+      {
+        "href": "../alternativen/",
+        "t": "Alle Vergleiche →",
+        "t_en": "All comparisons →"
+      },
+      {
+        "href": "../oeffis/",
+        "t": "Öffis nach Land →",
+        "t_en": "Public transport by country →"
+      },
+      {
+        "href": "../routenplaner/",
+        "t": "Routenplaner →",
+        "t_en": "Route planner →"
+      }
+    ]
+  },
+  {
+    "slug": "google-maps-alternative-oeffis",
+    "crumb": "Google-Maps-Alternative für Öffis",
+    "title": "Google-Maps-Alternative für Öffis: ohne Konto, ohne Tracking | Publit",
+    "title_en": "Google Maps alternative for public transport: no account, no tracking | Publit",
+    "description": "Publit ist eine Alternative zu Google Maps für Bus und Bahn: nur für Öffis gebaut, mit Umstiegs-Check, Live-Fahrt und Aussteige-Erinnerung, ohne Konto und ohne Werbung.",
+    "kicker": "Alternativen",
+    "kicker_en": "Alternatives",
+    "h1": "Eine Alternative zu Google Maps, nur für Öffis.",
+    "h1_en": "A Google Maps alternative, just for public transport.",
+    "lead": "Google Maps ist auf jedem Handy und kann vieles ein bisschen. Publit kann eine Sache gründlich: Bus und Bahn in ganz Europa, von der Abfahrt vor der Tür bis zum Fernzug über die Grenze, ohne Konto und ohne Werbung.",
+    "lead_en": "Google Maps is on every phone and does a little of everything. Publit does one thing thoroughly: buses and trains all over Europe, from the departure outside your door to the long-distance train across the border, with no account and no ads.",
+    "sections": [
+      {
+        "h": "Was Publit für Öffi-Fahrer anders macht",
+        "h_en": "What Publit does differently for transit riders",
+        "cards": [
+          {
+            "t": "Umstiege, die klappen",
+            "x": "Publit bewertet jeden Umstieg: Wie knapp ist er, wie weit gehst du? So gewinnt die Verbindung, die wirklich funktioniert.",
+            "t_en": "Changes that work",
+            "x_en": "Publit rates every change: how tight is it, how far do you walk? The connection that actually works wins."
+          },
+          {
+            "t": "Live-Fahrt bis zum Aussteigen",
+            "x": "Publit begleitet dich Halt für Halt, auch auf dem Sperrbildschirm und der Uhr, und erinnert dich rechtzeitig ans Aussteigen.",
+            "t_en": "Live trip until you get off",
+            "x_en": "Publit follows you stop by stop, also on the lock screen and the watch, and reminds you in time to get off."
+          },
+          {
+            "t": "Deine Tickets",
+            "x": "Hinterlege KlimaTicket, Deutschlandticket oder Jahreskarte, und Publit zeigt auf Wunsch nur Fahrten, die dein Ticket abdeckt.",
+            "t_en": "Your tickets",
+            "x_en": "Add your KlimaTicket, Deutschlandticket or annual pass, and Publit can show only trips your ticket covers.",
+            "href": "../klimaticket-deutschlandticket/"
+          },
+          {
+            "t": "Ohne Konto und Werbung",
+            "x": "Google finanziert sich über Werbung. Publit hat keine Werbung, keine Tracker und braucht kein Konto.",
+            "t_en": "No account, no ads",
+            "x_en": "Google is funded by advertising. Publit has no ads, no trackers and needs no account.",
+            "href": "../oeffi-app-ohne-tracking/"
+          }
+        ]
+      },
+      {
+        "h": "Wo Google Maps vorne liegt",
+        "h_en": "Where Google Maps is ahead",
+        "cards": [
+          {
+            "t": "Eine Karte für alles",
+            "x": "Google Maps verbindet Öffis mit Auto, Rad, Geschäften und Bewertungen und ist auf vielen Handys schon installiert.",
+            "t_en": "One map for everything",
+            "x_en": "Google Maps combines transit with driving, cycling, shops and reviews, and comes preinstalled on many phones."
+          }
+        ],
+        "note": "Angaben zu Google Maps von google.com/maps, Stand Dezember 2026.",
+        "note_en": "Facts about Google Maps from google.com/maps, as of December 2026."
+      },
+      {
+        "h": "Was Publit anders macht",
+        "h_en": "What Publit does differently",
+        "cards": [
+          {
+            "t": "Unabhängig",
+            "x": "Publit gehört keinem Verkehrsunternehmen und keinem Konzern. Es zeigt alle Betriebe in einer Suche, auch über die Grenze.",
+            "t_en": "Independent",
+            "x_en": "Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too."
+          },
+          {
+            "t": "Werbefrei und ohne Tracking",
+            "x": "Keine Werbung, keine Analyse-Bibliotheken, kein Konto nötig. Dein Standort dient nur der Suche.",
+            "t_en": "No ads, no tracking",
+            "x_en": "No ads, no analytics libraries, no account needed. Your location is only used for the search.",
+            "href": "../oeffi-app-ohne-tracking/"
+          },
+          {
+            "t": "Offen",
+            "x": "Der Code ist offen (AGPL-3.0). Die Fahrpläne kommen aus offenen Daten der Verkehrsbetriebe über Transitous.",
+            "t_en": "Open",
+            "x_en": "The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.",
+            "href": "../open/"
+          },
+          {
+            "t": "Nah- und Fernverkehr zusammen",
+            "x": "Bim, Bus, U-Bahn, Regionalzug und Fernzug in einer Verbindung, von Tür zu Tür.",
+            "t_en": "Local and long distance together",
+            "x_en": "Tram, bus, metro, regional and long-distance trains in one connection, door to door.",
+            "href": "../oeffis/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Zeigt Publit auch Fußwege und Adressen?",
+        "a": "Ja. Gib eine Adresse statt einer Haltestelle ein, dann plant Publit den Weg zur Haltestelle und vom Ausstieg zum Ziel dazu.",
+        "q_en": "Does Publit show walking and addresses?",
+        "a_en": "Yes. Type an address instead of a stop and Publit adds the way to the stop and from the last stop to your destination."
+      },
+      {
+        "q": "Gibt es Publit im Browser?",
+        "a": "Ja, der Routenplaner auf publit.eu läuft im Browser, ohne Anmeldung.",
+        "q_en": "Is there a browser version?",
+        "a_en": "Yes, the route planner on publit.eu runs in the browser, without signing in."
+      }
+    ],
+    "links": [
+      {
+        "href": "../alternativen/",
+        "t": "Alle Vergleiche →",
+        "t_en": "All comparisons →"
+      },
+      {
+        "href": "../routenplaner/",
+        "t": "Routenplaner →",
+        "t_en": "Route planner →"
+      },
+      {
+        "href": "../features/",
+        "t": "Alle Funktionen →",
+        "t_en": "All features →"
+      }
+    ]
+  },
+  {
+    "slug": "ratgeber",
+    "crumb": "Ratgeber",
+    "title": "Ratgeber: Reisen mit Öffis in Europa | Publit",
+    "title_en": "Guides: travelling by public transport in Europe | Publit",
+    "description": "Ratgeber für Reisen mit Bus und Bahn: Interrail-Route planen, mit Öffis zum Flughafen, über die Grenze ab Wien. Mit echten Fahrplandaten und kostenlosem Routenplaner.",
+    "kicker": "Ratgeber",
+    "kicker_en": "Guides",
+    "h1": "Mit Öffis durch Europa: Ratgeber.",
+    "h1_en": "Across Europe by public transport: guides.",
+    "lead": "Praktische Anleitungen für Reisen mit Bus und Bahn, von der Fahrt zum Flughafen bis zur Interrail-Tour. Jede Seite verlinkt die passenden Verbindungen im Routenplaner.",
+    "lead_en": "Practical guides for travelling by bus and train, from the ride to the airport to an Interrail tour. Every page links the matching connections in the route planner.",
+    "sections": [
+      {
+        "h": "Ratgeber",
+        "h_en": "Guides",
+        "cards": [
+          {
+            "t": "Interrail-Route planen",
+            "x": "Wie du eine Interrail-Reise mit Publit planst: Strecken finden, Reservierungen prüfen, unterwegs umplanen.",
+            "t_en": "Plan an Interrail route",
+            "x_en": "How to plan an Interrail trip with Publit: find routes, check reservations, replan on the way.",
+            "href": "../interrail-route-planen/"
+          },
+          {
+            "t": "Mit Öffis zum Flughafen",
+            "x": "Wie lange es vom Hauptbahnhof zum Flughafen dauert, in Wien, Graz, Salzburg, Innsbruck, München, Prag, Bratislava und Budapest.",
+            "t_en": "To the airport by public transport",
+            "x_en": "How long it takes from the main station to the airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.",
+            "href": "../oeffis-zum-flughafen/"
+          },
+          {
+            "t": "Ab Wien über die Grenze",
+            "x": "Bratislava, Budapest, Prag und München in einer Route, von Tür zu Tür.",
+            "t_en": "Across borders from Vienna",
+            "x_en": "Bratislava, Budapest, Prague and Munich in one route, door to door.",
+            "href": "../oeffis-ab-wien-ueber-grenzen/"
+          },
+          {
+            "t": "KlimaTicket und Deutschlandticket",
+            "x": "Wie Publit nur Fahrten zeigt, die dein Ticket abdeckt.",
+            "t_en": "KlimaTicket and Deutschlandticket",
+            "x_en": "How Publit shows only trips your ticket covers.",
+            "href": "../klimaticket-deutschlandticket/"
+          }
+        ]
+      },
+      {
+        "h": "Städte",
+        "h_en": "Cities",
+        "cards": [
+          {
+            "t": "Öffis in Wien",
+            "x": "Was am Wien Hauptbahnhof abfährt und Beispielfahrten.",
+            "t_en": "Public transport in Vienna",
+            "x_en": "What leaves Wien Hauptbahnhof, with example trips.",
+            "href": "../oeffis/oesterreich/wien/"
+          },
+          {
+            "t": "Öffis in Budapest",
+            "x": "Was am Bahnhof Keleti abfährt und wie du zum Flughafen kommst.",
+            "t_en": "Public transport in Budapest",
+            "x_en": "What leaves Keleti station and how to get to the airport.",
+            "href": "../oeffis/ungarn/budapest/"
+          },
+          {
+            "t": "Öffis in Prag",
+            "x": "Was am Hauptbahnhof abfährt und wie du zum Flughafen kommst.",
+            "t_en": "Public transport in Prague",
+            "x_en": "What leaves the main station and how to get to the airport.",
+            "href": "../oeffis/tschechien/prag/"
+          },
+          {
+            "t": "Alle Länder und Städte",
+            "x": "Routenplaner für 29 Länder Europas.",
+            "t_en": "All countries and cities",
+            "x_en": "Route planner for 29 European countries.",
+            "href": "../oeffis/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Woher kommen die Zahlen in den Ratgebern?",
+        "a": "Aus offenen Fahrplandaten der Verkehrsbetriebe über Transitous, jeweils mit dem Datum der Abfrage. Der Routenplaner zeigt immer die aktuellen Verbindungen.",
+        "q_en": "Where do the figures in the guides come from?",
+        "a_en": "From operators' open timetable data via Transitous, each with the date it was checked. The route planner always shows current connections."
+      }
+    ],
+    "links": [
+      {
+        "href": "../alternativen/",
+        "t": "Alternativen und Vergleiche →",
+        "t_en": "Alternatives and comparisons →"
+      },
+      {
+        "href": "../routenplaner/",
+        "t": "Routenplaner →",
+        "t_en": "Route planner →"
+      }
+    ]
+  },
+  {
+    "slug": "interrail-route-planen",
+    "crumb": "Interrail-Route planen",
+    "title": "Interrail-Route planen: Verbindungen finden mit Publit | Publit",
+    "title_en": "Plan an Interrail route: find connections with Publit | Publit",
+    "description": "Interrail-Reise planen in vier Schritten: Strecken über Grenzen finden, Reservierungspflicht prüfen, Regionalzüge als Plan B, unterwegs live umplanen. Kostenlos, ohne Konto.",
+    "kicker": "Ratgeber",
+    "kicker_en": "Guides",
+    "h1": "Interrail-Route planen, Schritt für Schritt.",
+    "h1_en": "Plan an Interrail route, step by step.",
+    "lead": "Mit dem Interrail-Pass fährst du durch ganz Europa. Die Frage ist nur: welcher Zug wann? Publit sucht Verbindungen über Ländergrenzen in einer Suche und begleitet dich unterwegs. Den Pass selbst verwaltest du in der offiziellen Interrail-App.",
+    "lead_en": "With an Interrail pass you can travel all over Europe. The only question is: which train, when? Publit searches connections across borders in one search and guides you on the way. You manage the pass itself in the official Interrail app.",
+    "sections": [
+      {
+        "h": "In vier Schritten zur Route",
+        "h_en": "Your route in four steps",
+        "cards": [
+          {
+            "t": "1. Strecke grob festlegen",
+            "x": "Gib Start und Ziel ein, etwa Wien und Venedig. Publit zeigt Verbindungen mit allen Umstiegen, auch wenn mehrere Bahnen fahren.",
+            "t_en": "1. Sketch the route",
+            "x_en": "Enter start and destination, say Vienna and Venice. Publit shows connections with all changes, even when several railways run them.",
+            "href": "../routenplaner/"
+          },
+          {
+            "t": "2. Reservierung prüfen",
+            "x": "Viele Hochgeschwindigkeits- und Nachtzüge verlangen mit Interrail eine zusätzliche Reservierung. Ob ein Zug dazugehört, zeigen die Interrail-App und der Betreiber.",
+            "t_en": "2. Check reservations",
+            "x_en": "Many high-speed and night trains require an extra reservation with Interrail. The Interrail app and the operator show whether a train does."
+          },
+          {
+            "t": "3. Regionalzüge als Plan B",
+            "x": "Regionalzüge brauchen meist keine Reservierung. Mit „Früher/Später“ findest du Alternativen, wenn ein Zug ausgebucht ist.",
+            "t_en": "3. Regional trains as plan B",
+            "x_en": "Regional trains usually need no reservation. With Earlier/Later you find alternatives when a train is fully booked."
+          },
+          {
+            "t": "4. Unterwegs live umplanen",
+            "x": "Publit zeigt Verspätungen, wo Betriebe Echtzeit veröffentlichen, prüft deine Umstiege und findet eine neue Verbindung, wenn eine reißt.",
+            "t_en": "4. Replan live on the way",
+            "x_en": "Publit shows delays where operators publish real-time data, checks your changes and finds a new connection when one breaks."
+          }
+        ]
+      },
+      {
+        "h": "Beliebte Strecken",
+        "h_en": "Popular routes",
+        "cards": [
+          {
+            "t": "Wien – Salzburg",
+            "x": "Railjet und Westbahn auf der Westbahn.",
+            "t_en": "Vienna – Salzburg",
+            "x_en": "Railjet and Westbahn on the western line.",
+            "href": "../verbindungen/wien-salzburg/"
+          },
+          {
+            "t": "Wien – Budapest",
+            "x": "Direkte Railjets in rund zweieinhalb Stunden.",
+            "t_en": "Vienna – Budapest",
+            "x_en": "Direct Railjets in about two and a half hours.",
+            "href": "../verbindungen/wien-budapest/"
+          },
+          {
+            "t": "München – Berlin",
+            "x": "ICE quer durch Deutschland.",
+            "t_en": "Munich – Berlin",
+            "x_en": "ICE across Germany.",
+            "href": "../verbindungen/muenchen-berlin/"
+          },
+          {
+            "t": "Zürich – Mailand",
+            "x": "Durch den Gotthard nach Italien.",
+            "t_en": "Zurich – Milan",
+            "x_en": "Through the Gotthard to Italy.",
+            "href": "../verbindungen/zuerich-mailand/"
+          },
+          {
+            "t": "Paris – Lyon",
+            "x": "TGV in den Süden.",
+            "t_en": "Paris – Lyon",
+            "x_en": "TGV to the south.",
+            "href": "../verbindungen/paris-lyon/"
+          },
+          {
+            "t": "Barcelona – Madrid",
+            "x": "Hochgeschwindigkeit durch Spanien.",
+            "t_en": "Barcelona – Madrid",
+            "x_en": "High speed across Spain.",
+            "href": "../verbindungen/barcelona-madrid/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ist Publit eine Interrail-App?",
+        "a": "Nein. Publit ist ein Routenplaner für Bus und Bahn in ganz Europa. Den Pass aktivierst und zeigst du in der offiziellen Interrail-App (Rail Planner). Publit hilft beim Finden und Umplanen der Verbindungen.",
+        "q_en": "Is Publit an Interrail app?",
+        "a_en": "No. Publit is a route planner for buses and trains all over Europe. You activate and show your pass in the official Interrail app (Rail Planner). Publit helps you find and replan connections."
+      },
+      {
+        "q": "Zeigt Publit, ob ich reservieren muss?",
+        "a": "Nicht zuverlässig für jeden Zug. Prüfe die Reservierungspflicht in der Interrail-App oder beim Betreiber.",
+        "q_en": "Does Publit show whether I need a reservation?",
+        "a_en": "Not reliably for every train. Check reservation requirements in the Interrail app or with the operator."
+      },
+      {
+        "q": "Gilt der Interrail-Pass in Bus und Straßenbahn?",
+        "a": "Meist nicht. Für den Stadtverkehr brauchst du in der Regel ein eigenes Ticket des Verkehrsbetriebs.",
+        "q_en": "Is the Interrail pass valid on city buses and trams?",
+        "a_en": "Usually not. For city transport you normally need a separate ticket from the local operator."
+      }
+    ],
+    "links": [
+      {
+        "href": "../ratgeber/",
+        "t": "Alle Ratgeber →",
+        "t_en": "All guides →"
+      },
+      {
+        "href": "../oeffis/",
+        "t": "Öffis nach Land →",
+        "t_en": "Public transport by country →"
+      },
+      {
+        "href": "../routenplaner/",
+        "t": "Routenplaner →",
+        "t_en": "Route planner →"
+      }
+    ]
+  },
+  {
+    "slug": "oeffis-zum-flughafen",
+    "crumb": "Mit Öffis zum Flughafen",
+    "title": "Mit Öffis zum Flughafen: Wien, Prag, Budapest, München & Co. | Publit",
+    "title_en": "To the airport by public transport: Vienna, Prague, Budapest, Munich and more | Publit",
+    "description": "Vom Hauptbahnhof zum Flughafen mit Öffis: Fahrzeit, Umstiege und Linien für Wien, Graz, Salzburg, Innsbruck, München, Prag, Bratislava und Budapest, laut Fahrplan.",
+    "kicker": "Ratgeber",
+    "kicker_en": "Guides",
+    "h1": "Mit Öffis zum Flughafen.",
+    "h1_en": "To the airport by public transport.",
+    "lead": "Wie lange dauert es vom Hauptbahnhof zum Flughafen, und mit welcher Linie? Die beste Verbindung laut Fahrplan für Dienstag, 15.12.2026, morgens ab 8 Uhr. Für deine Abfahrt rechnet der Routenplaner live.",
+    "lead_en": "How long does it take from the main station to the airport, and on which line? The best connection in the timetable for Tuesday, 15 December 2026, from 8 am. For your own departure, the route planner works it out live.",
+    "sections": [
+      {
+        "h": "Vom Hauptbahnhof zum Flughafen",
+        "h_en": "From the main station to the airport",
+        "cards": [
+          {
+            "t": "Wien: 14 Min.",
+            "x": "Wien Hauptbahnhof → Flughafen Wien, direkt, mit IC 541.",
+            "t_en": "Vienna: 14 min",
+            "x_en": "Wien Hauptbahnhof → Vienna Airport, direct, with IC 541.",
+            "href": "../oeffis/oesterreich/wien/"
+          },
+          {
+            "t": "Graz: 38 Min.",
+            "x": "Graz Hbf → Flughafen Graz, 1 Umstieg, mit S1, 671.",
+            "t_en": "Graz: 38 min",
+            "x_en": "Graz Hbf → Graz Airport, 1 change, with S1, 671.",
+            "href": "../oeffis/oesterreich/graz/"
+          },
+          {
+            "t": "Salzburg: 27 Min.",
+            "x": "Salzburg Hbf → Flughafen Salzburg, direkt, mit 2.",
+            "t_en": "Salzburg: 27 min",
+            "x_en": "Salzburg Hbf → Salzburg Airport, direct, with 2.",
+            "href": "../oeffis/oesterreich/salzburg/"
+          },
+          {
+            "t": "Innsbruck: 17 Min.",
+            "x": "Innsbruck Hbf → Flughafen Innsbruck, direkt, mit F.",
+            "t_en": "Innsbruck: 17 min",
+            "x_en": "Innsbruck Hbf → Innsbruck Airport, direct, with F.",
+            "href": "../oeffis/oesterreich/innsbruck/"
+          },
+          {
+            "t": "München: 49 Min.",
+            "x": "München Hbf → Flughafen München, direkt, mit S8.",
+            "t_en": "Munich: 49 min",
+            "x_en": "München Hbf → Munich Airport, direct, with S8.",
+            "href": "../oeffis/deutschland/muenchen/"
+          },
+          {
+            "t": "Prag: 34 Min.",
+            "x": "Praha hl.n. → Flughafen Prag, direkt, mit AE.",
+            "t_en": "Prague: 34 min",
+            "x_en": "Praha hl.n. → Prague Airport, direct, with AE.",
+            "href": "../oeffis/tschechien/prag/"
+          },
+          {
+            "t": "Bratislava: 24 Min.",
+            "x": "Bratislava hl st → Flughafen Bratislava, direkt, mit 61.",
+            "t_en": "Bratislava: 24 min",
+            "x_en": "Bratislava hl st → Bratislava Airport, direct, with 61.",
+            "href": "../oeffis/slowakei/bratislava/"
+          },
+          {
+            "t": "Budapest: 42 Min.",
+            "x": "Budapest-Keleti → Flughafen Budapest, 1 Umstieg, mit M4, 100E.",
+            "t_en": "Budapest: 42 min",
+            "x_en": "Budapest-Keleti → Budapest Airport, 1 change, with M4, 100E.",
+            "href": "../oeffis/ungarn/budapest/"
+          }
+        ],
+        "note": "Quelle: offene Fahrplandaten über Transitous. Fahrzeit inklusive Fußwegen; bei mehreren Möglichkeiten zählt die schnellste mit wenig Umstiegen.",
+        "note_en": "Source: open timetable data via Transitous. Travel time includes walking; where there are several options, the fastest one with few changes counts."
+      },
+      {
+        "h": "Tipps für die Fahrt",
+        "h_en": "Tips for the ride",
+        "cards": [
+          {
+            "t": "Ticket vorher klären",
+            "x": "Für Flughafenzüge und -busse gelten oft eigene Tarife oder Zonen. Prüf das Ticket beim Verkehrsbetrieb, bevor du einsteigst.",
+            "t_en": "Sort out the ticket first",
+            "x_en": "Airport trains and buses often have their own fares or zones. Check the ticket with the operator before you board."
+          },
+          {
+            "t": "Puffer einplanen",
+            "x": "Publit prüft jeden Umstieg und zeigt Verspätungen, wo Betriebe Echtzeit veröffentlichen. Für den Flug lohnt trotzdem eine Verbindung früher.",
+            "t_en": "Leave a buffer",
+            "x_en": "Publit checks every change and shows delays where operators publish real-time data. For a flight, taking one connection earlier still pays off."
+          },
+          {
+            "t": "Von Tür zu Tür",
+            "x": "Gib deine Adresse statt des Hauptbahnhofs ein, dann plant Publit den ganzen Weg zum Terminal.",
+            "t_en": "Door to door",
+            "x_en": "Enter your address instead of the main station and Publit plans the whole way to the terminal.",
+            "href": "../routenplaner/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Wie komme ich in Wien mit Öffis zum Flughafen?",
+        "a": "Vom Wien Hauptbahnhof dauerte die beste Verbindung laut Fahrplan 14 Min. (direkt, mit IC 541). Ab anderen Orten zeigt der Routenplaner die schnellste Verbindung.",
+        "q_en": "How do I get to Vienna Airport by public transport?",
+        "a_en": "From Wien Hauptbahnhof the best connection in the timetable took 14 min (direct, with IC 541). From elsewhere, the route planner shows the fastest connection."
+      },
+      {
+        "q": "Fliegt Publit auch?",
+        "a": "Nein. Publit plant Bus, Bahn und Fähre, keine Flüge. Es bringt dich zum Flughafen und vom Flughafen weiter.",
+        "q_en": "Does Publit plan flights?",
+        "a_en": "No. Publit plans buses, trains and ferries, not flights. It gets you to the airport and onwards from it."
+      }
+    ],
+    "links": [
+      {
+        "href": "../ratgeber/",
+        "t": "Alle Ratgeber →",
+        "t_en": "All guides →"
+      },
+      {
+        "href": "../oeffis/",
+        "t": "Öffis nach Land →",
+        "t_en": "Public transport by country →"
+      },
+      {
+        "href": "../routenplaner/",
+        "t": "Routenplaner →",
+        "t_en": "Route planner →"
+      }
+    ]
   }
 ]
