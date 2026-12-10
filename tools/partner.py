@@ -132,7 +132,7 @@ html = f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
       </div>
       {t("status", "p", "status")}
     </div>
-    <figure class="photo"><img src="../assets/team/tischaufsteller-800.webp" srcset="../assets/team/tischaufsteller-800.webp 800w, ../assets/team/tischaufsteller-1600.webp 1600w" sizes="(max-width:900px) 92vw, 420px" alt="Publit-Aufsteller für Verkehrsunternehmen: Pilotpartner gesucht" width="800" height="1000"></figure>
+    <figure class="photo"><img src="../assets/team/tischaufsteller-800.webp?v=2" srcset="../assets/team/tischaufsteller-800.webp?v=2 800w, ../assets/team/tischaufsteller-1600.webp?v=2 1600w" sizes="(max-width:900px) 92vw, 420px" alt="Publit-Aufsteller für Verkehrsunternehmen: Pilotpartner gesucht" width="800" height="1000"></figure>
   </div>
 
   <div class="stats" style="padding:56px 0 0">
@@ -204,7 +204,7 @@ html = f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
   </div>
 
   <div class="contact-card" id="kontakt">
-    <img src="../assets/team/elija-portrait-800.webp" alt="Elija Friedrich-Ulrich" width="800" height="1000" loading="lazy">
+    <img src="../assets/team/elija-portrait-800.webp?v=2" alt="Elija Friedrich-Ulrich" width="800" height="1000" loading="lazy">
     <div>
       {t("cT", "h2")}
       {t("cX", "p")}

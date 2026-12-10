@@ -71,6 +71,7 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .facts li{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--faint)}
 .hero-biz{margin-top:22px;font-size:15px;color:var(--soft)}
+.hero-biz .textlink{display:inline-block}
 .hero-phones{position:relative;height:min(640px,72vh);display:flex;justify-content:center;align-items:center;margin-bottom:56px}
 /* iPhone 17 Pro: Apple's product bezel (Apple Design Resources) over the screenshot.
    The bezel is 1350 x 2760, the screen sits at 72,69 with 1206 x 2622. */
@@ -219,10 +220,10 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 #covmap{position:relative;border-radius:var(--radius);background:#f8f8f6;overflow:hidden;border:1px solid var(--line)}
 #covmap svg{display:block;width:100%;height:auto}
 #covmap::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  linear-gradient(to right,#f8f8f6 0%,transparent 14%,transparent 86%,#f8f8f6 100%),
-  linear-gradient(to bottom,#f8f8f6 0%,transparent 14%,transparent 86%,#f8f8f6 100%)}
+  linear-gradient(to right,#f8f8f6 0%,transparent 7%,transparent 93%,#f8f8f6 100%),
+  linear-gradient(to bottom,#f8f8f6 0%,transparent 7%,transparent 93%,#f8f8f6 100%)}
 #abdeckung{--k-l2:#1b7a33;--k-l1:#8fca9c;--k-t:#a3a39e;--k-v:#d2d2cc;--k-n:#e6e6e1;--k-edge:#fff}
-#covmap svg{aspect-ratio:2/1}
+#covmap svg{aspect-ratio:3/2}
 #covland path{stroke:var(--k-edge);stroke-width:1.2;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .7s var(--ease),filter .2s;cursor:pointer}
 #covmap.on #covland path{opacity:1}
 #covland path:hover,#covland path.sel{filter:brightness(.9)}
@@ -674,6 +675,7 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   .team-main{position:static}
   .community,.support,.doors{grid-template-columns:1fr}
   .covwrap{grid-template-columns:1fr}
+  #covmap svg{aspect-ratio:1/1}
   .foot-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
   .foot-brand{grid-column:1/-1}
   .b2b-sec{margin-top:72px}

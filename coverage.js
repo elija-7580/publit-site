@@ -26,7 +26,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || documen
 const EUROPE = [px(-11), py(71), px(42), py(34.5)];
 const LIMIT = [-Infinity, py(75), Infinity, py(-48)];
 
-let D = null, frames = {}, frame = 'world', svg, tip, sel = null;
+let D = null, frames = {}, frame = 'europe', svg, tip, sel = null;
 
 function boxOf(list) {
   const b = [Infinity, Infinity, -Infinity, -Infinity];
@@ -44,14 +44,14 @@ function legend() {
   const count = k => D.countries.filter(c => (c[3] || 'n') === k).length;
   box.innerHTML = CATS.map(k => `<li><i class="k-${k}"></i>${L[k]} <span>${count(k)}</span></li>`).join('')
     + ['x', 'p'].filter(k => D.cities.some(c => c[3] === k)).map(k => `<li><i style="background:${DOT[k][0]};border-color:${DOT[k][1]}"></i>${L[k]} <span>${D.cities.filter(c => c[3] === k).length}</span></li>`).join('')
-    + `<li class="covframe"><button type="button" data-f="world" aria-pressed="${frame === 'world'}">${L.world}</button><button type="button" data-f="europe" aria-pressed="${frame === 'europe'}">${L.europe}</button></li>`;
+    + `<li class="covframe"><button type="button" data-f="europe" aria-pressed="${frame === 'europe'}">${L.europe}</button><button type="button" data-f="world" aria-pressed="${frame === 'world'}">${L.world}</button></li>`;
   const note = document.querySelector('.covnote');
   if (note && D.date) note.textContent = L.note(new Date(D.date).toLocaleDateString(lang() === 'de' ? 'de-DE' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'}));
   el.setAttribute('aria-label', L.aria);
 }
 function dots() {
   // Dot size in map units for about 6 px on screen.
-  const vb = svg.viewBox.baseVal, u = vb.width / Math.max(200, el.clientWidth || 700);
+  const vb = svg.viewBox.baseVal, u = Math.max(vb.width / Math.max(200, el.clientWidth || 700), vb.height / Math.max(130, el.clientHeight || 460));
   svg.querySelector('#covdots').innerHTML = D.cities.map((c, i) => {
     const s = DOT[c[3]]; if (!s) return '';
     const x = px(c[2]).toFixed(1), y = py(c[1]).toFixed(1);
@@ -99,7 +99,7 @@ fetch('/abdeckung/data/home.json').then(r => r.json()).then(d => {
   el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="xMidYMid meet"><g id="covland">${D.countries.map((c, i) =>
     `<path data-i="${i}" class="k-${c[3] || 'n'}" d="${c[5]}"/>`).join('')}</g><g id="covdots"></g></svg><div class="covtip" role="status"></div>`;
   svg = el.querySelector('svg'); tip = el.querySelector('.covtip');
-  setFrame('world');
+  setFrame('europe'); // Europe first: at world size the countries Publit covers are too small to read
   svg.addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && !pick(e.target)) hideTip(); });
   svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
   svg.addEventListener('click', e => { if (!pick(e.target)) hideTip(); });
