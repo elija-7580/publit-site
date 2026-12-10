@@ -203,7 +203,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .watches{display:flex;gap:min(28px,4vw);align-items:flex-start;justify-content:center}
 .watches img{height:min(360px,46vw);width:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.16)) drop-shadow(0 4px 5px rgba(0,0,0,.14))}
 .watches img:nth-child(2){margin-top:48px}
-.tile .tph .watches img{height:300px}.tile .tph .watches img:nth-child(2){margin-top:30px}
+.tile .tph .watches{width:100%;box-sizing:border-box;padding:0 18px;gap:14px;align-items:flex-start}
+.tile .tph .watches img{flex:1 1 0;min-width:0;max-width:188px;height:auto;margin-top:0}
 
 /* Europe */
 .europe{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
