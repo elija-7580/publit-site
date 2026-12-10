@@ -5,11 +5,13 @@
   /public-transport/            /oeffis/                 overview of all countries and connections
   /public-transport/<country>/  /oeffis/<land>/          planner with the country's coverage figures
   /routes/<a>-<b>/              /verbindungen/<a>-<b>/   planner that opens with this connection
+  /public-transport/<country>/<city>/  /oeffis/<land>/<stadt>/  a city: what runs at the main station, example trips, links
 
 Each page is written in one language (no switching in the browser) and names its twin with hreflang.
 The texts are templates; the facts come from data: tools/places.json (which pages exist),
 abdeckung/data/europe.json (stops, sources, live share; refreshed weekly by the coverage workflow),
-tools/coverage/cities.json (known gaps) and tools/places_snapshot.json (durations from the timetable).
+tools/coverage/cities.json (known gaps), tools/places_snapshot.json (durations from the timetable) and
+tools/cities_snapshot.json (departures at each city's main station and example trips, python3 tools/cities_snapshot.py).
 Also keeps the marked blocks in sitemap.xml and llms.txt up to date.
 
 Run: python3 tools/places.py          (after tools/chrome.py; run tools/landing.py afterwards for llms-full.txt)
@@ -21,6 +23,9 @@ import json
 import re
 import sys
 import unicodedata
+from urllib.parse import quote
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import chrome
@@ -96,6 +101,8 @@ def load():
     snap = json.loads((ROOT / "tools" / "places_snapshot.json").read_text())
     eu = json.loads((ROOT / "abdeckung" / "data" / "europe.json").read_text())
     partial = json.loads((ROOT / "tools" / "coverage" / "cities.json").read_text())["partial"]
+    cities_snap = json.loads((ROOT / "tools" / "cities_snapshot.json").read_text())
+    live_cities = {p[0]: (p[4], p[5]) for p in eu["publit"] if len(p) > 5 and p[3] == "x"}
     cov = {c["iso"]: c for c in eu["countries"]}
     routes, countries = {}, []
     for c in data["countries"]:
@@ -111,8 +118,18 @@ def load():
                 continue
             routes.setdefault(r, Route(r, snap["routes"][r]))
             c["route_list"].append(routes[r])
+        c["city_list"] = []
+        for city in c.get("cities", []):
+            if city["slug_en"] not in cities_snap["cities"]:
+                continue
+            city = dict(city, country=c, snap=cities_snap["cities"][city["slug_en"]], app_live=live_cities.get(city["en"]),
+                        gaps=[g for g in partial if g.get("en") == city["en"]])
+            c["city_list"].append(city)
         countries.append(c)
-    return countries, list(routes.values()), eu["date"], snap["date"]
+    for c in countries:
+        for city in c["city_list"]:
+            city["routes"] = [r for r in routes.values() if city["de"] in (r.a["de"], r.b["de"])]
+    return countries, list(routes.values()), eu["date"], snap["date"], cities_snap["date"]
 
 
 def planner(lang, attrs=""):
@@ -301,6 +318,8 @@ def country_page(c, lang, cov_date, versions):
         crumbs = [("Publit", ""), ("Öffis in Europa", HUB["de"] + "/"), (name, None)]
     body = [f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang),
             f'  <div class="rp-info">\n    <h2>{esc(cov_h)}</h2>\n{cards(items)}\n  </div>']
+    if c["city_list"]:
+        body.append(f'  <div class="rp-info">\n    <h2>{esc(("Cities " if en else "Städte ") + where)}</h2>\n{city_links(lang, c["city_list"], "")}\n  </div>')
     if c["route_list"]:
         body.append(f'  <div class="rp-info">\n    <h2>{esc(routes_h)}</h2>\n{route_links(lang, c["route_list"])}\n  </div>')
     body.append(faq_block(lang, faq))
@@ -311,6 +330,7 @@ def country_page(c, lang, cov_date, versions):
 
 def route_page(r, lang, snap_date, versions, countries):
     en, s = lang == "en", r.snap
+    snap_date = s.get("date", snap_date)  # a route the last search did not find keeps its older result and date
     a, b = r.a[lang], r.b[lang]
     path, alt = r.path(lang), r.path("de" if en else "en")
     fast, lines, ops = dur(s["fastest"], lang), ", ".join(s["lines"]), ", ".join(s["operators"])
@@ -360,6 +380,197 @@ def route_page(r, lang, snap_date, versions, countries):
     return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [faq_ld(BASE + path, lang, faq), trip], versions, rp_attrs=attrs)
 
 
+MODES = {"en": {"metro": "Metro", "tram": "Tram", "suburban": "S-Bahn and suburban trains", "bus": "Buses", "regional": "Regional trains",
+                "long": "Long-distance trains", "coach": "Long-distance buses", "ferry": "Ferries", "funicular": "Funiculars and cable cars"},
+         "de": {"metro": "U-Bahn", "tram": "Straßenbahn", "suburban": "S-Bahn", "bus": "Busse", "regional": "Regionalzüge",
+                "long": "Fernzüge", "coach": "Fernbusse", "ferry": "Fähren", "funicular": "Standseil- und Seilbahnen"}}
+MODE_ORDER = ["metro", "tram", "suburban", "bus", "regional", "long", "coach", "ferry", "funicular"]
+WEEKDAY = {"en": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(),
+           "de": "Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag".split()}
+
+
+def clock(iso, tz="Europe/Vienna"):
+    return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZoneInfo(tz)).strftime("%H:%M")
+
+
+def clean_lines(group, lines):
+    """Line names as shown on the page: no train numbers, no stray digits for S-Bahn and trains."""
+    out = []
+    for n in lines:
+        if " " in n and group not in ("bus",):
+            continue
+        if group in ("suburban", "regional", "long") and n.isdigit():
+            continue
+        out.append(n)
+    return out[:10]
+
+
+def operators(names, limit):
+    """Operator names as the feeds spell them, without duplicates like 'České dráhy, a.s.' / 'Ceske Drahy' or 'MÁV Zrt.' / 'MAV'."""
+    out, seen = [], set()
+    for n in names:
+        n = n.replace(" Kundenservice", "").strip()
+        key = slug(n).split("-")[0]
+        if key not in seen:
+            seen.add(key)
+            out.append(n)
+    return out[:limit]
+
+
+def sentence(text):
+    return text.rstrip(".") + "."
+
+
+def city_path(city, lang):
+    c = city["country"]
+    return f"{HUB[lang]}/{c['slug_' + lang]}/{city['slug_' + lang]}/"
+
+
+def city_links(lang, cities, prefix):
+    out = []
+    for city in cities:
+        g = city["snap"]["departures"]["groups"]
+        kinds = ", ".join(MODES[lang][m] for m in MODE_ORDER if m in g and m not in ("coach",))
+        out.append(f'      <a class="rp-route" href="{prefix}{city["slug_" + lang]}/"><b>{esc(city[lang])}</b><span>{esc(kinds)}</span></a>')
+    return '    <div class="rp-routes">\n' + "\n".join(out) + "\n    </div>"
+
+
+def mode_summary(lang, groups, limit=4):
+    """'U-Bahn (U1), Straßenbahn (O, 18, 62) ...' for the FAQ."""
+    parts = []
+    for m in MODE_ORDER:
+        if m not in groups:
+            continue
+        ls = clean_lines(m, groups[m]["lines"])[:limit]
+        label = MODES[lang][m] if lang == "de" or m == "suburban" else MODES[lang][m].lower()
+        parts.append(f"{label} ({', '.join(ls)})" if ls and m != "bus" else label)
+    return ", ".join(parts[:-1]) + (" and " if lang == "en" else " und ") + parts[-1] if len(parts) > 1 else "".join(parts)
+
+
+def city_page(city, lang, snap_date, versions, all_cities):
+    en, c, sn = lang == "en", city["country"], city["snap"]
+    name, hub, dep = city[lang], sn["hub"]["name"], sn["departures"]
+    path = city_path(city, lang)
+    alt = city_path(city, "de" if en else "en")
+    groups = dep["groups"]
+    y, m, d = (int(x) for x in snap_date.split("-"))
+    wd = WEEKDAY[lang][datetime(y, m, d).weekday()]
+    t0, t1 = clock(dep["from"]), clock(dep["until"])
+    ops = operators([o for g in MODE_ORDER for o in groups.get(g, {}).get("operators", [])[:3]], 6)
+    pct = round(c["live"] * 100)
+    country_live = live_text(c, lang)
+    labels = {t["q"]: t for t in city.get("trips", [])}
+    airport = next((t for t in sn["trips"] if labels.get(t["key"], {}).get("airport")), None)
+    def trip_name(t):
+        return labels.get(t["key"], {}).get(lang, t["to"]["name"])
+    def trip_line(t):
+        return f'{dur(t["minutes"], lang)}, {changes(t["transfers"], lang)} ({", ".join(t["lines"])})'
+    mode_cards = []
+    for g in MODE_ORDER:
+        if g not in groups:
+            continue
+        e = groups[g]
+        ls = clean_lines(g, e["lines"])
+        opsg = ", ".join(operators(e["operators"], 3))
+        if en:
+            x = (f"Lines {', '.join(ls)}. " if ls and g not in ("regional", "long") else f"{', '.join(ls)}. " if ls else "") + sentence(f"Run by {opsg}")
+            mode_cards.append((f"{MODES[lang][g]}: {e['count']} departure{'' if e['count'] == 1 else 's'}", x))
+        else:
+            x = (f"Linien {', '.join(ls)}. " if ls and g not in ("regional", "long") else f"{', '.join(ls)}. " if ls else "") + sentence(f"Betrieb: {opsg}")
+            mode_cards.append((f"{MODES[lang][g]}: {e['count']} Abfahrt{'' if e['count'] == 1 else 'en'}", x))
+    if city["app_live"]:
+        app_live = city["app_live"][0 if en else 1]
+        live_t = ("Live times in the app" if en else "Live-Zeiten in der App")
+        live_x = (f"{app_live}. In the web planner, live times depend on the open data: about {pct} % of the stops {c['in_en']} send real-time data."
+                  if en else f"{app_live}. Im Web-Routenplaner hängen Live-Zeiten an den offenen Daten: Rund {pct} % der Haltestellen {c['in_de']} liefern Echtzeit.")
+    else:
+        live_t, live_x = country_live
+    facts = [(live_t, live_x)]
+    if city["gaps"]:
+        g = city["gaps"][0]
+        facts.append(("Not complete yet" if en else "Noch nicht vollständig",
+                      (f"{', '.join(GAPS['en'][k] for k in g['gaps'])} are missing from the open data so far." if en else
+                       f"{', '.join(GAPS['de'][k] for k in g['gaps'])} fehlen bisher in den offenen Daten.").capitalize()))
+    facts.append(("Door to door" if en else "Von Tür zu Tür",
+                  f"Type an address in {name} instead of a stop: Publit adds the walk and plans tram, bus and train together, also when several operators run the trip."
+                  if en else f"Gib statt einer Haltestelle eine Adresse in {name} ein: Publit plant den Fußweg dazu und kombiniert Bim, Bus und Zug, auch wenn mehrere Betriebe fahren."))
+    facts.append(("Across the border" if en else "Über die Grenze",
+                  f"From {name} the same search continues by long-distance train or bus into the neighbouring countries." if en else
+                  f"Ab {name} geht dieselbe Suche mit Fernzug oder Fernbus in die Nachbarländer weiter."))
+    if en:
+        title = f"Public transport in {name}: route planner, lines and live times | Publit"
+        desc = (f"Public transport in {name}: what runs at {hub}, example trips{' to the airport' if airport else ''} and a free route planner for "
+                f"{mode_summary(lang, groups, 0).lower()}. No sign-up, no ads.")
+        h1 = f"Public transport in {name}: route planner and lines."
+        sub = (f"Plan trips in {name} door to door, with live times where operators publish them. "
+               f"On a {wd} morning, {dep['total']} departures leave {hub} and the stops around it between {t0} and {t1}.")
+        dep_h = f"What leaves {hub}"
+        dep_note = (f"Departures in the timetable on {wd}, {day(snap_date, lang)}, between {t0} and {t1}, at {hub} and stops within {dep['radius']} m. "
+                    f"Source: open timetable data via Transitous.")
+        trips_h, facts_h, routes_h, more_cities_h = f"Example trips from {hub}", f"How well Publit knows {name}", f"Long-distance connections from {name}", "More cities"
+        faq = [(f"Which public transport runs in {name}?",
+                f"At {hub} alone: {mode_summary(lang, groups)}. Operators in the open data include {sentence(', '.join(ops))}"),
+               (f"Is there an app for public transport in {name}?",
+                f"Yes. Publit is a free app for iPhone, Apple Watch and Android that plans trips in {name} and across Europe, with no account and no ads. In the browser, the route planner on this page does the same.")]
+        if airport:
+            faq.append((f"How do I get from {hub} to {trip_name(airport)}?",
+                        f"The best connection in the timetable for {day(snap_date, lang)} took {dur(airport['minutes'], lang)}, {changes(airport['transfers'], lang)}, with {', '.join(airport['lines'])}. The planner above shows the next departures."))
+        faq += [(f"Does Publit show delays in {name}?", live_x),
+                ("Can I buy tickets in Publit?", "Not yet. Publit shows the connection; for now you buy the ticket from the operator or the local transport authority. Ticket sales in Publit are planned.")]
+        crumbs = [("Publit", ""), ("Public transport in Europe", HUB["en"] + "/"), (c["en"][0].upper() + c["en"][1:], f"{HUB['en']}/{c['slug_en']}/"), (name, None)]
+        more = [(c["en"][0].upper() + c["en"][1:], "../"), ("All countries", "../../"), ("Coverage map", "../../../abdeckung/"), ("Alternatives and comparisons", "../../../alternativen/")]
+    else:
+        title = f"Öffis in {name}: Routenplaner, Linien und Live-Zeiten | Publit"
+        desc = (f"Öffis in {name}: was am {hub} abfährt, Beispielfahrten{' zum Flughafen' if airport else ''} und ein kostenloser Routenplaner für "
+                f"{mode_summary(lang, groups, 0)}. Ohne Anmeldung, ohne Werbung.")
+        h1 = f"Öffis in {name}: Routenplaner und Linien."
+        sub = (f"Plane Fahrten in {name} von Tür zu Tür, mit Live-Zeiten, wo die Betriebe sie veröffentlichen. "
+               f"An einem {wd}morgen fahren zwischen {t0} und {t1} Uhr {dep['total']} Mal Öffis am {hub} und den Haltestellen rundherum ab.")
+        dep_h = f"Was am {hub} abfährt"
+        dep_note = (f"Abfahrten laut Fahrplan am {wd}, {day(snap_date, lang)}, zwischen {t0} und {t1} Uhr, am {hub} und an Haltestellen im Umkreis von {dep['radius']} m. "
+                    f"Quelle: offene Fahrplandaten über Transitous.")
+        trips_h, facts_h, routes_h, more_cities_h = f"Beispielfahrten ab {hub}", f"Wie gut Publit {name} kennt", f"Fernverbindungen ab {name}", "Weitere Städte"
+        faq = [(f"Welche Öffis gibt es in {name}?",
+                f"Allein am {hub}: {mode_summary(lang, groups)}. In den offenen Daten fahren unter anderem {sentence(', '.join(ops))}"),
+               (f"Gibt es eine App für die Öffis in {name}?",
+                f"Ja. Publit ist eine kostenlose App für iPhone, Apple Watch und Android, die Fahrten in {name} und in ganz Europa plant, ohne Konto und ohne Werbung. Im Browser macht das der Routenplaner auf dieser Seite.")]
+        if airport:
+            faq.append((f"Wie komme ich vom {hub} zum {trip_name(airport)}?",
+                        f"Die beste Verbindung laut Fahrplan für den {day(snap_date, lang)} dauerte {dur(airport['minutes'], lang)}, {changes(airport['transfers'], lang)}, mit {', '.join(airport['lines'])}. Der Routenplaner oben zeigt die nächsten Abfahrten."))
+        faq += [(f"Zeigt Publit Verspätungen in {name}?", live_x),
+                ("Kann ich in Publit Tickets kaufen?", "Noch nicht. Publit zeigt die Verbindung, das Ticket kaufst du vorerst beim Verkehrsunternehmen oder Verbund. Der Ticketkauf in Publit ist geplant.")]
+        crumbs = [("Publit", ""), ("Öffis in Europa", HUB["de"] + "/"), (c["de"], f"{HUB['de']}/{c['slug_de']}/"), (name, None)]
+        more = [(c["de"], "../"), ("Alle Länder", "../../"), ("Abdeckungskarte", "../../../abdeckung/"), ("Alternativen und Vergleiche", "../../../alternativen/")]
+        if city["slug_en"] == "vienna":
+            more.insert(0, ("Öffi-App für Wien", "../../../oeffi-app-wien/"))
+    trips = []
+    for t in sn["trips"]:
+        q = f"{hub} {'to' if en else 'nach'} {t['to']['name']}"
+        trips.append(f'      <a class="rp-route" rel="nofollow" href="../../../routenplaner/?q={esc(quote(q))}"><b>{esc(hub)} → {esc(trip_name(t))}</b><span>{esc(trip_line(t))}</span></a>')
+    body = [f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang).replace('href="../../', 'href="../../../'),
+            f'  <div class="rp-info">\n    <h2>{esc(dep_h)}</h2>\n{cards(mode_cards)}\n    <p class="rp-note">{esc(dep_note)}</p>\n  </div>']
+    if trips:
+        body.append(f'  <div class="rp-info">\n    <h2>{esc(trips_h)}</h2>\n    <div class="rp-routes">\n' + "\n".join(trips) + "\n    </div>\n  </div>")
+    body.append(f'  <div class="rp-info">\n    <h2>{esc(facts_h)}</h2>\n{cards(facts)}\n  </div>')
+    if city["routes"]:
+        body.append(f'  <div class="rp-info">\n    <h2>{esc(routes_h)}</h2>\n{route_links(lang, city["routes"], "../../../")}\n  </div>')
+    # neighbours: same country first, then the closest cities elsewhere
+    def dist(o):
+        a, b = city["snap"]["hub"], o["snap"]["hub"]
+        return (a["lat"] - b["lat"]) ** 2 + ((a["lon"] - b["lon"]) * 0.67) ** 2
+    others = [o for o in all_cities if o is not city]
+    near = sorted(others, key=lambda o: (o["country"] is not c, dist(o)))[:6]
+    near_links = "\n".join(f'      <a class="rp-route" href="../../../{city_path(o, lang)}"><b>{esc(o[lang])}</b><span>{esc(o["country"][lang][0].upper() + o["country"][lang][1:])}</span></a>' for o in near)
+    body.append(f'  <div class="rp-info">\n    <h2>{esc(more_cities_h)}</h2>\n    <div class="rp-routes">\n{near_links}\n    </div>\n  </div>')
+    body.append(faq_block(lang, faq))
+    body.append('  <div class="rp-info">\n    <div class="cta">' + "".join(f'<a class="key" href="{h}">{esc(t)}</a>' for t, h in more) + "</div>\n  </div>")
+    examples = [[hub, t["to"]["name"]] for t in sn["trips"]][:4]
+    place_ld = {"@type": "City", "name": name, "geo": {"@type": "GeoCoordinates", "latitude": sn["hub"]["lat"], "longitude": sn["hub"]["lon"]},
+                "containedInPlace": {"@type": "Country", "name": c[lang]}}
+    return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [faq_ld(BASE + path, lang, faq), place_ld], versions,
+                       examples=examples, prefix="../../../")
+
+
 def hub_page(lang, countries, routes, cov_date, versions):
     en = lang == "en"
     path, alt = HUB[lang] + "/", HUB["de" if en else "en"] + "/"
@@ -385,6 +596,11 @@ def hub_page(lang, countries, routes, cov_date, versions):
     body = [f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang).replace('href="../../', 'href="../'),
             f'  <div class="rp-info">\n    <h2>{ch}</h2>\n    <div class="rp-routes">\n{links}\n    </div>\n  </div>',
             f'  <div class="rp-info">\n    <h2>{rh}</h2>\n{route_links(lang, routes, "../")}\n  </div>']
+    cities = [x for c in countries for x in c["city_list"]]
+    if cities:
+        cl = "\n".join(f'      <a class="rp-route" href="{city_path(x, lang)[len(HUB[lang]) + 1:]}"><b>{esc(x[lang])}</b><span>{esc(x["country"][lang][0].upper() + x["country"][lang][1:])}</span></a>'
+                       for x in sorted(cities, key=lambda x: x[lang]))
+        body.insert(4, f'  <div class="rp-info">\n    <h2>{"Cities" if en else "Städte"}</h2>\n    <div class="rp-routes">\n{cl}\n    </div>\n  </div>')
     items = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": label(c)[0], "url": f"{BASE}{path}{c['slug_' + lang]}/"}
                                                        for i, c in enumerate(sorted(countries, key=lambda c: label(c)[0]))]}
     return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [items], versions, prefix="../")
@@ -398,7 +614,8 @@ def block(text, start, end, new):
 
 def main():
     check = "--check" in sys.argv
-    countries, routes, cov_date, snap_date = load()
+    countries, routes, cov_date, snap_date, city_date = load()
+    all_cities = [x for c in countries for x in c["city_list"]]
     versions = (chrome.asset_version(),
                 hashlib.sha1((ROOT / "routenplaner" / "planner.js").read_bytes()).hexdigest()[:7])
     files, urls = {}, []
@@ -410,7 +627,10 @@ def main():
             files[p], _ = t, urls.append((p, cov_date, "0.7"))
         for r in routes:
             p, t = route_page(r, lang, snap_date, versions, countries)
-            files[p], _ = t, urls.append((p, snap_date, "0.6"))
+            files[p], _ = t, urls.append((p, r.snap.get("date", snap_date), "0.6"))
+        for x in all_cities:
+            p, t = city_page(x, lang, city_date, versions, all_cities)
+            files[p], _ = t, urls.append((p, city_date, "0.7"))
     stale = []
     for p, t in files.items():
         f = ROOT / p / "index.html"
@@ -437,7 +657,9 @@ def main():
     lines = [f"- [Public transport in Europe by country]({BASE}{HUB['en']}/): route planner pages in English for {len(countries)} countries; German versions under {BASE}{HUB['de']}/."]
     lines += [f"- [Public transport {c['in_en']}]({BASE}{HUB['en']}/{c['slug_en']}/): route planner, about {num(c['stops'], 'en')} stops from {c['nfeeds']} open data sources."
               for c in countries]
-    lines += [f"- [{r.a['en']} to {r.b['en']}]({BASE}{r.path('en')}): best connection {dur(r.snap['fastest'], 'en')}, {changes(r.snap['fastest_transfers'], 'en')} (timetable of {snap_date})."
+    lines += [f"- [Public transport in {x['en']}]({BASE}{city_path(x, 'en')}): route planner, what leaves {x['snap']['hub']['name']} on a weekday morning, example trips (timetable of {city_date})."
+              for x in all_cities]
+    lines += [f"- [{r.a['en']} to {r.b['en']}]({BASE}{r.path('en')}): best connection {dur(r.snap['fastest'], 'en')}, {changes(r.snap['fastest_transfers'], 'en')} (timetable of {r.snap.get('date', snap_date)})."
               for r in routes]
     new_ll = block(ll.read_text(), "## Route planner by country and connection", "## Project and community", "\n".join(lines) + "\n")
     for f, t in ((sm, new), (ll, new_ll)):
@@ -449,7 +671,7 @@ def main():
     if stale:
         raise SystemExit("Out of date, run python3 tools/places.py: " + ", ".join(stale[:12]))
     if not check:
-        print(f"{len(files)} pages: {len(countries)} countries, {len(routes)} routes, 2 languages")
+        print(f"{len(files)} pages: {len(countries)} countries, {len(all_cities)} cities, {len(routes)} routes, 2 languages")
 
 
 if __name__ == "__main__":
