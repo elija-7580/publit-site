@@ -10,7 +10,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------- language ---------- */
 const EN = {navSupport: 'Support', navApp: 'The app', navFeat: 'Features', navCov: 'Coverage', navWishes: 'Wishes', navCities: 'For cities', footPrivacy: 'Privacy', footSources: 'Data sources', footPress: 'Press', footData: 'Timetable data: Transitous and open data sources', navHome: 'Home', navAll: 'All features', navCities: 'For cities', kick: 'Coverage of Transitous', title: 'Where Transitous runs.',
   lead: 'Where does Transitous have open timetables and realtime data? The map shows it for the whole world, measured from the real stops of every source and updated automatically every week. Tap a country to see its states and regions.',
-  hint: 'Pinch to zoom or rotate, drag to move, tap for details.', cellsT: 'Show stop grid (about 3 km)', tableT: 'All countries', methT: 'How the map is measured',
+  hint: 'Pinch to zoom, drag to move, tap for details.', cellsT: 'Show stop grid (about 3 km)', tableT: 'All countries', methT: 'How the map is measured',
   meth1: 'For every source in Transitous, worldwide, we read the stops from the processed GTFS file and place each stop in a country and region by its coordinates. Cross-border sources therefore count where their stops really are. When Transitous adds an area, it appears on the map with the next weekly run.',
   meth2: 'Area means: share of grid cells (about 3 × 3 km) in the area that contain at least one stop. When you zoom in, the map shows every single stop instead (to about 100 m) and a radius of about 300 m walking. Realtime means: share of stops whose source has a realtime feed in Transitous (GTFS-RT or SIRI). That does not mean every trip is live, only that live data is provided.',
   meth3: 'The dots are capitals and large cities: green with realtime, grey with timetables only, white without data, orange where services are missing, yellow where Publit fetches extra live times itself. Borders: Natural Earth. No guarantee for any information.',
@@ -58,11 +58,11 @@ const TSTYLE = {n: ['#ffffff', '#9c9ca1'], p: ['#ffffff', '#b25000'], t: ['#9c9c
 Object.assign(L.de, {areaS: 'Fläche', liveS: 'Echtzeit', search: 'Land, Region oder Stadt suchen', none: 'Nichts gefunden', city: 'Stadt', regionW: 'Region',
   zoomMore: 'Zoomen für einzelne Haltestellen', stopsMode: 'Einzelne Haltestellen', loading: 'Lädt Haltestellen …',
   dotL: 'Haltestelle mit Echtzeit-Quelle', dotT: 'Haltestelle nur mit Fahrplan', walk: 'Etwa 300 m um eine Haltestelle',
-  quick: (s, r, n) => `${s} Quellen · ${r} mit Echtzeit · ${n} Haltestellen`, back: 'Zurück', zin: 'Hineinzoomen', zout: 'Herauszoomen', home: 'Ganze Welt', grab: 'Details ein- oder ausklappen'});
+  quick: (s, r, n) => `${s} Quellen · ${r} mit Echtzeit · ${n} Haltestellen`, back: 'Zurück', zin: 'Hineinzoomen', zout: 'Herauszoomen', home: 'Ganze Welt', wheel: k => `Zum Zoomen ${k} halten und scrollen`, grab: 'Details ein- oder ausklappen'});
 Object.assign(L.en, {areaS: 'Area', liveS: 'Realtime', search: 'Search country, region or city', none: 'Nothing found', city: 'City', regionW: 'Region',
   zoomMore: 'Zoom in for single stops', stopsMode: 'Single stops', loading: 'Loading stops …',
   dotL: 'Stop with a realtime source', dotT: 'Stop with timetable only', walk: 'About 300 m around a stop',
-  quick: (s, r, n) => `${s} sources · ${r} with realtime · ${n} stops`, back: 'Back', zin: 'Zoom in', zout: 'Zoom out', home: 'Whole world', grab: 'Expand or collapse details'});
+  quick: (s, r, n) => `${s} sources · ${r} with realtime · ${n} stops`, back: 'Back', zin: 'Zoom in', zout: 'Zoom out', home: 'Whole world', wheel: k => `Hold ${k} and scroll to zoom`, grab: 'Expand or collapse details'});
 L.de.cellsT = 'Haltestellen zeigen'; L.en.cellsT = 'Show stops';
 EN.cellsT = 'Show stops';
 
@@ -161,12 +161,30 @@ function zstep() {
   const s = zp * .3; zp -= s; zoomAt(Math.exp(s), zc.x, zc.y);
   if (Math.abs(zp) > .002) zr = requestAnimationFrame(zstep); else { zoomAt(Math.exp(zp), zc.x, zc.y); zp = 0; zr = 0; }
 }
+// Plain scrolling moves the page (the map must not trap it). Pinch on a trackpad (arrives as Ctrl + wheel in Chrome and
+// Firefox) or Ctrl/Cmd + wheel zooms. Safari sends trackpad pinches as gesture events, handled below.
+const whint = document.createElement('div'); whint.className = 'whint'; whint.setAttribute('aria-hidden', 'true'); wrap.appendChild(whint);
+let whintT = 0;
 svg.addEventListener('wheel', e => {
-  e.preventDefault(); cancelAnimationFrame(anim); stopInertia(); hideTip();
+  if (!e.ctrlKey && !e.metaKey) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      whint.textContent = T().wheel(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : (lang === 'de' ? 'Strg' : 'Ctrl'));
+      whint.classList.add('show'); clearTimeout(whintT); whintT = setTimeout(() => whint.classList.remove('show'), 1400);
+    }
+    return;
+  }
+  e.preventDefault(); cancelAnimationFrame(anim); stopInertia(); hideTip(); whint.classList.remove('show');
   const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
   zp += Math.max(-1, Math.min(1, d * (e.ctrlKey ? .011 : .0024))); zc = toUnits(e.clientX, e.clientY);
   if (!zr) zr = requestAnimationFrame(zstep);
 }, {passive: false});
+let gscale = 1;
+wrap.addEventListener('gesturestart', e => { e.preventDefault(); gscale = 1; cancelAnimationFrame(anim); stopInertia(); hideTip(); });
+wrap.addEventListener('gesturechange', e => {
+  e.preventDefault(); if (!e.scale) return;
+  const p = toUnits(e.clientX, e.clientY); zoomAt(gscale / e.scale, p.x, p.y); gscale = e.scale;
+});
+wrap.addEventListener('gestureend', e => e.preventDefault());
 svg.addEventListener('pointerdown', e => {
   svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
   moved = ptrs.size > 1 ? 99 : 0; cancelAnimationFrame(anim); stopInertia(); pinch = null; vel = {x: 0, y: 0, t: performance.now()};
@@ -186,8 +204,7 @@ svg.addEventListener('pointermove', e => {
   } else if (ptrs.size === 2) {
     const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2}, angle = Math.atan2(b.y - a.y, b.x - a.x);
     if (pinch) {
-      let da = angle - pinch.angle; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
-      rotation += da * 180 / Math.PI; const u = toUnits(m.x, m.y), pu = toUnits(pinch.m.x, pinch.m.y);
+      const u = toUnits(m.x, m.y), pu = toUnits(pinch.m.x, pinch.m.y);
       view.x -= u.x - pu.x; view.y -= u.y - pu.y; const p = toUnits(m.x, m.y); zoomAt(pinch.d / d, p.x, p.y);
     }
     pinch = {d, m, angle}; moved = 99; hideTip();
@@ -624,8 +641,8 @@ Promise.all([fetch('data/europe.json').then(r => r.json()), fetch('data/world.js
   (D.tiles || []).forEach(k => TILE.add(k)); D.places = D.places || [];
   measure(); readColors(); drawEurope(); svg.classList.add('cellson');
   applyLang();
-  const has = D.countries.filter(c => c.eu && c.stops && c.b), B = has.length ? [Math.min(...has.map(c => c.b[0])), Math.max(py(75), Math.min(...has.map(c => c.b[1]))), Math.max(...has.map(c => c.b[2])), Math.min(py(-48), Math.max(...has.map(c => c.b[3])))] : EUROPE;
-  view = fitBox(B, .01); apply();
+  // Start on Europe: that is where Publit is used. The whole world is one tap away (home button).
+  view = fitBox(EUROPE, .02); apply();
   const [h, r] = decodeURIComponent(location.hash.slice(1)).split('/');
   if (h && byIso[h]?.eu) go(h, r || null, false);
 });

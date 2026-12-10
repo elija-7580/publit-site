@@ -31,7 +31,7 @@
 
 /* floating controls */
 .m-top{position:absolute;left:12px;top:12px;display:flex;gap:8px;z-index:4;width:min(380px,calc(100% - 468px))}
-.m-btn,.m-search,.zoom,.scale,.mode,.tip,.sheet{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+.m-btn,.m-search,.zoom,.scale,.mode,.tip,.sheet,.whint{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
   box-shadow:var(--glass-sh),inset 0 0 0 1px var(--glass-line)}
 .m-btn{flex:none;width:44px;height:44px;border:0;border-radius:999px;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
 .m-btn:active,.zoom button:active{transform:scale(.94)}
@@ -117,6 +117,10 @@
 .cov-method{max-width:46em}.cov-method p{margin-top:14px;font-size:16px;color:var(--soft);line-height:1.55}
 .cov-date{font-size:13px!important;color:var(--faint)!important}
 
+.whint{position:absolute;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;
+  color:var(--ink);pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
+.whint.show{opacity:1}
+
 @media (max-width:1320px){
   .cov{margin-top:32px;margin-left:-12px;margin-right:-12px}
   .cov-map{height:min(78svh,720px);min-height:520px;border-radius:24px}
@@ -144,7 +148,7 @@
 
 /* ---------- phones: map fills the screen under the header, nothing overlaps the sheet ---------- */
 @media (max-width:700px){
-  .cov-map{height:calc(100svh - 84px);min-height:460px;max-height:780px;scroll-margin-top:76px}
+  .cov-map{height:calc(100svh - 190px);min-height:440px;max-height:700px;scroll-margin-top:76px}
   .m-foot{right:12px}
   .mode{min-width:0;overflow:hidden;text-overflow:ellipsis;display:block;line-height:30px}
   .cov-table{min-width:0}

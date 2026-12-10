@@ -251,7 +251,7 @@ Publit is on the App Store for iPhone (iOS 17 and later) and Apple Watch. The An
 From Transitous, an open, volunteer-run routing service. On top of that come live data from individual operators such as Wiener Linien, ÖBB or search.ch.
 
 ## Does Publit collect data about me?
-No. Publit has no account, no tracking and no analytics SDKs. Your places, trips and tickets stay on your device.
+No. An account is optional, and there is no tracking and no analytics SDKs. Without an account your places, trips and tickets stay on your device.
 
 ## Who builds Publit?
 Elija Friedrich-Ulrich in Vienna, as an independent project. The code is open on GitHub (AGPL-3.0), and the community collects wishes in public on publit.eu.
