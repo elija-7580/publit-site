@@ -326,5 +326,53 @@
   <url><loc>https://publit.eu/oeffis/ungarn/debrecen/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/kroatien/zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <!-- places:end -->
+  <!-- lines:start -->
+  <url><loc>https://publit.eu/lines/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/lines/vienna-airport-city-airport-train-cat/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/vienna-airport-bus-vab-1/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/vienna-airport-bus-vab-2/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/ista-shuttle-bus-142/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/bratislava-airport-bus-61/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/budapest-airport-bus-100e/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/budapest-airport-bus-200e/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/prague-airport-express-ae/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/prague-airport-bus-59/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/warsaw-chopin-airport-bus-175/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/krakow-airport-bus-300/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/berlin-ber-airport-bus-x7/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/munich-airport-bus-635/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/paris-cdg-airport-bus-350/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/amsterdam-schiphol-bus-397/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/edinburgh-airport-bus-100-airlink/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/dublin-airport-bus-700-aircoach/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/helsinki-airport-bus-600/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/oslo-airport-flybussen-fb1/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/stockholm-arlanda-flygbussarna-960/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/barcelona-airport-aerobus-a1/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/lines/riga-airport-bus-22/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/linien/wien-flughafen-city-airport-train-cat/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/wien-flughafen-bus-vab-1/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/wien-flughafen-bus-vab-2/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/ista-shuttlebus-142/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/bratislava-flughafen-bus-61/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/budapest-flughafen-bus-100e/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/budapest-flughafen-bus-200e/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/prag-flughafen-airport-express-ae/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/prag-flughafen-bus-59/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/warschau-flughafen-bus-175/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/krakau-flughafen-bus-300/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/berlin-flughafen-ber-bus-x7/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/muenchen-flughafen-bus-635/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/paris-flughafen-cdg-bus-350/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/amsterdam-schiphol-bus-397/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/edinburgh-flughafen-bus-100-airlink/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/dublin-flughafen-bus-700-aircoach/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/helsinki-flughafen-bus-600/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/oslo-flughafen-flybussen-fb1/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/stockholm-arlanda-flygbussarna-960/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/barcelona-flughafen-aerobus-a1/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/linien/riga-flughafen-bus-22/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <!-- lines:end -->
   <url><loc>https://publit.eu/konto-loeschen/</loc></url>
 </urlset>
