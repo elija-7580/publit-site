@@ -1633,6 +1633,11 @@
     ],
     "links": [
       {
+        "href": "../linien/",
+        "t": "Fahrpläne der Flughafenbusse →",
+        "t_en": "Airport bus timetables →"
+      },
+      {
         "href": "../ratgeber/",
         "t": "Alle Ratgeber →",
         "t_en": "All guides →"
