@@ -168,7 +168,17 @@
   <url><loc>https://publit.eu/public-transport/germany/nuremberg/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/germany/berlin/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/germany/regensburg/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/switzerland/zurich/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/france/paris/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/italy/bolzano/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/italy/rome/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/italy/florence/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/italy/venice/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/spain/barcelona/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/portugal/lisbon/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/netherlands/amsterdam/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/united-kingdom/london/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/ireland/dublin/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/czechia/prague/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/czechia/brno/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/czechia/ostrava/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
@@ -178,6 +188,7 @@
   <url><loc>https://publit.eu/public-transport/hungary/gyor/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/hungary/debrecen/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/croatia/zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/visitors/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://publit.eu/oeffis/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://publit.eu/oeffis/oesterreich/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/deutschland/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
@@ -315,7 +326,17 @@
   <url><loc>https://publit.eu/oeffis/deutschland/nuernberg/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/deutschland/berlin/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/deutschland/regensburg/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/schweiz/zuerich/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/frankreich/paris/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/italien/bozen/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/italien/rom/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/italien/florenz/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/italien/venedig/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/spanien/barcelona/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/portugal/lissabon/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/niederlande/amsterdam/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/grossbritannien/london/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/irland/dublin/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/tschechien/prag/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/tschechien/bruenn/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/tschechien/ostrava/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
@@ -325,6 +346,7 @@
   <url><loc>https://publit.eu/oeffis/ungarn/gyoer/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/ungarn/debrecen/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/kroatien/zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/besucher/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <!-- places:end -->
   <url><loc>https://publit.eu/konto-loeschen/</loc></url>
 </urlset>
