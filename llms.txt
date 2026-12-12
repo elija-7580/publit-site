@@ -62,6 +62,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Public transport in Lithuania](https://publit.eu/public-transport/lithuania/): route planner, about 25,000 stops from 22 open data sources.
 - [Public transport in Latvia](https://publit.eu/public-transport/latvia/): route planner, about 14,000 stops from 27 open data sources.
 - [Public transport in Estonia](https://publit.eu/public-transport/estonia/): route planner, about 18,000 stops from 29 open data sources.
+- [Public transport in Europe for first-time visitors](https://publit.eu/public-transport/visitors/): tickets, stamping, tap to pay and airports explained, with visitor guides for Vienna, Munich, Berlin, Zurich, Paris, Rome, Florence, Venice, Barcelona, Lisbon, Amsterdam, London, Dublin, Prague, Budapest.
 - [Public transport in Vienna](https://publit.eu/public-transport/austria/vienna/): route planner, what leaves Wien Hauptbahnhof on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Graz](https://publit.eu/public-transport/austria/graz/): route planner, what leaves Graz Hbf on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Linz](https://publit.eu/public-transport/austria/linz/): route planner, what leaves Linz/Donau Hauptbahnhof on a weekday morning, example trips (timetable of 2026-12-15).
@@ -76,7 +77,17 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Public transport in Nuremberg](https://publit.eu/public-transport/germany/nuremberg/): route planner, what leaves Nürnberg Hbf on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Berlin](https://publit.eu/public-transport/germany/berlin/): route planner, what leaves Berlin Hauptbahnhof on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Regensburg](https://publit.eu/public-transport/germany/regensburg/): route planner, what leaves Regensburg Hbf on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Zurich](https://publit.eu/public-transport/switzerland/zurich/): route planner, what leaves Zürich HB on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Paris](https://publit.eu/public-transport/france/paris/): route planner, what leaves Paris Gare de Lyon on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Bolzano](https://publit.eu/public-transport/italy/bolzano/): route planner, what leaves Bolzano/Bozen on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Rome](https://publit.eu/public-transport/italy/rome/): route planner, what leaves Roma Termini on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Florence](https://publit.eu/public-transport/italy/florence/): route planner, what leaves Firenze Santa Maria Novella on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Venice](https://publit.eu/public-transport/italy/venice/): route planner, what leaves Venezia Santa Lucia on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Barcelona](https://publit.eu/public-transport/spain/barcelona/): route planner, what leaves Barcelona Sants on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Lisbon](https://publit.eu/public-transport/portugal/lisbon/): route planner, what leaves Lisboa Oriente on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Amsterdam](https://publit.eu/public-transport/netherlands/amsterdam/): route planner, what leaves Amsterdam Centraal on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in London](https://publit.eu/public-transport/united-kingdom/london/): route planner, what leaves London King's Cross on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Dublin](https://publit.eu/public-transport/ireland/dublin/): route planner, what leaves Dublin Connolly on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Prague](https://publit.eu/public-transport/czechia/prague/): route planner, what leaves Praha hl.n. on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Brno](https://publit.eu/public-transport/czechia/brno/): route planner, what leaves Brno hl.n. on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Ostrava](https://publit.eu/public-transport/czechia/ostrava/): route planner, what leaves Ostrava hl.n. on a weekday morning, example trips (timetable of 2026-12-15).
