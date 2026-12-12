@@ -57,7 +57,7 @@
 
 <article id="de" lang="de">
 <h1>Datenschutzerklärung</h1>
-<p class="meta">Für die App Publit (iPhone, Apple Watch, Widgets, Android, Wear OS) und diese Website · Stand: 6. Dezember 2026</p>
+<p class="meta">Für die App Publit (iPhone, Apple Watch, Widgets, Android, Wear OS) und diese Website · Stand: 12. Dezember 2026</p>
 
 <p class="lead">Kurz gesagt: Die Publit-App braucht kein Konto und hat keine Werbung, kein Tracking und keine Analyse-Tools. Was du in der App speicherst, bleibt auf deinem Gerät – außer du meldest dich freiwillig mit einem Publit-Konto an und schaltest den Abgleich deiner gespeicherten Orte und Routen ein (Abschnitt 14). Daten verlassen dein Gerät nur, wenn die App sie für eine Funktion braucht, die du gerade benutzt – etwa um eine Verbindung zu suchen.</p>
 
@@ -69,7 +69,7 @@ Kontakt: <a href="mailto:support@publit.eu">support@publit.eu</a>, über <a href
 <p>Gespeicherte Orte, Favoriten, Linien, Reisen, Tickets, Einstellungen und Suchverlauf werden nur lokal auf deinem Gerät gespeichert (bzw. zwischen iPhone, Watch und Widgets über eine App-Gruppe auf deinen Geräten geteilt). Der Entwickler hat darauf keinen Zugriff. Wenn du die App löschst, werden diese Daten gelöscht. Ausnahme: das freiwillige Publit-Konto (Abschnitt 14).</p>
 
 <h2>3. Fahrplan- und Routendaten (Transitous)</h2>
-<p>Für Abfahrten, Haltestellensuche, Routen, Live-Zeiten und Karteninhalte fragt die App den freien Dienst <a href="https://transitous.org">Transitous</a> (api.transitous.org) ab. Dabei werden übertragen: deine Suchbegriffe, die Koordinaten von Start, Ziel bzw. dem gerade angezeigten Kartenausschnitt oder deinem Standort (wenn du „Hier“ bzw. Abfahrten in der Nähe nutzt), die gewünschte Zeit sowie technisch bedingt deine IP-Adresse und eine App-Kennung (User-Agent „Publit/Version“). Transitous speichert laut eigener Angabe IP-Adresse, Zeitpunkt, aufgerufene Adresse und User-Agent in Log-Dateien, um Fehler zu beheben und Missbrauch zu verhindern. Details: <a href="https://transitous.org/privacy/">Datenschutzerklärung von Transitous</a>.<br>
+<p>Für Abfahrten, Haltestellensuche, Routen, Live-Zeiten und Karteninhalte fragt die App den freien Dienst <a href="https://transitous.org">Transitous</a> (api.transitous.org) ab. Dabei werden übertragen: deine Suchbegriffe, die Koordinaten von Start, Ziel bzw. dem gerade angezeigten Kartenausschnitt oder deinem Standort (wenn du „Hier“ bzw. Abfahrten in der Nähe nutzt), die gewünschte Zeit sowie technisch bedingt deine IP-Adresse und eine App-Kennung (User-Agent „Publit/Version“). Transitous speichert laut eigener Angabe IP-Adresse, Zeitpunkt, aufgerufene Adresse und User-Agent in Log-Dateien, um Fehler zu beheben und Missbrauch zu verhindern, und löscht sie nach höchstens 2 Tagen. Details: <a href="https://transitous.org/privacy/">Datenschutzerklärung von Transitous</a>.<br>
 Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der von dir angeforderten Funktion) bzw. lit. f (berechtigtes Interesse an einer funktionierenden App).</p>
 
 <p><strong>Routenplaner auf der Website (publit.eu/routenplaner):</strong> Auch der Routenplaner im Browser fragt Transitous direkt ab. Übertragen werden deine Suchbegriffe, Start, Ziel und die gewünschte Zeit sowie technisch bedingt deine IP-Adresse und die Adresse der aufrufenden Seite (Referer). Deinen Standort nur, wenn du „Mein Standort“ antippst und es im Browser erlaubst. Publit speichert diese Suchen nicht. Wenn du „Karte anzeigen“ wählst, lädt dein Browser die Kartenbibliothek MapLibre von cdnjs.cloudflare.com (Cloudflare) und Kartenkacheln von tiles.openfreemap.org (OpenFreeMap); dabei erhalten diese Dienste deine IP-Adresse und den Kartenausschnitt. Ohne diesen Klick wird nichts davon geladen.</p>
@@ -78,8 +78,11 @@ Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der von dir angeford
 
 <p><strong>Auslastung:</strong> Für Züge von NS (Niederlande) und Schweizer Bahnen lädt die App eine Tagesdatei mit der erwarteten Auslastung von publit.eu (wie jede andere Datei der Website; sie entsteht aus offenen Daten von NDOV und opentransportdata.swiss). Für Fahrten in Norwegen fragt die App rund um die Fahrtzeit den Reiseplaner von <a href="https://entur.no">Entur</a> (api.entur.io), die norwegische staatliche Stelle für Fahrplandaten, nach der gemeldeten Auslastung. Übertragen werden nur die Kennung der Fahrt und das Datum sowie technisch bedingt deine IP-Adresse; kein Standort. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (angeforderte Funktion).</p>
 
+<p><strong>Zusätzliche Echtzeitquellen:</strong> Wo Transitous keine oder ungenaue Live-Zeiten hat, fragt die App für die gerade angezeigte Haltestelle bzw. Fahrt zusätzlich die Auskunft des jeweiligen Verkehrsunternehmens ab: Wiener Linien, ÖBB, search.ch (Schweiz), VRR, VRN, VBB, RMV, VBN, NAH.SH, ACTV (Venedig), SL (Stockholm), Carris Metropolitana (Lissabon) und TfL (London, Störungsmeldungen). Übertragen werden Name, Kennung oder Lage der Haltestelle bzw. die Kennung der Fahrt sowie technisch bedingt deine IP-Adresse; nicht dein Standort. In den Einstellungen kannst du diese Quellen ausschalten.<br>
+Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an genauen Abfahrtszeiten).</p>
+
 <h2>4. Standort</h2>
-<p>Den Standort nutzt die App nur, wenn du es in iOS erlaubst – für Abfahrten in der Nähe, den Startpunkt „Hier“, die Karte und die Begleitung während einer Fahrt (z. B. Hinweis zum Aussteigen). Der Standort wird nicht gespeichert und nur in der oben beschriebenen Form (als Koordinaten in einer Anfrage) an Transitous bzw. – falls aktiviert – Google gesendet. Du kannst die Erlaubnis jederzeit in den iOS-Einstellungen ändern.</p>
+<p>Den Standort nutzt die App nur, wenn du es in iOS erlaubst – für Abfahrten in der Nähe, den Startpunkt „Hier“, die Karte und die Begleitung während einer Fahrt (z. B. Hinweis zum Aussteigen). Der Standort wird nicht gespeichert und nur in der oben beschriebenen Form (als Koordinaten in einer Anfrage) an Transitous, für Gehzeiten an Apple (Abschnitt 7) bzw. – falls aktiviert – Google gesendet. Du kannst die Erlaubnis jederzeit in den iOS-Einstellungen ändern.</p>
 <p><strong>„Learn from my trips“ / „Aus meinen Fahrten lernen“</strong> (standardmäßig aus): Während einer von dir gestarteten Fahrt leitet die App aus dem Standort ab, wie lange deine Umstiege gedauert haben und ob du den Anschluss erreicht hast. Die Standortpunkte werden sofort verworfen; gespeichert werden nur diese Werte je Umstieg, <strong>ausschließlich auf deinem Gerät</strong>. Nichts davon wird übertragen. „Reset learned preferences“ löscht alles. Auch die Umstiegs-Warnungen werden nur auf dem Gerät berechnet.</p>
 
 <h2>5. Optionale Google-Dienste</h2>
@@ -88,9 +91,18 @@ Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (deine Auswahl in den Einstellungen)
 
 <h2>6. Logos von Verkehrsunternehmen</h2>
 <p>Für Logos auf Tickets lädt die App Bilder von Wikidata/Wikimedia Commons (Wikimedia Foundation) und kleine Website-Symbole über den Favicon-Dienst von Google (www.google.com/s2/favicons). Übertragen werden dabei nur der Name bzw. die Internetadresse des Verkehrsunternehmens und technisch bedingt deine IP-Adresse – keine Ticketdaten.</p>
+<p><strong>Fotos von Stationen</strong> (standardmäßig an, abschaltbar unter Einstellungen → Stationen): Die App sucht auf Wikimedia Commons (commons.wikimedia.org) nach frei lizenzierten Fotos in der Nähe der geöffneten Station. Übertragen werden die Lage der Station und technisch bedingt deine IP-Adresse; nicht dein Standort.</p>
 
-<h2>7. Karten von Apple</h2>
-<p>Die Karte in der App ist Apple Maps (MapKit). Dafür gilt die Datenschutzerklärung von Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>. Kartendaten zum Teil © OpenStreetMap-Mitwirkende.</p>
+<h2>7. Karten, Suche und Gehwege von Apple</h2>
+<p>Die iPhone-App nutzt Dienste von Apple (MapKit). Apple erhält dabei technisch bedingt deine IP-Adresse und:</p>
+<ul>
+<li><b>Karte:</b> den Kartenausschnitt, den du ansiehst, um die Kartenbilder zu laden.</li>
+<li><b>Orts- und Adresssuche:</b> Mit der Standard-Einstellung („OpenStreetMap und Apple Karten“) geht der eingetippte Text zusätzlich zu Transitous auch an die Suche von Apple, zusammen mit einem Gebiet von etwa 50 km um deinen Standort bzw. den Kartenausschnitt, damit Treffer in der Nähe zuerst kommen. Grund: OpenStreetMap fehlen oft Hausnummern.</li>
+<li><b>Gehzeiten und Gehwege:</b> Die Gehzeit zu Haltestellen in der Nähe und der Fußweg während einer Fahrt werden von Apple berechnet. Dafür erhält Apple deinen aktuellen Standort und das Ziel des Fußwegs.</li>
+<li><b>Straßenverkehr für Busse</b> (standardmäßig aus): Ist es eingeschaltet, fragt die App Apple nach der Fahrzeit mit dem Auto zwischen zwei Bushaltestellen (Lage der Haltestellen, nicht dein Standort).</li>
+</ul>
+<p>Laut Apple werden diese Daten nicht mit deinem Apple-Account verknüpft. Es gilt die Datenschutzerklärung von Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>. Kartendaten zum Teil © OpenStreetMap-Mitwirkende.</p>
+<p><strong>OpenStreetMap statt Apple für die Stationskarte:</strong> Unter Einstellungen → Karte → Kartenanbieter kannst du OpenStreetMap wählen. Dann lädt die große Stationskarte ihre Kartenbilder von tile.openstreetmap.org (OpenStreetMap Foundation), die deine IP-Adresse und den Kartenausschnitt erhält. Routen- und Fahrtkarten bleiben bei Apple. Für die Ausgänge eines Bahnhofs fragt die App die öffentliche OpenStreetMap-Schnittstelle Overpass (z. B. overpass-api.de) mit der Lage des Bahnhofs ab.</p>
 
 <h2>8. Weitere Berechtigungen – alles auf dem Gerät</h2>
 <ul>
@@ -156,7 +168,7 @@ Rechtsgrundlage: Für die Webstatistik ist es deine Einwilligung gemäß Art. 6 
 
 <article id="en" lang="en">
 <h1>Privacy policy</h1>
-<p class="meta">For the Publit app (iPhone, Apple Watch, widgets, Android, Wear OS) and this website · Last updated: 6 December 2026</p>
+<p class="meta">For the Publit app (iPhone, Apple Watch, widgets, Android, Wear OS) and this website · Last updated: 12 December 2026</p>
 
 <p class="lead">In short: The Publit app needs no account and has no ads, no tracking and no analytics. What you save in the app stays on your device – unless you choose to sign in with a Publit account and switch on syncing your saved places and routes (section 14). Data only leaves your device when the app needs it for a feature you are using right now – for example to find a route.</p>
 
@@ -168,7 +180,7 @@ Contact: <a href="mailto:support@publit.eu">support@publit.eu</a>, via <a href="
 <p>Saved places, favourites, lines, trips, tickets, settings and search history are stored only on your device (and shared between your iPhone, Watch and widgets through an app group on your devices). The developer has no access to them. Deleting the app deletes this data. Exception: the optional Publit account (section 14).</p>
 
 <h2>3. Timetable and routing data (Transitous)</h2>
-<p>For departures, stop search, routes, live times and map content the app queries the free service <a href="https://transitous.org">Transitous</a> (api.transitous.org). This sends: your search terms, the coordinates of origin, destination, the visible map area or your location (when you use “Here” or nearby departures), the requested time and, for technical reasons, your IP address and an app identifier (user agent “Publit/version”). According to Transitous, it keeps IP address, time, requested address and user agent in log files to fix problems and prevent abuse. Details: <a href="https://transitous.org/privacy/">Transitous privacy policy</a>.<br>
+<p>For departures, stop search, routes, live times and map content the app queries the free service <a href="https://transitous.org">Transitous</a> (api.transitous.org). This sends: your search terms, the coordinates of origin, destination, the visible map area or your location (when you use “Here” or nearby departures), the requested time and, for technical reasons, your IP address and an app identifier (user agent “Publit/version”). According to Transitous, it keeps IP address, time, requested address and user agent in log files to fix problems and prevent abuse, and deletes them after at most 2 days. Details: <a href="https://transitous.org/privacy/">Transitous privacy policy</a>.<br>
 Legal basis: Art. 6(1)(b) GDPR (providing the feature you asked for) and Art. 6(1)(f) (legitimate interest in a working app).</p>
 
 <p><strong>Route planner on the website (publit.eu/routenplaner):</strong> The route planner in the browser also queries Transitous directly. It sends your search terms, origin, destination and the requested time, plus, for technical reasons, your IP address and the address of the calling page (referer). Your location only if you tap “My location” and allow it in the browser. Publit does not store these searches. If you choose “Show map”, your browser loads the MapLibre map library from cdnjs.cloudflare.com (Cloudflare) and map tiles from tiles.openfreemap.org (OpenFreeMap); these services receive your IP address and the map area. Without that click none of this is loaded.</p>
@@ -177,8 +189,11 @@ Legal basis: Art. 6(1)(b) GDPR (providing the feature you asked for) and Art. 6(
 
 <p><strong>Crowding:</strong> for NS trains (the Netherlands) and Swiss railways the app downloads a day file with the expected crowding from publit.eu (like any other file of this website; it is made from open data of NDOV and opentransportdata.swiss). For rides in Norway the app asks the journey planner of <a href="https://entur.no">Entur</a> (api.entur.io), Norway's public agency for timetable data, for the reported crowding around the time of the ride. Only the ride's ID and date are sent, plus, for technical reasons, your IP address; no location. Legal basis: Art. 6(1)(b) GDPR (requested function).</p>
 
+<p><strong>Additional live sources:</strong> where Transitous has no or inaccurate live times, the app also asks the information service of the operator for the stop or ride you are looking at: Wiener Linien, ÖBB, search.ch (Switzerland), VRR, VRN, VBB, RMV, VBN, NAH.SH, ACTV (Venice), SL (Stockholm), Carris Metropolitana (Lisbon) and TfL (London, service alerts). Only the stop's name, ID or position or the ride's ID are sent, plus, for technical reasons, your IP address; not your location. You can turn these sources off in Settings.<br>
+Legal basis: Art. 6(1)(f) GDPR (legitimate interest in accurate departure times).</p>
+
 <h2>4. Location</h2>
-<p>The app only uses your location if you allow it in iOS – for nearby departures, the “Here” starting point, the map and guidance during a trip (e.g. when to get off). Your location is not stored and is only sent as coordinates in a request, as described above, to Transitous or – if enabled – Google. You can change the permission in iOS Settings at any time.</p>
+<p>The app only uses your location if you allow it in iOS – for nearby departures, the “Here” starting point, the map and guidance during a trip (e.g. when to get off). Your location is not stored and is only sent as coordinates in a request, as described above, to Transitous, to Apple for walking times (section 7) or – if enabled – Google. You can change the permission in iOS Settings at any time.</p>
 <p><strong>“Learn from my trips”</strong> (off by default): during a trip you started, the app derives from your location how long your changes took and whether you caught the connection. The location points are discarded at once; only these values per change are kept, <strong>on your device only</strong>. Nothing of it is sent. “Reset learned preferences” deletes it all. Change alerts are computed on the device too.</p>
 
 <h2>5. Optional Google services</h2>
@@ -187,9 +202,18 @@ Legal basis: Art. 6(1)(a) GDPR (your choice in Settings); you can undo it at any
 
 <h2>6. Transport operator logos</h2>
 <p>For logos on tickets the app loads images from Wikidata/Wikimedia Commons (Wikimedia Foundation) and small website icons through Google’s favicon service (www.google.com/s2/favicons). Only the operator’s name or web address and, for technical reasons, your IP address are sent – no ticket data.</p>
+<p><strong>Station photos</strong> (on by default, can be turned off under Settings → Stations): the app looks for freely licensed photos near the station you open on Wikimedia Commons (commons.wikimedia.org). The station's position and, for technical reasons, your IP address are sent; not your location.</p>
 
-<h2>7. Apple maps</h2>
-<p>The map in the app is Apple Maps (MapKit), covered by Apple’s privacy policy: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>. Some map data © OpenStreetMap contributors.</p>
+<h2>7. Maps, search and walking directions from Apple</h2>
+<p>The iPhone app uses Apple services (MapKit). For technical reasons Apple receives your IP address and:</p>
+<ul>
+<li><b>Map:</b> the map area you look at, to load the map images.</li>
+<li><b>Place and address search:</b> with the default setting (“OpenStreetMap and Apple Maps”) the text you type goes to Apple’s search as well as to Transitous, together with an area of about 50 km around your location or the map area, so nearby results come first. The reason: OpenStreetMap often lacks house numbers.</li>
+<li><b>Walking times and walking routes:</b> the walking time to nearby stops and the walking route during a trip are calculated by Apple. For this Apple receives your current location and where you are walking to.</li>
+<li><b>Road traffic for buses</b> (off by default): when on, the app asks Apple for the car travel time between two bus stops (the stops’ positions, not your location).</li>
+</ul>
+<p>According to Apple, this data is not linked to your Apple Account. Apple’s privacy policy applies: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>. Some map data © OpenStreetMap contributors.</p>
+<p><strong>OpenStreetMap instead of Apple for the station map:</strong> under Settings → Map → Map provider you can choose OpenStreetMap. The big station map then loads its map images from tile.openstreetmap.org (OpenStreetMap Foundation), which receives your IP address and the map area. Route and trip maps stay on Apple. For the exits of a station the app queries the public OpenStreetMap Overpass API (e.g. overpass-api.de) with the station’s position.</p>
 
 <h2>8. Other permissions – all on the device</h2>
 <ul>
