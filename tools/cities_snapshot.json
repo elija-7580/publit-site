@@ -4476,6 +4476,1380 @@
      "key": "Rialto"
     }
    ]
+  },
+  "ljubljana": {
+   "hub": {
+    "id": "de-DELFI_000007900003",
+    "name": "Ljubljana",
+    "lat": 46.05869,
+    "lon": 14.51294
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T10:20:00Z",
+    "total": 404,
+    "groups": {
+     "bus": {
+      "count": 357,
+      "lines": [
+       "02",
+       "09",
+       "27",
+       "25",
+       "12D",
+       "SŽ",
+       "18L",
+       "47",
+       "18",
+       "3G",
+       "A6210",
+       "A5230",
+       "A5210",
+       "A5120"
+      ],
+      "operators": [
+       "Ljubljanski Potniški Promet",
+       "Arriva d.o.o.",
+       "Ljubljanski potniški promet, d.o.o.",
+       "Nomago d.o.o.",
+       "SŽ - Potniški promet, d.o.o."
+      ]
+     },
+     "regional": {
+      "count": 30,
+      "lines": [
+       "LP",
+       "LPV",
+       "RG",
+       "MV",
+       "IR",
+       "EN",
+       "IC"
+      ],
+      "operators": [
+       "SŽ - Potniški promet, d.o.o.",
+       "OEBB Personenverkehr AG Kundenservice",
+       "HŽ Putnički prijevoz",
+       "MÁV",
+       "ÖBB"
+      ]
+     },
+     "coach": {
+      "count": 13,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu",
+       "UAB Kautra"
+      ]
+     },
+     "long": {
+      "count": 4,
+      "lines": [
+       "EN",
+       "EC"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice",
+       "Österreichische Bundesbahnen"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "de-DELFI_000007900003",
+      "name": "Ljubljana",
+      "lat": 46.05869,
+      "lon": 14.51294
+     },
+     "to": {
+      "id": "si-lpp_295616c0-387b-4f60-a337-7743cd6be04e",
+      "name": "Bavarski dvor",
+      "lat": 46.05621,
+      "lon": 14.50541
+     },
+     "minutes": 7,
+     "transfers": 0,
+     "lines": [
+      "02"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 37,
+     "key": "Bavarski dvor"
+    },
+    {
+     "from": {
+      "id": "de-DELFI_000007900003",
+      "name": "Ljubljana",
+      "lat": 46.05869,
+      "lon": 14.51294
+     },
+     "to": {
+      "id": "si-lpp_2ec182e2-769f-427f-b9b5-c4118890cb96",
+      "name": "Stožice",
+      "lat": 46.08596,
+      "lon": 14.51384
+     },
+     "minutes": 18,
+     "transfers": 0,
+     "lines": [
+      "06"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 38,
+     "key": "Ljubljana Stožice"
+    }
+   ]
+  },
+  "maribor": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:106:0:1",
+    "name": "Maribor",
+    "lat": 46.56215,
+    "lon": 15.65798
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:03:00Z",
+    "until": "2026-12-15T18:53:00Z",
+    "total": 400,
+    "groups": {
+     "regional": {
+      "count": 76,
+      "lines": [
+       "LPV",
+       "LP",
+       "IR",
+       "RG",
+       "R",
+       "MO",
+       "EC",
+       "MV",
+       "ICS",
+       "IC"
+      ],
+      "operators": [
+       "SŽ - Potniški promet, d.o.o.",
+       "OEBB Personenverkehr AG Kundenservice",
+       "ÖBB",
+       "HŽ Putnički prijevoz"
+      ]
+     },
+     "bus": {
+      "count": 319,
+      "lines": [
+       "G3",
+       "P17",
+       "P15",
+       "A2150",
+       "P10",
+       "A2160",
+       "A2100",
+       "A2135",
+       "A2130",
+       "A2120",
+       "A2105",
+       "A2101",
+       "A2115",
+       "A2102"
+      ],
+      "operators": [
+       "Marprom",
+       "Arriva d.o.o."
+      ]
+     },
+     "long": {
+      "count": 5,
+      "lines": [
+       "EC",
+       "IC"
+      ],
+      "operators": [
+       "OEBB Personenverkehr AG Kundenservice"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_si:63:106:0:1",
+      "name": "Maribor",
+      "lat": 46.56215,
+      "lon": 15.65798
+     },
+     "to": {
+      "id": "si-maribor_633",
+      "name": "Glavni trg - Rotovž",
+      "lat": 46.55737,
+      "lon": 15.64579
+     },
+     "minutes": 10,
+     "transfers": 0,
+     "lines": [
+      "P17"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 37,
+     "key": "Glavni trg Maribor"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_si:63:106:0:1",
+      "name": "Maribor",
+      "lat": 46.56215,
+      "lon": 15.65798
+     },
+     "to": {
+      "id": "si-maribor_255",
+      "name": "Pohorska - pošta",
+      "lat": 46.53745,
+      "lon": 15.60378
+     },
+     "minutes": 28,
+     "transfers": 0,
+     "lines": [
+      "G6"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 18,
+     "key": "Pohorska vzpetina"
+    }
+   ]
+  },
+  "rijeka": {
+   "hub": {
+    "id": "at-Railway-Current-Reference-Data-2027_hr:62:56:1",
+    "name": "Rijeka",
+    "lat": 45.32996,
+    "lon": 14.43034
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T12:17:00Z",
+    "total": 403,
+    "groups": {
+     "bus": {
+      "count": 402,
+      "lines": [
+       "5",
+       "2",
+       "1B.",
+       "6",
+       "32",
+       "7",
+       "7A",
+       "1",
+       "3",
+       "4",
+       "8",
+       "11",
+       "23",
+       "1A"
+      ],
+      "operators": [
+       "Autotrolej Rijeka"
+      ]
+     },
+     "regional": {
+      "count": 1,
+      "lines": [],
+      "operators": [
+       "HŽ Putnički prijevoz"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2027_hr:62:56:1",
+      "name": "Rijeka",
+      "lat": 45.32996,
+      "lon": 14.43034
+     },
+     "to": {
+      "id": "hr-rijeka_2649",
+      "name": "Trsat",
+      "lat": 45.33012,
+      "lon": 14.45952
+     },
+     "minutes": 19,
+     "transfers": 0,
+     "lines": [
+      "8"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 13,
+     "key": "Trsat"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2027_hr:62:56:1",
+      "name": "Rijeka",
+      "lat": 45.32996,
+      "lon": 14.43034
+     },
+     "to": {
+      "id": "45.3384526,14.3089991",
+      "name": "Opatija",
+      "lat": 45.33845,
+      "lon": 14.309
+     },
+     "minutes": 26,
+     "transfers": 0,
+     "lines": [
+      "32"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 6,
+     "key": "Opatija"
+    }
+   ]
+  },
+  "split": {
+   "hub": {
+    "id": "hr-hz_i-o964",
+    "name": "Split",
+    "lat": 43.50473,
+    "lon": 16.44296
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:17:00Z",
+    "until": "2026-12-18T13:00:00Z",
+    "total": 400,
+    "groups": {
+     "bus": {
+      "count": 298,
+      "lines": [
+       "9",
+       "15",
+       "21",
+       "2A",
+       "Livno-Bus"
+      ],
+      "operators": [
+       "Promet d.o.o.",
+       "Turistička agencija Li-Bus d.o.o."
+      ]
+     },
+     "coach": {
+      "count": 102,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "hr-hz_i-o964",
+      "name": "Split",
+      "lat": 43.50473,
+      "lon": 16.44296
+     },
+     "to": {
+      "id": "hr-split_43837511-77D7-456B-9094-D7AEC3B50472",
+      "name": "ZRAČNA LUKA 1",
+      "lat": 43.53503,
+      "lon": 16.29919
+     },
+     "minutes": 54,
+     "transfers": 0,
+     "lines": [
+      "2"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 9,
+     "key": "Zračna luka Split"
+    },
+    {
+     "from": {
+      "id": "hr-hz_i-o964",
+      "name": "Split",
+      "lat": 43.50473,
+      "lon": 16.44296
+     },
+     "to": {
+      "id": "43.5164142,16.2497163",
+      "name": "Trogir",
+      "lat": 43.51641,
+      "lon": 16.24972
+     },
+     "minutes": 70,
+     "transfers": 1,
+     "lines": [
+      "2",
+      "37"
+     ],
+     "modes": [
+      "bus",
+      "bus"
+     ],
+     "found": 9,
+     "key": "Trogir"
+    }
+   ]
+  },
+  "bucharest": {
+   "hub": {
+    "id": "hu-mav_1:005310017",
+    "name": "BUCURESTI NORD",
+    "lat": 44.44639,
+    "lon": 26.07417
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T07:50:00Z",
+    "total": 405,
+    "groups": {
+     "bus": {
+      "count": 328,
+      "lines": [
+       "282",
+       "93",
+       "196",
+       "105",
+       "178",
+       "86",
+       "97",
+       "79",
+       "123",
+       "182",
+       "62",
+       "96",
+       "85",
+       "162"
+      ],
+      "operators": [
+       "STB SA"
+      ]
+     },
+     "regional": {
+      "count": 22,
+      "lines": [
+       "R",
+       "IR"
+      ],
+      "operators": [
+       "CFR Călători",
+       "Transferoviar Calatori",
+       "Softrans",
+       "InterRegional Călători",
+       "Regio Călători"
+      ]
+     },
+     "metro": {
+      "count": 53,
+      "lines": [
+       "M1",
+       "M4"
+      ],
+      "operators": [
+       "METROREX SA"
+      ]
+     },
+     "long": {
+      "count": 2,
+      "lines": [
+       "IC"
+      ],
+      "operators": [
+       "CFR Călători",
+       "TCDD Taşımacılık A.Ş."
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "hu-mav_1:005310017",
+      "name": "BUCURESTI NORD",
+      "lat": 44.44639,
+      "lon": 26.07417
+     },
+     "to": {
+      "id": "ro-Bucuresti-Ilfov_15100",
+      "name": "Piata Unirii",
+      "lat": 44.42758,
+      "lon": 26.1026
+     },
+     "minutes": 19,
+     "transfers": 0,
+     "lines": [
+      "M1"
+     ],
+     "modes": [
+      "metro"
+     ],
+     "found": 49,
+     "key": "Piața Unirii"
+    },
+    {
+     "from": {
+      "id": "hu-mav_1:005310017",
+      "name": "BUCURESTI NORD",
+      "lat": 44.44639,
+      "lon": 26.07417
+     },
+     "to": {
+      "id": "ro-Bucuresti-Ilfov_6626",
+      "name": "Aeroport Henri Coanda",
+      "lat": 44.57153,
+      "lon": 26.07681
+     },
+     "minutes": 29,
+     "transfers": 0,
+     "lines": [
+      "R-M 7917"
+     ],
+     "modes": [
+      "regional"
+     ],
+     "found": 10,
+     "key": "Aeroport Henri Coandă"
+    },
+    {
+     "from": {
+      "id": "hu-mav_1:005310017",
+      "name": "BUCURESTI NORD",
+      "lat": 44.44639,
+      "lon": 26.07417
+     },
+     "to": {
+      "id": "ro-Bucuresti-Ilfov_14725",
+      "name": "Universitate",
+      "lat": 44.43563,
+      "lon": 26.10208
+     },
+     "minutes": 18,
+     "transfers": 0,
+     "lines": [
+      "85"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 38,
+     "key": "Universitate"
+    }
+   ]
+  },
+  "cluj-napoca": {
+   "hub": {
+    "id": "hu-mav_1:005332015",
+    "name": "Cluj Napoca",
+    "lat": 46.785,
+    "lon": 23.58722
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T11:01:00Z",
+    "total": 406,
+    "groups": {
+     "tram": {
+      "count": 90,
+      "lines": [
+       "102",
+       "101",
+       "100",
+       "102L"
+      ],
+      "operators": [
+       "CTP Cluj"
+      ]
+     },
+     "bus": {
+      "count": 299,
+      "lines": [
+       "35",
+       "9",
+       "31",
+       "M31",
+       "3",
+       "5",
+       "34",
+       "27",
+       "32B",
+       "39L",
+       "M32",
+       "M33",
+       "56",
+       "39"
+      ],
+      "operators": [
+       "CTP Cluj",
+       "InterRegional Călători",
+       "Transferoviar Calatori",
+       "CFR Călători"
+      ]
+     },
+     "long": {
+      "count": 2,
+      "lines": [
+       "IC",
+       "InterCity"
+      ],
+      "operators": [
+       "CFR Călători",
+       "MÁV Személyszállítási Zrt."
+      ]
+     },
+     "regional": {
+      "count": 15,
+      "lines": [
+       "IR",
+       "R"
+      ],
+      "operators": [
+       "CFR Călători",
+       "InterRegional Călători",
+       "Softrans",
+       "Transferoviar Calatori"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "hu-mav_1:005332015",
+      "name": "Cluj Napoca",
+      "lat": 46.785,
+      "lon": 23.58722
+     },
+     "to": {
+      "id": "46.7702625,23.5882583",
+      "name": "Piața Unirii",
+      "lat": 46.77026,
+      "lon": 23.58826
+     },
+     "minutes": 18,
+     "transfers": 0,
+     "lines": [
+      "9"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 27,
+     "key": "Piața Unirii Cluj"
+    },
+    {
+     "from": {
+      "id": "hu-mav_1:005332015",
+      "name": "Cluj Napoca",
+      "lat": 46.785,
+      "lon": 23.58722
+     },
+     "to": {
+      "id": "ro-Cluj-Napoca_386",
+      "name": "Aeroport Sud",
+      "lat": 46.78139,
+      "lon": 23.68632
+     },
+     "minutes": 18,
+     "transfers": 1,
+     "lines": [
+      "R 10632",
+      "5"
+     ],
+     "modes": [
+      "regional",
+      "bus"
+     ],
+     "found": 16,
+     "key": "Aeroport Cluj"
+    }
+   ]
+  },
+  "iasi": {
+   "hub": {
+    "id": "ro-railway_60921",
+    "name": "Iași",
+    "lat": 47.16543,
+    "lon": 27.56973
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T08:29:00Z",
+    "total": 393,
+    "groups": {
+     "bus": {
+      "count": 180,
+      "lines": [
+       "30",
+       "19",
+       "36",
+       "30b",
+       "50",
+       "901",
+       "Ungheni-Iași"
+      ],
+      "operators": [
+       "SCTP Iasi",
+       "Transport Public Ungheni"
+      ]
+     },
+     "tram": {
+      "count": 207,
+      "lines": [
+       "9",
+       "6",
+       "3",
+       "1",
+       "8",
+       "7",
+       "13"
+      ],
+      "operators": [
+       "SCTP Iasi"
+      ]
+     },
+     "regional": {
+      "count": 6,
+      "lines": [
+       "R",
+       "IR"
+      ],
+      "operators": [
+       "CFR Călători",
+       "Regio Călători"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "ro-railway_60921",
+      "name": "Iași",
+      "lat": 47.16543,
+      "lon": 27.56973
+     },
+     "to": {
+      "id": "ro-Iași_29",
+      "name": "Piața Unirii",
+      "lat": 47.16552,
+      "lon": 27.58074
+     },
+     "minutes": 5,
+     "transfers": 0,
+     "lines": [
+      "36"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 64,
+     "key": "Piața Unirii Iași"
+    },
+    {
+     "from": {
+      "id": "ro-railway_60921",
+      "name": "Iași",
+      "lat": 47.16543,
+      "lon": 27.56973
+     },
+     "to": {
+      "id": "47.1578401,27.5889595",
+      "name": "Palas Mall",
+      "lat": 47.15784,
+      "lon": 27.58896
+     },
+     "minutes": 18,
+     "transfers": 0,
+     "lines": [
+      "9"
+     ],
+     "modes": [
+      "tram"
+     ],
+     "found": 45,
+     "key": "Palas Iași"
+    }
+   ]
+  },
+  "timisoara": {
+   "hub": {
+    "id": "hu-mav_1:005311906",
+    "name": "Timișoara Nord",
+    "lat": 45.75056,
+    "lon": 21.2075
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:01:00Z",
+    "until": "2026-12-15T13:15:00Z",
+    "total": 401,
+    "groups": {
+     "tram": {
+      "count": 93,
+      "lines": [
+       "1",
+       "8",
+       "9"
+      ],
+      "operators": [
+       "Societatea de Transport Public Timisoara"
+      ]
+     },
+     "bus": {
+      "count": 285,
+      "lines": [
+       "14",
+       "11",
+       "18",
+       "E1",
+       "M14",
+       "M11",
+       "5b",
+       "E3",
+       "E4b"
+      ],
+      "operators": [
+       "Societatea de Transport Public Timisoara"
+      ]
+     },
+     "long": {
+      "count": 4,
+      "lines": [
+       "InterCity",
+       "IR"
+      ],
+      "operators": [
+       "MÁV Személyszállítási Zrt.",
+       "CFR Călători"
+      ]
+     },
+     "regional": {
+      "count": 19,
+      "lines": [
+       "R",
+       "IR"
+      ],
+      "operators": [
+       "CFR Călători",
+       "Regio Călători",
+       "InterRegional Călători"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "hu-mav_1:005311906",
+      "name": "Timișoara Nord",
+      "lat": 45.75056,
+      "lon": 21.2075
+     },
+     "to": {
+      "id": "45.7515056,21.2239525",
+      "name": "Piața Victoriei",
+      "lat": 45.75151,
+      "lon": 21.22395
+     },
+     "minutes": 8,
+     "transfers": 0,
+     "lines": [
+      "11"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 32,
+     "key": "Piața Victoriei Timișoara"
+    },
+    {
+     "from": {
+      "id": "hu-mav_1:005311906",
+      "name": "Timișoara Nord",
+      "lat": 45.75056,
+      "lon": 21.2075
+     },
+     "to": {
+      "id": "45.7719541,21.2855385",
+      "name": "Biroul Vamal de frontieră Timișoara Aeroport",
+      "lat": 45.77195,
+      "lon": 21.28554
+     },
+     "minutes": 32,
+     "transfers": 0,
+     "lines": [
+      "M11"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 6,
+     "key": "Aeroport Timișoara"
+    }
+   ]
+  },
+  "brasov": {
+   "hub": {
+    "id": "hu-mav_1:005330691",
+    "name": "Braşov",
+    "lat": 45.66195,
+    "lon": 25.61361
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T14:15:00Z",
+    "total": 402,
+    "groups": {
+     "long": {
+      "count": 8,
+      "lines": [
+       "IC",
+       "InterCity",
+       "IR",
+       "gyorsvonat"
+      ],
+      "operators": [
+       "CFR Călători",
+       "MÁV Személyszállítási Zrt.",
+       "Ferotrafic-TFI"
+      ]
+     },
+     "bus": {
+      "count": 343,
+      "lines": [
+       "32",
+       "8",
+       "4",
+       "23",
+       "35",
+       "23B",
+       "25",
+       "37",
+       "54",
+       "40",
+       "53",
+       "17B",
+       "29",
+       "520"
+      ],
+      "operators": [
+       "RATBV S.A."
+      ]
+     },
+     "regional": {
+      "count": 51,
+      "lines": [
+       "R",
+       "IR"
+      ],
+      "operators": [
+       "CFR Călători",
+       "Regio Călători",
+       "InterRegional Călători",
+       "Transferoviar Calatori",
+       "Astra Trans Carpatic"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "hu-mav_1:005330691",
+      "name": "Braşov",
+      "lat": 45.66195,
+      "lon": 25.61361
+     },
+     "to": {
+      "id": "ro-Brasov_relation/13318069",
+      "name": "Livada Poștei",
+      "lat": 45.64566,
+      "lon": 25.58843
+     },
+     "minutes": 21,
+     "transfers": 0,
+     "lines": [
+      "4"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 26,
+     "key": "Livada Poștei"
+    },
+    {
+     "from": {
+      "id": "hu-mav_1:005330691",
+      "name": "Braşov",
+      "lat": 45.66195,
+      "lon": 25.61361
+     },
+     "to": {
+      "id": "ro-Brasov_relation/13456848",
+      "name": "Poiana Brașov",
+      "lat": 45.59484,
+      "lon": 25.55325
+     },
+     "minutes": 49,
+     "transfers": 1,
+     "lines": [
+      "4",
+      "20"
+     ],
+     "modes": [
+      "bus",
+      "bus"
+     ],
+     "found": 10,
+     "key": "Poiana Brașov"
+    }
+   ]
+  },
+  "sofia": {
+   "hub": {
+    "id": "bg-sofia_M206St",
+    "name": "Central Railway Station",
+    "lat": 42.71017,
+    "lon": 23.32223
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T10:01:00Z",
+    "total": 403,
+    "groups": {
+     "bus": {
+      "count": 153,
+      "lines": [
+       "74",
+       "213",
+       "413",
+       "404",
+       "305",
+       "82",
+       "60",
+       "78",
+       "77",
+       "85",
+       "285",
+       "101"
+      ],
+      "operators": [
+       "Център за градска мобилност"
+      ]
+     },
+     "metro": {
+      "count": 68,
+      "lines": [
+       "M2"
+      ],
+      "operators": [
+       "Център за градска мобилност"
+      ]
+     },
+     "tram": {
+      "count": 180,
+      "lines": [
+       "7",
+       "6",
+       "4",
+       "12",
+       "3"
+      ],
+      "operators": [
+       "Център за градска мобилност"
+      ]
+     },
+     "coach": {
+      "count": 2,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu",
+       "FlixBus-tr"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "bg-sofia_M206St",
+      "name": "Central Railway Station",
+      "lat": 42.71017,
+      "lon": 23.32223
+     },
+     "to": {
+      "id": "42.6990723,23.3207767",
+      "name": "Serdika",
+      "lat": 42.69907,
+      "lon": 23.32078
+     },
+     "minutes": 8,
+     "transfers": 0,
+     "lines": [
+      "M2"
+     ],
+     "modes": [
+      "metro"
+     ],
+     "found": 16,
+     "key": "Serdika"
+    },
+    {
+     "from": {
+      "id": "bg-sofia_M206St",
+      "name": "Central Railway Station",
+      "lat": 42.71017,
+      "lon": 23.32223
+     },
+     "to": {
+      "id": "bg-sofia_M23St",
+      "name": "Sofia Airport",
+      "lat": 42.68806,
+      "lon": 23.41613
+     },
+     "minutes": 32,
+     "transfers": 1,
+     "lines": [
+      "ЕВ 301",
+      "M4"
+     ],
+     "modes": [
+      "regional",
+      "metro"
+     ],
+     "found": 14,
+     "key": "Sofia Airport"
+    },
+    {
+     "from": {
+      "id": "bg-sofia_M206St",
+      "name": "Central Railway Station",
+      "lat": 42.71017,
+      "lon": 23.32223
+     },
+     "to": {
+      "id": "bg-sofia_TM1134",
+      "name": "NDK",
+      "lat": 42.6856,
+      "lon": 23.31727
+     },
+     "minutes": 11,
+     "transfers": 0,
+     "lines": [
+      "M2"
+     ],
+     "modes": [
+      "metro"
+     ],
+     "found": 16,
+     "key": "NDK"
+    }
+   ]
+  },
+  "plovdiv": {
+   "hub": {
+    "id": "bg-bdz_180000",
+    "name": "Plovdiv",
+    "lat": 42.13436,
+    "lon": 24.7414
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T08:57:00Z",
+    "total": 405,
+    "groups": {
+     "regional": {
+      "count": 10,
+      "lines": [],
+      "operators": [
+       "БДЖ – Пътнически превози"
+      ]
+     },
+     "bus": {
+      "count": 393,
+      "lines": [
+       "26",
+       "18",
+       "20",
+       "29",
+       "7",
+       "12",
+       "222",
+       "116",
+       "16",
+       "17",
+       "24",
+       "113"
+      ],
+      "operators": [
+       "26ДГ-677,,Автобусни превози Пловдив' ЕООД",
+       "26ДГ-677,,Меритранс2017\" ЕООД",
+       "26ДГ-677,,Меритранс 2002\" ЕООД"
+      ]
+     },
+     "long": {
+      "count": 2,
+      "lines": [],
+      "operators": [
+       "БДЖ – Пътнически превози"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "bg-bdz_180000",
+      "name": "Plovdiv",
+      "lat": 42.13436,
+      "lon": 24.7414
+     },
+     "to": {
+      "id": "bg-plovdiv_9546",
+      "name": "подлеза на Централна поща",
+      "lat": 42.1434,
+      "lon": 24.75168
+     },
+     "minutes": 10,
+     "transfers": 0,
+     "lines": [
+      "20"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 36,
+     "key": "Централна поща Пловдив"
+    },
+    {
+     "from": {
+      "id": "bg-bdz_180000",
+      "name": "Plovdiv",
+      "lat": 42.13436,
+      "lon": 24.7414
+     },
+     "to": {
+      "id": "42.1468609,24.7507773",
+      "name": "Античен театър",
+      "lat": 42.14686,
+      "lon": 24.75078
+     },
+     "minutes": 14,
+     "transfers": 0,
+     "lines": [
+      "20"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 33,
+     "key": "Пловдив Античен театър"
+    }
+   ]
+  },
+  "varna": {
+   "hub": {
+    "id": "bg-bdz_290304",
+    "name": "Varna",
+    "lat": 43.19834,
+    "lon": 27.91199
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-15T06:00:00Z",
+    "until": "2026-12-15T09:46:00Z",
+    "total": 390,
+    "groups": {
+     "bus": {
+      "count": 386,
+      "lines": [
+       "82",
+       "20",
+       "13",
+       "31",
+       "22",
+       "41",
+       "17",
+       "7",
+       "10",
+       "83",
+       "39",
+       "18",
+       "31A",
+       "46 Б"
+      ],
+      "operators": [
+       "ОП ТАСРУД Варна"
+      ]
+     },
+     "long": {
+      "count": 3,
+      "lines": [],
+      "operators": [
+       "БДЖ – Пътнически превози"
+      ]
+     },
+     "regional": {
+      "count": 1,
+      "lines": [],
+      "operators": [
+       "БДЖ – Пътнически превози"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "bg-bdz_290304",
+      "name": "Varna",
+      "lat": 43.19834,
+      "lon": 27.91199
+     },
+     "to": {
+      "id": "43.2081917,27.923675",
+      "name": "Sea Garden",
+      "lat": 43.20819,
+      "lon": 27.92367
+     },
+     "minutes": 6,
+     "transfers": 0,
+     "lines": [
+      "39"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 22,
+     "key": "Varna Sea Garden"
+    }
+   ]
   }
  }
 }

@@ -159,8 +159,17 @@ def english(block):
         .replace('aria-label="Für Unternehmen"', 'aria-label="Business"').replace('aria-label="Mehr"', 'aria-label="More"').replace('aria-label="Projekt"', 'aria-label="Project"')
 
 
-def shell(lang, path, alt, title, desc, crumbs, body, graph, versions, rp_attrs="", examples=None, prefix="../../"):
-    """One page. path/alt: this page and its twin, relative to the site root. crumbs: [(name, path or None)]."""
+def local_path(c, city=None):
+    """The page in the country's own language from tools/local.py (hr/, sl/zagreb/ ...), if there is one."""
+    loc = c.get("local")
+    if not loc or (city is not None and not city.get("local")):
+        return None
+    return (loc["lang"], f"{loc['lang']}/" + (f"{city['local']['slug']}/" if city is not None else ""))
+
+
+def shell(lang, path, alt, title, desc, crumbs, body, graph, versions, rp_attrs="", examples=None, prefix="../../", local=None):
+    """One page. path/alt: this page and its twin, relative to the site root. crumbs: [(name, path or None)].
+    local: (language, path) of the same page in the country's language, for hreflang."""
     url, alt_url = BASE + path, BASE + alt
     en_url, de_url = (url, alt_url) if lang == "en" else (alt_url, url)
     head, foot = chrome.header(prefix), chrome.footer(prefix)
@@ -201,7 +210,7 @@ def shell(lang, path, alt, title, desc, crumbs, body, graph, versions, rp_attrs=
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="en" href="{en_url}">
 <link rel="alternate" hreflang="de" href="{de_url}">
-<link rel="alternate" hreflang="x-default" href="{en_url}">
+{f'<link rel="alternate" hreflang="{local[0]}" href="{BASE}{local[1]}">{chr(10)}' if local else ""}<link rel="alternate" hreflang="x-default" href="{en_url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Publit">
@@ -329,7 +338,8 @@ def country_page(c, lang, cov_date, versions):
     body.append(faq_block(lang, faq))
     body.append('  <div class="rp-info">\n    <div class="cta">' + "".join(f'<a class="key" href="{h}">{esc(t)}</a>' for t, h in more) + "</div>\n  </div>")
     examples = [[r.snap["from"]["name"], r.snap["to"]["name"]] for r in c["route_list"]][:4]
-    return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [faq_ld(BASE + path, lang, faq)], versions, examples=examples)
+    return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [faq_ld(BASE + path, lang, faq)], versions, examples=examples,
+                       local=local_path(c))
 
 
 def route_page(r, lang, snap_date, versions, countries):
@@ -393,6 +403,11 @@ WEEKDAY = {"en": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".spli
            "de": "Montag Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag".split()}
 
 
+# local time of the departures on city pages; everything else in the list is on Central European time
+TZ = {"gb": "Europe/London", "ie": "Europe/Dublin", "pt": "Europe/Lisbon", "fi": "Europe/Helsinki", "ee": "Europe/Tallinn", "lv": "Europe/Riga",
+      "lt": "Europe/Vilnius", "ro": "Europe/Bucharest", "bg": "Europe/Sofia", "gr": "Europe/Athens"}
+
+
 def clock(iso, tz="Europe/Vienna"):
     return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(ZoneInfo(tz)).strftime("%H:%M")
 
@@ -414,6 +429,9 @@ def operators(names, limit):
     out, seen = [], set()
     for n in names:
         n = n.replace(" Kundenservice", "").strip()
+        # Bulgarian feeds put the licence number in front: '26ДГ-677,,Автобусни превози Пловдив' ЕООД' -> 'Автобусни превози Пловдив ЕООД'
+        n = re.sub(r"^\d+[^\W\d_]+-\d+,+", "", n).replace("'", "").replace('"', "").strip()
+        n = {"FlixBus-eu": "FlixBus", "FlixBus-tr": "FlixBus"}.get(n, n)
         key = slug(n).split("-")[0]
         if key not in seen:
             seen.add(key)
@@ -459,7 +477,8 @@ def city_page(city, lang, snap_date, versions, all_cities):
     groups = dep["groups"]
     y, m, d = (int(x) for x in snap_date.split("-"))
     wd = WEEKDAY[lang][datetime(y, m, d).weekday()]
-    t0, t1 = clock(dep["from"]), clock(dep["until"])
+    tz = TZ.get(c["iso"], "Europe/Vienna")
+    t0, t1 = clock(dep["from"], tz), clock(dep["until"], tz)
     ops = operators([o for g in MODE_ORDER for o in groups.get(g, {}).get("operators", [])[:3]], 6)
     pct = round(c["live"] * 100)
     country_live = live_text(c, lang)
@@ -482,7 +501,11 @@ def city_page(city, lang, snap_date, versions, all_cities):
         else:
             x = (f"Linien {', '.join(ls)}. " if ls and g not in ("regional", "long") else f"{', '.join(ls)}. " if ls else "") + sentence(f"Betrieb: {opsg}")
             mode_cards.append((f"{MODES[lang][g]}: {e['count']} Abfahrt{'' if e['count'] == 1 else 'en'}", x))
-    if city["app_live"]:
+    if city.get("live") in ("none", "some"):
+        # the country share says little about one city: Plovdiv has none while Sofia has live data almost everywhere
+        live_t, live_x = CITY_LIVE[city["live"]][lang]
+        live_x = live_x.format(name=name)
+    elif city["app_live"]:
         app_live = city["app_live"][0 if en else 1]
         live_t = ("Live times in the app" if en else "Live-Zeiten in der App")
         live_x = (f"{app_live}. In the web planner, live times depend on the open data: about {pct} % of the stops {c['in_en']} send real-time data."
@@ -583,7 +606,15 @@ def city_page(city, lang, snap_date, versions, all_cities):
     place_ld = {"@type": "City", "name": name, "geo": {"@type": "GeoCoordinates", "latitude": sn["hub"]["lat"], "longitude": sn["hub"]["lon"]},
                 "containedInPlace": {"@type": "Country", "name": c[lang]}}
     return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [faq_ld(BASE + path, lang, faq), place_ld], versions,
-                       examples=examples, prefix="../../../")
+                       examples=examples, prefix="../../../", local=local_path(c, city))
+
+
+CITY_LIVE = {
+    "none": {"en": ("Planned times for now", "The local operator publishes its timetable as open data, but no real-time data yet. Publit shows the planned times in {name}; trains and long-distance buses can still have live times."),
+             "de": ("Vorerst geplante Zeiten", "Der Betrieb vor Ort veröffentlicht seinen Fahrplan als offene Daten, aber noch keine Echtzeit. Publit zeigt in {name} die geplanten Zeiten; Züge und Fernbusse können trotzdem Live-Zeiten haben.")},
+    "some": {"en": ("Live times on some lines", "The local operator sends real-time data for part of its vehicles. Where it is missing, Publit shows the planned times in {name}."),
+             "de": ("Live-Zeiten auf manchen Linien", "Der Betrieb vor Ort sendet für einen Teil der Fahrzeuge Echtzeitdaten. Wo sie fehlen, zeigt Publit in {name} die geplanten Zeiten.")},
+}
 
 
 def visitor_block(name, vis):

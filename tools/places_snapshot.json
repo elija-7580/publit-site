@@ -2639,6 +2639,440 @@
     "Železničná spoločnosť Slovensko, a.s."
    ],
    "date": "2026-12-02"
+  },
+  "Ljubljana|Ljubljana|Ljubljana > Koper|Koper|Koper": {
+   "from": {
+    "id": "de-DELFI_000007900003",
+    "name": "Ljubljana",
+    "lat": 46.05869,
+    "lon": 14.51294
+   },
+   "to": {
+    "id": "si-nap_1123012",
+    "name": "Koper",
+    "lat": 45.53897,
+    "lon": 13.73853
+   },
+   "found": 18,
+   "fastest": 86,
+   "slowest": 132,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "A8425"
+   ],
+   "operators": [
+    "Arriva d.o.o."
+   ]
+  },
+  "München Hauptbahnhof|Munich|München > Ljubljana|Ljubljana|Ljubljana": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+    "name": "München Hbf",
+    "lat": 48.13988,
+    "lon": 11.55749
+   },
+   "to": {
+    "id": "de-DELFI_000007900003",
+    "name": "Ljubljana",
+    "lat": 46.05869,
+    "lon": 14.51294
+   },
+   "found": 22,
+   "fastest": 358,
+   "slowest": 552,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus 127"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "DB Regio AG S-Bahn München",
+    "Deutsche Bahn AG",
+    "FlixBus-eu",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Straßenbahn München"
+   ]
+  },
+  "Zagreb Glavni kolodvor|Zagreb|Zagreb > Osijek|Osijek|Osijek": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "to": {
+    "id": "hr-hz_i-o485",
+    "name": "Osijek",
+    "lat": 45.55274,
+    "lon": 18.68341
+   },
+   "found": 17,
+   "fastest": 243,
+   "slowest": 631,
+   "transfers": 1,
+   "fastest_transfers": 1,
+   "lines": [
+    "6",
+    "FlixBus 1875"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Gradski prijevoz putnika d.o.o. Osijek",
+    "Zagrebački Električni Tramvaj"
+   ]
+  },
+  "Split|Split|Split > Dubrovnik|Dubrovnik|Dubrovnik": {
+   "from": {
+    "id": "hr-hz_i-o964",
+    "name": "Split",
+    "lat": 43.50473,
+    "lon": 16.44296
+   },
+   "to": {
+    "id": "hr-jl_HR:JL:StopPlace_monomodal:2331741:",
+    "name": "Dubrovnik",
+    "lat": 42.65857,
+    "lon": 18.08565
+   },
+   "found": 13,
+   "fastest": 233,
+   "slowest": 258,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus 942a"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Libertas Dubrovnik"
+   ]
+  },
+  "Wien Hauptbahnhof|Vienna|Wien > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hbf",
+    "lat": 48.18519,
+    "lon": 16.37641
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "found": 19,
+   "fastest": 328,
+   "slowest": 561,
+   "transfers": 0,
+   "fastest_transfers": 1,
+   "lines": [
+    "FlixBus 885",
+    "6"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "FlixBus-eu",
+    "Graz Linien",
+    "MÁV Személyszállítási Zrt.",
+    "OEBB Personenverkehr AG Kundenservice",
+    "SŽ - Potniški promet, d.o.o."
+   ]
+  },
+  "Budapest-Keleti|Budapest|Budapest > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hu:14216:27001535:27001419",
+    "name": "Budapest-Keleti",
+    "lat": 47.50042,
+    "lon": 19.08462
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "found": 15,
+   "fastest": 266,
+   "slowest": 840,
+   "transfers": 1,
+   "fastest_transfers": 2,
+   "lines": [
+    "M4",
+    "FlixBus 976",
+    "2"
+   ],
+   "operators": [
+    "BKK",
+    "FlixBus-eu",
+    "MÁV Személyszállítási Zrt.",
+    "MÁV Személyszállítási Zrt. - Helyközi busz",
+    "MÁV Személyszállítási Zrt. - Nagykanizsa",
+    "OEBB Personenverkehr AG Kundenservice"
+   ]
+  },
+  "București Nord|Bucharest|Bukarest > Constanța|Constanța|Constanța": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "BUCURESTI NORD",
+    "lat": 44.44639,
+    "lon": 26.07417
+   },
+   "to": {
+    "id": "ro-railway_80892",
+    "name": "Constanța",
+    "lat": 44.16874,
+    "lon": 28.63157
+   },
+   "found": 15,
+   "fastest": 117,
+   "slowest": 144,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IC 538"
+   ],
+   "operators": [
+    "CFR Călători",
+    "Ferotrafic-TFI",
+    "Regio Călători"
+   ]
+  },
+  "București Nord|Bucharest|Bukarest > Iași|Iași|Iași": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "BUCURESTI NORD",
+    "lat": 44.44639,
+    "lon": 26.07417
+   },
+   "to": {
+    "id": "ro-railway_60921",
+    "name": "Iași",
+    "lat": 47.16543,
+    "lon": 27.56973
+   },
+   "found": 12,
+   "fastest": 345,
+   "slowest": 554,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IC 11763"
+   ],
+   "operators": [
+    "CFR Călători",
+    "Ferotrafic-TFI",
+    "FlixBus-eu",
+    "InterRegional Călători",
+    "RATBV S.A.",
+    "Regio Călători"
+   ]
+  },
+  "Budapest-Keleti|Budapest|Budapest > Timișoara Nord|Timișoara|Timișoara": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hu:14216:27001535:27001419",
+    "name": "Budapest-Keleti",
+    "lat": 47.50042,
+    "lon": 19.08462
+   },
+   "to": {
+    "id": "hu-mav_1:005311906",
+    "name": "Timișoara Nord",
+    "lat": 45.75056,
+    "lon": 21.2075
+   },
+   "found": 12,
+   "fastest": 313,
+   "slowest": 545,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "InterCity 377"
+   ],
+   "operators": [
+    "BKK",
+    "CFR Călători",
+    "FlixBus-eu",
+    "InterRegional Călători",
+    "MÁV Személyszállítási Zrt.",
+    "Regio Călători"
+   ]
+  },
+  "Budapest-Keleti|Budapest|Budapest > Cluj Napoca|Cluj-Napoca|Cluj-Napoca": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hu:14216:27001535:27001419",
+    "name": "Budapest-Keleti",
+    "lat": 47.50042,
+    "lon": 19.08462
+   },
+   "to": {
+    "id": "hu-mav_1:005332015",
+    "name": "Cluj Napoca",
+    "lat": 46.785,
+    "lon": 23.58722
+   },
+   "found": 21,
+   "fastest": 487,
+   "slowest": 650,
+   "transfers": 0,
+   "fastest_transfers": 3,
+   "lines": [
+    "23",
+    "M3",
+    "FlixBus N3906",
+    "5N"
+   ],
+   "operators": [
+    "BKK",
+    "CFR Călători",
+    "CTP Cluj",
+    "FlixBus-eu",
+    "InterRegional Călători",
+    "MÁV Személyszállítási Zrt."
+   ]
+  },
+  "Wien Hauptbahnhof|Vienna|Wien > București Nord|Bucharest|Bukarest": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hbf",
+    "lat": 48.18519,
+    "lon": 16.37641
+   },
+   "to": {
+    "id": "hu-mav_1:005310017",
+    "name": "BUCURESTI NORD",
+    "lat": 44.44639,
+    "lon": 26.07417
+   },
+   "found": 14,
+   "fastest": 1003,
+   "slowest": 1239,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "gyorsvonat 347"
+   ],
+   "operators": [
+    "Astra Trans Carpatic",
+    "BKK",
+    "CFR Călători",
+    "FlixBus-eu",
+    "InterRegional Călători",
+    "MÁV Személyszállítási Zrt."
+   ]
+  },
+  "Sofia Central Station|Sofia|Sofia > Varna|Varna|Warna": {
+   "from": {
+    "id": "bg-sofia_M206St",
+    "name": "Central Railway Station",
+    "lat": 42.71017,
+    "lon": 23.32223
+   },
+   "to": {
+    "id": "bg-bdz_290304",
+    "name": "Varna",
+    "lat": 43.19834,
+    "lon": 27.91199
+   },
+   "found": 12,
+   "fastest": 405,
+   "slowest": 522,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "ЕВ 203"
+   ],
+   "operators": [
+    "БДЖ – Пътнически превози",
+    "Център за градска мобилност"
+   ]
+  },
+  "Sofia Central Station|Sofia|Sofia > Burgas|Burgas|Burgas": {
+   "from": {
+    "id": "bg-sofia_M206St",
+    "name": "Central Railway Station",
+    "lat": 42.71017,
+    "lon": 23.32223
+   },
+   "to": {
+    "id": "bg-bdz_830208",
+    "name": "Burgas",
+    "lat": 42.49091,
+    "lon": 27.47264
+   },
+   "found": 12,
+   "fastest": 325,
+   "slowest": 444,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "ЕВ 301"
+   ],
+   "operators": [
+    "БДЖ – Пътнически превози"
+   ]
+  },
+  "Sofia Central Station|Sofia|Sofia > Thessaloniki|Thessaloniki|Thessaloniki": {
+   "from": {
+    "id": "bg-sofia_M206St",
+    "name": "Central Railway Station",
+    "lat": 42.71017,
+    "lon": 23.32223
+   },
+   "to": {
+    "id": "gr-Hellenic-Train_6928c3c150ab5bc72b39ce7b",
+    "name": "Thessaloniki",
+    "lat": 40.64511,
+    "lon": 22.92919
+   },
+   "found": 12,
+   "fastest": 295,
+   "slowest": 1253,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus 983"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Ido Tours",
+    "Kaleia",
+    "Metro Euro",
+    "OSETH"
+   ]
+  },
+  "Sofia Central Station|Sofia|Sofia > București Nord|Bucharest|Bukarest": {
+   "from": {
+    "id": "bg-sofia_M206St",
+    "name": "Central Railway Station",
+    "lat": 42.71017,
+    "lon": 23.32223
+   },
+   "to": {
+    "id": "hu-mav_1:005310017",
+    "name": "BUCURESTI NORD",
+    "lat": 44.44639,
+    "lon": 26.07417
+   },
+   "found": 13,
+   "fastest": 423,
+   "slowest": 805,
+   "transfers": 1,
+   "fastest_transfers": 2,
+   "lines": [
+    "FlixBus N980",
+    "M3",
+    "62"
+   ],
+   "operators": [
+    "CFR Călători",
+    "FlixBus-eu",
+    "METROREX SA",
+    "STB SA",
+    "TCDD Taşımacılık A.Ş.",
+    "БДЖ – Пътнически превози"
+   ]
   }
  }
 }

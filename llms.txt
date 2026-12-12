@@ -96,7 +96,19 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Public transport in Budapest](https://publit.eu/public-transport/hungary/budapest/): route planner, what leaves Budapest-Keleti on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Győr](https://publit.eu/public-transport/hungary/gyor/): route planner, what leaves Győr on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Debrecen](https://publit.eu/public-transport/hungary/debrecen/): route planner, what leaves Debrecen on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Ljubljana](https://publit.eu/public-transport/slovenia/ljubljana/): route planner, what leaves Ljubljana railway station on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Maribor](https://publit.eu/public-transport/slovenia/maribor/): route planner, what leaves Maribor on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Zagreb](https://publit.eu/public-transport/croatia/zagreb/): route planner, what leaves Zagreb Glavni kolodvor on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Rijeka](https://publit.eu/public-transport/croatia/rijeka/): route planner, what leaves Rijeka on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Split](https://publit.eu/public-transport/croatia/split/): route planner, what leaves Split on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Bucharest](https://publit.eu/public-transport/romania/bucharest/): route planner, what leaves București Nord on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Cluj-Napoca](https://publit.eu/public-transport/romania/cluj-napoca/): route planner, what leaves Cluj Napoca on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Iași](https://publit.eu/public-transport/romania/iasi/): route planner, what leaves Iași on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Timișoara](https://publit.eu/public-transport/romania/timisoara/): route planner, what leaves Timișoara Nord on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Brașov](https://publit.eu/public-transport/romania/brasov/): route planner, what leaves Braşov on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Sofia](https://publit.eu/public-transport/bulgaria/sofia/): route planner, what leaves Sofia Central Station on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Plovdiv](https://publit.eu/public-transport/bulgaria/plovdiv/): route planner, what leaves Plovdiv on a weekday morning, example trips (timetable of 2026-12-15).
+- [Public transport in Varna](https://publit.eu/public-transport/bulgaria/varna/): route planner, what leaves Varna on a weekday morning, example trips (timetable of 2026-12-15).
 - [Vienna to Salzburg](https://publit.eu/routes/vienna-salzburg/): best connection 2 h 25 min, direct (timetable of 2026-12-15).
 - [Vienna to Graz](https://publit.eu/routes/vienna-graz/): best connection 2 h 26 min, direct (timetable of 2026-12-15).
 - [Vienna to Innsbruck](https://publit.eu/routes/vienna-innsbruck/): best connection 4 h 15 min, direct (timetable of 2026-12-15).
@@ -179,11 +191,26 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Vienna to Ljubljana](https://publit.eu/routes/vienna-ljubljana/): best connection 5 h 45 min, 2 changes (timetable of 2026-12-15).
 - [Graz to Ljubljana](https://publit.eu/routes/graz-ljubljana/): best connection 3 h 16 min, 2 changes (timetable of 2026-12-15).
 - [Graz to Maribor](https://publit.eu/routes/graz-maribor/): best connection 1 h 36 min, 1 change (timetable of 2026-12-15).
+- [Ljubljana to Koper](https://publit.eu/routes/ljubljana-koper/): best connection 1 h 26 min, direct (timetable of 2026-12-15).
+- [Munich to Ljubljana](https://publit.eu/routes/munich-ljubljana/): best connection 5 h 58 min, direct (timetable of 2026-12-15).
 - [Zagreb to Split](https://publit.eu/routes/zagreb-split/): best connection 5 h 22 min, 1 change (timetable of 2026-12-15).
 - [Zagreb to Rijeka](https://publit.eu/routes/zagreb-rijeka/): best connection 2 h 35 min, 1 change (timetable of 2026-12-15).
+- [Zagreb to Osijek](https://publit.eu/routes/zagreb-osijek/): best connection 4 h 03 min, 1 change (timetable of 2026-12-15).
+- [Split to Dubrovnik](https://publit.eu/routes/split-dubrovnik/): best connection 3 h 53 min, direct (timetable of 2026-12-15).
+- [Vienna to Zagreb](https://publit.eu/routes/vienna-zagreb/): best connection 5 h 28 min, 1 change (timetable of 2026-12-15).
+- [Budapest to Zagreb](https://publit.eu/routes/budapest-zagreb/): best connection 4 h 26 min, 2 changes (timetable of 2026-12-15).
 - [Bucharest to Brașov](https://publit.eu/routes/bucharest-brasov/): best connection 2 h 10 min, direct (timetable of 2026-12-15).
 - [Bucharest to Cluj-Napoca](https://publit.eu/routes/bucharest-cluj-napoca/): best connection 7 h 53 min, direct (timetable of 2026-12-15).
+- [Bucharest to Constanța](https://publit.eu/routes/bucharest-constanta/): best connection 1 h 57 min, direct (timetable of 2026-12-15).
+- [Bucharest to Iași](https://publit.eu/routes/bucharest-iasi/): best connection 5 h 45 min, direct (timetable of 2026-12-15).
+- [Budapest to Timișoara](https://publit.eu/routes/budapest-timisoara/): best connection 5 h 13 min, direct (timetable of 2026-12-15).
+- [Budapest to Cluj-Napoca](https://publit.eu/routes/budapest-cluj-napoca/): best connection 8 h 07 min, 3 changes (timetable of 2026-12-15).
+- [Vienna to Bucharest](https://publit.eu/routes/vienna-bucharest/): best connection 16 h 43 min, direct (timetable of 2026-12-15).
 - [Sofia to Plovdiv](https://publit.eu/routes/sofia-plovdiv/): best connection 2 h 19 min, direct (timetable of 2026-12-15).
+- [Sofia to Varna](https://publit.eu/routes/sofia-varna/): best connection 6 h 45 min, direct (timetable of 2026-12-15).
+- [Sofia to Burgas](https://publit.eu/routes/sofia-burgas/): best connection 5 h 25 min, direct (timetable of 2026-12-15).
+- [Sofia to Thessaloniki](https://publit.eu/routes/sofia-thessaloniki/): best connection 4 h 55 min, direct (timetable of 2026-12-15).
+- [Sofia to Bucharest](https://publit.eu/routes/sofia-bucharest/): best connection 7 h 03 min, 2 changes (timetable of 2026-12-15).
 - [Athens to Thessaloniki](https://publit.eu/routes/athens-thessaloniki/): best connection 5 h 12 min, direct (timetable of 2026-12-15).
 - [Belgrade to Novi Sad](https://publit.eu/routes/belgrade-novi-sad/): best connection 1 h 41 min, 2 changes (timetable of 2026-12-15).
 - [Vilnius to Kaunas](https://publit.eu/routes/vilnius-kaunas/): best connection 59 min, direct (timetable of 2026-12-15).
@@ -200,6 +227,12 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Privacy](https://publit.eu/privacy/)
 - Source code (iOS, watchOS, Android and Wear OS in one repository): https://github.com/elija-7580/Publit (licence AGPL-3.0)
 - Wikidata: https://www.wikidata.org/wiki/Q142351135
+
+## Pages in the languages of South-East Europe
+- [Public transport in Slovenia, in Slovenian](https://publit.eu/sl/): the app and route planner explained in the country's language, with pages for Ljubljana, Maribor and an honest note on where live data is still missing.
+- [Public transport in Croatia, in Croatian](https://publit.eu/hr/): the app and route planner explained in the country's language, with pages for Zagreb, Rijeka, Split and an honest note on where live data is still missing.
+- [Public transport in Romania, in Romanian](https://publit.eu/ro/): the app and route planner explained in the country's language, with pages for Bucharest, Cluj-Napoca, Iași, Timișoara, Brașov and an honest note on where live data is still missing.
+- [Public transport in Bulgaria, in Bulgarian](https://publit.eu/bg/): the app and route planner explained in the country's language, with pages for Sofia, Plovdiv, Varna and an honest note on where live data is still missing.
 
 ## Airport buses and shuttle lines
 - [Airport buses and shuttles in Europe](https://publit.eu/lines/): 22 lines with stops, timetable by hour and travel time; German versions under https://publit.eu/linien/.
