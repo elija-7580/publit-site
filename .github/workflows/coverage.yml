@@ -46,6 +46,7 @@ jobs:
       - name: Laenderseiten mit den neuen Zahlen
         run: |
           python3 tools/places.py
+          python3 tools/lines.py
           python3 tools/landing.py
       - name: Plausibel?
         # Faellt eine Quelle bei Transitous kurz aus, soll die Karte nicht ganze Laender verlieren.
