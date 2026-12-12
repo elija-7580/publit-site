@@ -8,6 +8,8 @@ grouped by mode with line names and operators, and the best connection for each 
 of the search. A city whose main station cannot be found gets no page.
 
 Run by hand when cities change or every few months: python3 tools/cities_snapshot.py [YYYY-MM-DD]
+To add new cities without touching the others: python3 tools/cities_snapshot.py --only paris,rome
+(keeps the snapshot's date and every other city as it is)
 A handful of requests per city with a pause, to stay light on the Transitous API (https://transitous.org/api/).
 """
 import datetime
@@ -89,6 +91,15 @@ def departures(hub, day):
         for g, e in groups.items()}}
 
 
+def ride_name(leg):
+    """What a ride is called: the line, or the route's own name when the feed has only an internal code (Heathrow Express: 'HX010000')."""
+    name = (leg.get("displayName") or leg.get("routeShortName") or "").strip().rstrip("/").strip()
+    long_name = (leg.get("routeLongName") or "").strip()
+    if not (leg.get("routeShortName") or "").strip() and long_name and len(long_name) <= 24:
+        return long_name
+    return name or leg["mode"]
+
+
 def trip(a, b, day):
     d = get("/api/v5/plan", fromPlace=a["id"], toPlace=b["id"], time=f"{day}T07:00:00Z", numItineraries=6, searchWindow=7200)
     time.sleep(.6)
@@ -98,21 +109,32 @@ def trip(a, b, day):
     best = min(its, key=lambda i: i["duration"] + 600 * i["transfers"])
     rides = [l for l in best["legs"] if l["mode"] != "WALK"]
     return {"from": a, "to": b, "minutes": round(best["duration"] / 60), "transfers": best["transfers"],
-            "lines": [l.get("displayName") or l.get("routeShortName") or l["mode"] for l in rides],
+            "lines": [ride_name(l) for l in rides],
             "modes": [GROUP.get(l["mode"], l["mode"].lower()) for l in rides], "found": len(its)}
 
 
 def main():
-    day = sys.argv[1] if len(sys.argv) > 1 else None
+    args = sys.argv[1:]
+    only = None
+    if "--only" in args:
+        i = args.index("--only")
+        only = set(args[i + 1].split(","))
+        del args[i:i + 2]
+    day = args[0] if args else None
+    old = json.loads((ROOT / "tools" / "cities_snapshot.json").read_text()) if only else None
+    if old and not day:
+        day = old["date"]
     if not day:
         d = datetime.date.today() + datetime.timedelta(days=2)
         while d.weekday() > 3:  # Monday to Thursday
             d += datetime.timedelta(days=1)
         day = d.isoformat()
     data = json.loads((ROOT / "tools" / "places.json").read_text())
-    out = {"date": day, "cities": {}}
+    out = {"date": day, "cities": dict(old["cities"]) if old else {}}
     for c in data["countries"]:
         for city in c.get("cities", []):
+            if only is not None and city["slug_en"] not in only:
+                continue
             hub = stop(city["hub"])
             time.sleep(.4)
             if not hub:
