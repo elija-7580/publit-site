@@ -23,6 +23,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Citymapper alternative](https://publit.eu/citymapper-alternative/): Publit covers whole countries and cross-border trips, Citymapper selected big cities.
 - [Google Maps alternative for transit](https://publit.eu/google-maps-alternative-oeffis/): transit-only planner with change checks, live trip and no account.
 - [Guides](https://publit.eu/ratgeber/): travelling by public transport in Europe.
+- [Timetable change December 2026](https://publit.eu/fahrplanwechsel/): what the new timetable from 13 December 2026 changes in Austria, and what it means for trips in Publit.
 - [Plan an Interrail route](https://publit.eu/interrail-route-planen/): find cross-border connections, check reservations, replan live.
 - [To the airport by public transport](https://publit.eu/oeffis-zum-flughafen/): main station to airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest, from the timetable.
 - [Skiing by public transport](https://publit.eu/mit-oeffis-zum-skifahren/): travel times from Vienna, Munich and Innsbruck to ski resorts in the Alps, from the timetable.

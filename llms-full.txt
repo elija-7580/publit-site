@@ -23,6 +23,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Citymapper alternative](https://publit.eu/citymapper-alternative/): Publit covers whole countries and cross-border trips, Citymapper selected big cities.
 - [Google Maps alternative for transit](https://publit.eu/google-maps-alternative-oeffis/): transit-only planner with change checks, live trip and no account.
 - [Guides](https://publit.eu/ratgeber/): travelling by public transport in Europe.
+- [Timetable change December 2026](https://publit.eu/fahrplanwechsel/): what the new timetable from 13 December 2026 changes in Austria, and what it means for trips in Publit.
 - [Plan an Interrail route](https://publit.eu/interrail-route-planen/): find cross-border connections, check reservations, replan live.
 - [To the airport by public transport](https://publit.eu/oeffis-zum-flughafen/): main station to airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest, from the timetable.
 - [Skiing by public transport](https://publit.eu/mit-oeffis-zum-skifahren/): travel times from Vienna, Munich and Innsbruck to ski resorts in the Alps, from the timetable.
@@ -615,6 +616,7 @@ Yes, the route planner on publit.eu runs in the browser, without signing in.
 Practical guides for travelling by bus and train, from the ride to the airport to an Interrail tour. Every page links the matching connections in the route planner.
 
 ## Guides
+- Timetable change December 2026: What the new timetable changes in Austria and what it means for your trips.
 - Plan an Interrail route: How to plan an Interrail trip with Publit: find routes, check reservations, replan on the way.
 - To the airport by public transport: How long it takes from the main station to the airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.
 - Skiing by public transport: Travel times from Vienna, Munich and Innsbruck to seven ski resorts with a station.
@@ -631,6 +633,37 @@ Practical guides for travelling by bus and train, from the ride to the airport t
 ## Frequently asked questions
 ### Where do the figures in the guides come from?
 From operators' open timetable data via Transitous, each with the date it was checked. The route planner always shows current connections.
+
+# Timetable change, December 2026. (https://publit.eu/fahrplanwechsel/)
+
+Since Sunday, 13 December 2026, the new rail timetable applies across Europe. In Austria it brings new direct trains, more frequent regional services and two new cross-border lines. ÖBB tickets cost 3.5 percent more on average. Here is what changes according to ORF and what it means for your trips in Publit.
+
+## What changes
+- Vienna and surroundings: The REX8 to Bratislava now runs every hour from 5 am to midnight. The REX7 to Fischamend runs about every half hour, which makes four local trains an hour to the airport. A new early train leaves the main station for Wiener Neustadt at 3:59 am.
+- Burgenland: The REX6 via the Pottendorf line gets four more train pairs. From Deutschkreutz and Ebreichsdorf trains leave for Vienna every 30 minutes between 5 and 9 am. On the Mattersburg line the replacement buses end and the stations have been rebuilt.
+- Long distance from Vienna: From 28 December trains run via Passau again, with ten connections a day between Vienna and Nuremberg. Two new EuroCity trains run direct to Košice. Westbahn adds two midday trains to Salzburg and three direct trains a day to Spittal-Millstätter See.
+- Carinthia and Styria: Two new Interregio trains run early in the morning and late in the evening between Graz and Villach, stopping at Graz airport. In Villach you change between S1 and S4 on the same platform. A day trip to Trieste now works by train: out at 6:10 am from Villach, back at 5:52 pm.
+- Salzburg: In the Saalach valley, the Lammer valley and Filzmoos new on-demand minibuses start, booked by app or phone. They take you to the next main bus line or station.
+- Vorarlberg: The new S3 runs every hour without a change from Bregenz via St. Gallen to Weinfelden. The new REX1 links Friedrichshafen, Lindau, Bregenz and Schruns every two hours. The Bodensee Ticket now covers all of Vorarlberg.
+- Works that continue: In Vienna the S-Bahn trunk line between Praterstern and the main station stays closed until the end of October 2027. In Styria the S7 between Köflach and Lieboch is closed from 7 January to September 2027, with replacement buses.
+- Read the ORF article: The full report (in German) with links for every state.
+Source: ORF and its regional studios, 13 December 2026. The details come from the railways and transport associations.
+
+## What this means in Publit
+- The new timetable is already in: Publit takes timetables from the operators' open data via Transitous. We checked on 13 December: the new 5:41 am train from Deutschkreutz (arriving Wien Hauptbahnhof 7:09 am) and the new S3 from Bregenz to St. Gallen are already there.
+- If a connection is missing: Not every operator publishes its new data on day one. On 13 December we could not find the new direct Westbahn trains to Spittal yet. If a connection is missing for you, tell us on the wish list.
+- Search your daily trips again: If you take the same trip every day, search it again this week. Many of the new trains run early in the morning or late in the evening, and connections can move by a few minutes.
+- Tickets: Publit does not sell tickets. The ticket links go to the operators' shops, where the new prices apply. With a KlimaTicket or Deutschlandticket, Publit shows only trips your ticket covers.
+
+## Frequently asked questions
+### When does the new timetable start?
+On Sunday, 13 December 2026. It applies until the next timetable change in December 2027.
+
+### Does Publit already show the new timetable?
+Yes, as soon as an operator has published its new data. For ÖBB and Raaberbahn that was the case on 13 December; some trains of other operators may follow a few days later.
+
+### Do tickets get more expensive?
+According to ORF, ÖBB prices rise by 3.5 percent on average with the timetable change.
 
 # Plan an Interrail route, step by step. (https://publit.eu/interrail-route-planen/)
 
