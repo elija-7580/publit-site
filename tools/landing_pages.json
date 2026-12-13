@@ -1284,6 +1284,13 @@
         "h_en": "Guides",
         "cards": [
           {
+            "t": "Fahrplanwechsel Dezember 2026",
+            "x": "Was sich mit dem neuen Fahrplan in Österreich ändert und was das für deine Fahrten heißt.",
+            "t_en": "Timetable change December 2026",
+            "x_en": "What the new timetable changes in Austria and what it means for your trips.",
+            "href": "../fahrplanwechsel/"
+          },
+          {
             "t": "Interrail-Route planen",
             "x": "Wie du eine Interrail-Reise mit Publit planst: Strecken finden, Reservierungen prüfen, unterwegs umplanen.",
             "t_en": "Plan an Interrail route",
@@ -1375,6 +1382,147 @@
         "href": "../alternativen/",
         "t": "Alternativen und Vergleiche →",
         "t_en": "Alternatives and comparisons →"
+      },
+      {
+        "href": "../routenplaner/",
+        "t": "Routenplaner →",
+        "t_en": "Route planner →"
+      }
+    ]
+  },
+  {
+    "slug": "fahrplanwechsel",
+    "crumb": "Fahrplanwechsel 2026",
+    "title": "Fahrplanwechsel Dezember 2026: was sich in Österreich ändert | Publit",
+    "title_en": "Timetable change December 2026: what changes in Austria | Publit",
+    "description": "Seit 13. Dezember 2026 gilt der neue Bahnfahrplan: neue Direktzüge, dichtere Takte in Wien, Burgenland, Kärnten und Vorarlberg, ÖBB-Preise im Schnitt plus 3,5 Prozent. Was sich ändert und was das für deine Fahrten heißt.",
+    "kicker": "Ratgeber",
+    "kicker_en": "Guides",
+    "h1": "Fahrplanwechsel Dezember 2026.",
+    "h1_en": "Timetable change, December 2026.",
+    "lead": "Seit Sonntag, 13. Dezember 2026, gilt in ganz Europa der neue Bahnfahrplan. In Österreich bringt er neue Direktzüge, dichtere Takte im Regionalverkehr und zwei neue Linien über die Grenze. Die ÖBB-Tickets werden im Schnitt um 3,5 Prozent teurer. Hier steht, was sich laut ORF ändert und was das für deine Fahrten in Publit heißt.",
+    "lead_en": "Since Sunday, 13 December 2026, the new rail timetable applies across Europe. In Austria it brings new direct trains, more frequent regional services and two new cross-border lines. ÖBB tickets cost 3.5 percent more on average. Here is what changes according to ORF and what it means for your trips in Publit.",
+    "sections": [
+      {
+        "h": "Was sich ändert",
+        "h_en": "What changes",
+        "cards": [
+          {
+            "t": "Wien und Umland",
+            "x": "Der REX8 nach Bratislava fährt jetzt stündlich von 5 Uhr bis Mitternacht. Der REX7 nach Fischamend fährt etwa alle halben Stunden, damit kommen vier Nahverkehrszüge pro Stunde zum Flughafen. Neu ist ein Frühzug um 3.59 Uhr vom Hauptbahnhof nach Wiener Neustadt.",
+            "t_en": "Vienna and surroundings",
+            "x_en": "The REX8 to Bratislava now runs every hour from 5 am to midnight. The REX7 to Fischamend runs about every half hour, which makes four local trains an hour to the airport. A new early train leaves the main station for Wiener Neustadt at 3:59 am."
+          },
+          {
+            "t": "Burgenland",
+            "x": "Auf dem REX6 über die Pottendorfer Linie fahren vier Zugpaare mehr. Von Deutschkreutz und Ebreichsdorf geht es zwischen 5 und 9 Uhr alle 30 Minuten nach Wien. Auf der Mattersburger Bahn endet der Schienenersatzverkehr, die Bahnhöfe sind umgebaut.",
+            "t_en": "Burgenland",
+            "x_en": "The REX6 via the Pottendorf line gets four more train pairs. From Deutschkreutz and Ebreichsdorf trains leave for Vienna every 30 minutes between 5 and 9 am. On the Mattersburg line the replacement buses end and the stations have been rebuilt."
+          },
+          {
+            "t": "Fernverkehr ab Wien",
+            "x": "Ab 28. Dezember fahren die Züge wieder über Passau, dann gibt es zehn Verbindungen am Tag zwischen Wien und Nürnberg. Zwei neue EuroCitys fahren direkt nach Košice. Die Westbahn fährt mittags zweimal mehr nach Salzburg und dreimal täglich direkt nach Spittal-Millstätter See.",
+            "t_en": "Long distance from Vienna",
+            "x_en": "From 28 December trains run via Passau again, with ten connections a day between Vienna and Nuremberg. Two new EuroCity trains run direct to Košice. Westbahn adds two midday trains to Salzburg and three direct trains a day to Spittal-Millstätter See."
+          },
+          {
+            "t": "Kärnten und Steiermark",
+            "x": "Zwei neue Interregio-Züge fahren früh am Morgen und spät am Abend zwischen Graz und Villach, mit Halt am Flughafen Graz. In Villach steigst du zwischen S1 und S4 am selben Bahnsteig um. Ein Tagesausflug nach Triest geht jetzt mit dem Zug: hin um 6.10 Uhr ab Villach, zurück um 17.52 Uhr.",
+            "t_en": "Carinthia and Styria",
+            "x_en": "Two new Interregio trains run early in the morning and late in the evening between Graz and Villach, stopping at Graz airport. In Villach you change between S1 and S4 on the same platform. A day trip to Trieste now works by train: out at 6:10 am from Villach, back at 5:52 pm."
+          },
+          {
+            "t": "Salzburg",
+            "x": "Im Saalachtal, im Lammertal und in Filzmoos fahren neue Kleinbusse auf Bestellung, gebucht per App oder Telefon. Sie bringen dich zur nächsten Hauptbuslinie oder zum Bahnhof.",
+            "t_en": "Salzburg",
+            "x_en": "In the Saalach valley, the Lammer valley and Filzmoos new on-demand minibuses start, booked by app or phone. They take you to the next main bus line or station."
+          },
+          {
+            "t": "Vorarlberg",
+            "x": "Die neue S3 fährt stündlich ohne Umsteigen von Bregenz über St. Gallen nach Weinfelden. Der neue REX1 verbindet Friedrichshafen, Lindau, Bregenz und Schruns alle zwei Stunden. Das Bodensee Ticket gilt jetzt in ganz Vorarlberg.",
+            "t_en": "Vorarlberg",
+            "x_en": "The new S3 runs every hour without a change from Bregenz via St. Gallen to Weinfelden. The new REX1 links Friedrichshafen, Lindau, Bregenz and Schruns every two hours. The Bodensee Ticket now covers all of Vorarlberg."
+          },
+          {
+            "t": "Baustellen, die bleiben",
+            "x": "In Wien bleibt die S-Bahn-Stammstrecke zwischen Praterstern und Hauptbahnhof bis Ende Oktober 2027 gesperrt. In der Steiermark ist die S7 zwischen Köflach und Lieboch vom 7. Jänner bis September 2027 gesperrt, dort fahren Ersatzbusse.",
+            "t_en": "Works that continue",
+            "x_en": "In Vienna the S-Bahn trunk line between Praterstern and the main station stays closed until the end of October 2027. In Styria the S7 between Köflach and Lieboch is closed from 7 January to September 2027, with replacement buses."
+          },
+          {
+            "t": "Zum ORF-Artikel",
+            "x": "Die ganze Meldung mit Links zu allen Bundesländern.",
+            "t_en": "Read the ORF article",
+            "x_en": "The full report (in German) with links for every state.",
+            "href": "https://oesterreich.orf.at/stories/3383494/"
+          }
+        ],
+        "note": "Quelle: ORF und die ORF-Landesstudios, 13. Dezember 2026. Die Angaben stammen von den Bahnen und Verkehrsverbünden.",
+        "note_en": "Source: ORF and its regional studios, 13 December 2026. The details come from the railways and transport associations."
+      },
+      {
+        "h": "Was das für Publit heißt",
+        "h_en": "What this means in Publit",
+        "cards": [
+          {
+            "t": "Der neue Fahrplan ist schon drin",
+            "x": "Publit holt die Fahrpläne aus den offenen Daten der Betriebe über Transitous. Am 13. Dezember haben wir nachgesehen: der neue Frühzug um 5.41 Uhr ab Deutschkreutz (an Wien Hauptbahnhof 7.09 Uhr) und die neue S3 von Bregenz nach St. Gallen sind schon da.",
+            "t_en": "The new timetable is already in",
+            "x_en": "Publit takes timetables from the operators' open data via Transitous. We checked on 13 December: the new 5:41 am train from Deutschkreutz (arriving Wien Hauptbahnhof 7:09 am) and the new S3 from Bregenz to St. Gallen are already there."
+          },
+          {
+            "t": "Wenn eine Verbindung fehlt",
+            "x": "Nicht jeder Betrieb liefert seine neuen Daten am ersten Tag. Die neuen Westbahn-Direktzüge nach Spittal haben wir am 13. Dezember noch nicht gefunden. Fehlt dir eine Verbindung, sag es uns über die Wunschliste.",
+            "t_en": "If a connection is missing",
+            "x_en": "Not every operator publishes its new data on day one. On 13 December we could not find the new direct Westbahn trains to Spittal yet. If a connection is missing for you, tell us on the wish list.",
+            "href": "../wuensche/"
+          },
+          {
+            "t": "Tägliche Wege neu suchen",
+            "x": "Fährst du jeden Tag dieselbe Strecke, such sie diese Woche einmal neu. Viele der neuen Züge fahren früh am Morgen oder spät am Abend, und Anschlüsse können sich um ein paar Minuten verschieben.",
+            "t_en": "Search your daily trips again",
+            "x_en": "If you take the same trip every day, search it again this week. Many of the new trains run early in the morning or late in the evening, and connections can move by a few minutes."
+          },
+          {
+            "t": "Tickets",
+            "x": "Publit verkauft keine Tickets. Die Ticket-Links führen in die Shops der Betriebe, dort gelten die neuen Preise. Mit KlimaTicket oder Deutschlandticket zeigt dir Publit nur Fahrten, die dein Ticket abdeckt.",
+            "t_en": "Tickets",
+            "x_en": "Publit does not sell tickets. The ticket links go to the operators' shops, where the new prices apply. With a KlimaTicket or Deutschlandticket, Publit shows only trips your ticket covers.",
+            "href": "../klimaticket-deutschlandticket/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Seit wann gilt der neue Fahrplan?",
+        "a": "Seit Sonntag, 13. Dezember 2026. Er gilt bis zum nächsten Fahrplanwechsel im Dezember 2027.",
+        "q_en": "When does the new timetable start?",
+        "a_en": "On Sunday, 13 December 2026. It applies until the next timetable change in December 2027."
+      },
+      {
+        "q": "Zeigt Publit schon den neuen Fahrplan?",
+        "a": "Ja, sobald ein Betrieb seine neuen Daten veröffentlicht hat. Für die ÖBB und die Raaberbahn war das am 13. Dezember der Fall, einzelne Züge anderer Betriebe können ein paar Tage später dazukommen.",
+        "q_en": "Does Publit already show the new timetable?",
+        "a_en": "Yes, as soon as an operator has published its new data. For ÖBB and Raaberbahn that was the case on 13 December; some trains of other operators may follow a few days later."
+      },
+      {
+        "q": "Werden die Tickets teurer?",
+        "a": "Laut ORF steigen die ÖBB-Preise mit dem Fahrplanwechsel im Schnitt um 3,5 Prozent.",
+        "q_en": "Do tickets get more expensive?",
+        "a_en": "According to ORF, ÖBB prices rise by 3.5 percent on average with the timetable change."
+      }
+    ],
+    "links": [
+      {
+        "href": "../ratgeber/",
+        "t": "Alle Ratgeber →",
+        "t_en": "All guides →"
+      },
+      {
+        "href": "../oeffis/oesterreich/wien/",
+        "t": "Öffis in Wien →",
+        "t_en": "Public transport in Vienna →"
       },
       {
         "href": "../routenplaner/",
