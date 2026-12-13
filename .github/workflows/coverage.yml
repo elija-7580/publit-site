@@ -46,6 +46,7 @@ jobs:
       - name: Laenderseiten mit den neuen Zahlen
         run: |
           python3 tools/places.py
+          python3 tools/local.py
           python3 tools/lines.py
           python3 tools/landing.py
       - name: Plausibel?

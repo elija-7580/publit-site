@@ -143,11 +143,26 @@
   <url><loc>https://publit.eu/routes/vienna-ljubljana/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/graz-ljubljana/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/graz-maribor/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/ljubljana-koper/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/munich-ljubljana/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/zagreb-split/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/zagreb-rijeka/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/zagreb-osijek/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/split-dubrovnik/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/vienna-zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/budapest-zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/bucharest-brasov/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/bucharest-cluj-napoca/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/bucharest-constanta/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/bucharest-iasi/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/budapest-timisoara/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/budapest-cluj-napoca/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/vienna-bucharest/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/sofia-plovdiv/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/sofia-varna/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/sofia-burgas/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/sofia-thessaloniki/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/routes/sofia-bucharest/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/athens-thessaloniki/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/belgrade-novi-sad/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/vilnius-kaunas/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -187,7 +202,19 @@
   <url><loc>https://publit.eu/public-transport/hungary/budapest/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/hungary/gyor/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/hungary/debrecen/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/slovenia/ljubljana/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/slovenia/maribor/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/croatia/zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/croatia/rijeka/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/croatia/split/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/romania/bucharest/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/romania/cluj-napoca/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/romania/iasi/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/romania/timisoara/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/romania/brasov/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/bulgaria/sofia/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/bulgaria/plovdiv/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/bulgaria/varna/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/visitors/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://publit.eu/oeffis/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://publit.eu/oeffis/oesterreich/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
@@ -301,11 +328,26 @@
   <url><loc>https://publit.eu/verbindungen/wien-ljubljana/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/graz-ljubljana/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/graz-maribor/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/ljubljana-koper/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/muenchen-ljubljana/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/zagreb-split/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/zagreb-rijeka/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/zagreb-osijek/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/split-dubrovnik/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/wien-zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/budapest-zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/bukarest-brasov/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/bukarest-cluj-napoca/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/bukarest-constanta/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/bukarest-iasi/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/budapest-timisoara/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/budapest-cluj-napoca/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/wien-bukarest/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/sofia-plowdiw/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/sofia-warna/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/sofia-burgas/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/sofia-thessaloniki/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://publit.eu/verbindungen/sofia-bukarest/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/athen-thessaloniki/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/belgrad-novi-sad/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/vilnius-kaunas/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
@@ -345,9 +387,40 @@
   <url><loc>https://publit.eu/oeffis/ungarn/budapest/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/ungarn/gyoer/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/ungarn/debrecen/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/slowenien/ljubljana/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/slowenien/maribor/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/kroatien/zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/kroatien/rijeka/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/kroatien/split/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/rumaenien/bukarest/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/rumaenien/cluj-napoca/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/rumaenien/iasi/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/rumaenien/timisoara/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/rumaenien/brasov/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/bulgarien/sofia/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/bulgarien/plowdiw/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/bulgarien/warna/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/besucher/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <!-- places:end -->
+  <!-- local:start -->
+  <url><loc>https://publit.eu/sl/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/sl/ljubljana/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/sl/maribor/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/hr/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/hr/zagreb/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/hr/rijeka/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/hr/split/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/ro/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/ro/bucuresti/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/ro/cluj-napoca/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/ro/iasi/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/ro/timisoara/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/ro/brasov/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/bg/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/bg/sofia/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/bg/plovdiv/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/bg/varna/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <!-- local:end -->
   <!-- lines:start -->
   <url><loc>https://publit.eu/lines/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/lines/vienna-airport-city-airport-train-cat/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>

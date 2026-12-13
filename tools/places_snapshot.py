@@ -7,6 +7,8 @@ duration (fast and with few changes, without flights), the fewest changes, the l
 these facts on the route pages with the date of the search. Routes without a result get no page.
 
 Run by hand when routes change or every few months: python3 tools/places_snapshot.py [YYYY-MM-DD]
+To add new routes without touching the others: python3 tools/places_snapshot.py --new
+(searches only routes missing from the snapshot, on the snapshot's date, and keeps every other route as it is)
 One search per route with a pause, to stay light on the Transitous API (https://transitous.org/api/).
 """
 import datetime
@@ -36,14 +38,16 @@ def stop(name):
 
 
 def main():
-    day = sys.argv[1] if len(sys.argv) > 1 else None
+    args = [a for a in sys.argv[1:] if a != "--new"]
+    old = json.loads((ROOT / "tools" / "places_snapshot.json").read_text()) if "--new" in sys.argv else None
+    day = args[0] if args else (old["date"] if old else None)
     if not day:
         d = datetime.date.today() + datetime.timedelta(days=2)
         while d.weekday() > 3:  # Monday to Thursday
             d += datetime.timedelta(days=1)
         day = d.isoformat()
     data = json.loads((ROOT / "tools" / "places.json").read_text())
-    out, stops = {"date": day, "routes": {}}, {}
+    out, stops = {"date": day, "routes": dict(old["routes"]) if old else {}}, {}
     for c in data["countries"]:
         for r in c["routes"]:
             if r in out["routes"]:

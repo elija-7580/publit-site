@@ -76,6 +76,8 @@ for path in re.findall(r"https://publit\.eu/([a-z0-9/.-]*[a-z0-9/])", Path("llms
 subprocess.run([sys.executable, "tools/landing.py", "--check"], check=True)
 # country and route pages match their data
 subprocess.run([sys.executable, "tools/places.py", "--check"], check=True)
+# pages in Croatian, Slovenian, Bulgarian and Romanian match the same data
+subprocess.run([sys.executable, "tools/local.py", "--check"], check=True)
 # one header and footer everywhere, and the planner script with its own version
 subprocess.run([sys.executable, "tools/chrome.py", "--check"], check=True)
 # English home page /en/ matches index.html and the EN table in site.js
