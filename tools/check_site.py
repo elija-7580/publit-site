@@ -23,6 +23,21 @@ HomepageAssets().feed(Path("index.html").read_text())
 for source in Path("abdeckung/data").glob("*.json"):
     json.loads(source.read_text())
 
+import re
+
+# In-app notices (Publit apps read hinweise/hinweise.json, see Publit docs/FUNKTIONEN.md §3): same rules as the apps.
+notices = json.loads(Path("hinweise/hinweise.json").read_text())["notices"]
+assert len(notices) <= 20, "hinweise.json: at most 20 notices (the apps ignore larger files)"
+for n in notices:
+    for key in ("id", "from", "until", "title", "text"):
+        assert n.get(key), f"hinweise.json: notice without {key}: {n.get('id')}"
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", n["from"]) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", n["until"]), f"hinweise.json: dates as yyyy-MM-dd: {n['id']}"
+    assert n["from"] <= n["until"], f"hinweise.json: from after until: {n['id']}"
+    for key in ("title", "text") + (("link",) if n.get("link") else ()):
+        assert n[key].get("en"), f"hinweise.json: {key} needs English (fallback): {n['id']}"
+    if n.get("url"):
+        assert re.match(r"https://([a-z0-9-]+\.)*publit\.eu/", n["url"]), f"hinweise.json: url must be https on publit.eu: {n['id']}"
+
 # Homepage photos in assets/startseite: iPhone Safari shows nothing for very large JPEGs (a 33-megapixel camera
 # original broke the page on 03.12.2026), so keep the long side at 2400 px or less.
 def jpeg_size(data):

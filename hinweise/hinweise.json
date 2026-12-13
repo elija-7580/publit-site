@@ -1,0 +1,24 @@
+{
+  "notices": [
+    {
+      "id": "fahrplanwechsel-2026-12",
+      "from": "2026-12-13",
+      "until": "2026-12-27",
+      "countries": ["AT"],
+      "symbol": "calendar",
+      "title": {
+        "de": "Neuer Fahrplan seit 13. Dezember",
+        "en": "New timetable since 13 December"
+      },
+      "text": {
+        "de": "Mit dem Fahrplanwechsel gibt es neue Züge und geänderte Zeiten. Such deine täglichen Wege am besten einmal neu.",
+        "en": "The timetable change brings new trains and changed times. It is worth searching your daily trips again once."
+      },
+      "url": "https://publit.eu/fahrplanwechsel/",
+      "link": {
+        "de": "Was sich ändert",
+        "en": "What changes"
+      }
+    }
+  ]
+}
