@@ -1,0 +1,62 @@
+# Stationsausgaenge Europas fuer die Apps und das KI-Tool station_exits (exits/README.md):
+# einmal im Monat den Geofabrik-Europa-Extrakt durchstroemen (nichts auf Platte ausser den Eingaengen),
+# mit osmium die Eingaenge filtern, tools/exits.py schreibt exits/v1/<kachel>.json, dann deployen.
+# Veroeffentlichen wie ns-bezetting.yml: mit WISHES_DEPLOY_KEY direkt nach main, sonst ein Pull Request.
+name: Stationsausgaenge aktualisieren
+on:
+  schedule:
+    - cron: '41 2 3 * *'
+  workflow_dispatch:
+concurrency: exits
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: osmium installieren
+        run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+      - name: Eingaenge aus OpenStreetMap filtern (Geofabrik Europa, gestreamt)
+        run: |
+          set -euo pipefail
+          curl -sSfL --retry 3 -A "Publit-exits/1.0 (+https://publit.eu; support@publit.eu)" \
+            https://download.geofabrik.de/europe-latest.osm.pbf \
+            | osmium tags-filter -F pbf - -R \
+                n/railway=subway_entrance,train_station_entrance n/public_transport=entrance \
+                -o "$RUNNER_TEMP/entrances.osm.pbf"
+          osmium fileinfo -e "$RUNNER_TEMP/entrances.osm.pbf" | grep "Number of nodes"
+          osmium export "$RUNNER_TEMP/entrances.osm.pbf" -f geojsonseq --add-unique-id=type_id \
+            --format-option=print_record_separator=false -o "$RUNNER_TEMP/entrances.geojsonseq"
+      - name: Kacheln schreiben
+        run: python3 tools/exits.py "$RUNNER_TEMP/entrances.geojsonseq" exits/v1
+      - name: Speichern, pruefen, veroeffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WISHES_DEPLOY_KEY: ${{ secrets.WISHES_DEPLOY_KEY }}
+        run: |
+          set -e
+          git add -A exits/v1
+          git diff --cached --quiet && { echo "Keine Aenderungen"; exit 0; }
+          python3 tools/check_site.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Stationsausgaenge aktualisiert ($(date -u +%Y-%m-%d))"
+          if [ -n "$WISHES_DEPLOY_KEY" ]; then
+            # Wie wishes-sync.yml: Schluessel normalisieren, nie ausgeben. Der Push startet Check und Deploy.
+            key="$RUNNER_TEMP/deploy_key"
+            printf '%s\n' "$WISHES_DEPLOY_KEY" | tr -d '\r' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | grep -v '^$' > "$key"
+            chmod 600 "$key"
+            ssh-keygen -y -f "$key" > /dev/null || { echo "::error::WISHES_DEPLOY_KEY ist kein lesbarer SSH-Schluessel."; exit 1; }
+            GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+              git push "git@github.com:${GITHUB_REPOSITORY}.git" HEAD:main
+            exit 0
+          fi
+          branch="generated/ausgaenge"
+          git push -f origin "HEAD:refs/heads/$branch"
+          pr=$(gh pr list --head "$branch" --state open --json url --jq '.[0].url')
+          [ -n "$pr" ] || pr=$(gh pr create --base main --head "$branch" --title "Stationsausgaenge aktualisiert" \
+                 --body "Automatisch aus OpenStreetMap (Geofabrik-Extrakt, ODbL) erzeugt. Mergen, um sie zu veroeffentlichen.")
+          echo "PR: $pr" >> "$GITHUB_STEP_SUMMARY"
