@@ -99,6 +99,9 @@ html = f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
 <link rel="stylesheet" href="../site.css?v=0000000">
 <meta name="description" content="{DESC}">
 <link rel="canonical" href="{URL}">
+<link rel="alternate" hreflang="de" href="{URL}">
+<link rel="alternate" hreflang="en" href="https://publit.eu/en/about/">
+<link rel="alternate" hreflang="x-default" href="{URL}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Publit">
