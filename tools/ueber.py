@@ -52,7 +52,7 @@ T = [
  ("eT", "Für Politik und Verwaltung.", "For policy makers and public administration."),
  ("eX", "Am 13. Mai 2026 hat die Europäische Kommission das Passagierpaket vorgelegt: Vorschläge zu multimodaler Buchung, zum Bahn-Ticketing und zu Fahrgastrechten bei Reisen mit mehreren Tickets. Publit versucht in der Praxis, was dort geregelt werden soll: eine Buchung für eine Reise über mehrere Betreiber und Länder.", "On 13 May 2026 the European Commission put forward the passenger package: proposals on multimodal booking, rail ticketing and passenger rights on trips with several tickets. Publit is trying to do in practice what these proposals are about: one booking for a trip across several operators and countries."),
  ("eY", "Als kleine europäische Plattform sehen wir, wo es hakt. Viele Betriebe verkaufen nicht über Dritte, Echtzeitdaten sind nicht überall offen, und bei verpassten Anschlüssen ist unklar, wer haftet. Ministerien, Abgeordnete, die Kommission und Verbände können uns gern direkt fragen. Wir zeigen, was wir dabei lernen, mit echten Nutzerzahlen.", "As a small European platform we see where it gets stuck. Many operators do not sell through third parties, real-time data is not open everywhere, and it is unclear who is liable when a connection is missed. Ministries, MEPs, the Commission and associations are welcome to ask us directly. We share what we learn, with real usage numbers."),
- ("eB", "Gespräch anfragen", "Ask for a conversation"),
+ ("eB", "Gespräch anfragen", "Ask for a conversation"), ("eN", "Unsere Notiz zum Passagierpaket (PDF, Englisch)", "Our note on the passenger package (PDF)"),
  ("iT", "Für Förderstellen und Investoren.", "For funders and investors."),
  ("iX", "Publit wird gerade vom Projekt zum Unternehmen. Wir sprechen mit Förderstellen und Investoren über den Weg zum ersten bezahlten Pilot. Kurzpräsentation und Businessplan schicken wir auf Anfrage.", "Publit is turning from a project into a company. We are talking to funders and investors about the road to the first paid pilot. We send a short deck and the business plan on request."),
  ("iB", "Unterlagen anfragen", "Request documents"),
@@ -183,7 +183,7 @@ html = f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
     {t("eT", "h2")}
     {t("eX", "p")}
     {t("eY", "p")}
-    <div class="cta"><a class="key key-ink" href="{MAIL_EU}" data-t="eB">{D["eB"]}</a></div>
+    <div class="cta"><a class="key key-ink" href="{MAIL_EU}" data-t="eB">{D["eB"]}</a><a class="key" href="publit-passenger-package-note.pdf" data-t="eN">{D["eN"]}</a></div>
   </div>
 
   <div class="b2b-sec" id="foerderung">
