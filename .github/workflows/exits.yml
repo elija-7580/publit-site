@@ -1,5 +1,5 @@
 # Stationsausgaenge Europas fuer die Apps und das KI-Tool station_exits (exits/README.md):
-# einmal im Monat den Geofabrik-Europa-Extrakt durchstroemen (nichts auf Platte ausser den Eingaengen),
+# einmal im Monat den Geofabrik-Europa-Extrakt (sonst den Planeten) durchstroemen (nichts auf Platte ausser den Eingaengen),
 # mit osmium die Eingaenge filtern, tools/exits.py schreibt exits/v1/<kachel>.json, dann deployen.
 # Veroeffentlichen wie ns-bezetting.yml: mit WISHES_DEPLOY_KEY direkt nach main, sonst ein Pull Request.
 name: Stationsausgaenge aktualisieren
@@ -14,22 +14,32 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - name: osmium installieren
         run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
-      - name: Eingaenge aus OpenStreetMap filtern (Geofabrik Europa, gestreamt)
+      - name: Eingaenge aus OpenStreetMap filtern (gestreamt)
         run: |
-          set -euo pipefail
-          # Erster Lauf 15.12.2026: "Failed to connect to download.geofabrik.de" nach 0,7 s. Darum IPv4 und
-          # Wiederholung auch bei abgelehnter Verbindung (vor dem ersten Byte; bricht der Strom ab, scheitert osmium).
-          curl -4 -sSfL --retry 6 --retry-all-errors --retry-delay 60 --connect-timeout 30 \
-            -A "Publit-exits/1.0 (+https://publit.eu; support@publit.eu)" \
-            https://download.geofabrik.de/europe-latest.osm.pbf \
-            | osmium tags-filter -F pbf - -R \
-                n/railway=subway_entrance,train_station_entrance n/public_transport=entrance \
-                -o "$RUNNER_TEMP/entrances.osm.pbf"
+          set -uo pipefail
+          # Geofabrik lehnt Verbindungen von GitHub-Runnern ab (15.12.2026: "Failed to connect" bei jedem Versuch).
+          # Darum danach der ganze Planet von OSMF-Spiegeln (~80 GB, nur gestreamt): dann weltweit statt nur Europa.
+          for url in https://download.geofabrik.de/europe-latest.osm.pbf \
+                     https://ftp5.gwdg.de/pub/misc/openstreetmap/planet.openstreetmap.org/pbf/planet-latest.osm.pbf \
+                     https://ftp.fau.de/osm-planet/pbf/planet-latest.osm.pbf; do
+            echo "Quelle: $url"
+            rm -f "$RUNNER_TEMP/entrances.osm.pbf"
+            if curl -4 -sSfL --retry 2 --retry-all-errors --retry-delay 30 --connect-timeout 30 \
+                 -A "Publit-exits/1.0 (+https://publit.eu; support@publit.eu)" "$url" \
+               | osmium tags-filter -F pbf - -R \
+                   n/railway=subway_entrance,train_station_entrance n/public_transport=entrance \
+                   -o "$RUNNER_TEMP/entrances.osm.pbf"; then
+              break
+            fi
+            echo "::warning::$url nicht geladen"
+          done
+          set -e
+          test -s "$RUNNER_TEMP/entrances.osm.pbf"
           osmium fileinfo -e "$RUNNER_TEMP/entrances.osm.pbf" | grep "Number of nodes"
           osmium export "$RUNNER_TEMP/entrances.osm.pbf" -f geojsonseq --add-unique-id=type_id \
             --format-option=print_record_separator=false -o "$RUNNER_TEMP/entrances.geojsonseq"
