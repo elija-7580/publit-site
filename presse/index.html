@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#f4f4f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=bb47231">
+<link rel="stylesheet" href="../site.css?v=4280773">
 <meta name="description" content="Pressemappe zu Publit, der offenen App für Nah- und Fernverkehr in ganz Europa: Pressemitteilung, Zahlen, hochauflösende Bilder, Logo und Kontakt.">
 <style>
 .pk-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px;list-style:none;padding:0}
@@ -67,6 +67,7 @@
         <hr>
         <a class="mnav-small" href="../staedte/" data-t="navCities">Für Städte</a>
         <a class="mnav-small" href="../presse/" data-t="navPress">Presse</a>
+        <a class="mnav-small" href="../ueber/" data-t="navAbout">Über Publit</a>
         <a class="mnav-small" href="../unterstuetzen/" data-t="navSupport">Publit unterstützen</a>
         <a class="mnav-cta" href="../#laden" data-t="navGet">App laden</a>
       </div>
@@ -101,8 +102,8 @@
       <div class="card"><h3 data-t="f2">Plattformen</h3><p data-t="f2x">iPhone (ab iOS 17) und Apple Watch im App Store. Android als Download auf GitHub, der Start in Google Play ist in Vorbereitung.</p></div>
       <div class="card"><h3 data-t="f3">Daten</h3><p data-t="f3x">Fahrpläne und Echtzeit kommen von Transitous, einem offenen, ehrenamtlich betriebenen Routing-Dienst mit Daten aus mehr als 1.000 Quellen in 49 Ländern.</p></div>
       <div class="card"><h3 data-t="f4">Als Nächstes</h3><p data-t="f4x">Ticketkauf in der App: Publit verkauft im Auftrag der Verkehrsunternehmen gegen Provision, Tarife und Preise bleiben bei ihnen. Noch nicht live, der Start erfolgt Schritt für Schritt.</p></div>
-      <div class="card"><h3 data-t="f5">Wer</h3><p data-t="f5x">Entwickelt von Elija Friedrich-Ulrich in Wien, als unabhängiges Projekt mit einer Community, die Wünsche öffentlich auf publit.eu sammelt.</p></div>
-      <div class="card"><h3 data-t="f6">Offen und kostenlos</h3><p data-t="f6x">Kostenlos, ohne Werbung und ohne Konto. Der Code steht unter der AGPL-3.0 auf GitHub. Die App gibt es in 15 Sprachen.</p></div>
+      <div class="card"><h3 data-t="f5">Wer</h3><p data-t="f5x">Elija Friedrich-Ulrich hat Publit in Wien gegründet und entwickelt die Apps. Seit Dezember 2026 ist Publit ein Einzelunternehmen in Österreich. Wünsche sammelt eine Community öffentlich auf publit.eu.</p></div>
+      <div class="card"><h3 data-t="f6">Offen und kostenlos</h3><p data-t="f6x">Kostenlos, ohne Werbung und ohne Konto. Der Code der Apps steht unter der AGPL-3.0 auf GitHub. Die App gibt es in 15 Sprachen.</p></div>
     </div>
   </div>
 
@@ -148,7 +149,7 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=bb47231" defer></script>
+  <script src="/account.js?v=4280773" defer></script>
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="brand" href="../" aria-label="Publit"><svg viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><g transform="translate(-38 -18)"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/><circle cx="550" cy="420" r="58" fill="#ffc531"/></g></svg><span>publit</span></a>
@@ -183,6 +184,7 @@
     </nav>
     <nav class="foot-col" aria-label="Projekt">
       <b data-t="fProj">Projekt</b>
+      <a href="../ueber/" data-t="navAbout">Über Publit</a>
       <a href="../unterstuetzen/" data-t="navSupport">Publit unterstützen</a>
       <a href="https://github.com/elija-7580/Publit">GitHub iOS</a>
       <a href="https://github.com/elija-7580/Publit/tree/main/android">GitHub Android</a>
@@ -198,7 +200,7 @@
 </footer>
 <script>
 (() => {
-const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account", "footImprint": "Imprint", "footTerms": "Terms", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footIphone": "iPhone beta", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footAlt": "Alternatives & comparisons", "footGuides": "Guides", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/"navSupport": "Support", "navApp": "The app", "navFeat": "Features", "navCov": "Coverage", "navWishes": "Wishes", "navCities": "For cities", "footPrivacy": "Privacy", "footSources": "Data sources", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources",
+const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navAbout": "About Publit", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account", "footImprint": "Imprint", "footTerms": "Terms", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footIphone": "iPhone beta", "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footAlt": "Alternatives & comparisons", "footGuides": "Guides", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",/*end*/"navSupport": "Support", "navApp": "The app", "navFeat": "Features", "navCov": "Coverage", "navWishes": "Wishes", "navCities": "For cities", "footPrivacy": "Privacy", "footSources": "Data sources", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources",
   "kick": "For press and blogs", "title": "Publit at a glance.", "lead": "Publit is an open app for local and long-distance public transport across Europe, for iPhone, Apple Watch and Android. It plans journeys across borders and guides you until you get off, with no account, ads or tracking. Next, you will be able to buy the transport operator's ticket right in Publit.",
   "dZip": "Press kit as ZIP (16 MB)", "dPdf": "Press release (PDF, German)", "dTxt": "Press release (text, German)",
   "nT": "Numbers", "n1": "people use Publit", "n2": "downloads on a single day", "n3n": "No. 19", "n3": "at times in the Austrian App Store travel charts", "n4": "views, starting with Reddit",
@@ -206,8 +208,8 @@ const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCo
   "f2": "Platforms", "f2x": "iPhone (iOS 17 and later) and Apple Watch on the App Store. Android as a download on GitHub; the Google Play release is being prepared.",
   "f3": "Data", "f3x": "Timetables and live data come from Transitous, an open, volunteer-run routing service with data from more than 1,000 sources in 49 countries.",
   "f4": "Next", "f4x": "Buying tickets in the app: Publit sells on behalf of transport operators for a commission, and fares stay with them. Not live yet; it starts step by step.",
-  "f5": "Who", "f5x": "Built by Elija Friedrich-Ulrich in Vienna as an independent project, with a community that collects wishes in public on publit.eu.",
-  "f6": "Open and free", "f6x": "Free, with no ads and no account. The code is on GitHub under the AGPL-3.0. The app is available in 15 languages.",
+  "f5": "Who", "f5x": "Elija Friedrich-Ulrich founded Publit in Vienna and builds the apps. Since December 2026 Publit is a sole proprietorship in Austria. A community collects wishes in public on publit.eu.",
+  "f6": "Open and free", "f6x": "Free, with no ads and no account. The apps' code is on GitHub under the AGPL-3.0. The app is available in 15 languages.",
   "bT": "Boilerplate", "bX": "Publit is a free, open-source public transport app for Europe, for iPhone, Apple Watch and Android. It shows departures nearby, plans journeys across borders and guides you until you get off, with no account, ads or tracking. It is built by Elija Friedrich-Ulrich in Vienna.",
   "aT": "Images and logo", "aX": "All images are high resolution and cleared for editorial use. Credit: Christoph Grossberger, Gross Digital (photos of Elija, the table card and the app in hand), David Klingholz, MSc (older founder photo), otherwise Publit. Please do not alter the name or the logo.",
   "g0": "Elija Friedrich-Ulrich, founder (photo: David Klingholz, MSc)", "g7": "Elija Friedrich-Ulrich, founder (photo: Christoph Grossberger, Gross Digital)", "g8": "At the laptop (photo: Christoph Grossberger, Gross Digital)", "g11": "Publit table card for transit operators, portrait format (photo: Christoph Grossberger, Gross Digital)", "g9": "Publit in hand, portrait format (photo: Christoph Grossberger, Gross Digital)", "g10": "Elija showing Publit, portrait format (photo: Christoph Grossberger, Gross Digital)", "g12": "At the desk, portrait format (photo: Christoph Grossberger, Gross Digital)", "g1": "iPhone: departures, route, live trip", "g2": "iPhone, Android and Apple Watch", "g3": "Dark design", "g4": "Map and tickets", "g5": "Logo, light (PNG)", "g6": "Logo, dark (PNG)", "aLogo": "Logo (SVG)", "aIcon": "App icon (PNG, 1024 px)",
