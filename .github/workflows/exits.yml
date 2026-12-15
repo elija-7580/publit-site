@@ -22,7 +22,10 @@ jobs:
       - name: Eingaenge aus OpenStreetMap filtern (Geofabrik Europa, gestreamt)
         run: |
           set -euo pipefail
-          curl -sSfL --retry 3 -A "Publit-exits/1.0 (+https://publit.eu; support@publit.eu)" \
+          # Erster Lauf 15.12.2026: "Failed to connect to download.geofabrik.de" nach 0,7 s. Darum IPv4 und
+          # Wiederholung auch bei abgelehnter Verbindung (vor dem ersten Byte; bricht der Strom ab, scheitert osmium).
+          curl -4 -sSfL --retry 6 --retry-all-errors --retry-delay 60 --connect-timeout 30 \
+            -A "Publit-exits/1.0 (+https://publit.eu; support@publit.eu)" \
             https://download.geofabrik.de/europe-latest.osm.pbf \
             | osmium tags-filter -F pbf - -R \
                 n/railway=subway_entrance,train_station_entrance n/public_transport=entrance \
