@@ -22,7 +22,7 @@ MAIL_INV = "mailto:support@publit.eu?subject=Publit%3A%20F%C3%B6rderung%20und%20
 T = [
  ("home", "Startseite", "Home"), ("crumb", "Über Publit", "About Publit"),
  ("kick", "Über Publit", "About Publit"),
- ("h1", "Eine App für Nah- und Fernverkehr in ganz Europa.", "One app for local and long-distance public transport across Europe."),
+ ("h1", "Über Publit: wer die App baut und wohin sie will.", "About Publit: who builds the app and where it is going."),
  ("lead", "Mit Publit plant man eine Reise von Tür zu Tür, auch über Ländergrenzen, und wird live bis zum Aussteigen begleitet. Als Nächstes soll man darin die Tickets der Verkehrsunternehmen für die ganze Reise kaufen können. Hier steht, wer dahinter steht, wie Publit Geld verdienen will und was heute schon funktioniert.", "With Publit you plan a trip door to door, across borders too, and the app guides you live until you get off. Next, you should be able to buy the operators' tickets for the whole trip in it. This page says who is behind Publit, how it plans to earn money and what already works today."),
  ("cta1", "Kontakt aufnehmen", "Get in touch"), ("cta2", "Für Politik und Verwaltung", "For policy makers"),
  ("n1n", "3.000", "3,000"), ("n2n", "200.000", "200,000"),
