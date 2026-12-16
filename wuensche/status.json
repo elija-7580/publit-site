@@ -715,8 +715,21 @@
     ]
   },
   "75": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/453"
+    ]
+  },
+  "76": {
+    "status": "done",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/460"
+    ]
+  },
+  "77": {
+    "status": "doing",
+    "issues": [
+      "https://github.com/elija-7580/publit/issues/461"
     ]
   }
 }
