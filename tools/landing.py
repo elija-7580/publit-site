@@ -132,7 +132,7 @@ def render(p, version):
 </head>
 <body>
 {chrome.header("../", p["slug"] + "/")}
-<main>
+<main id="main">
 <section class="fpage sup-page">
   <nav class="crumbs" aria-label="Brotkrumen"><a href="../" data-t="home">Startseite</a> › <span>{esc(p["crumb"])}</span></nav>
   {main}

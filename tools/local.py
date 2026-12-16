@@ -335,7 +335,7 @@ def shell(lang, path, title, desc, crumbs, body, graph, alts, prefix):
 </head>
 <body>
 {head}
-<main>
+<main id="main">
 <section class="rp rp-place" lang="{lang}">
   <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
 {body}

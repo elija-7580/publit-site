@@ -23,7 +23,7 @@ EN = {
     "navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes",
     "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit",
     "navPress": "Press", "navAbout": "About Publit", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account",
-    "footImprint": "Imprint", "footTerms": "Terms",
+    "footImprint": "Imprint", "footTerms": "Terms", "skip": "Skip to content",
     "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.",
     "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project",
     "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footIphone": "iPhone beta",
@@ -55,6 +55,7 @@ def header(prefix, current=""):
     links = "\n".join(f'    <a href="{prefix}{h}" data-t="{k}"{cur(h)}>{t}</a>' for h, k, t in NAV)
     sheet = "\n".join(f'        <a href="{prefix}{h}" data-t="{k}">{t}</a>' for h, k, t in NAV)
     return f'''<header class="top">
+  <a class="skip" href="#main" data-t="skip">Zum Inhalt springen</a>
   <a class="brand" href="{home}" aria-label="Publit">
     {LOGO}
     <span>publit</span>
