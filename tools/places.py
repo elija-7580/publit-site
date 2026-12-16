@@ -288,8 +288,8 @@ def country_page(c, lang, cov_date, versions):
     stops, ops = num(c["stops"], lang), num(c["nfeeds"], lang)
     lt, lx = live_text(c, lang)
     if en:
-        title = f"Public transport {where}: route planner | Publit"
-        desc = f"Free route planner for public transport {where}: train, tram, metro and bus in one search, about {stops} stops from {ops} open data sources. No sign-up, no ads."
+        title = f"Public transport {where}: route planner and coverage map | Publit"
+        desc = f"Free route planner and coverage map for public transport {where}: train, tram, metro and bus in one search, about {stops} stops from {ops} open data sources. No sign-up, no ads."
         h1 = f"Public transport route planner for {name[0].upper() + name[1:] if not name.startswith('the ') else name}."
         sub = f"Plan trips {where} and across the border by train, tram, metro and bus. The open timetable data covers about {stops} stops from {ops} sources. Free, no sign-up."
         cov_h, routes_h = f"What the planner knows {where}", f"Popular connections {where}"
@@ -306,7 +306,8 @@ def country_page(c, lang, cov_date, versions):
                 "Yes. Publit uses open timetables from all over Europe, so a connection can start with a local tram and continue with a long-distance train across the border."),
                ("Is the route planner free?", "Yes. The planner in the browser and the apps for iPhone, Apple Watch and Android are free, with no account and no ads."),
                ("Can I buy tickets in Publit?", "Not yet. Publit shows the connection; for now you buy the ticket from the operator. Ticket sales in Publit are planned and will start operator by operator.")]
-        more = [("Coverage map", "../../abdeckung/"), ("All countries", "../"), ("Get the app", "../../#laden")]
+        items.append(("Coverage map", f"The map shows region by region where the open data {where} has stops and live times, and which sources they come from."))
+        more = [(f"Map of {name}", f"../../abdeckung/?lang=en#{c['iso']}"), ("All countries", "../"), ("Get the app", "../../#laden")]
         crumbs = [("Publit", ""), ("Public transport in Europe", HUB["en"] + "/"), (name[0].upper() + name[1:], None)]
     else:
         title = f"Öffi-Routenplaner für {name}: Zug, Bus und Bim | Publit"
@@ -327,7 +328,8 @@ def country_page(c, lang, cov_date, versions):
                 "Ja. Publit nutzt offene Fahrpläne aus ganz Europa. Eine Verbindung kann mit der Straßenbahn beginnen und mit dem Fernzug über die Grenze weitergehen."),
                ("Ist der Routenplaner kostenlos?", "Ja. Der Routenplaner im Browser und die Apps für iPhone, Apple Watch und Android sind kostenlos, ohne Konto und ohne Werbung."),
                ("Kann ich in Publit Tickets kaufen?", "Noch nicht. Publit zeigt die Verbindung, das Ticket kaufst du vorerst beim Verkehrsunternehmen. Der Ticketkauf in Publit ist geplant und startet Betrieb für Betrieb.")]
-        more = [("Abdeckungskarte", "../../abdeckung/"), ("Alle Länder", "../"), ("App laden", "../../#laden")]
+        items.append(("Abdeckungskarte", f"Die Karte zeigt Region für Region, wo die offenen Daten {where} Haltestellen und Live-Zeiten haben und aus welchen Quellen sie stammen."))
+        more = [(f"Karte: {name}", f"../../abdeckung/?lang=de#{c['iso']}"), ("Alle Länder", "../"), ("App laden", "../../#laden")]
         crumbs = [("Publit", ""), ("Öffis in Europa", HUB["de"] + "/"), (name, None)]
     body = [f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang),
             f'  <div class="rp-info">\n    <h2>{esc(cov_h)}</h2>\n{cards(items)}\n  </div>']
@@ -360,7 +362,10 @@ def route_page(r, lang, snap_date, versions, countries):
                  ("Changes", "There are direct connections without a change." if direct else f"No direct connection was found on that day; the best one needs {changes(s['transfers'], lang)}."),
                  ("Operators on this route", ops + "."),
                  ("Door to door", f"Type an address instead of the station and Publit adds the tram, bus or walk at both ends.")]
-        faq = [(f"How long does it take from {a} to {b}?", f"The best connection found for {day(snap_date, lang)} takes {fast}. Depending on the departure, journeys took up to {dur(s['slowest'], lang)}."),
+        faq = [(f"How do I get from {a} to {b} by public transport?",
+                f"The best connection runs from {s['from']['name']} to {s['to']['name']} ({lines}) and takes {fast} ({changes(s['fastest_transfers'], lang)}). "
+                "For your own start address and departure time, use the route planner on this page: it adds the local tram, bus or walk and shows live times."),
+               (f"How long does it take from {a} to {b}?", f"The best connection found for {day(snap_date, lang)} takes {fast}. Depending on the departure, journeys took up to {dur(s['slowest'], lang)}."),
                (f"Is there a direct connection from {a} to {b}?", "Yes, there are direct connections without a change." if direct else f"No direct connection was found for {day(snap_date, lang)}. The best connection needs {changes(s['transfers'], lang)}."),
                (f"Which operators run between {a} and {b}?", f"In the open timetable data: {ops}."),
                ("Can I buy the ticket here?", "Not yet. Publit shows the connection; for now you buy the ticket from the operator. Ticket sales in Publit are planned.")]
@@ -376,7 +381,10 @@ def route_page(r, lang, snap_date, versions, countries):
                  ("Umstiege", "Es gibt direkte Verbindungen ohne Umstieg." if direct else f"An diesem Tag gab es keine direkte Verbindung, die beste braucht {changes(s['transfers'], lang)}."),
                  ("Betriebe auf der Strecke", ops + "."),
                  ("Von Tür zu Tür", "Gib statt des Bahnhofs eine Adresse ein, dann plant Publit Bim, Bus oder Fußweg an beiden Enden dazu.")]
-        faq = [(f"Wie lange dauert die Fahrt von {a} nach {b}?", f"Die beste Verbindung für den {day(snap_date, lang)} dauert {fast}. Je nach Abfahrt dauerte die Fahrt bis zu {dur(s['slowest'], lang)}."),
+        faq = [(f"Wie komme ich mit Öffis von {a} nach {b}?",
+                f"Die beste Verbindung fährt von {s['from']['name']} nach {s['to']['name']} ({lines}) und dauert {fast} ({changes(s['fastest_transfers'], lang)}). "
+                "Für deine eigene Startadresse und Abfahrtszeit nutze den Routenplaner auf dieser Seite: Er plant Bim, Bus oder Fußweg dazu und zeigt Live-Zeiten."),
+               (f"Wie lange dauert die Fahrt von {a} nach {b}?", f"Die beste Verbindung für den {day(snap_date, lang)} dauert {fast}. Je nach Abfahrt dauerte die Fahrt bis zu {dur(s['slowest'], lang)}."),
                (f"Gibt es eine direkte Verbindung von {a} nach {b}?", "Ja, es gibt direkte Verbindungen ohne Umstieg." if direct else f"Für den {day(snap_date, lang)} gab es keine direkte Verbindung. Die beste braucht {changes(s['transfers'], lang)}."),
                (f"Welche Betriebe fahren zwischen {a} und {b}?", f"In den offenen Fahrplandaten: {ops}."),
                ("Kann ich das Ticket hier kaufen?", "Noch nicht. Publit zeigt die Verbindung, das Ticket kaufst du vorerst beim Verkehrsunternehmen. Der Ticketkauf in Publit ist geplant.")]
