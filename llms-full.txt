@@ -359,7 +359,7 @@ Not yet. Buying tickets in the app is planned and will start step by step with i
 ### Is Publit available for Android and the Apple Watch?
 Publit is on the App Store for iPhone and Apple Watch. The Android app is in a closed test for Google Play and available as a download on GitHub.
 
-# One app for public transport across Europe. (https://publit.eu/oeffis-europa/)
+# One public transport app for all of Europe. (https://publit.eu/oeffis-europa/)
 
 In Vienna you need one app, in Munich the next, and a third for the train to Venice. With Publit, one is enough: departures, routes and live trips work in every city with open timetable data, without installing anything new before your trip.
 
@@ -375,6 +375,9 @@ In Vienna you need one app, in Munich the next, and a third for the train to Ven
 The coverage map shows where data is available. Buying tickets right in Publit is planned but not live yet.
 
 ## Frequently asked questions
+### Which public transport app works across Europe?
+Every city has its own operator's app. It is usually the most accurate there and sells the tickets, but it does not help in the next country. Publit plans local transit and long-distance trains across Europe in one search, also across borders. Citymapper mainly covers large cities, Moovit covers a great many cities but shows ads.
+
 ### Which countries does Publit work in?
 Everywhere Transitous has open timetable data: more than 1,000 sources in 49 countries, with a focus on Europe. The map at publit.eu/abdeckung shows where there are timetables and where there is real-time data.
 

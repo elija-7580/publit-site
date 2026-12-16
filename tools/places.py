@@ -533,7 +533,8 @@ def city_page(city, lang, snap_date, versions, all_cities):
                   f"From {name} the same search continues by long-distance train or bus into the neighbouring countries." if en else
                   f"Ab {name} geht dieselbe Suche mit Fernzug oder Fernbus in die Nachbarländer weiter."))
     if en:
-        title = f"Public transport in {name}: route planner, lines and live times | Publit"
+        # "app" in the titles for the "<city> public transport app" searches; in German, Vienna has its own app page (/oeffi-app-wien/)
+        title = f"Public transport in {name}: app, route planner and live times | Publit"
         desc = (f"Public transport in {name}: what runs at {hub}, example trips{' to the airport' if airport else ''} and a free route planner for "
                 f"{mode_summary(lang, groups, 0).lower()}. No sign-up, no ads.")
         h1 = f"Public transport in {name}: route planner and lines."
@@ -554,7 +555,7 @@ def city_page(city, lang, snap_date, versions, all_cities):
                 ("Can I buy tickets in Publit?", "Not yet. Publit shows the connection; for now you buy the ticket from the operator or the local transport authority. Ticket sales in Publit are planned.")]
         vis = city.get("visitor")
         if vis:
-            title = f"Public transport in {name} for visitors: tickets, airport, route planner | Publit"
+            title = f"Public transport in {name} for visitors: tickets, airport, app | Publit"
             desc = (f"How public transport in {name} works for visitors: paying and validating, getting in from the airport, "
                     f"what runs at {hub} and a free route planner with live times. No sign-up, no ads.")
             faq[2:2] = [(f"How do I pay for public transport in {name} as a visitor?", vis["pay"]),
@@ -564,7 +565,8 @@ def city_page(city, lang, snap_date, versions, all_cities):
         if vis:
             more.insert(0, ("Guide for first-time visitors", f"../../{VISITORS['en']}/"))
     else:
-        title = f"Öffis in {name}: Routenplaner, Linien und Live-Zeiten | Publit"
+        title = (f"Öffis in {name}: App, Routenplaner und Live-Zeiten | Publit" if city["slug_en"] != "vienna"
+                 else f"Öffis in {name}: Routenplaner, Linien und Live-Zeiten | Publit")
         desc = (f"Öffis in {name}: was am {hub} abfährt, Beispielfahrten{' zum Flughafen' if airport else ''} und ein kostenloser Routenplaner für "
                 f"{mode_summary(lang, groups, 0)}. Ohne Anmeldung, ohne Werbung.")
         h1 = f"Öffis in {name}: Routenplaner und Linien."

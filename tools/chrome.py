@@ -27,7 +27,7 @@ EN = {
     "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.",
     "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project",
     "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footIphone": "iPhone beta",
-    "footVienna": "Vienna transit app", "footEurope": "Transit across Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footAlt": "Alternatives & comparisons", "footGuides": "Guides",
+    "footVienna": "Vienna transit app", "footEurope": "Transit app for Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footAlt": "Alternatives & comparisons", "footGuides": "Guides",
     "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press",
     "footData": "Timetable data: Transitous and open data sources",
     "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",
@@ -117,7 +117,7 @@ def footer(prefix):
     <nav class="foot-col" aria-label="Mehr">
       <b data-t="fMore">Mehr</b>
       <a href="{prefix}oeffi-app-wien/" data-t="footVienna">Öffi-App Wien</a>
-      <a href="{prefix}oeffis-europa/" data-t="footEurope">Öffis in Europa</a>
+      <a href="{prefix}oeffis-europa/" data-t="footEurope">Öffi-App für Europa</a>
       <a href="{prefix}oeffis/" data-t="footCountries">Routenplaner nach Land</a>
       <a href="{prefix}klimaticket-deutschlandticket/" data-t="footTickets">KlimaTicket &amp; Deutschlandticket</a>
       <a href="{prefix}alternativen/" data-t="footAlt">Alternativen &amp; Vergleiche</a>

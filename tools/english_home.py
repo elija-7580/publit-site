@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "en" / "index.html"
 BASE = "https://publit.eu/"
 
-TITLE = "Publit: One app for local and long-distance public transport across Europe"
+TITLE = "Publit: Public transport app for local and long-distance travel across Europe"
 DESC = ("Publit plans your trip by bus, tram, metro and train across Europe and guides you until you get off. "
         "Free, open source, for iPhone, Apple Watch and Android. With a route planner in the browser.")
 FEATURES = ["Departures nearby", "Route planning across borders", "Live trip with a reminder to get off",

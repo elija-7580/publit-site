@@ -126,13 +126,13 @@
   {
     "slug": "oeffis-europa",
     "crumb": "Öffis in ganz Europa",
-    "title": "Öffi-App für ganz Europa: Bus und Bahn in jeder Stadt | Publit",
-    "title_en": "One transit app for all of Europe: bus and rail in every city | Publit",
-    "description": "Eine App für Nah- und Fernverkehr in ganz Europa: Publit plant Fahrten mit Bus, Bim, U-Bahn und Zug über Grenzen hinweg, mit Daten aus 49 Ländern. Kostenlos und Open Source.",
+    "title": "Öffi-App für ganz Europa: Nahverkehr und Bahn in einer App | Publit",
+    "title_en": "Public transport app for all of Europe: local transit and trains in one app | Publit",
+    "description": "Publit ist eine kostenlose Öffi-App für ganz Europa: Nahverkehr und Fernzüge in einer App, mit Bus, Bim, U-Bahn und Zug über Grenzen hinweg und Daten aus 49 Ländern. Ohne Werbung, Open Source.",
     "kicker": "Reisen und Städtetrips",
     "kicker_en": "Travel and city trips",
-    "h1": "Eine App für Öffis in ganz Europa.",
-    "h1_en": "One app for public transport across Europe.",
+    "h1": "Die Öffi-App für ganz Europa.",
+    "h1_en": "One public transport app for all of Europe.",
     "lead": "In Wien brauchst du eine App, in München die nächste und für den Zug nach Venedig eine dritte. Mit Publit reicht eine: Abfahrten, Routen und Live-Fahrt funktionieren in jeder Stadt, die offene Fahrplandaten hat, ohne dass du vor der Reise etwas Neues laden musst.",
     "lead_en": "In Vienna you need one app, in Munich the next, and a third for the train to Venice. With Publit, one is enough: departures, routes and live trips work in every city with open timetable data, without installing anything new before your trip.",
     "sections": [
@@ -188,6 +188,12 @@
       }
     ],
     "faq": [
+      {
+        "q": "Welche Öffi-App funktioniert in ganz Europa?",
+        "a": "In jeder Stadt gibt es die App des lokalen Verkehrsbetriebs. Sie ist dort meist am genauesten und verkauft die Tickets, hilft aber im nächsten Land nicht weiter. Publit plant Nahverkehr (ÖPNV) und Fernzüge in ganz Europa in einer Suche, auch über Grenzen. Citymapper deckt vor allem große Städte ab, Moovit sehr viele Städte, zeigt aber Werbung.",
+        "q_en": "Which public transport app works across Europe?",
+        "a_en": "Every city has its own operator's app. It is usually the most accurate there and sells the tickets, but it does not help in the next country. Publit plans local transit and long-distance trains across Europe in one search, also across borders. Citymapper mainly covers large cities, Moovit covers a great many cities but shows ads."
+      },
       {
         "q": "In welchen Ländern funktioniert Publit?",
         "a": "Überall, wo Transitous offene Fahrplandaten hat: das sind mehr als 1.000 Quellen in 49 Ländern, mit Schwerpunkt Europa. Die Karte auf publit.eu/abdeckung zeigt, wo es Fahrpläne und wo es Echtzeit gibt.",
