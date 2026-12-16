@@ -199,7 +199,7 @@ document.documentElement.style.setProperty('--cycle', CYCLE + 'ms');
 function show(i) {
   ci = (i + shots.length) % shots.length;
   shots.forEach((s, k) => s.classList.toggle('on', k === ci));
-  tabs.forEach((t, k) => { t.classList.remove('on'); if (k === ci) { void t.offsetWidth; t.classList.add('on'); } });
+  tabs.forEach((t, k) => { t.classList.remove('on'); t.setAttribute('aria-pressed', k === ci); if (k === ci) { void t.offsetWidth; t.classList.add('on'); } });
 }
 function play() { clearInterval(timer); if (!reduce) timer = setInterval(() => show(ci + 1), CYCLE); }
 tabs.forEach(t => t.addEventListener('click', () => { show(+t.dataset.i); play(); }));
