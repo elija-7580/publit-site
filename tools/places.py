@@ -227,7 +227,7 @@ def shell(lang, path, alt, title, desc, crumbs, body, graph, versions, rp_attrs=
 </head>
 <body>
 {head}
-<main>
+<main id="main">
 <section class="rp rp-place" data-lang="{lang}" data-alt="{prefix}{alt}" data-base="{prefix}"{rp_attrs}>
   <nav class="crumbs" aria-label="{"Breadcrumb" if lang == "en" else "Brotkrumen"}">{crumb_html}</nav>
 {body}

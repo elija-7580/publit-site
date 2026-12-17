@@ -42,7 +42,7 @@ ATTRS = {
     "Für Unternehmen": "For business", "Für wen ist Publit": "Who Publit is for", "Hell / Dunkel": "Light / Dark",
     "Karte der Abdeckung von Transitous weltweit": "Map of Transitous coverage worldwide",
     "Kontakt": "Contact", "Konto": "Account", "Mehr": "More", "Produkt": "Product", "Projekt": "Project",
-    "Publit in Zahlen": "Publit in numbers", "Routenplaner": "Route planner",
+    "Publit in Zahlen": "Publit in numbers", "App-Ansichten": "App screens", "Routenplaner": "Route planner",
 }
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 

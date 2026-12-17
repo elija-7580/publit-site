@@ -119,7 +119,7 @@ html = f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
 </head>
 <body>
 <header class="top"></header>
-<main>
+<main id="main">
 <section class="fpage">
   <nav class="crumbs" aria-label="Brotkrumen"><a href="../" data-t="home">Startseite</a> › {t("crumb")}</nav>
   <div class="b2b-hero">
