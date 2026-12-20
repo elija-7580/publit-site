@@ -12,6 +12,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Home in English](https://publit.eu/en/): the same overview and FAQ in English.
 - [Route planner](https://publit.eu/routenplaner/): free journey planner in the browser for public transport and rail across Europe, no sign-up; add ?from=…&to=… to link a search, or ?q=Vienna to Munich for one line of text (https://publit.eu/routenplaner/?q=Vienna%20to%20Munich).
 - [All features](https://publit.eu/features/): departures nearby, journey planning, live trip, map, tickets, Apple Watch, widgets, Siri.
+- [Publit wiki](https://publit.eu/en/wiki/): every feature of the app explained with where to find it (nearby, stop board, map, route planning, route options, route details, live trip, commute and notifications, saved, tickets, widgets and watch, settings and data). German: https://publit.eu/wiki/
 - [Coverage](https://publit.eu/abdeckung/): map of where timetable and real-time data are available (data from Transitous).
 - [Transit app for Vienna](https://publit.eu/oeffi-app-wien/): Wiener Linien, ÖBB, S-Bahn and regional buses in one app, with live data.
 - [Public transport across Europe](https://publit.eu/oeffis-europa/): one app for cross-border trips and city breaks.
