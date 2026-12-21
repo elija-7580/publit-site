@@ -81,6 +81,7 @@ Object.assign(EN, {
  "footOps": "Transit operators",
  "footContact": "Contact",
  "footAndroid": "Android",
+ "footMap": "Live map",
  "footIphone": "iPhone beta",
  "footVienna": "Vienna transit app",
  "footEurope": "Transit across Europe",

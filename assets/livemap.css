@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: LicenseRef-AllRightsReserved */
+/* SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich */
+/* Live public transport map (/public-transport/map/, /oeffis/karte/), written by tools/places.py, run by assets/livemap.js */
+.lm{position:relative;height:min(78vh,820px);height:min(78dvh,820px);min-height:460px;margin-top:22px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--fill)}
+.lm-map{position:absolute!important;inset:0;width:100%;height:100%}
+.lm-top{position:absolute;left:12px;right:12px;top:12px;z-index:3;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:420px}
+.lm-top>*{pointer-events:auto}
+.lm-search{position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.lm-search input{flex:1;min-width:0;height:100%;border:0;background:none;font-size:16px;color:var(--ink);outline:none}
+.lm-search .lm-me{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;color:var(--soft)}
+.lm-search .lm-me:hover{color:var(--ink);background:var(--fill)}
+.lm-res{position:absolute;left:-1px;right:-1px;top:calc(100% + 6px);list-style:none;margin:0;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 10px 28px rgba(0,0,0,.12);max-height:300px;overflow:auto}
+.lm-res li{padding:9px 10px;border-radius:8px;cursor:pointer;font-size:15px;line-height:1.3}
+.lm-res li small{display:block;color:var(--faint);font-size:12.5px}
+.lm-res li:hover,.lm-res li[aria-selected="true"]{background:var(--fill)}
+.lm-chips{display:flex;gap:6px;flex-wrap:wrap}
+.lm-chips button{height:32px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line-strong);font-size:13.5px;font-weight:600;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+.lm-chips button i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.lm-chips button[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.lm-chips button[aria-pressed="false"]{opacity:.55}
+.lm-status{position:absolute;left:12px;bottom:12px;z-index:3;max-width:calc(100% - 24px);padding:7px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:13px;color:var(--soft);line-height:1.35}
+.lm-status b{color:var(--ink);font-weight:650}
+.lm-sheet{position:absolute;z-index:4;top:12px;right:12px;bottom:12px;width:min(380px,calc(100% - 24px));display:flex;flex-direction:column;border-radius:14px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 12px 34px rgba(0,0,0,.16);overflow:hidden}
+.lm-sheet[hidden]{display:none}
+.lm-head{padding:14px 44px 10px 16px;border-bottom:1px solid var(--line);position:relative}
+.lm-head h3{font-size:18px;line-height:1.25;margin:0}
+.lm-head p{margin:4px 0 0;font-size:13.5px;color:var(--soft)}
+.lm-close{position:absolute;right:8px;top:8px;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:var(--soft)}
+.lm-close:hover{background:var(--fill);color:var(--ink)}
+.lm-tabs{display:flex;gap:4px;padding:8px 12px 0}
+.lm-tabs button{flex:1;height:34px;border-radius:9px;font-size:14px;font-weight:600;color:var(--soft)}
+.lm-tabs button[aria-selected="true"]{background:var(--fill);color:var(--ink)}
+.lm-acts{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0}
+.lm-acts a{flex:1;min-width:120px;text-align:center;height:34px;line-height:32px;border-radius:9px;border:1px solid var(--line-strong);font-size:13.5px;font-weight:600}
+.lm-acts a:hover{border-color:var(--ink)}
+.lm-body{flex:1;overflow:auto;padding:6px 0 10px;overscroll-behavior:contain}
+.lm-row{display:grid;grid-template-columns:52px auto 1fr auto;align-items:center;gap:10px;width:100%;padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:14.5px}
+.lm-row:hover{background:var(--fill)}
+.lm-row .t{font-variant-numeric:tabular-nums;font-weight:650;line-height:1.15}
+.lm-row .t s{display:block;font-weight:450;font-size:12px;color:var(--faint)}
+.lm-row .d{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lm-row .d small{display:block;color:var(--faint);font-size:12px}
+.lm-row .p{font-size:12px;color:var(--faint);text-align:right}
+.lm-badge{display:inline-block;min-width:34px;padding:2px 7px;border-radius:6px;font-size:12.5px;font-weight:700;text-align:center;white-space:nowrap;background:#55554f;color:#fff}
+.lm-late{color:#c0392b}
+.lm-ok{color:#1e8449}
+.lm-x{text-decoration:line-through;color:var(--faint)}
+.lm-stop{display:grid;grid-template-columns:18px 1fr auto;gap:10px;padding:6px 14px;font-size:14px;align-items:start}
+.lm-stop .dot{width:11px;height:11px;margin:4px 0 0 3px;border-radius:50%;border:2.5px solid var(--lmc,#55554f);background:var(--surface)}
+.lm-stop.past{color:var(--faint)}
+.lm-stop.past .dot{background:var(--lmc,#55554f)}
+.lm-stop.next{font-weight:650}
+.lm-stop .tt{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.3;white-space:nowrap}
+.lm-stop .tt span{display:block;color:var(--faint);font-size:12px}
+.lm-msg{padding:18px 16px;color:var(--soft);font-size:14px;line-height:1.45}
+.lm-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;padding:10px 16px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600;pointer-events:none;text-align:center;max-width:80%}
+.lm-hint[hidden]{display:none}
+.lm noscript .lm-msg{position:absolute;inset:auto 0 0 0}
+.lm-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13.5px;color:var(--soft)}
+.lm-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-strong)}
+@media (max-width:720px){
+  .lm{height:78vh;height:78dvh;margin-left:-8px;margin-right:-8px}
+  .lm-sheet{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:62%}
+  .lm-sheet:not([hidden])~.lm-status{display:none}
+}
