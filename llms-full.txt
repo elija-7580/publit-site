@@ -64,6 +64,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Public transport in Lithuania](https://publit.eu/public-transport/lithuania/): route planner, about 25,000 stops from 22 open data sources.
 - [Public transport in Latvia](https://publit.eu/public-transport/latvia/): route planner, about 14,000 stops from 27 open data sources.
 - [Public transport in Estonia](https://publit.eu/public-transport/estonia/): route planner, about 18,000 stops from 29 open data sources.
+- [Live public transport map of Europe](https://publit.eu/public-transport/map/): trains, metros, trams and buses moving in real time; every stop with departures and arrivals, every trip with all stops; German version https://publit.eu/oeffis/karte/.
 - [Public transport in Europe for first-time visitors](https://publit.eu/public-transport/visitors/): tickets, stamping, tap to pay and airports explained, with visitor guides for Vienna, Munich, Berlin, Zurich, Paris, Rome, Florence, Venice, Barcelona, Lisbon, Amsterdam, London, Dublin, Prague, Budapest.
 - [Public transport in Vienna](https://publit.eu/public-transport/austria/vienna/): route planner, what leaves Wien Hauptbahnhof on a weekday morning, example trips (timetable of 2026-12-15).
 - [Public transport in Graz](https://publit.eu/public-transport/austria/graz/): route planner, what leaves Graz Hbf on a weekday morning, example trips (timetable of 2026-12-15).
