@@ -558,9 +558,12 @@ def city_page(city, lang, snap_date, versions, all_cities):
                 ("Can I buy tickets in Publit?", "Not yet. Publit shows the connection; for now you buy the ticket from the operator or the local transport authority. Ticket sales in Publit are planned.")]
         vis = city.get("visitor")
         if vis:
-            title = f"Public transport in {name} for visitors: tickets, airport, app | Publit"
-            desc = (f"How public transport in {name} works for visitors: paying and validating, getting in from the airport, "
-                    f"what runs at {hub} and a free route planner with live times. No sign-up, no ads.")
+            # Search Console 12/2026: "paris public transport" and "london public transport" on page 1-2 without a click.
+            # The title starts the way people type it, the description leads with a figure from the timetable.
+            title = f"{name} public transport for visitors: tickets, airport, live map | Publit"
+            desc = (f"{name} public transport in short: how to pay and validate, "
+                    + (f"{hub} to the airport in {dur(airport['minutes'], lang)}, " if airport else "getting in from the airport, ")
+                    + f"{dep['total']} departures at {hub} on a {wd} morning. Live map and free route planner, no sign-up.")
             faq[2:2] = [(f"How do I pay for public transport in {name} as a visitor?", vis["pay"]),
                         (f"How do I get from the airport into {name} by public transport?", vis["airport"])]
         crumbs = [("Publit", ""), ("Public transport in Europe", HUB["en"] + "/"), (c["en"][0].upper() + c["en"][1:], f"{HUB['en']}/{c['slug_en']}/"), (name, None)]
@@ -595,7 +598,7 @@ def city_page(city, lang, snap_date, versions, all_cities):
     trips = []
     for t in sn["trips"]:
         q = f"{hub} {'to' if en else 'nach'} {t['to']['name']}"
-        trips.append(f'      <a class="rp-route" rel="nofollow" href="../../../routenplaner/?q={esc(quote(q))}"><b>{esc(hub)} → {esc(trip_name(t))}</b><span>{esc(trip_line(t))}</span></a>')
+        trips.append(f'      <a class="rp-route" rel="nofollow" href="../../../routenplaner/#q={esc(quote(q))}"><b>{esc(hub)} → {esc(trip_name(t))}</b><span>{esc(trip_line(t))}</span></a>')
     body = [f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang).replace('href="../../', 'href="../../../'),
             f'  <div class="rp-info">\n    <h2>{esc(dep_h)}</h2>\n{cards(mode_cards)}\n    <p class="rp-note">{esc(dep_note)}</p>\n  </div>']
     if en and city.get("visitor"):

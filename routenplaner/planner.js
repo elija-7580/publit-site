@@ -9,6 +9,9 @@ const API = (window.PUBLIT_ROUTER || 'https://api.transitous.org').replace(/\/$/
 const TICKETS = (window.PUBLIT_TICKETS || 'https://tickets.publit.eu').replace(/\/$/, '');
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const qs = new URLSearchParams(location.search);
+// Our own pages link example trips as #q=…, not ?q=…: Google crawls every ?q= address as a page of its own
+// ("Alternative page with proper canonical tag"), a fragment it leaves alone. ?q= still works (address bar, OpenSearch).
+{ const hq = new URLSearchParams(location.hash.slice(1)).get('q'); if (hq && !qs.has('q')) qs.set('q', hq); }
 // The home page carries the same planner (section.rp-home). There site.js owns the header, the language key and the page title.
 // Country and route pages (tools/places.py) are written in one language and sit two folders deep: their section.rp
 // says so with data-lang, data-alt (the same page in the other language) and data-base (the way to the site root).

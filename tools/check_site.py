@@ -111,6 +111,9 @@ for f in [*Path(".").glob("**/*.html"), *Path(".").glob("**/*.js")]:
     if f.suffix != ".html":
         continue
     for link in re.findall(r'(?:href|src)="([^"]*)"', re.sub(r"<script\b(?![^>]*ld\+json).*?</script>", "", text, flags=re.S)):
+        # every ?q= address is crawled as a page of its own ("Alternative page with proper canonical tag"): link #q=
+        if re.search(r"routenplaner/\?q=", link) and "{search_term_string}" not in link:
+            raise SystemExit(f"{f}: link {link} should use routenplaner/#q=… (Google crawls each ?q= address)")
         target = link.split("#")[0].split("?")[0]
         if not target or re.match(r"[a-z]+:|//", target):
             continue
