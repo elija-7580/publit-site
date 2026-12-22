@@ -155,7 +155,13 @@ $$('[data-t-html]').forEach(e => DE[e.dataset.tHtml] = e.innerHTML);
 $$('[data-ph]').forEach(e => DE[e.dataset.ph] = e.placeholder);
 // /en/ is the English home page with English HTML (tools/english_home.py), so crawlers see English too
 const EN_PAGE = location.pathname.startsWith('/en/');
-let lang = EN_PAGE ? 'en' : new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
+// A crawler has no reader language (Googlebot calls itself en-US): it gets the page in the language of its HTML.
+// Otherwise Google sees "/" in English, a copy of /en/, and indexes /?lang=de and /?lang=en as pages of their own.
+const CRAWLER = /googlebot|google-inspectiontool|googleother|bingbot|duckduckbot|yandex|baiduspider|applebot|crawler|spider/i.test(navigator.userAgent);
+const ASKED = new URLSearchParams(location.search).get('lang');
+// the English home page is /en/, so /?lang=en goes there
+if (ASKED === 'en' && location.pathname === '/') location.replace('/en/' + location.hash);
+let lang = EN_PAGE ? 'en' : ASKED || (CRAWLER ? 'de' : localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en'));
 const langBtn = $('.lang');
 function applyLang() {
   const d = lang === 'de' ? DE : EN;
