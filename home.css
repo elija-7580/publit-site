@@ -23,6 +23,7 @@ html[lang=en] .home .nw-en{display:inline}
 /* The sign */
 .home .sign{background:var(--sign-bg);color:var(--sign-ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:0 56px;padding-top:112px;overflow:clip}
 .sign h1{font-size:clamp(40px,5.1vw,70px);max-width:9.6em}
+html[lang=en] .sign h1{text-wrap:wrap}
 .sign p{color:var(--sign-soft)}
 .sign .lead{margin-top:20px;max-width:30em}
 .sign-text{padding-bottom:72px;align-self:center}
