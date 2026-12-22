@@ -1,0 +1,252 @@
+/* SPDX-License-Identifier: LicenseRef-AllRightsReserved */
+/* SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich */
+/* Home page only (/, /en/). Tokens, type, buttons, header and footer are in site.css.
+   Ink & Dot: flat, matte, ink on warm grey. Two things come from the logo: the thick round stroke, which runs
+   behind the phones and becomes the line of the trip, and the yellow dot, which only ever marks where you are. */
+.home{--rail-w:8px}
+.home section{padding-top:112px;padding-bottom:0}
+.home p{max-width:38em}
+.home h2{max-width:16em}
+.home .nw-en,html[lang=en] .home .nw-de{display:none}
+html[lang=en] .home .nw-en{display:inline}
+.home .textlink{display:inline-flex;align-items:center;min-height:44px;border:0;padding:0;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.home .textlink:hover{text-decoration-color:currentColor}
+/* second key next to an ink key: a flat soft well, no frame */
+.home .key:not(.key-main):not(.key-dot){background:var(--fill);border-color:transparent}
+.home .key:not(.key-main):not(.key-dot):hover{background:color-mix(in srgb,var(--fill) 88%,var(--ink))}
+.home .key{transition:background .15s,transform .2s var(--ease)}
+.home .key:active,.home .chip:active{transform:scale(.97)}
+.home .key-main{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+
+/* Start */
+.home .start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:0 56px;padding-top:112px;overflow:clip}
+.start h1{font-size:clamp(40px,5vw,70px);max-width:9.4em}
+html[lang=en] .start h1{text-wrap:wrap}
+.start .lead{margin-top:20px;max-width:30em}
+.start-text{position:relative;z-index:1;padding-bottom:72px;align-self:center}
+.news{display:inline-flex;align-items:center;min-height:36px;margin-bottom:20px;padding:0 14px;border-radius:999px;background:var(--fill);font-size:14.5px;font-weight:600}
+.news:hover{background:color-mix(in srgb,var(--fill) 88%,var(--ink))}
+.news[hidden]{display:none}
+.apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+/* Android phones get the Android app as the main key */
+.is-android .home .apps .app-android{order:-1;background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.is-android .home .apps .app-ios{background:var(--fill);border-color:transparent;color:var(--ink)}
+
+/* From and to on one stroke, as in the app's plan card: open ring, ink dot */
+.ask{position:relative;margin-top:30px;max-width:560px;display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 8px 8px 0;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.ask label{position:relative;display:grid;grid-template-columns:54px 48px 1fr;align-items:center;font-size:15px;font-weight:600;color:var(--soft)}
+.ask label+label{grid-column:1}
+.ask label+label::after{content:"";position:absolute;left:54px;right:0;top:0;height:1px;background:var(--line)}
+.ask label::before{content:"";position:relative;z-index:1;justify-self:center;width:18px;height:18px;border-radius:50%;border:5px solid var(--ink);background:var(--surface)}
+.ask label+label::before{background:var(--ink)}
+.ask label:first-child::after{content:"";position:absolute;left:24px;top:calc(50% + 6px);width:6px;height:calc(100% - 12px);background:var(--ink)}
+.ask input{width:100%;height:54px;border:0;background:none;font-size:18px;font-weight:600;color:var(--ink);border-radius:4px}
+.ask input::placeholder{color:var(--faint);font-weight:500;opacity:1}
+.ask input:focus{outline:none}
+.ask:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ask .key{grid-column:2;grid-row:1/3;align-self:center;border-radius:14px;padding-inline:20px}
+
+.start-phones{position:relative;min-height:600px;align-self:stretch}
+.start-phones .phone{--w:clamp(240px,23vw,308px);position:absolute;top:6px;left:21%;z-index:2;filter:none}
+.start-phones .phone.back{left:auto;right:-7%;top:88px;z-index:1}
+.start-phones .phone.android{display:none}
+.is-android .start-phones .phone.android{display:block}
+.is-android .start-phones .phone.front{display:none}
+/* the stroke of the logo: comes up from below, bends, and leaves behind the phones */
+.way{position:absolute;left:-4%;top:0;width:600px;height:700px;overflow:visible}
+.way-line{stroke:var(--ink);stroke-width:42;stroke-linecap:round;stroke-linejoin:round}
+.way-you{fill:var(--dot);stroke:var(--ground);stroke-width:9}
+
+/* Numbers */
+.home .numbers{padding-top:0;position:relative;z-index:3;background:var(--ground);border-top:1px solid var(--line)}
+.numbers ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.numbers li{display:grid;align-content:start;gap:4px;padding:30px 24px 28px 0}
+.numbers li+li{padding-left:24px;border-left:1px solid var(--line)}
+.numbers b{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.numbers span{font-size:15px;line-height:1.4;color:var(--soft)}
+
+/* The trip: a line map */
+.trip-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.trip{list-style:none;position:relative;margin-top:44px;min-height:660px;padding-right:calc(54% + 40px)}
+.stop{position:static}
+.stop h3{position:relative;font-size:clamp(20px,1.9vw,25px);letter-spacing:-.015em;line-height:1.2}
+.stop h3 button{position:relative;display:flex;align-items:center;width:100%;min-height:60px;padding:10px 0 10px 48px;text-align:left;font-weight:700;letter-spacing:inherit;color:var(--soft);font-family:inherit}
+.stop h3 button:hover,.stop.on h3 button{color:var(--ink)}
+.stop h3 button::before{content:"";position:absolute;z-index:1;left:0;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;border:5px solid var(--ink);background:var(--ground)}
+.stop.on h3 button::before{background:var(--dot)}
+/* the rail runs through heading and text of every stop, and ends in the first and the last ring */
+.stop h3::before,.stop-text::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:var(--rail-w);background:var(--ink)}
+.stop:first-child h3::before{top:50%}
+.stop:last-child h3::before{bottom:50%}
+.stop:last-child.on h3::before{bottom:0}
+.stop:last-child .stop-text::before{bottom:auto;height:0}
+.stop:last-child.on h3::before{bottom:50%}
+.stop-text{position:relative;display:none;padding:0 0 22px 48px}
+.stop.on .stop-text{display:block}
+.stop-text p{font-size:17px;line-height:1.55}
+.stop-text ul{list-style:none;margin-top:12px;display:grid;gap:6px;font-size:15.5px;font-weight:550;line-height:1.4}
+.stop-screens{position:absolute;top:0;right:0;width:54%;height:660px;display:flex;justify-content:center;align-items:flex-start;gap:min(28px,2.4vw);padding:56px 20px 0;border-radius:var(--radius);background:var(--fill);overflow:hidden;visibility:hidden}
+.stop.on .stop-screens{visibility:visible}
+.stop-screens .phone{--w:min(276px,19vw);filter:none}
+.stop-screens .phone.android{margin-top:64px}
+.stop-screens .watches{align-items:center;height:100%;padding-bottom:56px}
+.stop-screens .watches img{height:min(440px,34vw);filter:none}
+.stop-screens .film{gap:0}
+.stop-screens .film-steps{border-radius:14px;position:absolute;z-index:5;left:50%;bottom:20px;transform:translateX(-50%);background:var(--surface);box-shadow:0 0 0 1px var(--line-strong)}
+.stop-screens .film-steps li{padding:10px 14px}
+.trip-more{margin-top:20px}
+
+/* Coverage */
+.home .coverage>p{margin-top:14px}
+.home .covwrap{margin-top:28px}
+.home .covlegend{gap:10px}
+
+/* Route and ticket in one place, and where it goes from there */
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:44px 72px;align-items:center}
+.idea p{margin-top:18px;font-size:18px}
+.idea .status,.next .status{font-size:15px;color:var(--ink);font-weight:550}
+.idea .photo{border-radius:var(--radius)}
+.next{grid-column:1/-1}
+.next h3{font-size:26px;letter-spacing:-.015em}
+.next ul,.ops ul{list-style:none;display:grid;gap:0 32px;margin-top:18px}
+.next ul{grid-template-columns:repeat(4,1fr)}
+.next li,.ops li,.built dl>div{display:grid;align-content:start;gap:6px;padding:18px 0;border-top:1px solid var(--line)}
+.next b,.ops b,.built dt{font-size:18.5px;font-weight:700;line-height:1.25}
+.next span,.ops span,.built dd{font-size:15.5px;line-height:1.5;color:var(--soft)}
+
+/* For operators */
+.home .ops{margin-top:120px;padding-top:88px;padding-bottom:88px}
+.ops-lead{margin-top:18px;font-size:19px;line-height:1.55}
+.ops ul{grid-template-columns:repeat(3,1fr);margin-top:36px}
+.ops li{border-color:var(--band-line)}
+.ops span{color:var(--band-soft)}
+.ops .cta{align-items:center;margin-top:28px}
+.home .ops .key:not(.key-main):not(.key-dot){background:rgba(255,255,255,.13);color:var(--band-ink)}
+.home .ops .key:not(.key-main):not(.key-dot):hover{background:rgba(255,255,255,.2)}
+.ops .textlink{margin-left:12px}
+
+.built dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-top:32px}
+.built dd a{text-decoration:underline;text-underline-offset:3px}
+
+/* Who builds it */
+.maker{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px 72px;align-items:center}
+.maker blockquote p{margin-top:26px;font-size:clamp(23px,2.3vw,31px);font-weight:600;line-height:1.28;letter-spacing:-.012em;color:var(--ink);max-width:24em}
+.maker cite{display:block;margin-top:12px;font-style:normal;font-size:15px;color:var(--soft)}
+.maker-text>p{margin-top:24px}
+.maker .maker-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
+.maker-photos{grid-column:1/-1;list-style:none;display:flex;gap:14px;height:clamp(300px,30vw,400px)}
+.maker-photos li{border-radius:var(--radius);overflow:hidden;background:var(--fill)}
+.maker-photos li:nth-child(1){flex:1.875}.maker-photos li:nth-child(2){flex:1}.maker-photos li:nth-child(3){flex:.8333}
+.maker-photos img{width:100%;height:100%;object-fit:cover}
+.home .credit{grid-column:1/-1;margin:-14px 0 0}
+
+.together,.places{display:grid;grid-template-columns:1fr 1fr;gap:56px 72px}
+.together h2,.places h2{font-size:clamp(25px,2.4vw,32px)}
+.together p{margin-top:12px}
+.together .key{margin-top:22px}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--fill);font-size:15px;transition:transform .2s var(--ease);font-weight:600;white-space:nowrap}
+.chip:hover{background:color-mix(in srgb,var(--fill) 88%,var(--ink))}
+
+.home .ask-us{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px 72px;align-items:start;padding-bottom:120px}
+.ask-side p{margin-top:14px;font-size:16px}
+.ask-side .sup-alt{font-size:15px}.ask-side .sup-alt a{text-decoration:underline;text-underline-offset:3px}
+.home .faq{margin-top:4px;max-width:none}
+
+/* Last stop */
+.home .last{padding-top:88px;padding-bottom:88px;background:var(--surface);border-top:1px solid var(--line);text-align:center}
+.last .start-text{padding:0}
+.last h2{font-size:clamp(36px,4.6vw,60px);letter-spacing:-.036em;margin-inline:auto}
+.last p{margin:14px auto 0;font-size:18px}
+.last .apps{justify-content:center;margin-top:26px}
+.last .betas{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;font-size:16px}
+.home .foot{border-top-color:var(--line)}
+
+@media (max-width:1100px){.next ul{grid-template-columns:1fr 1fr}.start h1{font-size:clamp(38px,5.4vw,56px)}}
+
+/* Phones and small tablets */
+@media (max-width:900px){
+  .home{--rail-w:6px}
+  .home section{padding-top:76px}
+  .home .start{grid-template-columns:1fr;padding-top:70px}
+  .start h1{font-size:clamp(38px,10.6vw,60px);max-width:none;line-height:1.02}
+  .start .lead{margin-top:14px;font-size:17px;line-height:1.5}
+  .start-text{display:flex;flex-direction:column;padding-bottom:36px}
+  .news{align-self:flex-start;margin-bottom:14px}
+  .way-you{transform:translateY(-150px)}
+  .is-ios .news{display:none}
+  .is-ios .start-text{padding-top:10px}
+  /* on a phone the app comes first, the planner second */
+  .start .apps{margin-top:22px}
+  .start .ask{order:2;margin-top:22px;max-width:none;width:100%}
+  .is-ios .start .app-android,.is-android .start .app-ios{display:none}
+  .start-phones{min-height:0;height:min(96vw,460px)}
+  .start-phones .phone{--w:min(62vw,300px);left:auto;right:4%;top:6px}
+  .start-phones .phone.back{display:none}
+  .way{left:-26px;top:-14px;width:480px;height:560px}
+
+  .numbers ul{grid-template-columns:1fr 1fr}
+  .numbers li,.numbers li+li{padding:18px 14px 18px 0}
+  .numbers li:nth-child(even){padding-left:18px}
+  .numbers li:nth-child(odd){border-left:0}
+  .numbers li:nth-child(n+3){border-top:1px solid var(--line-strong)}
+
+  .trip-head{align-items:flex-end}
+  .trip{display:flex;gap:0;min-height:0;margin:22px calc(-1*var(--pad)) 0;padding:0 var(--pad) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+  .trip::-webkit-scrollbar{display:none}
+  .stop{position:relative;flex:none;width:min(80vw,340px);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column}
+  .stop-screens,.stop.on .stop-screens{order:-1;position:relative;visibility:visible;width:calc(100% - 14px);height:min(92vw,390px);padding:26px 0 0}
+  .stop-screens .phone{--w:min(54vw,230px)}
+  .stop-screens .phone.android{display:none}
+  .is-android .stop-screens:has(.phone.android)>.phone:not(.android),.is-android .stop-screens:has(.phone.android)>.film{display:none}
+  .is-android .stop-screens .phone.android{display:block;margin-top:0}
+  .stop-screens .watches{padding:0 18px 26px;gap:14px}
+  .stop-screens .watches img{height:min(56vw,240px)}
+  .stop-screens .film-steps{bottom:12px}
+  .stop-screens .film-steps li{padding:12px 11px}
+  .stop h3{font-size:22px;padding-top:50px}
+  .stop h3 button{min-height:0;padding:0 18px 0 0;color:var(--ink);cursor:default;font-weight:800}
+  .stop h3 button::before{top:-36px;margin:0;width:22px;height:22px;border-width:5px}
+  .stop.on h3 button::before{background:var(--ground)}
+  .stop.here h3 button::before{background:var(--dot)}
+  .stop h3::before,.stop:first-child h3::before,.stop:last-child h3::before,.stop:last-child.on h3::before{left:0;right:0;top:22px;bottom:auto;width:auto;height:var(--rail-w)}
+  .stop:last-child h3::before,.stop:last-child.on h3::before{right:auto;width:12px}
+  .stop-text::before{content:none}
+  .stop-text,.stop.on .stop-text{display:block;padding:8px 22px 0 0}
+  .stop-text p{font-size:16px;line-height:1.5}
+  .stop-text ul{display:none}
+  .trip-more{margin-top:12px}
+
+  .home .covwrap{gap:18px}
+  .home .covlegend{gap:8px;font-size:14.5px}
+  .idea{grid-template-columns:1fr;gap:28px}
+  .idea p{font-size:17px}
+  .idea .photo{aspect-ratio:5/4;max-width:none}.idea .photo img{object-position:50% 40%}
+  .home .ops{margin-top:76px;padding-top:60px;padding-bottom:60px}
+  .ops-lead{font-size:17px}
+  .ops ul,.built dl{grid-template-columns:1fr;margin-top:22px}
+  .ops .cta .key{flex:1 1 100%}.ops .textlink{margin-left:0}
+  .built dl>div{padding:14px 0}
+  .maker{grid-template-columns:minmax(0,1fr);gap:22px}
+  .maker-main{aspect-ratio:1/1;max-width:none}.maker-main img{object-position:50% 25%}
+  .maker blockquote p{margin-top:16px}
+  .maker-photos,.places .chiprow{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .maker-photos::-webkit-scrollbar,.places .chiprow::-webkit-scrollbar{display:none}
+  .maker-photos{height:250px;scroll-snap-type:x proximity;scroll-padding-left:var(--pad)}
+  .maker-photos li,.maker-photos li:nth-child(n){flex:none;scroll-snap-align:start}
+  .maker-photos img{width:auto;max-width:none}
+  .home .credit{margin-top:-8px}
+  .together,.places{grid-template-columns:minmax(0,1fr);gap:44px}
+  .places .chiprow{flex-wrap:nowrap;margin-top:16px}
+  .home .ask-us{grid-template-columns:1fr;gap:22px;padding-bottom:80px}
+  .home .last{padding-top:64px;padding-bottom:64px}
+}
+@media (max-width:600px){
+  .next ul{grid-template-columns:1fr}
+  .next li{padding:14px 0}
+  .ask{grid-template-columns:1fr;padding:4px 0 0}
+  .ask label{grid-template-columns:48px 46px 1fr}
+  .ask label:first-child::after{left:21px}
+  .ask .key{grid-column:1;grid-row:auto;align-self:auto;margin:6px 8px 8px}
+  .apps .key{flex:1 1 100%}
+}
