@@ -57,12 +57,19 @@ navSupport: 'Support', skip: 'Skip to content', donTitle: 'A community project.'
   covAria:'Map of Transitous coverage worldwide', covMore:'Detailed map of all countries and regions →',
   footPrivacy:'Privacy',
   footVienna:'Vienna transit app', footEurope:'Transit across Europe', footTickets:'KlimaTicket & Deutschlandticket', footAlt:'Alternatives & comparisons', footGuides:'Guides',
-  hubCityTitle:'Public transport in your city.', hubCityText:'What leaves the main station, example trips and a route planner for every city.', hubWien:'Vienna', hubPrag:'Prague', hubMuenchen:'Munich', hubAll:'All countries and cities →', hubGuideTitle:'Guides and comparisons.', hubGuideText:'To the airport, to the slopes or by night train across Europe, and honest comparisons with other apps.', hubSki:'Skiing by public transport', hubNight:'Night trains from Vienna', hubAirport:'To the airport', hubInterrail:'Plan Interrail', hubWB:'Vienna – Bratislava', hubWBu:'Vienna – Budapest', hubAlt:'Alternatives to Moovit, Google Maps & co. →',
+  hubCityTitle:'Public transport in your city.', hubCityText:'What leaves the main station, example trips and a route planner for every city.', hubWien:'Vienna', hubPrag:'Prague', hubMuenchen:'Munich', hubAll:'All countries and cities', hubGuideTitle:'Guides and comparisons.', hubGuideText:'To the airport, to the slopes or by night train across Europe, and honest comparisons with other apps.', hubSki:'Skiing by public transport', hubNight:'Night trains from Vienna', hubAirport:'To the airport', hubInterrail:'Plan Interrail', hubWB:'Vienna – Bratislava', hubWBu:'Vienna – Budapest', hubAlt:'Alternatives to Moovit, Google Maps & co.',
   faqTitle:"Frequently asked questions.", faq0q:"What is Publit?", faq0a:"Publit is a free, open-source app for local and long-distance public transport across Europe, for iPhone, Apple Watch and Android. It shows departures nearby, plans routes by bus, tram, metro and train across borders and guides you until you get off.", faq1q:"Is Publit free?", faq1a:"Yes. Publit is free, with no ads and no account. If you like, you can support the project voluntarily from €1.50 a month; every feature stays free for everyone.", faq2q:"Which countries does Publit work in?", faq2a:"Wherever open timetable data exists: Publit uses Transitous, with more than 1,000 sources in 49 countries and a focus on Europe. The same app works in Vienna, Munich, Milan or Copenhagen.", faq3q:"Can I buy tickets in Publit?", faq3a:"Not yet. Publit plans to sell tickets on behalf of transport operators right on the route it found; this starts step by step. You can already store and show your own tickets, such as the KlimaTicket or Deutschlandticket.", faq4q:"Is Publit available for Android and the Apple Watch?", faq4a:"Publit is on the App Store for iPhone (iOS 17 and later) and Apple Watch. The Android app is available as a download on GitHub and is in a closed test for Google Play.", faq5q:"Where do the timetable and real-time data come from?", faq5a:"From Transitous, an open, volunteer-run routing service. On top of that come live data from individual operators such as Wiener Linien, ÖBB or search.ch.", faq6q:"Does Publit collect data about me?", faq6a:"No. An account is optional, and there is no tracking and no analytics SDKs. Without an account your places, trips and tickets stay on your device.", faq7q:"Who builds Publit?", faq7a:"Elija Friedrich-Ulrich in Vienna. Since December 2026 Publit is a sole proprietorship in Austria. The apps' code is open on GitHub (AGPL-3.0), and the community collects wishes in public on publit.eu.",
   supTitle:'Questions? Write to us.', supText:'A bug in the app, a missing line or an idea: send an email to support. A real person reads every message.', supAlt:'For detailed bug reports you can also open an <a href="https://github.com/elija-7580/Publit/issues">issue on GitHub</a>.', footSupport:'Support'
 };
 // texts of the refined site (2026-11-27); they win over the older ones above
 Object.assign(EN, {
+ "navAbout": "About Publit",
+ "footCountries": "Route planner by country",
+ "footTerms": "Terms",
+ "footImprint": "Imprint",
+ "tripTitle": "One trip with Publit.",
+ "allFeatures": "See all features",
+ "covMore": "Detailed map of all countries and regions",
  "navFeat": "Features",
  "navRoute": "Route planner",
  "navCov": "Coverage",
@@ -94,7 +101,7 @@ Object.assign(EN, {
  "footData": "Timetable data: Transitous and open data sources",
  "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",
  "kicker": "For iPhone, Apple Watch and Android",
- "heroTitle": "One app for local and long-distance transport across Europe.",
+ "heroTitle": "One app for local and long-⁠distance transport across Europe.",
  "heroLead": "Publit plans your trip by bus, tram, metro and train across borders and guides you until you get off. Free, with no account and no ads.",
  "androidDownload": "Get the Android app (APK)",
  "androidTest": "Android test on Google Play",
@@ -193,25 +200,21 @@ const top = $('.top');
 const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-/* ---------- Reveal ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
-  { rootMargin: '0px 0px -6% 0px', threshold: .08 });
-$$('.reveal').forEach(e => io.observe(e));
-
-/* ---------- Hero: the screens take turns ---------- */
-const cycle = $('[data-cycle]'), shots = $$('.slide', cycle), tabs = $$('.cycle-tabs button');
-let ci = 0, timer;
-const CYCLE = 5000;
-document.documentElement.style.setProperty('--cycle', CYCLE + 'ms');
-function show(i) {
-  ci = (i + shots.length) % shots.length;
-  shots.forEach((s, k) => s.classList.toggle('on', k === ci));
-  tabs.forEach((t, k) => { t.classList.remove('on'); t.setAttribute('aria-pressed', k === ci); if (k === ci) { void t.offsetWidth; t.classList.add('on'); } });
-}
-function play() { clearInterval(timer); if (!reduce) timer = setInterval(() => show(ci + 1), CYCLE); }
-tabs.forEach(t => t.addEventListener('click', () => { show(+t.dataset.i); play(); }));
-play();
-document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : play());
+/* ---------- One trip, six stops ----------
+   Wide screens: choosing a stop shows its text and its screens beside the line.
+   Phones (home.css): the line lies flat, every stop is open and the reader swipes along it. */
+const trip = $('.trip'), stops = $$('.stop', trip), flat = matchMedia('(max-width: 900px)');
+const openStop = li => stops.forEach(s => { const on = s === li; s.classList.toggle('on', on); $('button', s).setAttribute('aria-expanded', on || flat.matches); });
+stops.forEach(li => $('button', li).addEventListener('click', () => {
+  if (flat.matches) trip.scrollTo({ left: li.offsetLeft - stops[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+  else openStop(li);
+}));
+// links such as /#watch open their stop
+const openHash = () => { const li = stops.find(s => '#' + s.id === location.hash); if (li) openStop(li); };
+openHash(); addEventListener('hashchange', openHash);
+const atStop = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('here', e.isIntersecting)), { root: trip, threshold: .7 });
+stops.forEach(s => atStop.observe(s));
+flat.addEventListener('change', () => openStop($('.stop.on', trip)));
 
 /* ---------- Screens: light or dark, one switch for all phones ---------- */
 // dark screenshots are only downloaded once someone sees dark screens

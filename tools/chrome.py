@@ -150,6 +150,8 @@ def stamp(text):
     v = asset_version()
     pv = hashlib.sha1((ROOT / "routenplaner" / "planner.js").read_bytes()).hexdigest()[:7]
     text = re.sub(r"((?:site\.(?:css|js)|/account\.js))\?v=[0-9a-f]{7}", rf"\1?v={v}", text)
+    hv = hashlib.sha1((ROOT / "home.css").read_bytes()).hexdigest()[:7]
+    text = re.sub(r"(home\.css)\?v=[0-9a-f]{7}", rf"\1?v={hv}", text)
     return re.sub(r"(planner\.js)\?v=[0-9a-f]{7}", rf"\1?v={pv}", text)
 
 

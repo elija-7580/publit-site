@@ -33,19 +33,15 @@
 
 .pc-consent-actions button,
 .pc-consent-settings button {
-  padding: 6px 13px;
+  min-height: 44px;
+  padding: 6px 18px;
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
-  border: 1px solid #aaa;
-  border-radius: 999px;
+  border: 1px solid #8a8a86;
+  border-radius: 8px;
   background: #fff;
   color: #141414;
-}
-
-.pc-consent-actions .pc-consent-primary {
-  color: #fff;
-  background: #141414;
-  border-color: #141414;
 }
 
 .pc-consent-actions a {
@@ -73,10 +69,10 @@
     border-color: #444;
   }
 
-  .pc-consent-actions .pc-consent-primary {
-    color: #141414;
-    background: #ffc531;
-    border-color: #ffc531;
+  .pc-consent-actions button {
+    color: #f4f4f2;
+    background: #1b1b1b;
+    border-color: #8a8a86;
   }
 
   .pc-consent-actions a {
@@ -84,17 +80,31 @@
   }
 }
 
+/* Phones: a slim bar at the edge of the screen, so the question does not cover the page it is about */
 @media (max-width: 560px) {
   .pc-consent-panel {
-    right: 12px;
-    bottom: 12px;
-    padding: 12px 14px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.35;
+    border-width: 1px 0 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .pc-consent-panel p {
     margin-bottom: 10px;
+  }
+
+  .pc-consent-actions {
+    flex-wrap: nowrap;
+  }
+
+  .pc-consent-actions button {
+    flex: 1;
   }
 }
 
