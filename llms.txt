@@ -281,7 +281,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - The right exit (iPhone): after a metro or train ride, Publit shows the signposted station exit from OpenStreetMap, e.g. "Take exit B2".
 - Your own tickets: store KlimaTicket, Deutschlandticket, annual passes and more from a PDF, photo or Wallet pass and show them at checks; if you like, Publit only plans routes your ticket covers (iPhone).
 - Flexible planning (iPhone): trips in sections with up to four stops in between, "Change somewhere else" during a ride, calendar appointments as destinations (opt-in, data stays on the device).
-- Not blind offline: the last loaded departures, searches and maps stay available with a timestamp.
+- Works offline: download the timetable of a country (29 European countries, 0.1 to 45 MB) and Publit plans routes, shows departures and finds stops there without a network, with scheduled times. Without a download, the last loaded departures, searches and maps stay available with a timestamp.
 - Siri and Shortcuts: next departures at saved stops by voice.
 
 ## Comparison with other apps (factual)
