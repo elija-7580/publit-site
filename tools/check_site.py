@@ -95,6 +95,8 @@ subprocess.run([sys.executable, "tools/wiki.py", "--check"], check=True)
 subprocess.run([sys.executable, "tools/places.py", "--check"], check=True)
 # pages in Croatian, Slovenian, Bulgarian and Romanian match the same data
 subprocess.run([sys.executable, "tools/local.py", "--check"], check=True)
+# visitor guide in Chinese, Japanese and Korean
+subprocess.run([sys.executable, "tools/visitors_asia.py", "--check"], check=True)
 # one header and footer everywhere, and the planner script with its own version
 subprocess.run([sys.executable, "tools/chrome.py", "--check"], check=True)
 # English home page /en/ matches index.html and the EN table in site.js
