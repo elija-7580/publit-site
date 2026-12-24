@@ -37,7 +37,7 @@ HUB = {"en": "public-transport", "de": "oeffis"}
 ROUTES = {"en": "routes", "de": "verbindungen"}
 VISITORS = {"en": "visitors", "de": "besucher"}  # guide for first-time visitors, inside HUB
 MAP = {"en": "map", "de": "karte"}
-MAP_DATE = "2026-12-21"  # lastmod of the live map pages: set it when the map or its texts change  # live map of stops and vehicles, inside HUB (assets/livemap.js)
+MAP_DATE = "2026-12-24"  # lastmod of the live map pages: set it when the map or its texts change  # live map of stops and vehicles, inside HUB (assets/livemap.js)
 GAPS = {"en": {"L": "local and regional buses", "C": "city buses", "M": "metro", "T": "trams", "F": "ferries", "S": "suburban trains"},
         "de": {"L": "Lokal- und Regionalbusse", "C": "Stadtbusse", "M": "U-Bahn", "T": "Straßenbahnen", "F": "Fähren", "S": "S-Bahnen"}}
 # English for the planner form, which the German pages carry as static text
@@ -709,9 +709,10 @@ def visitors_page(lang, cities, versions):
 
 
 def map_at(city, zoom=14):
-    """?at= for the live map, centred on the city's main station."""
+    """#at= for the live map, centred on the city's main station. A fragment, because Google crawls every ?at= address
+    as a page of its own ("Alternative page with proper canonical tag")."""
     h = city["snap"]["hub"]
-    return f"?at={h['lat']:.4f},{h['lon']:.4f},{zoom}"
+    return f"#at={h['lat']:.4f},{h['lon']:.4f},{zoom}"
 
 
 def map_page(lang, cities, versions):
