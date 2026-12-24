@@ -313,7 +313,7 @@ def outputs():
     for p in PAGES:
         out[f"wiki/{p['slug']}/index.html"] = topic_page(p, "de")
         out[f"en/wiki/{p['slug_en']}/index.html"] = topic_page(p, "en")
-    return out
+    return {rel: chrome.sign_head(text) for rel, text in out.items()}
 
 
 def main():

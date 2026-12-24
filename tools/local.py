@@ -299,7 +299,7 @@ def shell(lang, path, title, desc, crumbs, body, graph, alts, prefix):
     alt_links = "\n".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{p}">' for l, p in alts)
     v = chrome.asset_version()
     ti, de = esc(title), esc(desc)
-    return f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
+    return chrome.sign_head(f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
 <!-- SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich -->
 <!-- {MARK}. Edit tools/places.json or the script, then run it. -->
 <!doctype html>
@@ -345,7 +345,7 @@ def shell(lang, path, title, desc, crumbs, body, graph, alts, prefix):
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>
-'''
+''')
 
 
 def cards(items):

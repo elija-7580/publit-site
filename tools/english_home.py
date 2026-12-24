@@ -32,6 +32,7 @@ KNOWS = ["Public transport", "Journey planning", "Route planning", "Real-time da
 # alt texts and aria-labels have no data-t key; English for the ones on the home page
 ATTRS = {
     "Mein Standort": "My location",
+    "Liniennetz zum Antippen": "Network map: tap two cities",
     "Elija Friedrich-Ulrich arbeitet am Laptop an Publit": "Elija Friedrich-Ulrich working on Publit on a laptop",
     "Elija Friedrich-Ulrich zeigt Publit auf dem iPhone": "Elija Friedrich-Ulrich showing Publit on an iPhone",
     "Elija Friedrich-Ulrich, Gründer von Publit": "Elija Friedrich-Ulrich, founder of Publit",
