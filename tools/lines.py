@@ -124,6 +124,9 @@ def stops_list(d, lang):
 def line_page(line, lang, snap_date, days, versions, all_lines):
     en = lang == "en"
     s = line["snap"]
+    # the timetable data counts trips after midnight as 24:15, 27:37 …: show clock times (00:15, 03:37), in the same order
+    for d in s["directions"]:
+        d["times"] = {k: [f"{int(t[:2]) % 24:02d}{t[2:]}" for t in v] if v is not None else None for k, v in d["times"].items()}
     d0 = s["directions"][0]
     back = next((d for d in s["directions"][1:] if d["to"] == d0["from"] or d["from"] == d0["to"]), None)
     label, place_name, city = line["label_" + lang], line["place_" + lang], line["city_" + lang]
@@ -137,7 +140,8 @@ def line_page(line, lang, snap_date, days, versions, all_lines):
     when = day(snap_date, lang)
     first_last = (f"{week[0]}–{week[-1]}" if week else None)
     if en:
-        title = f"{label}: {a} – {b} timetable and stops | Publit"
+        # short enough to show whole in the search result; the stops are in the description and the heading
+        title = f"{label} timetable, stops and travel time | Publit"
         desc = (f"{label} from {a} to {b} in {d0['minutes']} min" + (f", {every(hw, lang)} on weekdays" if hw else "") +
                 (f", first {week[0]}, last {week[-1]}" if week else "") + ". All stops, the timetable by hour and live times in the free route planner.")
         h1 = f"{label}: {a} ↔ {b}."
@@ -162,7 +166,7 @@ def line_page(line, lang, snap_date, days, versions, all_lines):
         crumbs = [("Publit", ""), ("Airport buses and shuttles", LINES["en"] + "/"), (label, None)]
         dir_h = lambda d: f"From {d['from']} to {d['to']}"
     else:
-        title = f"{label}: {a} – {b}, Fahrplan und Haltestellen | Publit"
+        title = f"{label}: Fahrplan, Haltestellen und Fahrzeit | Publit"
         desc = (f"{label} von {a} nach {b} in {d0['minutes']} Min." + (f", werktags {every(hw, lang)}" if hw else "") +
                 (f", erste Fahrt {week[0]}, letzte {week[-1]}" if week else "") + ". Alle Haltestellen, Fahrplan nach Stunde und Live-Zeiten im kostenlosen Routenplaner.")
         h1 = f"{label}: {a} ↔ {b}."
