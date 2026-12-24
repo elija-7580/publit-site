@@ -1,10 +1,13 @@
 [
   {
     "slug": "oeffi-app-wien",
+    "en_slug": "vienna-transit-app",
     "crumb": "Öffi-App für Wien",
+    "crumb_en": "Transit app for Vienna",
     "title": "Öffi-App für Wien: Abfahrten, Routen und Live-Fahrt | Publit",
     "title_en": "Vienna public transport app: departures, routes, live trips | Publit",
     "description": "Publit ist die kostenlose Öffi-App für Wien: U-Bahn, Bim, Bus, S-Bahn und ÖBB in einer App, mit Live-Daten der Wiener Linien. Ohne Konto und ohne Werbung.",
+    "description_en": "Publit is a free public transport app for Vienna: U-Bahn, trams, buses, S-Bahn and ÖBB trains in one app, with live data from Wiener Linien. No account, no ads.",
     "kicker": "Öffis in Wien",
     "kicker_en": "Public transport in Vienna",
     "h1": "Die Öffi-App für Wien.",
@@ -61,9 +64,40 @@
         ],
         "note": "Ticketkauf direkt in Publit ist geplant, aber noch nicht live.",
         "note_en": "Buying tickets right in Publit is planned but not live yet."
+      },
+      {
+        "h": "Welche App für Wien?",
+        "h_en": "Which app for Vienna?",
+        "cards": [
+          {
+            "t": "Tickets kaufen",
+            "t_en": "Buying tickets",
+            "x": "WienMobil verkauft die Tickets der Wiener Linien, die ÖBB-App Zugtickets. In Publit legst du gekaufte Tickets ab.",
+            "x_en": "WienMobil sells Wiener Linien tickets, the ÖBB app sells train tickets. In Publit you store tickets you already have."
+          },
+          {
+            "t": "Alle Öffis auf einen Blick",
+            "t_en": "All public transport at a glance",
+            "x": "Publit zeigt U-Bahn, Bim, Bus, S-Bahn und Züge aller Betriebe zusammen, sagt dir, wie sicher ein Umstieg klappt, und erinnert dich ans Aussteigen.",
+            "x_en": "Publit shows U-Bahn, trams, buses, S-Bahn and the trains of all operators together, tells you how safe a change is and reminds you to get off."
+          },
+          {
+            "t": "Weiter nach Prag oder Budapest",
+            "t_en": "On to Prague or Budapest",
+            "x": "Mit Publit brauchst du für Bratislava, Budapest oder Prag keine neue App: Stadt und Zug dazwischen stehen in einer Route.",
+            "x_en": "With Publit you need no new app for Bratislava, Budapest or Prague: the cities and the trains between them are in one route.",
+            "href": "../oeffis-ab-wien-ueber-grenzen/"
+          }
+        ]
       }
     ],
     "faq": [
+      {
+        "q": "Welche Öffi-App ist die beste für Wien?",
+        "q_en": "What is the best public transport app for Vienna?",
+        "a": "Das hängt davon ab, was du brauchst. Für Tickets der Wiener Linien nimm WienMobil. Für Abfahrten und Routen mit allen Betrieben in einer App, ohne Werbung und ohne Konto, passt Publit. Es nutzt die Live-Daten der Wiener Linien und funktioniert auch außerhalb Wiens.",
+        "a_en": "It depends on what you need. For Wiener Linien tickets, use WienMobil. For departures and routes of all operators in one app, without ads or an account, Publit fits. It uses live data from Wiener Linien and also works outside Vienna."
+      },
       {
         "q": "Zeigt Publit Echtzeit-Daten der Wiener Linien?",
         "a": "Ja. Auf dem iPhone holt Publit Abfahrten, Störungen und Aufzugsmeldungen direkt von den Wiener Linien. Die Einstellung „Live data from more operators“ ist standardmäßig an. Dabei werden nur Haltestelle, Linie und Zeit abgefragt.",
@@ -120,15 +154,23 @@
         "href": "../nachtzug-ab-wien/",
         "t": "Nachtzug ab Wien →",
         "t_en": "Night trains from Vienna →"
+      },
+      {
+        "href": "../alternativen/",
+        "t": "Öffi-Apps im Vergleich →",
+        "t_en": "Transit apps compared →"
       }
     ]
   },
   {
     "slug": "oeffis-europa",
+    "en_slug": "public-transport-app-europe",
     "crumb": "Öffis in ganz Europa",
+    "crumb_en": "Public transport app for Europe",
     "title": "Öffi-App für ganz Europa: Nahverkehr und Bahn in einer App | Publit",
     "title_en": "Public transport app for all of Europe: local transit and trains in one app | Publit",
     "description": "Publit ist eine kostenlose Öffi-App für ganz Europa: Nahverkehr und Fernzüge in einer App, mit Bus, Bim, U-Bahn und Zug über Grenzen hinweg und Daten aus 49 Ländern. Ohne Werbung, Open Source.",
+    "description_en": "Publit is a free public transport app for all of Europe: buses, trams, metros and trains in one app, across borders, with data from 49 countries. No ads, open source.",
     "kicker": "Reisen und Städtetrips",
     "kicker_en": "Travel and city trips",
     "h1": "Die Öffi-App für ganz Europa.",
@@ -190,9 +232,9 @@
     "faq": [
       {
         "q": "Welche Öffi-App funktioniert in ganz Europa?",
-        "a": "In jeder Stadt gibt es die App des lokalen Verkehrsbetriebs. Sie ist dort meist am genauesten und verkauft die Tickets, hilft aber im nächsten Land nicht weiter. Publit plant Nahverkehr (ÖPNV) und Fernzüge in ganz Europa in einer Suche, auch über Grenzen. Citymapper deckt vor allem große Städte ab, Moovit sehr viele Städte, zeigt aber Werbung.",
-        "q_en": "Which public transport app works across Europe?",
-        "a_en": "Every city has its own operator's app. It is usually the most accurate there and sells the tickets, but it does not help in the next country. Publit plans local transit and long-distance trains across Europe in one search, also across borders. Citymapper mainly covers large cities, Moovit covers a great many cities but shows ads."
+        "a": "Für mehrere Länder mit einer App passt Publit: Es plant Nahverkehr und Fernzüge in ganz Europa in einer Suche, auch über Grenzen, ohne Werbung und ohne Konto. Die App des örtlichen Betreibers ist in ihrer Stadt meist am genauesten und verkauft die Tickets, hilft aber im nächsten Land nicht. Google Maps funktioniert fast überall, Citymapper vor allem in Großstädten, Moovit in sehr vielen Städten, zeigt aber Werbung.",
+        "q_en": "What is the best app for public transport across Europe?",
+        "a_en": "For several countries with one app, Publit fits: it plans local transit and long-distance trains across Europe in one search, also across borders, without ads or an account. The local operator's app is usually the most accurate in its city and sells the tickets, but does not help in the next country. Google Maps works almost everywhere, Citymapper mainly in large cities, Moovit in a great many cities but with ads."
       },
       {
         "q": "In welchen Ländern funktioniert Publit?",
@@ -248,17 +290,20 @@
       },
       {
         "href": "../alternativen/",
-        "t": "Alternativen und Vergleiche →",
-        "t_en": "Alternatives and comparisons →"
+        "t": "Öffi-Apps für Europa im Vergleich →",
+        "t_en": "Public transport apps for Europe compared →"
       }
     ]
   },
   {
     "slug": "klimaticket-deutschlandticket",
+    "en_slug": "klimaticket-deutschlandticket-app",
     "crumb": "KlimaTicket und Deutschlandticket",
+    "crumb_en": "KlimaTicket and Deutschlandticket",
     "title": "KlimaTicket und Deutschlandticket in der App ablegen | Publit",
     "title_en": "Store your KlimaTicket and Deutschlandticket in an app | Publit",
     "description": "KlimaTicket, Deutschlandticket oder Jahreskarte aus PDF oder Foto in Publit ablegen, bei der Kontrolle vorzeigen und Routen nur mit Fahrten planen, die dein Ticket abdeckt.",
+    "description_en": "Store your KlimaTicket, Deutschlandticket or annual pass from a PDF or photo in Publit, show it at ticket checks and plan only routes your ticket covers.",
     "kicker": "Deine Tickets",
     "kicker_en": "Your tickets",
     "h1": "Dein Ticket. Deine Routen.",
@@ -374,16 +419,19 @@
   },
   {
     "slug": "oeffis-ab-wien-ueber-grenzen",
+    "en_slug": "vienna-bratislava-budapest-prague-app",
     "crumb": "Ab Wien über die Grenze",
+    "crumb_en": "Across borders from Vienna",
     "title": "Von Wien nach Bratislava, Budapest, Prag und München: eine App für die ganze Fahrt | Publit",
     "title_en": "Vienna to Bratislava, Budapest, Prague and Munich: one app for the whole trip | Publit",
     "description": "Mit den Öffis von Wien über die Grenze: Publit plant Bim, U-Bahn und Zug bis Bratislava, Budapest, Prag oder München in einer Route, live und ohne Konto.",
+    "description_en": "One app for public transport in Vienna, Bratislava, Budapest, Prague and Munich and the trains between them: door to door in one route, free, no account.",
     "kicker": "Grenzenlos ab Wien",
     "kicker_en": "Across borders from Vienna",
     "h1": "Von der Bim in Wien bis zur Tram in Bratislava.",
     "h1_en": "From a Vienna tram to a Bratislava tram.",
-    "lead": "Die ÖBB-App hört an der Grenze auf, die App der Wiener Linien an der Stadtgrenze. Publit plant die ganze Strecke in einer Route: vom Haustor in Wien über den Zug bis zur Haltestelle am Ziel.",
-    "lead_en": "The ÖBB app stops at the border, the Wiener Linien app at the city limit. Publit plans the whole way in one route: from your door in Vienna, on the train, to the stop at your destination.",
+    "lead": "Die App der Wiener Linien endet am Stadtrand, und in Bratislava, Budapest oder Prag hat jeder Verkehrsbetrieb wieder seine eigene. Publit plant den ganzen Weg in einer Route: von der Haustür in Wien über den Zug bis zur Haltestelle am Ziel.",
+    "lead_en": "The Wiener Linien app ends at the city limit, and in Bratislava, Budapest and Prague each operator has its own app again. Publit plans the whole way in one route: from your door in Vienna, on the train, to the stop at your destination.",
     "sections": [
       {
         "h": "Beliebte Strecken ab Wien",
@@ -448,6 +496,12 @@
     ],
     "faq": [
       {
+        "q": "Gibt es eine App für die Öffis in Wien, Prag und Budapest?",
+        "q_en": "Is there one app for public transport in Vienna, Prague and Budapest?",
+        "a": "Ja, Publit. Die kostenlose App plant U-Bahn, Straßenbahn und Bus in allen drei Städten und die Züge dazwischen, ohne Konto und ohne Werbung. Tickets verkauft Publit noch nicht: Die kaufst du beim Betreiber, etwa in WienMobil, PID Lítačka oder BudapestGO.",
+        "a_en": "Yes, Publit. The free app plans metro, tram and bus in all three cities and the trains between them, without an account or ads. Publit does not sell tickets yet: you buy them from the operators, for example in WienMobil, PID Lítačka or BudapestGO."
+      },
+      {
         "q": "Kann ich in Publit Tickets nach Bratislava oder Budapest kaufen?",
         "a": "Noch nicht. Publit plant die Fahrt und verlinkt, wo möglich, zum Ticket des Betreibers. Deine eigenen Tickets kannst du in Publit ablegen.",
         "q_en": "Can I buy tickets to Bratislava or Budapest in Publit?",
@@ -500,10 +554,13 @@
   },
   {
     "slug": "oeffi-app-ohne-tracking",
+    "en_slug": "transit-app-without-tracking",
     "crumb": "Öffi-App ohne Tracking",
+    "crumb_en": "Transit app without tracking",
     "title": "Öffi-App ohne Tracking: Publit im Vergleich mit Moovit, DB Navigator, ÖBB und wegfinder | Publit",
     "title_en": "Transit app without tracking: Publit compared with Moovit, DB Navigator, ÖBB and wegfinder | Publit",
     "description": "Wie viele Tracker stecken in Öffi-Apps? Moovit 14, DB Navigator 5, wegfinder 4, ÖBB Tickets 2 laut Exodus Privacy. Publit hat keine: kein Konto, keine Werbung, Code offen.",
+    "description_en": "How many trackers are in transit apps? Moovit 14, DB Navigator 5, wegfinder 4, ÖBB Tickets 2, according to Exodus Privacy. Publit has none: no account, no ads, open code.",
     "kicker": "Privatsphäre",
     "kicker_en": "Privacy",
     "h1": "Eine Öffi-App, die nicht mitliest.",
@@ -619,20 +676,338 @@
   },
   {
     "slug": "alternativen",
+    "en_slug": "best-public-transport-apps-europe",
     "crumb": "Alternativen und Vergleiche",
-    "title": "Öffi-Apps im ehrlichen Vergleich: welche App wofür passt | Publit",
-    "title_en": "Transit apps compared honestly: which app fits which trip | Publit",
-    "description": "Bekannte Öffi-Apps nebeneinander: was jede besser kann, wo Publit anders ist und welche App zu welcher Reise passt. Je App ein eigener, ehrlicher Vergleich.",
+    "crumb_en": "Best public transport apps for Europe",
+    "title": "Beste Öffi-Apps für Europa im Vergleich: welche App wofür passt | Publit",
+    "title_en": "Best public transport apps for Europe compared: which app for which trip | Publit",
+    "description": "Welche Öffi-App passt zu welcher Reise in Europa? Publit, Abfahrt!, Citymapper, Google Maps, Moovit, Transit, DB Navigator, Trainline, Omio, Öffi und Transportr nach Einsatzzweck verglichen.",
+    "description_en": "Which public transport app fits which trip in Europe? Publit, Abfahrt!, Citymapper, Google Maps, Moovit, Transit, DB Navigator, Trainline, Omio, Öffi and Transportr compared by use case.",
     "kicker": "Alternativen und Vergleiche",
     "kicker_en": "Alternatives and comparisons",
-    "h1": "Öffi-Apps im ehrlichen Vergleich.",
-    "h1_en": "Transit apps, compared honestly.",
-    "lead": "Es gibt viele gute Apps für Bus und Bahn. Hier steht, was die bekannten Apps können, wo sie Publit voraus sind und wann Publit die bessere Wahl ist: unabhängig, werbefrei und offen.",
-    "lead_en": "There are many good apps for buses and trains. Here is what the well-known apps do, where they are ahead of Publit and when Publit is the better choice: independent, ad-free and open.",
+    "h1": "Die besten Öffi-Apps für Europa im Vergleich",
+    "h1_en": "The best public transport apps for Europe, compared",
+    "lead": "Eine App, die überall in Europa alles am besten kann, gibt es nicht. Hier steht, welche Öffi-App zu welcher Reise passt, wo sie funktioniert und ob du darin Tickets kaufen kannst. Der Vergleich kommt von uns, den Machern von Publit, darum nennen wir auch, wo andere vorne liegen. Stand 24. Dezember 2026.",
+    "lead_en": "No single app is the best at everything everywhere in Europe. This page says which public transport app fits which trip, where it works and whether it sells tickets. We make Publit, so we also say where the others are ahead. Checked on 24 December 2026.",
     "sections": [
       {
-        "h": "Vergleiche",
-        "h_en": "Comparisons",
+        "h": "Welche App für welche Reise?",
+        "h_en": "Which app for which trip?",
+        "cards": [
+          {
+            "t": "Eine App für ganz Europa",
+            "t_en": "One app for all of Europe",
+            "x": "Willst du Nahverkehr und Fernzüge in mehreren Ländern mit einer App planen, passen Publit, Google Maps und Abfahrt!. Publit plant Bus, Bim, U-Bahn und Zug über Grenzen in einer Route, ohne Werbung und mit offenem Code. Google Maps zeigt dazu Autorouten, Geschäfte und Bewertungen. Abfahrt! zeigt Live-Abfahrten in 28 Ländern.",
+            "x_en": "To plan local transport and long-distance trains in several countries with one app, look at Publit, Google Maps and Abfahrt!. Publit plans bus, tram, metro and train across borders in one route, without ads and with open code. Google Maps adds driving, shops and reviews. Abfahrt! shows live departures in 28 countries.",
+            "href": "../oeffis-europa/"
+          },
+          {
+            "t": "Städtereise in eine Metropole",
+            "t_en": "City break in a big city",
+            "x": "In London, Paris, Berlin, Madrid oder Rom ist Citymapper stark, mit Tipps zu Ausgang und Waggon. Moovit und Transit decken ebenfalls sehr viele Städte ab, auch außerhalb Europas.",
+            "x_en": "In London, Paris, Berlin, Madrid or Rome, Citymapper is strong, with tips on exits and carriages. Moovit and Transit also cover a great many cities, outside Europe too.",
+            "href": "../citymapper-alternative/"
+          },
+          {
+            "t": "Wien, Prag und Budapest auf einer Reise",
+            "t_en": "Vienna, Prague and Budapest on one trip",
+            "x": "Publit plant die Öffis in allen drei Städten und die Züge dazwischen in einer App. Tickets kaufst du beim Betreiber, etwa in WienMobil (Wien), PID Lítačka (Prag) und BudapestGO (Budapest).",
+            "x_en": "Publit plans local transport in all three cities and the trains between them in one app. You buy tickets from the operators, for example in WienMobil (Vienna), PID Lítačka (Prague) and BudapestGO (Budapest).",
+            "href": "../oeffis-ab-wien-ueber-grenzen/"
+          },
+          {
+            "t": "Wien und Österreich",
+            "t_en": "Vienna and Austria",
+            "x": "Für Tickets sind WienMobil und die ÖBB-App die erste Wahl. Publit zeigt U-Bahn, Bim, Bus, S-Bahn und ÖBB in einer App, mit Live-Daten der Wiener Linien, und bleibt dieselbe App, wenn du ins Ausland fährst.",
+            "x_en": "For tickets, WienMobil and the ÖBB app come first. Publit shows U-Bahn, trams, buses, S-Bahn and ÖBB trains in one app, with live data from Wiener Linien, and stays the same app when you go abroad.",
+            "href": "../oeffi-app-wien/"
+          },
+          {
+            "t": "Tickets für Zug und Fernbus",
+            "t_en": "Tickets for trains and coaches",
+            "x": "Trainline und Omio verkaufen Bahn- und Bustickets vieler Unternehmen in Europa, Omio auch Flüge. Der DB Navigator verkauft Tickets der Deutschen Bahn und das Deutschlandticket. In Publit kannst du noch keine Tickets kaufen.",
+            "x_en": "Trainline and Omio sell rail and coach tickets of many companies in Europe, Omio also flights. DB Navigator sells Deutsche Bahn tickets and the Deutschlandticket. You cannot buy tickets in Publit yet."
+          },
+          {
+            "t": "Ohne Werbung, ohne Tracking, Open Source",
+            "t_en": "No ads, no tracking, open source",
+            "x": "Publit, Öffi und Transportr sind quelloffen und werbefrei. Öffi und Transportr gibt es nur für Android, Publit auch für iPhone und Apple Watch. Abfahrt! ist werbefrei und nach eigenen Angaben ohne Tracking, offenen Code nennt der Anbieter nicht.",
+            "x_en": "Publit, Öffi and Transportr are open source and ad-free. Öffi and Transportr are Android only, Publit also runs on iPhone and Apple Watch. Abfahrt! has no ads and, by its own account, no tracking; its maker does not mention open code.",
+            "href": "../oeffi-app-ohne-tracking/"
+          }
+        ]
+      },
+      {
+        "h": "Elf Öffi-Apps im Überblick",
+        "h_en": "Eleven public transport apps at a glance",
+        "table": {
+          "caption": "Öffi-Apps für Europa: wofür sie passen, wo sie funktionieren, ob sie Tickets verkaufen",
+          "caption_en": "Public transport apps for Europe: what they are good for, where they work, whether they sell tickets",
+          "cols": [
+            "App",
+            "Passt für",
+            "Gebiet",
+            "Tickets in der App",
+            "Gut zu wissen"
+          ],
+          "cols_en": [
+            "App",
+            "Good for",
+            "Area",
+            "Tickets in the app",
+            "Good to know"
+          ],
+          "rows": [
+            [
+              {
+                "t": "Publit",
+                "t_en": "Publit"
+              },
+              {
+                "t": "Nah- und Fernverkehr in ganz Europa in einer Route, auch über Grenzen",
+                "t_en": "Local and long-distance transport all over Europe in one route, across borders too"
+              },
+              {
+                "t": "Europa, offene Fahrplandaten aus 49 Ländern",
+                "t_en": "Europe, open timetable data from 49 countries"
+              },
+              {
+                "t": "Nein, geplant",
+                "t_en": "No, planned"
+              },
+              {
+                "t": "Werbefrei, ohne Konto, Open Source. iPhone, Apple Watch, Browser; Android als APK und im geschlossenen Test. Noch jung.",
+                "t_en": "No ads, no account, open source. iPhone, Apple Watch, browser; Android as an APK and in a closed test. Still young."
+              }
+            ],
+            [
+              {
+                "t": "Abfahrt!",
+                "t_en": "Abfahrt!"
+              },
+              {
+                "t": "Live-Abfahrten in der Nähe in vielen Ländern",
+                "t_en": "Live departures nearby in many countries"
+              },
+              {
+                "t": "28 Länder Europas",
+                "t_en": "28 European countries"
+              },
+              {
+                "t": "Nein",
+                "t_en": "No"
+              },
+              {
+                "t": "Werbefrei, iPhone und Android. Plant auch Verbindungen mit Umstiegen.",
+                "t_en": "No ads, iPhone and Android. Also plans trips with changes."
+              }
+            ],
+            [
+              {
+                "t": "Citymapper",
+                "t_en": "Citymapper"
+              },
+              {
+                "t": "Großstädte, mit Tipps zu Ausgang und Waggon",
+                "t_en": "Big cities, with tips on exits and carriages"
+              },
+              {
+                "t": "Ausgewählte Metropolen weltweit",
+                "t_en": "Selected big cities worldwide"
+              },
+              {
+                "t": "Nicht der Schwerpunkt",
+                "t_en": "Not the focus"
+              },
+              {
+                "t": "Werbung, die ein Abo entfernt.",
+                "t_en": "Ads, which a subscription removes."
+              }
+            ],
+            [
+              {
+                "t": "Google Maps",
+                "t_en": "Google Maps"
+              },
+              {
+                "t": "Eine Karte für alles: Öffis, Auto, Rad, Orte",
+                "t_en": "One map for everything: transit, driving, cycling, places"
+              },
+              {
+                "t": "Weltweit",
+                "t_en": "Worldwide"
+              },
+              {
+                "t": "Nicht der Schwerpunkt",
+                "t_en": "Not the focus"
+              },
+              {
+                "t": "Auf vielen Handys schon installiert, von einem Werbekonzern.",
+                "t_en": "Preinstalled on many phones, from an advertising company."
+              }
+            ],
+            [
+              {
+                "t": "Moovit",
+                "t_en": "Moovit"
+              },
+              {
+                "t": "Städte auf der ganzen Welt",
+                "t_en": "Cities all over the world"
+              },
+              {
+                "t": "Über 3.200 Städte",
+                "t_en": "More than 3,200 cities"
+              },
+              {
+                "t": "Ja, Fernverkehr in über 40 Ländern Europas",
+                "t_en": "Yes, long distance in more than 40 European countries"
+              },
+              {
+                "t": "Werbung in der Gratisversion, 14 Tracker laut Exodus Privacy.",
+                "t_en": "Ads in the free version, 14 trackers according to Exodus Privacy."
+              }
+            ],
+            [
+              {
+                "t": "Transit",
+                "t_en": "Transit"
+              },
+              {
+                "t": "Städte, vor allem auch außerhalb Europas",
+                "t_en": "Cities, especially outside Europe too"
+              },
+              {
+                "t": "Über 1.000 Städte und Regionen",
+                "t_en": "More than 1,000 cities and regions"
+              },
+              {
+                "t": "Je nach Stadt",
+                "t_en": "Depends on the city"
+              },
+              {
+                "t": "Kommt aus Kanada.",
+                "t_en": "Made in Canada."
+              }
+            ],
+            [
+              {
+                "t": "DB Navigator",
+                "t_en": "DB Navigator"
+              },
+              {
+                "t": "Bahnreisen in und ab Deutschland",
+                "t_en": "Rail trips in and from Germany"
+              },
+              {
+                "t": "Deutschland und weitere Länder Europas",
+                "t_en": "Germany and other European countries"
+              },
+              {
+                "t": "Ja, DB-Tickets und Deutschlandticket",
+                "t_en": "Yes, DB tickets and the Deutschlandticket"
+              },
+              {
+                "t": "Die App der Deutschen Bahn, 5 Tracker laut Exodus Privacy.",
+                "t_en": "The app of Deutsche Bahn, 5 trackers according to Exodus Privacy."
+              }
+            ],
+            [
+              {
+                "t": "Trainline",
+                "t_en": "Trainline"
+              },
+              {
+                "t": "Bahn- und Bustickets kaufen",
+                "t_en": "Buying rail and coach tickets"
+              },
+              {
+                "t": "45 Länder Europas",
+                "t_en": "45 European countries"
+              },
+              {
+                "t": "Ja",
+                "t_en": "Yes"
+              },
+              {
+                "t": "Für Bahn und Fernbus, nicht für die Bim um die Ecke.",
+                "t_en": "For rail and coaches, not for the tram around the corner."
+              }
+            ],
+            [
+              {
+                "t": "Omio",
+                "t_en": "Omio"
+              },
+              {
+                "t": "Bahn, Bus und Flug vergleichen und buchen",
+                "t_en": "Comparing and booking train, bus and flight"
+              },
+              {
+                "t": "Über 45 Länder",
+                "t_en": "More than 45 countries"
+              },
+              {
+                "t": "Ja",
+                "t_en": "Yes"
+              },
+              {
+                "t": "Für Fahrten zwischen Städten.",
+                "t_en": "For trips between cities."
+              }
+            ],
+            [
+              {
+                "t": "Öffi",
+                "t_en": "Öffi"
+              },
+              {
+                "t": "Nahverkehr in Deutschland, Österreich und der Schweiz auf Android",
+                "t_en": "Local transport in Germany, Austria and Switzerland on Android"
+              },
+              {
+                "t": "Verkehrsverbünde, einzeln wählbar",
+                "t_en": "Transit networks, picked one by one"
+              },
+              {
+                "t": "Nein",
+                "t_en": "No"
+              },
+              {
+                "t": "Open Source (GPL-3.0), nur Android.",
+                "t_en": "Open source (GPL-3.0), Android only."
+              }
+            ],
+            [
+              {
+                "t": "Transportr",
+                "t_en": "Transportr"
+              },
+              {
+                "t": "Freie Software auf Android",
+                "t_en": "Free software on Android"
+              },
+              {
+                "t": "Verkehrsverbünde, einzeln wählbar",
+                "t_en": "Transit networks, picked one by one"
+              },
+              {
+                "t": "Nein",
+                "t_en": "No"
+              },
+              {
+                "t": "Open Source (GPL-3.0), ohne Werbung und Tracking, nur Android.",
+                "t_en": "Open source (GPL-3.0), no ads or tracking, Android only."
+              }
+            ]
+          ]
+        },
+        "note": "Quellen: Einträge im App Store und bei F-Droid, Websites der Anbieter, Exodus Privacy, appgefahren.de. Abgerufen im Dezember 2026. Fehlt etwas oder hat sich etwas geändert? Schreib an support@publit.eu.",
+        "note_en": "Sources: App Store and F-Droid listings, the makers' websites, Exodus Privacy, appgefahren.de. Retrieved in December 2026. Something missing or changed? Write to support@publit.eu."
+      },
+      {
+        "h": "Publit einzeln verglichen",
+        "h_en": "Publit compared one by one",
         "cards": [
           {
             "t": "Moovit-Alternative",
@@ -669,9 +1044,32 @@
             "x_en": "How many trackers are in Moovit, DB Navigator, wegfinder and ÖBB? The figures from Exodus Privacy.",
             "href": "../oeffi-app-ohne-tracking/"
           }
-        ],
-        "note": "Stand der Angaben über andere Apps: Dezember 2026, aus deren Store-Einträgen und Websites. Fehlt etwas oder hat sich etwas geändert? Schreib an support@publit.eu.",
-        "note_en": "Facts about other apps as of December 2026, from their store listings and websites. Something missing or changed? Write to support@publit.eu."
+        ]
+      },
+      {
+        "h": "Wann eine andere App besser passt",
+        "h_en": "When another app is the better choice",
+        "cards": [
+          {
+            "t": "Du willst jetzt ein Ticket kaufen",
+            "t_en": "You want to buy a ticket right now",
+            "x": "Dann nimm die App des Betreibers, Trainline oder Omio. Publit zeigt die Verbindung und verlinkt, wo möglich, zum Shop des Betreibers.",
+            "x_en": "Then use the operator's app, Trainline or Omio. Publit shows the connection and links to the operator's shop where possible."
+          },
+          {
+            "t": "Du fährst nur in einer Stadt",
+            "t_en": "You only travel in one city",
+            "x": "Die App des Verkehrsbetriebs ist dort oft am genauesten und verkauft die passenden Tickets.",
+            "x_en": "The local operator's app is often the most accurate there and sells the right tickets."
+          },
+          {
+            "t": "Dein Ziel hat keine offenen Daten",
+            "t_en": "Your destination has no open data",
+            "x": "Wo ein Betrieb keine Fahrpläne veröffentlicht, fehlen seine Linien in Publit. Die Karte zeigt, wo es Daten gibt.",
+            "x_en": "Where an operator publishes no timetables, its lines are missing in Publit. The map shows where there is data.",
+            "href": "../abdeckung/"
+          }
+        ]
       },
       {
         "h": "Was Publit anders macht",
@@ -709,22 +1107,34 @@
     ],
     "faq": [
       {
-        "q": "Welche Öffi-App ist die beste?",
-        "a": "Das hängt davon ab, wo du fährst. Für eine einzelne Stadt ist oft die App des Verkehrsbetriebs gut. Publit ist für alle gedacht, die Nah- und Fernverkehr in ganz Europa in einer App wollen, ohne Werbung und ohne Konto.",
-        "q_en": "Which transit app is the best?",
-        "a_en": "It depends on where you travel. For a single city, the operator's own app is often good. Publit is for everyone who wants local and long-distance transport all over Europe in one app, without ads and without an account."
+        "q": "Welche Öffi-App ist die beste für ganz Europa?",
+        "q_en": "What is the best public transport app for all of Europe?",
+        "a": "Für Nah- und Fernverkehr in mehreren Ländern mit einer App passen Publit, Google Maps und Abfahrt! am besten. Publit ist die richtige Wahl, wenn du über Grenzen planen willst, ohne Werbung, ohne Konto und mit offenem Code. Für Tickets brauchst du dazu die App des Betreibers, Trainline oder Omio.",
+        "a_en": "For local and long-distance transport in several countries with one app, Publit, Google Maps and Abfahrt! fit best. Publit is the right choice if you want to plan across borders without ads, without an account and with open code. For tickets you also need the operator's app, Trainline or Omio."
       },
       {
-        "q": "Ist Publit kostenlos?",
-        "a": "Ja. Die Apps für iPhone, Apple Watch und Android und der Routenplaner im Browser sind kostenlos, ohne Werbung und ohne Abo.",
-        "q_en": "Is Publit free?",
-        "a_en": "Yes. The apps for iPhone, Apple Watch and Android and the route planner in the browser are free, without ads and without a subscription."
+        "q": "Welche Öffi-App ist die beste für Wien und Österreich?",
+        "q_en": "What is the best public transport app for Vienna and Austria?",
+        "a": "Wenn du Tickets kaufen willst: WienMobil in Wien und die ÖBB-App für Züge. Wenn du alle Öffis in einer App sehen willst, auch über die Grenze: Publit, mit Live-Daten der Wiener Linien.",
+        "a_en": "To buy tickets: WienMobil in Vienna and the ÖBB app for trains. To see all public transport in one app, across the border too: Publit, with live data from Wiener Linien."
+      },
+      {
+        "q": "Welche Öffi-App ist werbefrei und Open Source?",
+        "q_en": "Which public transport app is open source and free of ads?",
+        "a": "Publit (iPhone, Apple Watch, Android, Browser), Öffi (Android) und Transportr (Android). Alle drei sind kostenlos, ihr Code ist öffentlich.",
+        "a_en": "Publit (iPhone, Apple Watch, Android, browser), Öffi (Android) and Transportr (Android). All three are free and their code is public."
       },
       {
         "q": "Kann ich in Publit Tickets kaufen?",
-        "a": "Noch nicht. Publit zeigt die Verbindung, das Ticket kaufst du vorerst beim Verkehrsunternehmen. Der Ticketkauf ist geplant und startet Betrieb für Betrieb.",
         "q_en": "Can I buy tickets in Publit?",
+        "a": "Noch nicht. Publit zeigt die Verbindung, das Ticket kaufst du vorerst beim Betreiber. Der Ticketkauf ist geplant und startet Betreiber für Betreiber.",
         "a_en": "Not yet. Publit shows the connection; for now you buy the ticket from the operator. Ticket sales are planned and will start operator by operator."
+      },
+      {
+        "q": "Kostet Publit etwas?",
+        "q_en": "Is Publit free?",
+        "a": "Nein. Die Apps für iPhone, Apple Watch und Android und der Routenplaner im Browser sind kostenlos, ohne Werbung und ohne Abo.",
+        "a_en": "Yes. The apps for iPhone, Apple Watch and Android and the route planner in the browser are free, without ads and without a subscription."
       }
     ],
     "links": [
@@ -747,10 +1157,13 @@
   },
   {
     "slug": "moovit-alternative",
+    "en_slug": "moovit-alternative",
     "crumb": "Moovit-Alternative",
+    "crumb_en": "Moovit alternative",
     "title": "Moovit-Alternative ohne Werbung und Tracking | Publit",
     "title_en": "Moovit alternative without ads or tracking | Publit",
     "description": "Publit als Moovit-Alternative: Öffi-App für Europa ohne Werbung, ohne Tracker und ohne Konto, mit offenem Code. Ehrlicher Vergleich, auch wo Moovit vorne liegt.",
+    "description_en": "Publit as a Moovit alternative: a public transport app for Europe without ads, trackers or an account, with open code. An honest comparison, including where Moovit is ahead.",
     "kicker": "Alternativen",
     "kicker_en": "Alternatives",
     "h1": "Die Moovit-Alternative ohne Werbung.",
@@ -886,10 +1299,13 @@
   },
   {
     "slug": "oeffi-app-iphone",
+    "en_slug": "oeffi-for-iphone",
     "crumb": "Öffi fürs iPhone",
+    "crumb_en": "Öffi for iPhone",
     "title": "Öffi fürs iPhone? Die offene Alternative für iOS | Publit",
     "title_en": "Öffi for iPhone? The open-source alternative for iOS | Publit",
     "description": "Öffi gibt es nur für Android. Publit ist die offene Öffi-App fürs iPhone und die Apple Watch: Abfahrten, Routen und Live-Fahrt in ganz Europa, ohne Konto und ohne Werbung.",
+    "description_en": "Öffi is Android only. Publit is the open-source public transport app for iPhone and Apple Watch: departures, routes and live trips all over Europe, no account, no ads.",
     "kicker": "Alternativen",
     "kicker_en": "Alternatives",
     "h1": "Öffi fürs iPhone? Publit.",
@@ -1023,10 +1439,13 @@
   },
   {
     "slug": "citymapper-alternative",
+    "en_slug": "citymapper-alternative",
     "crumb": "Citymapper-Alternative",
+    "crumb_en": "Citymapper alternative",
     "title": "Citymapper-Alternative für ganz Europa, auch auf dem Land | Publit",
     "title_en": "Citymapper alternative for all of Europe, countryside included | Publit",
     "description": "Citymapper deckt ausgewählte Großstädte ab. Publit plant Öffis in ganz Europa, auch auf dem Land und über die Grenze, ohne Werbung, ohne Abo und mit offenem Code.",
+    "description_en": "Citymapper covers selected big cities. Publit plans public transport all over Europe, in the countryside and across borders too, without ads or a subscription and with open code.",
     "kicker": "Alternativen",
     "kicker_en": "Alternatives",
     "h1": "Citymapper-Alternative für ganz Europa.",
@@ -1118,9 +1537,9 @@
     "faq": [
       {
         "q": "Ist Citymapper in meiner Stadt verfügbar?",
-        "a": "Welche Städte Citymapper abdeckt, steht auf citymapper.com. Publit plant überall dort, wo Verkehrsbetriebe offene Fahrpläne veröffentlichen, in 29 Ländern Europas.",
+        "a": "Welche Städte Citymapper abdeckt, steht auf citymapper.com. Publit plant überall in Europa, wo Betreiber offene Fahrpläne veröffentlichen, auch in kleinen Orten.",
         "q_en": "Is Citymapper available in my city?",
-        "a_en": "Citymapper lists the cities it covers on citymapper.com. Publit plans wherever operators publish open timetables, in 29 European countries."
+        "a_en": "Citymapper lists the cities it covers on citymapper.com. Publit plans wherever operators in Europe publish open timetables, in small towns too."
       },
       {
         "q": "Ist Publit kostenlos?",
@@ -1149,10 +1568,13 @@
   },
   {
     "slug": "google-maps-alternative-oeffis",
+    "en_slug": "google-maps-alternative-public-transport",
     "crumb": "Google-Maps-Alternative für Öffis",
+    "crumb_en": "Google Maps alternative for public transport",
     "title": "Google-Maps-Alternative für Öffis: ohne Konto, ohne Tracking | Publit",
     "title_en": "Google Maps alternative for public transport: no account, no tracking | Publit",
     "description": "Publit ist eine Alternative zu Google Maps für Bus und Bahn: nur für Öffis gebaut, mit Umstiegs-Check, Live-Fahrt und Aussteige-Erinnerung, ohne Konto und ohne Werbung.",
+    "description_en": "Publit is an alternative to Google Maps for buses and trains: built only for public transport, with change checks, live trip and get-off reminder, no account and no ads.",
     "kicker": "Alternativen",
     "kicker_en": "Alternatives",
     "h1": "Eine Alternative zu Google Maps, nur für Öffis.",
@@ -1274,10 +1696,13 @@
   },
   {
     "slug": "ratgeber",
+    "en_slug": "guides",
     "crumb": "Ratgeber",
+    "crumb_en": "Guides",
     "title": "Ratgeber: Reisen mit Öffis in Europa | Publit",
     "title_en": "Guides: travelling by public transport in Europe | Publit",
     "description": "Ratgeber für Reisen mit Bus und Bahn: Interrail-Route planen, mit Öffis zum Flughafen oder zum Skifahren, Nachtzug ab Wien. Mit echten Fahrplandaten und kostenlosem Routenplaner.",
+    "description_en": "Guides for travelling by bus and train in Europe: plan an Interrail route, get to the airport or the ski slopes by public transport, night trains from Vienna. With real timetable data.",
     "kicker": "Ratgeber",
     "kicker_en": "Guides",
     "h1": "Mit Öffis durch Europa: Ratgeber.",
@@ -1539,10 +1964,13 @@
   },
   {
     "slug": "interrail-route-planen",
+    "en_slug": "plan-interrail-route",
     "crumb": "Interrail-Route planen",
+    "crumb_en": "Plan an Interrail route",
     "title": "Interrail-Route planen: Verbindungen finden mit Publit | Publit",
     "title_en": "Plan an Interrail route: find connections with Publit | Publit",
     "description": "Interrail-Reise planen in vier Schritten: Strecken über Grenzen finden, Reservierungspflicht prüfen, Regionalzüge als Plan B, unterwegs live umplanen. Kostenlos, ohne Konto.",
+    "description_en": "Plan an Interrail trip in four steps: find routes across borders, check reservations, keep regional trains as plan B and replan live on the way. Free, no account.",
     "kicker": "Ratgeber",
     "kicker_en": "Guides",
     "h1": "Interrail-Route planen, Schritt für Schritt.",
@@ -1670,10 +2098,13 @@
   },
   {
     "slug": "oeffis-zum-flughafen",
+    "en_slug": "airport-by-public-transport",
     "crumb": "Mit Öffis zum Flughafen",
+    "crumb_en": "To the airport by public transport",
     "title": "Mit Öffis zum Flughafen: Wien, Prag, Budapest, München & Co. | Publit",
     "title_en": "To the airport by public transport: Vienna, Prague, Budapest, Munich and more | Publit",
     "description": "Vom Hauptbahnhof zum Flughafen mit Öffis: Fahrzeit, Umstiege und Linien für Wien, Graz, Salzburg, Innsbruck, München, Prag, Bratislava und Budapest, laut Fahrplan.",
+    "description_en": "From the main station to the airport by public transport: travel time, changes and lines for Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.",
     "kicker": "Ratgeber",
     "kicker_en": "Guides",
     "h1": "Mit Öffis zum Flughafen.",
@@ -1810,10 +2241,13 @@
   },
   {
     "slug": "mit-oeffis-zum-skifahren",
+    "en_slug": "skiing-by-train",
     "crumb": "Mit Öffis zum Skifahren",
+    "crumb_en": "Skiing by public transport",
     "title": "Mit Öffis zum Skifahren: Bahn ab Wien, München, Innsbruck | Publit",
     "title_en": "Skiing by train: from Vienna, Munich and Innsbruck to the slopes | Publit",
     "description": "Mit dem Zug zum Skifahren: Fahrzeiten ab Wien, München und Innsbruck nach Schladming, Zell am See, Kitzbühel, St. Anton, Bad Gastein, Seefeld und auf den Semmering, laut Fahrplan.",
+    "description_en": "Skiing by train: travel times from Vienna, Munich and Innsbruck to Schladming, Zell am See, Kitzbühel, St. Anton, Bad Gastein, Seefeld and Semmering, from the timetable.",
     "kicker": "Ratgeber",
     "kicker_en": "Guides",
     "h1": "Mit Öffis zum Skifahren.",
@@ -1938,10 +2372,13 @@
   },
   {
     "slug": "nachtzug-ab-wien",
+    "en_slug": "night-trains-from-vienna",
     "crumb": "Nachtzug ab Wien",
+    "crumb_en": "Night trains from Vienna",
     "title": "Nachtzug ab Wien: alle Ziele an einem Abend | Publit",
     "title_en": "Night trains from Vienna: every destination on one evening | Publit",
     "description": "Nachtzüge ab Wien Hauptbahnhof laut Fahrplan: Hamburg, Amsterdam, Brüssel, Rom, Venedig, Zürich, Berlin, Bregenz, Warschau und Stuttgart. Mit Tipps zu Buchung und Anreise.",
+    "description_en": "Night trains from Wien Hauptbahnhof by timetable: Hamburg, Amsterdam, Brussels, Rome, Venice, Zurich, Berlin, Bregenz, Warsaw and Stuttgart, with tips on booking.",
     "kicker": "Ratgeber",
     "kicker_en": "Guides",
     "h1": "Nachtzug ab Wien.",

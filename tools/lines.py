@@ -277,9 +277,10 @@ def main():
         files[p] = t
         urls.append((p, snap_date, "0.7"))
         for l in lines:
-            p, t = line_page(l, lang, snap_date, days, versions, lines)
+            ldays = l["snap"].get("days", days)  # a line read again on its own has its own dates
+            p, t = line_page(l, lang, ldays["weekday"], ldays, versions, lines)
             files[p] = t
-            urls.append((p, snap_date, "0.6"))
+            urls.append((p, l["snap"].get("read", snap_date), "0.6"))
     stale = []
     for p, t in files.items():
         f = ROOT / p / "index.html"
@@ -304,7 +305,7 @@ def main():
     ll = ROOT / "llms.txt"
     rows = [f"- [Airport buses and shuttles in Europe]({BASE}{LINES['en']}/): {len(lines)} lines with stops, timetable by hour and travel time; German versions under {BASE}{LINES['de']}/."]
     rows += [f"- [{l['label_en']}: {l['snap']['directions'][0]['from']} – {l['snap']['directions'][0]['to']}]({BASE}{path(l, 'en')}): "
-             f"{l['snap']['directions'][0]['minutes']} min, {len(l['snap']['directions'][0]['times'].get('weekday') or [])} trips on a weekday (timetable of {snap_date})."
+             f"{l['snap']['directions'][0]['minutes']} min, {len(l['snap']['directions'][0]['times'].get('weekday') or [])} trips on a weekday (timetable of {l['snap'].get('days', days)['weekday']})."
              for l in lines]
     new_ll = block(ll.read_text(), "## Airport buses and shuttle lines", "## Facts", "\n".join(rows) + "\n")
     for f, t in ((sm, new_sm), (ll, new_ll)):

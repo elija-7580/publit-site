@@ -218,7 +218,7 @@ html = f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
 const EN = {json.dumps(EN, ensure_ascii=False)};
 const els = () => [...document.querySelectorAll('[data-t]')], htmls = () => [...document.querySelectorAll('[data-t-html]')];
 const DE = {{}}, DEH = {{}}; els().forEach(e => DE[e.dataset.t] = e.textContent); htmls().forEach(e => DEH[e.dataset.tHtml] = e.innerHTML);
-let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
+{chrome.LANG_JS}
 const btn = document.querySelector('.lang');
 function apply() {{
   const d = lang === 'de' ? DE : EN;

@@ -18,6 +18,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+import chrome
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "en" / "index.html"
 BASE = "https://publit.eu/"
@@ -183,7 +185,7 @@ def build():
         if not n:
             raise SystemExit(f"index.html: {pattern} not found")
     head = head.replace('<html lang="de">', '<html lang="en">', 1)
-    page = up_one_level(translate(head + "</head>" + body, en))
+    page = chrome.english_links(up_one_level(translate(head + "</head>" + body, en)))
     for de, eng in ATTRS.items():
         page = re.sub(rf'\b(alt|aria-label)="{re.escape(html.escape(de))}"', rf'\1="{html.escape(eng)}"', page)
     page = page.replace("<!doctype html>",

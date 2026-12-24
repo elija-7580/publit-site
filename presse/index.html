@@ -221,7 +221,7 @@ const EN = {/*chrome*/"navFeat": "Features", "navRoute": "Route planner", "navCo
   "cT": "Contact", "cX": "Elija Friedrich-Ulrich, founder and developer. For questions, interviews or test access: support@publit.eu or +43 676 7359197.", "cMail": "Send an email", "cTel": "Call", "ios": "View on the App Store", "gCode": "Code on GitHub"};
 const els = () => [...document.querySelectorAll('[data-t]')];
 const DE = {}; els().forEach(e => DE[e.dataset.t] = e.textContent);
-let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
+let lang = new URLSearchParams(location.search).get('lang') || (/googlebot|google-inspectiontool|googleother|bingbot|duckduckbot|yandex|baiduspider|applebot|crawler|spider/i.test(navigator.userAgent) ? 'de' : localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en'));
 const btn = document.querySelector('.lang');
 function apply() {
   const d = lang === 'de' ? DE : EN;
