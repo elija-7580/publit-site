@@ -4,7 +4,8 @@
 
 Each page answers one search intent with its own title, description, H1, sections and a visible FAQ,
 plus matching JSON-LD (WebPage, BreadcrumbList, FAQPage). German is the indexed language; English
-comes from the same data and is switched in the browser like on the other pages.
+comes from the same data and is switched in the browser like on the other pages. Pages with "en_slug" also get an
+English page of their own, /en/<en_slug>/, from tools/english_pages.py: AI crawlers read the HTML and run no scripts.
 
 Also writes llms-full.txt (English): llms.txt plus the home page FAQ and the full text of every landing page.
 
@@ -25,6 +26,10 @@ APP_STORE = "https://apps.apple.com/app/id6824481988"
 
 NAV_EN = {**chrome.EN, "ios": "Download on the App Store", "android": "Android test",
           "faqT": "Frequently asked questions", "moreT": "More about Publit", "home": "Home"}
+
+
+LANG_JS = ("let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || "
+           "(navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');")
 
 
 def esc(s):
@@ -56,6 +61,36 @@ def jsonld(p):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
 
+TABLE_CSS = """<style>
+.tbl-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.tbl-apps{margin:0;min-width:860px;font-size:15px}
+.tbl-apps caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tbl-apps th,.tbl-apps td{display:table-cell;width:auto;padding:13px 16px}
+.tbl-apps thead th{font-size:13px;color:var(--soft);white-space:nowrap}
+.tbl-apps th{border-bottom:1px solid var(--line)}
+.tbl-apps tbody th{white-space:nowrap}
+.tbl-apps tbody tr:last-child>*{border-bottom:0}
+.tbl-apps tbody tr:first-child{background:var(--fill)}
+</style>
+"""
+
+
+def table(t, k, en):
+    """A comparison table; the first column is the row's heading. On a phone it scrolls sideways."""
+    def cell(tag, key, de, eng, attr=""):
+        en[key] = eng
+        return f'<{tag}{attr} data-t="{key}">{esc(de)}</{tag}>'
+    en[k + "cap"] = t["caption_en"]
+    head = "".join(cell("th", f"{k}h{i}", c, t["cols_en"][i], ' scope="col"') for i, c in enumerate(t["cols"]))
+    rows = []
+    for ri, r in enumerate(t["rows"]):
+        rows.append("<tr>" + "".join(cell("th" if ci == 0 else "td", f"{k}r{ri}c{ci}", c["t"], c["t_en"], ' scope="row"' if ci == 0 else "")
+                                     for ci, c in enumerate(r)) + "</tr>")
+    return (f'    <div class="tbl-wrap" tabindex="0" role="region" aria-labelledby="{k}-cap"><table class="tbl tbl-apps"><caption id="{k}-cap" data-t="{k}cap">'
+            f'{esc(t["caption"])}</caption>\n      <thead><tr>{head}</tr></thead>\n      <tbody>\n        ' + "\n        ".join(rows)
+            + '\n      </tbody></table></div>')
+
+
 def render(p, version):
     url = BASE + p["slug"] + "/"
     en = dict(NAV_EN)
@@ -71,16 +106,19 @@ def render(p, version):
     for si, s in enumerate(p["sections"]):
         k = f"s{si}"
         en[k] = s["h_en"]
+        note = ""
+        if s.get("note"):
+            en[k + "n"] = s["note_en"]
+            note = f'\n    <p class="sup-note" data-t="{k}n">{esc(s["note"])}</p>'
+        if s.get("table"):
+            body.append(f'<div class="sup-block">\n    <h2 data-t="{k}">{esc(s["h"])}</h2>\n{table(s["table"], k, en)}{note}\n  </div>')
+            continue
         cards = []
         for ci, c in enumerate(s["cards"]):
             ck = f"{k}c{ci}"
             en[ck], en[ck + "x"] = c["t_en"] + (" →" if c.get("href") else ""), c["x_en"]
             title = f'<a href="{esc(c["href"])}" data-t="{ck}">{esc(c["t"])} →</a>' if c.get("href") else f'<span data-t="{ck}">{esc(c["t"])}</span>'
             cards.append(f'      <div class="card"><h3>{title}</h3><p data-t="{ck}x">{esc(c["x"])}</p></div>')
-        note = ""
-        if s.get("note"):
-            en[k + "n"] = s["note_en"]
-            note = f'\n    <p class="sup-note" data-t="{k}n">{esc(s["note"])}</p>'
         body.append(f'<div class="sup-block">\n    <h2 data-t="{k}">{esc(s["h"])}</h2>\n'
                     f'    <div class="sup-steps">\n' + "\n".join(cards) + f'\n    </div>{note}\n  </div>')
     faq = []
@@ -97,6 +135,11 @@ def render(p, version):
                 + "\n".join(links) + '\n    </div>\n  </div>')
     main = "\n  ".join(body)
     title, desc = esc(p["title"]), esc(p["description"])
+    hreflang = ""
+    if p.get("en_slug"):
+        en["crumb"] = p["crumb_en"]
+        hreflang = "".join(f'\n<link rel="alternate" hreflang="{code}" href="{u}">' for code, u in
+                           (("de", url), ("en", f"{BASE}en/{p['en_slug']}/"), ("x-default", f"{BASE}en/{p['en_slug']}/")))
     return chrome.sign_head(f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
 <!-- SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich -->
 <!-- Generated by tools/landing.py from tools/landing_pages.json. Edit the JSON, then run the script. -->
@@ -114,7 +157,7 @@ def render(p, version):
 <link rel="icon" href="../assets/publit.svg">
 <link rel="stylesheet" href="../site.css?v={version}">
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{hreflang}
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Publit">
@@ -129,12 +172,12 @@ def render(p, version):
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="https://publit.eu/assets/publit-social.png">
 <script type="application/ld+json">{jsonld(p)}</script>
-</head>
+{TABLE_CSS if any(x.get("table") for x in p["sections"]) else ""}</head>
 <body>
 {chrome.header("../", p["slug"] + "/")}
 <main id="main">
 <section class="fpage sup-page">
-  <nav class="crumbs" aria-label="Brotkrumen"><a href="../" data-t="home">Startseite</a> › <span>{esc(p["crumb"])}</span></nav>
+  <nav class="crumbs" aria-label="Brotkrumen"><a href="../" data-t="home">Startseite</a> › <span{' data-t="crumb"' if p.get("en_slug") else ""}>{esc(p["crumb"])}</span></nav>
   {main}
 </section>
 </main>
@@ -144,7 +187,7 @@ def render(p, version):
 const EN = {json.dumps(en, ensure_ascii=False)};
 const els = () => [...document.querySelectorAll('[data-t]')], htmls = () => [...document.querySelectorAll('[data-t-html]')];
 const DE = {{}}, DEH = {{}}; els().forEach(e => DE[e.dataset.t] = e.textContent); htmls().forEach(e => DEH[e.dataset.tHtml] = e.innerHTML);
-let lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
+{chrome.LANG_JS if p.get("en_slug") else LANG_JS}
 const btn = document.querySelector('.lang');
 function apply() {{
   const d = lang === 'de' ? DE : EN;
@@ -182,9 +225,14 @@ def llms_full(pages):
     if i == 0:
         raise SystemExit("llms-full.txt: no English FAQ (faq0q/faq0a) found in site.js")
     for p in pages:
-        out += [f"# {p['h1_en']} ({BASE}{p['slug']}/)", "", p["lead_en"], ""]
+        out += [f"# {p['h1_en']} ({BASE}{'en/' + p['en_slug'] if p.get('en_slug') else p['slug']}/)", "", p["lead_en"], ""]
         for s in p["sections"]:
-            out += [f"## {s['h_en']}"] + [f"- {c['t_en']}: {c['x_en']}" for c in s["cards"]]
+            out.append(f"## {s['h_en']}")
+            if s.get("table"):
+                rows = [s["table"]["cols_en"]] + [[c["t_en"] for c in r] for r in s["table"]["rows"]]
+                rows.insert(1, ["---"] * len(rows[0]))
+                out += ["| " + " | ".join(r) + " |" for r in rows]
+            out += [f"- {c['t_en']}: {c['x_en']}" for c in s.get("cards", [])]
             if s.get("note_en"):
                 out.append(s["note_en"])
             out.append("")

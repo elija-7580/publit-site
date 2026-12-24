@@ -2,12 +2,13 @@
 # SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich
 """Builds English URLs for pages that otherwise switch to English only in the browser.
 
-/ueber/ -> /en/about/, /partner/ -> /en/partner/, /presse/ -> /en/press/. Crawlers, AI search and people who
+/ueber/ -> /en/about/, /partner/ -> /en/partner/, /presse/ -> /en/press/ and the landing pages with an
+"en_slug" in tools/landing_pages.json (/alternativen/ -> /en/best-public-transport-apps-europe/ ...). Crawlers, AI search and people who
 share a link see English HTML; the German page stays the original. Texts come from each page's inline EN table
 (the same one the language button uses), so there is nothing extra to translate by hand except title,
 description and alt texts below.
 
-Run after tools/chrome.py (and tools/ueber.py / tools/partner.py):
+Run after tools/chrome.py (and tools/ueber.py / tools/partner.py / tools/landing.py):
      python3 tools/english_pages.py           (writes the pages)
      python3 tools/english_pages.py --check   (fails if one is out of date)
 """
@@ -19,6 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chrome  # noqa: E402
 from english_home import translate  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,8 +34,11 @@ PAGES = {
     "presse/": ("en/press/", "Publit press: press kit, images and contact",
                 "Press kit for Publit, the open app for local and long-distance public transport across Europe: numbers, high-resolution images, logo and contact."),
 }
-# links between these pages (and home) stay in English
-LINKS = {"../../ueber/": "../about/", "../../partner/": "../partner/", "../../presse/": "../press/", "../../": "../"}
+# landing pages with an English page of their own (tools/landing_pages.json)
+PAGES.update({p["slug"] + "/": (f"en/{p['en_slug']}/", p["title_en"], p["description_en"])
+              for p in json.loads((ROOT / "tools" / "landing_pages.json").read_text()) if p.get("en_slug")})
+# home stays in English; every other link to a page with an English twin is moved by chrome.english_links()
+LINKS = {"../../": "../"}
 ALT = {
     "Elija Friedrich-Ulrich arbeitet am Laptop an Publit": "Elija Friedrich-Ulrich working on Publit on a laptop",
     "Elija Friedrich-Ulrich zeigt Publit auf dem iPhone": "Elija Friedrich-Ulrich showing Publit on an iPhone",
@@ -129,7 +134,7 @@ def build(de_dir):
         if not n and "og:" not in pattern and "twitter" not in pattern:
             raise SystemExit(f"{de_dir}: {pattern} not found")
     head = fix_jsonld(head, en, de_url, en_url, title, desc)
-    page = down_one_level(translate(head + "</head>" + body, en), de_dir)
+    page = chrome.english_links(down_one_level(translate(head + "</head>" + body, en), de_dir))
     for de, eng in ALT.items():
         page = re.sub(rf'\b(alt|aria-label)="{re.escape(html.escape(de, quote=True))}"', rf'\1="{html.escape(eng)}"', page)
     # this page is English; the language button opens the German page

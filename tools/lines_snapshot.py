@@ -68,7 +68,19 @@ def start_time(trip_id, fallback, tz):
     return m.group(1) if m else fallback.astimezone(ZoneInfo(tz)).strftime("%H:%M")
 
 
-def sample(trip_id, tz):
+def one_run(stops, origin, dest):
+    """Some feeds (Kraków 300, Riga 22) chain a vehicle's whole day into one trip. Keep one run from origin to dest."""
+    start = None
+    for i, stop in enumerate(stops):
+        if stop["name"] == dest and start is not None:
+            t0 = stops[start].get("dep", stops[start]["min"])
+            return [{**{k: v for k, v in x.items() if k != "dep"}, "min": max(0, x["min"] - t0)} for x in stops[start:i + 1]]
+        if stop["name"] == origin:
+            start = i
+    return [{k: v for k, v in x.items() if k != "dep"} for x in stops]
+
+
+def sample(trip_id, origin, dest):
     t = get("/api/v5/trip", tripId=trip_id)
     time.sleep(.5)
     leg = next(l for l in t["legs"] if l.get("tripId"))
@@ -76,9 +88,11 @@ def sample(trip_id, tz):
     def mins(p, key):
         return round((datetime.datetime.fromisoformat(p[key].replace("Z", "+00:00")) - t0).total_seconds() / 60)
     stops = [{"name": leg["from"]["name"], "min": 0, "lat": round(leg["from"]["lat"], 5), "lon": round(leg["from"]["lon"], 5)}]
-    stops += [{"name": s["name"], "min": mins(s, "arrival" if s.get("arrival") else "departure"), "lat": round(s["lat"], 5), "lon": round(s["lon"], 5)}
+    stops += [{"name": s["name"], "min": mins(s, "arrival" if s.get("arrival") else "departure"),
+               "dep": mins(s, "departure" if s.get("departure") else "arrival"), "lat": round(s["lat"], 5), "lon": round(s["lon"], 5)}
               for s in leg.get("intermediateStops", [])]
     stops.append({"name": leg["to"]["name"], "min": mins(leg, "endTime"), "lat": round(leg["to"]["lat"], 5), "lon": round(leg["to"]["lon"], 5)})
+    stops = one_run(stops, origin, dest)
     return {"stops": stops, "minutes": stops[-1]["min"], "operator": leg.get("agencyName"), "url": leg.get("agencyUrl"),
             "color": leg.get("routeColor"), "mode": leg.get("mode"), "long_name": leg.get("routeLongName") or None}
 
@@ -115,7 +129,7 @@ def line_snapshot(line, days):
         rows = [r for rows in trips_all.values() for r in rows if r["to"] == d]
         origin = Counter(r["from"] for r in rows).most_common(1)[0][0]
         mid = sorted((r for r in rows if r["from"] == origin), key=lambda r: abs(int(r["start"][:2]) - 12))
-        s = sample(mid[0]["id"], tz)
+        s = sample(mid[0]["id"], origin, d)
         times = {}
         for kind, rws in trips_all.items():
             times[kind] = sorted({r["start"] for r in rws if r["to"] == d and r["from"] == origin})
@@ -140,7 +154,8 @@ def main():
     data = json.loads((ROOT / "tools" / "lines.json").read_text())
     path = ROOT / "tools" / "lines_snapshot.json"
     out = json.loads(path.read_text()) if path.is_file() else {"lines": {}}
-    out["date"], out["days"] = day, days
+    if not args:
+        out["date"], out["days"] = day, days
     for line in data["lines"]:
         if args and line["slug_en"] not in args:
             continue
@@ -150,6 +165,8 @@ def main():
             print("failed:", line["slug_en"], e)
             s = None
         if s:
+            if args:  # only some lines read again: they keep their own dates, the others stay as they are
+                s["days"], s["read"] = days, datetime.date.today().isoformat()
             out["lines"][line["slug_en"]] = s
             print(line["slug_en"], [(x["from"], x["to"], len(x["times"]["weekday"])) for x in s["directions"]], flush=True)
             path.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")  # keep what we have if the run stops
