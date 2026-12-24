@@ -824,14 +824,20 @@ function fill(which, v) {
 if (qFrom) fill('from', qFrom);
 if (qTo) fill('to', qTo);
 if (qFrom && qTo) search();
-else if (linkTo && navigator.geolocation) {
+else if (linkTo) {
   // Only a destination in the link: from where the person is, as in the app
-  showEmpty();
-  navigator.geolocation.getCurrentPosition(p => {
+  const fromHere = (lat, lon) => {
     if (place.from || $('#rp-from').value.trim()) return;
-    const me = { name: L.here, id: '', lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5), type: 'PLACE', here: true };
-    F.from.set(me);
+    F.from.set({ name: L.here, id: '', lat, lon, type: 'PLACE', here: true });
     search();
-  }, () => {}, { timeout: 15000, maximumAge: 60000 });
+  };
+  // The home page form has already asked for the location and leaves it here for one use
+  let h = null;
+  try { h = JSON.parse(sessionStorage.getItem('publit-here')); sessionStorage.removeItem('publit-here'); } catch (e) { /* no storage */ }
+  if (h && Date.now() - h.t < 600000 && coord(`${h.lat},${h.lon}`)) fromHere(h.lat, h.lon);
+  else {
+    showEmpty();
+    if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => fromHere(+p.coords.latitude.toFixed(5), +p.coords.longitude.toFixed(5)), () => {}, { timeout: 15000, maximumAge: 60000 });
+  }
 } else showEmpty();
 })();
