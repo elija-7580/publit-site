@@ -157,7 +157,7 @@ def english(block):
     block = re.sub(r'(<[^>]*data-t="(\w+)"[^>]*>)[^<]*<', lambda m: m.group(1) + html.escape(chrome.EN.get(m.group(2), ""), quote=False) + "<"
                    if m.group(2) in chrome.EN else m.group(0), block)
     block = re.sub(r'(<span data-t-html="footDev">).*?</span>', lambda m: m.group(1) + chrome.EN["footDev"] + "</span>", block, flags=re.S)
-    return block.replace('href="../../oeffis/"', 'href="../../public-transport/"').replace('href="../../oeffis/karte/"', 'href="../../public-transport/map/"').replace('aria-label="Produkt"', 'aria-label="Product"') \
+    return chrome.english_links(block).replace('aria-label="Produkt"', 'aria-label="Product"') \
         .replace('aria-label="Für Unternehmen"', 'aria-label="Business"').replace('aria-label="Mehr"', 'aria-label="More"').replace('aria-label="Projekt"', 'aria-label="Project"')
 
 

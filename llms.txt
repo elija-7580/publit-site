@@ -5,7 +5,7 @@
 > with no ads or tracking and no account needed. Built by Elija Friedrich-Ulrich in Vienna, Austria.
 > Tagline: "One app for local and long-distance transport across Europe." Full version with all FAQs: https://publit.eu/llms-full.txt
 
-The website is in German by default. The English home page is https://publit.eu/en/; on other pages add ?lang=en for English. German page names are kept in the links below.
+The website is in German by default. The English home page is https://publit.eu/en/; guides, comparisons, country, city, route and line pages have English addresses of their own (linked below); on the remaining pages add ?lang=en.
 
 ## The app
 - [Home](https://publit.eu/): overview, numbers, frequently asked questions.
@@ -14,22 +14,22 @@ The website is in German by default. The English home page is https://publit.eu/
 - [All features](https://publit.eu/features/): departures nearby, journey planning, live trip, map, tickets, Apple Watch, widgets, Siri.
 - [Publit wiki](https://publit.eu/en/wiki/): every feature of the app explained with where to find it (nearby, stop board, map, route planning, route options, route details, live trip, commute and notifications, saved, tickets, widgets and watch, settings and data). German: https://publit.eu/wiki/
 - [Coverage](https://publit.eu/abdeckung/): map of where timetable and real-time data are available (data from Transitous).
-- [Transit app for Vienna](https://publit.eu/oeffi-app-wien/): Wiener Linien, ÖBB, S-Bahn and regional buses in one app, with live data.
-- [Public transport across Europe](https://publit.eu/oeffis-europa/): one app for cross-border trips and city breaks.
-- [Across borders from Vienna](https://publit.eu/oeffis-ab-wien-ueber-grenzen/): Vienna to Bratislava, Budapest, Prague and Munich in one route, door to door.
-- [Transit app without tracking](https://publit.eu/oeffi-app-ohne-tracking/): trackers in Moovit, DB Navigator, wegfinder and ÖBB per Exodus Privacy, and how Publit avoids them.
-- [Transit apps compared](https://publit.eu/alternativen/): honest comparisons of Publit with Moovit, Öffi, Citymapper and Google Maps, including where they are ahead.
-- [Moovit alternative](https://publit.eu/moovit-alternative/): Publit vs Moovit on ads, trackers, open code, tickets and coverage.
-- [Öffi for iPhone](https://publit.eu/oeffi-app-iphone/): Öffi is Android only; Publit is an open-source transit app for iPhone and Apple Watch.
-- [Citymapper alternative](https://publit.eu/citymapper-alternative/): Publit covers whole countries and cross-border trips, Citymapper selected big cities.
-- [Google Maps alternative for transit](https://publit.eu/google-maps-alternative-oeffis/): transit-only planner with change checks, live trip and no account.
-- [Guides](https://publit.eu/ratgeber/): travelling by public transport in Europe.
+- [Transit app for Vienna](https://publit.eu/en/vienna-transit-app/): Wiener Linien, ÖBB, S-Bahn and regional buses in one app, with live data.
+- [Public transport across Europe](https://publit.eu/en/public-transport-app-europe/): one app for cross-border trips and city breaks.
+- [Across borders from Vienna](https://publit.eu/en/vienna-bratislava-budapest-prague-app/): Vienna to Bratislava, Budapest, Prague and Munich in one route, door to door.
+- [Transit app without tracking](https://publit.eu/en/transit-app-without-tracking/): trackers in Moovit, DB Navigator, wegfinder and ÖBB per Exodus Privacy, and how Publit avoids them.
+- [Best public transport apps for Europe, compared](https://publit.eu/en/best-public-transport-apps-europe/): which app fits which trip, with a table of Publit, Abfahrt!, Citymapper, Google Maps, Moovit, Transit, DB Navigator, Trainline, Omio, Öffi and Transportr: area, tickets, ads, open source; including where others are ahead of Publit.
+- [Moovit alternative](https://publit.eu/en/moovit-alternative/): Publit vs Moovit on ads, trackers, open code, tickets and coverage.
+- [Öffi for iPhone](https://publit.eu/en/oeffi-for-iphone/): Öffi is Android only; Publit is an open-source transit app for iPhone and Apple Watch.
+- [Citymapper alternative](https://publit.eu/en/citymapper-alternative/): Publit covers whole countries and cross-border trips, Citymapper selected big cities.
+- [Google Maps alternative for transit](https://publit.eu/en/google-maps-alternative-public-transport/): transit-only planner with change checks, live trip and no account.
+- [Guides](https://publit.eu/en/guides/): travelling by public transport in Europe.
 - [Timetable change December 2026](https://publit.eu/fahrplanwechsel/): what the new timetable from 13 December 2026 changes in Austria, and what it means for trips in Publit.
-- [Plan an Interrail route](https://publit.eu/interrail-route-planen/): find cross-border connections, check reservations, replan live.
-- [To the airport by public transport](https://publit.eu/oeffis-zum-flughafen/): main station to airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest, from the timetable.
-- [Skiing by public transport](https://publit.eu/mit-oeffis-zum-skifahren/): travel times from Vienna, Munich and Innsbruck to ski resorts in the Alps, from the timetable.
-- [Night trains from Vienna](https://publit.eu/nachtzug-ab-wien/): Nightjet and EuroNight destinations from Vienna and how to plan the trip.
-- [KlimaTicket and Deutschlandticket](https://publit.eu/klimaticket-deutschlandticket/): store your own tickets, show them at checks, and plan only routes they cover.
+- [Plan an Interrail route](https://publit.eu/en/plan-interrail-route/): find cross-border connections, check reservations, replan live.
+- [To the airport by public transport](https://publit.eu/en/airport-by-public-transport/): main station to airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest, from the timetable.
+- [Skiing by public transport](https://publit.eu/en/skiing-by-train/): travel times from Vienna, Munich and Innsbruck to ski resorts in the Alps, from the timetable.
+- [Night trains from Vienna](https://publit.eu/en/night-trains-from-vienna/): Nightjet and EuroNight destinations from Vienna and how to plan the trip.
+- [KlimaTicket and Deutschlandticket](https://publit.eu/en/klimaticket-deutschlandticket-app/): store your own tickets, show them at checks, and plan only routes they cover.
 - [Android test](https://publit.eu/android/): closed test for Google Play.
 - [iPhone beta](https://publit.eu/iphone/): public TestFlight beta for iPhone and Apple Watch, new features before the App Store.
 
@@ -251,7 +251,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Airport Express (AE): Hlavní nádraží – Letiště](https://publit.eu/lines/prague-airport-express-ae/): 33 min, 54 trips on a weekday (timetable of 2026-12-15).
 - [Bus 59: Nádraží Veleslavín – Letiště](https://publit.eu/lines/prague-airport-bus-59/): 18 min, 249 trips on a weekday (timetable of 2026-12-15).
 - [Bus 175: Pl. Piłsudskiego 06 – Terminal Autokarowy 01](https://publit.eu/lines/warsaw-chopin-airport-bus-175/): 40 min, 85 trips on a weekday (timetable of 2026-12-15).
-- [Bus 300: Os. Podwawelskie – Kraków Airport](https://publit.eu/lines/krakow-airport-bus-300/): 1111 min, 110 trips on a weekday (timetable of 2026-12-15).
+- [Bus 300: Os. Podwawelskie – Kraków Airport](https://publit.eu/lines/krakow-airport-bus-300/): 25 min, 110 trips on a weekday (timetable of 2027-01-12).
 - [Express bus X7: U Rudow (Berlin) – Flughafen BER](https://publit.eu/lines/berlin-ber-airport-bus-x7/): 14 min, 59 trips on a weekday (timetable of 2026-12-15).
 - [Bus 635: Flughafen, Terminalstr. Mitte – Freising](https://publit.eu/lines/munich-airport-bus-635/): 20 min, 125 trips on a weekday (timetable of 2026-12-15).
 - [Bus 350: Porte de la Chapelle – Aéroport CDG 1 (Terminal 3)](https://publit.eu/lines/paris-cdg-airport-bus-350/): 60 min, 55 trips on a weekday (timetable of 2026-12-15).
@@ -262,7 +262,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Flybussen FB1: Oslo lufthavn – Majorstuen](https://publit.eu/lines/oslo-airport-flybussen-fb1/): 65 min, 20 trips on a weekday (timetable of 2026-12-15).
 - [Flygbussarna 960: Arlanda terminal 5 buss – Stockholm Cityterminalen](https://publit.eu/lines/stockholm-arlanda-flygbussarna-960/): 42 min, 57 trips on a weekday (timetable of 2026-12-15).
 - [Aerobús A1: Aeroport T1 - Arribades – Pl. Catalunya - Andana Central](https://publit.eu/lines/barcelona-airport-aerobus-a1/): 40 min, 223 trips on a weekday (timetable of 2026-12-15).
-- [Bus 22: Rīgas lidosta – Abrenes iela](https://publit.eu/lines/riga-airport-bus-22/): 1080 min, 108 trips on a weekday (timetable of 2026-12-15).
+- [Bus 22: Rīgas lidosta – Abrenes iela](https://publit.eu/lines/riga-airport-bus-22/): 33 min, 108 trips on a weekday (timetable of 2027-01-12).
 
 ## Facts
 - Platforms: iPhone (iOS 17 or later) and Apple Watch on the App Store (https://apps.apple.com/app/id6824481988). Android: APK on GitHub, Google Play in closed testing.
@@ -281,13 +281,15 @@ The website is in German by default. The English home page is https://publit.eu/
 - The right exit (iPhone): after a metro or train ride, Publit shows the signposted station exit from OpenStreetMap, e.g. "Take exit B2".
 - Your own tickets: store KlimaTicket, Deutschlandticket, annual passes and more from a PDF, photo or Wallet pass and show them at checks; if you like, Publit only plans routes your ticket covers (iPhone).
 - Flexible planning (iPhone): trips in sections with up to four stops in between, "Change somewhere else" during a ride, calendar appointments as destinations (opt-in, data stays on the device).
-- Works offline: download the timetable of a country (29 European countries, 0.1 to 45 MB) and Publit plans routes, shows departures and finds stops there without a network, with scheduled times. Without a download, the last loaded departures, searches and maps stay available with a timestamp.
+- Works offline: download the timetable of a country (36 countries, 0.1 to 45 MB) and Publit plans routes, shows departures and finds stops there without a network, with scheduled times. Without a download, the last loaded departures, searches and maps stay available with a timestamp.
 - Siri and Shortcuts: next departures at saved stops by voice.
 
 ## Comparison with other apps (factual)
 - Google Maps: worldwide, with many features beyond public transport, from an advertising company. Publit focuses on public transport, is open source, has no account or tracking, and adds transfer probability, get-off alerts and stored tickets.
 - Citymapper: a very good transit app for selected large cities. Publit works wherever Transitous has open timetable data, including smaller towns and regional transport, and plans long-distance trips across borders in the same route.
 - Moovit: a worldwide transit app with ads in the free version and ticket sales in some countries. Publit is ad-free and open source; ticket sales are planned but not live yet.
+- Abfahrt!: free, ad-free app for iPhone and Android with live departures in 28 European countries and trip planning with changes. Publit is open source, also runs on the Apple Watch and in the browser, and guides through the whole trip with transfer ratings.
+- Trainline and Omio: sell rail and coach tickets of many companies in Europe. Publit does not sell tickets; it plans the whole trip including local transport.
 - Operator apps (e.g. WienMobil, DB Navigator, ÖBB, SBB Mobile): sell their own tickets and are the most complete in their own area. Publit combines many operators and countries in one app and uses their live data, but does not (yet) replace buying tickets in their apps.
 - Öffi and Transportr: proven open-source journey planners, Android only. Publit is open source too, but also runs on iPhone and Apple Watch and focuses on a modern live trip with transfer ratings.
 - When another app fits better: if you want to buy a ticket in the app right now, use the operator's app today. Where Transitous has no data (see the coverage map), Publit cannot plan there.

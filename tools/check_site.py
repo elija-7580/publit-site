@@ -99,6 +99,8 @@ subprocess.run([sys.executable, "tools/local.py", "--check"], check=True)
 subprocess.run([sys.executable, "tools/chrome.py", "--check"], check=True)
 # English home page /en/ matches index.html and the EN table in site.js
 subprocess.run([sys.executable, "tools/english_home.py", "--check"], check=True)
+# English pages under /en/ match their German originals and the texts in tools/landing_pages.json
+subprocess.run([sys.executable, "tools/english_pages.py", "--check"], check=True)
 # Google Search Console: no "Not found (404)" or "Page with redirect" from our own links. Template links in
 # scripts (href="${…}") are crawled as URLs, and internal links must hit a file or a folder with a slash.
 import posixpath
