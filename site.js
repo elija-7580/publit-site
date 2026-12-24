@@ -182,7 +182,8 @@ function applyLang() {
   // Android screens exist per language: web-x-android.webp (de) and web-x-android-en.webp
   $$('img[data-lang-src]').forEach(i => { const a = i.hasAttribute('src') ? 'src' : 'data-src', s = i.getAttribute(a).replace(/-en\.webp$/, '.webp'); i.setAttribute(a, lang === 'en' ? s.replace(/\.webp$/, '-en.webp') : s); });
   // the route planner and the business page open in the same language
-  $$('.planbar').forEach(f => { let h = $('input[name=lang]', f); if (lang === 'en' && !h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'lang'; h.value = 'en'; f.appendChild(h); } else if (lang !== 'en' && h) h.remove(); });
+  $$('form.ask').forEach(f => { let h = $('input[name=lang]', f); if (lang === 'en' && !h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'lang'; h.value = 'en'; f.appendChild(h); } else if (lang !== 'en' && h) h.remove(); });
+  if (window.renderAskHere) renderAskHere();
   if (window.renderWishTop) renderWishTop();
 }
 langBtn.addEventListener('click', () => {
@@ -247,6 +248,36 @@ if (film) {
     if (e.isIntersecting) { scene(fi); playFilm(); } else { clearInterval(ft); clearInterval(tick); }
   }), { threshold: .4 }).observe(film);
   if (reduce) scene(0);
+}
+
+/* ---------- Home form: start from here. The position never goes into the address (it would end up in server logs);
+   the route planner picks it up from this tab's session storage and deletes it. ---------- */
+const ask = $('form.ask'), here = ask && $('.ask-here', ask);
+if (here && navigator.geolocation) {
+  const from = ask.elements.from, note = $('.ask-note', ask);
+  const T = () => lang === 'de'
+    ? { here: 'Mein Standort', denied: 'Der Browser darf den Standort nicht verwenden. Erlaube ihn in den Website-Einstellungen oder gib den Start ein.', err: 'Der Standort konnte nicht bestimmt werden. Versuch es noch einmal oder gib den Start ein.' }
+    : { here: 'My location', denied: 'The browser is not allowed to use your location. Allow it in the site settings or type your origin.', err: 'Your location could not be determined. Try again or type your origin.' };
+  let me = null;
+  window.renderAskHere = () => { here.title = T().here; here.setAttribute('aria-label', T().here); if (me) from.value = T().here; note.textContent = ''; };
+  here.hidden = false;
+  from.addEventListener('input', () => { me = null; note.textContent = ''; });
+  here.addEventListener('click', () => {
+    if (here.getAttribute('aria-busy') === 'true') return;
+    here.setAttribute('aria-busy', 'true'); note.textContent = '';
+    navigator.geolocation.getCurrentPosition(p => {
+      here.removeAttribute('aria-busy');
+      me = { lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5) };
+      from.value = T().here;
+      if (!ask.elements.to.value) ask.elements.to.focus();
+    }, e => { here.removeAttribute('aria-busy'); note.textContent = e && e.code === 1 ? T().denied : T().err; }, { timeout: 15000, maximumAge: 60000 });
+  });
+  ask.addEventListener('submit', () => {
+    if (!me) return;
+    try { sessionStorage.setItem('publit-here', JSON.stringify({ ...me, t: Date.now() })); } catch (e) { /* the planner then asks for the location itself */ }
+    from.disabled = true; // only the destination goes into the address
+  });
+  addEventListener('pageshow', () => { from.disabled = false; if (from.value === T().here && !me) from.value = ''; });
 }
 
 applyLang();
