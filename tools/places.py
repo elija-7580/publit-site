@@ -191,7 +191,7 @@ def shell(lang, path, alt, title, desc, crumbs, body, graph, versions, rp_attrs=
     ld = json.dumps({"@context": "https://schema.org", "@graph": [page, crumb_ld, tool, *graph]}, ensure_ascii=False)
     ex = f"<script>window.PUBLIT_EXAMPLES = {json.dumps(examples, ensure_ascii=False)};</script>\n" if examples else ""
     t, d = esc(title), esc(desc)
-    return f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
+    return chrome.sign_head(f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
 <!-- SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich -->
 <!-- {MARK}. Edit tools/places.json or the script, then run it. -->
 <!doctype html>
@@ -242,7 +242,7 @@ def shell(lang, path, alt, title, desc, crumbs, body, graph, versions, rp_attrs=
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>
-'''
+''')
 
 
 def faq_block(lang, faq):

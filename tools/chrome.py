@@ -109,6 +109,32 @@ def header(prefix, current=""):
 </header>'''
 
 
+def line_version():
+    """The ?v= of line.js, the line from the logo that runs through every page."""
+    import hashlib
+    return hashlib.sha1((ROOT / "line.js").read_bytes()).hexdigest()[:7]
+
+
+def sign_head(text):
+    """Puts breadcrumbs, heading and lead (and the keys right below) of a subpage into <div class="signhead">,
+    the yellow station sign every page starts with. Pages that have one stay as they are."""
+    if 'class="signhead"' in text:
+        return text
+    m = re.search(r'<main id="main">\s*<section class="(?:fpage|rp)\b[^>]*>\n?', text)
+    if not m:
+        return text
+    rest = text[m.end():]
+    photo = re.match(r'\s*<nav class="crumbs".*?</nav>\s*<div class="b2b-hero">.*?</figure>\s*</div>\n?', rest, re.S)
+    plain = re.match(r'(?:(?!</section>).)*?<p class="(?:lead|rp-sub)"[^>]*>.*?</p>(?:\s*<div class="cta">.*?</div>)?\n?', rest, re.S)
+    found = photo or plain
+    if not found:
+        return text
+    # the browser bar takes the colour of the sign
+    top = re.sub(r'(<meta name="theme-color" content=")[^"]*(" media="\(prefers-color-scheme: (light|dark)\)">)',
+                 lambda t: t.group(1) + ("#ffc531" if t.group(3) == "light" else "#000000") + t.group(2), text[:m.end()])
+    return top + '<div class="signhead">\n' + found.group(0).rstrip("\n") + "\n</div>\n" + rest[found.end():]
+
+
 def asset_version():
     """First 7 of sha1(site.css + site.js + account.js): the ?v= of the shared files, the same on every page."""
     import hashlib
@@ -119,6 +145,7 @@ def footer(prefix):
     home = prefix or "./"
     return f'''<footer class="foot">
   <script src="/account.js?v={asset_version()}" defer></script>
+  <script src="/line.js?v={line_version()}" defer></script>
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="brand" href="{home}" aria-label="Publit">{LOGO}<span>publit</span></a>
@@ -178,6 +205,10 @@ def stamp(text):
     text = re.sub(r"((?:site\.(?:css|js)|/account\.js))\?v=[0-9a-f]{7}", rf"\1?v={v}", text)
     hv = hashlib.sha1((ROOT / "home.css").read_bytes()).hexdigest()[:7]
     text = re.sub(r"(home\.css)\?v=[0-9a-f]{7}", rf"\1?v={hv}", text)
+    nv = hashlib.sha1((ROOT / "netz.js").read_bytes()).hexdigest()[:7]
+    text = re.sub(r"(netz\.js)\?v=[0-9a-f]{7}", rf"\1?v={nv}", text)
+    sv = hashlib.sha1((ROOT / "small.css").read_bytes()).hexdigest()[:7]
+    text = re.sub(r"(small\.css)\?v=[0-9a-f]{7}", rf"\1?v={sv}", text)
     return re.sub(r"(planner\.js)\?v=[0-9a-f]{7}", rf"\1?v={pv}", text)
 
 
@@ -187,6 +218,7 @@ MARK = re.compile(r"const EN = \{(/\*chrome\*/.*?/\*end\*/)?", re.S)
 def apply(text, prefix, current):
     text = re.sub(r'<header class="top">.*?</header>', lambda m: header(prefix, current), text, count=1, flags=re.S)
     text = re.sub(r'<footer class="foot">.*?</footer>', lambda m: footer(prefix), text, count=1, flags=re.S)
+    text = sign_head(text)
     block = "/*chrome*/" + json.dumps(EN, ensure_ascii=False)[1:-1] + ",/*end*/"
     return MARK.sub(lambda m: "const EN = {" + block, text, count=1)
 
