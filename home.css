@@ -11,6 +11,14 @@
 html[lang=en] .home .nw-en{display:inline}
 .home .textlink{display:inline-flex;align-items:center;min-height:44px;padding:0;background-position:0 calc(100% - 7px)}
 
+/* On the way in the P is drawn from the inside out, and the line leaves its stem */
+@media (prefers-reduced-motion:no-preference){
+  .home .top .brand path{stroke-dasharray:1230;animation:mark-draw .7s cubic-bezier(.5,0,.2,1) both}
+  .home .top .brand circle{transform-origin:550px 420px;animation:mark-dot .5s .1s var(--spring) both}
+}
+@keyframes mark-draw{from{stroke-dashoffset:-1230}}
+@keyframes mark-dot{from{transform:scale(0)}}
+
 /* The sign */
 .home .sign{background:var(--sign-bg);color:var(--sign-ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:0 40px;padding-top:104px;overflow:clip}
 .sign h1{font-size:clamp(42px,6.1vw,80px);max-width:9em;line-height:.94;letter-spacing:-.04em}
@@ -165,6 +173,7 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .home .credit{grid-column:1/-1;margin:-14px 0 0}
 
 .together,.places{display:grid;grid-template-columns:1fr 1fr;gap:56px 72px}
+.together{gap:24px}
 .together h2,.places h2{font-size:clamp(28px,3vw,42px)}
 .together p{margin-top:12px}
 .together .key{margin-top:22px}
@@ -178,17 +187,30 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .ask-side .sup-alt{font-size:15px}.ask-side .sup-alt a{text-decoration:underline;text-underline-offset:3px}
 .home .faq{margin-top:4px;max-width:none}
 
+/* Colour below the sign: every column is a line of its own, the maker stands on the sign, the community gets two boards */
+:is(.next,.built,.ops) :is(li,dl>div){--c:var(--l1);position:relative;border-top:8px solid var(--c);padding-top:24px}
+:is(.next,.built,.ops) :is(li,dl>div)::before{content:"";box-sizing:border-box;position:absolute;left:0;top:-16px;width:24px;height:24px;border-radius:50%;border:5px solid var(--ink);background:var(--ground)}
+:is(.next,.built,.ops) :is(li,dl>div):nth-child(2){--c:var(--l2)}:is(.next,.built,.ops) :is(li,dl>div):nth-child(3){--c:var(--l3)}
+:is(.next,.built,.ops) :is(li,dl>div):nth-child(4){--c:var(--l4)}:is(.next,.built,.ops) :is(li,dl>div):nth-child(5){--c:var(--l5)}:is(.next,.built,.ops) :is(li,dl>div):nth-child(6){--c:var(--dot)}
+.home .ops li::before{border-color:#f5f5f3;background:#111}
+.home .maker{margin-top:112px;padding-top:96px;padding-bottom:88px;background:var(--sign-bg);color:var(--sign-ink)}
+.maker h2,.maker blockquote p{color:var(--sign-ink)}.maker :is(cite,.maker-text>p,.credit){color:var(--sign-soft)}
+.maker .textlink{color:var(--sign-ink);background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:0% 3px,100% 2px}
+.together>div{padding:clamp(26px,3.4vw,48px);border-radius:var(--radius);background:var(--board);color:#fff;--board:#1469bd}
+.together>div+div{--board:#187a43}
+.together h2{color:#fff}.together p{color:#fff}
+.together .key{--fill-in:var(--dot);--fill-ink:#111;background-color:#fff;border-color:#fff;color:#111}
+.together .wish-top{color:#fff}
+.places .chip::before{content:"";flex:none;width:10px;height:10px;margin-right:9px;border-radius:50%;background:var(--c,var(--l1))}
+.places .chip:nth-child(5n+2){--c:var(--l2)}.places .chip:nth-child(5n+3){--c:var(--l3)}.places .chip:nth-child(5n+4){--c:var(--l4)}.places .chip:nth-child(5n){--c:var(--l5)}
+@media (max-width:900px){.home :is(.next,.built,.ops) :is(li,dl>div){padding:22px 0 26px}}
+
 /* The end of the line: it runs into the foot of the P, the P is drawn, the dot lands */
 .home .last{padding-top:104px;padding-bottom:0;margin-top:0;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center}
 .last h2{font-size:clamp(46px,7.4vw,112px);line-height:.92;letter-spacing:-.045em}
 .last p{margin-top:18px;font-size:18px}
 .last .sign-text{padding-bottom:128px}
-.big-p{display:block;justify-self:center;width:min(100%,320px);height:auto;margin-bottom:104px;overflow:visible}
-.big-p path{fill:none;stroke:var(--sign-ink);stroke-width:96;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2}
-.big-p circle{fill:var(--logo-dot,#fff);transform-origin:550px 420px}
-.lines-on .big-p path{stroke-dashoffset:1.06}.lines-on .big-p circle{transform:scale(0)}
-.lines-on .big-p.on path{stroke-dashoffset:0;transition:stroke-dashoffset 1s cubic-bezier(.5,0,.2,1)}
-.lines-on .big-p.on circle{transform:none;transition:transform .6s .85s var(--spring)}
+.last .big-p{justify-self:center;width:min(100%,320px);height:auto;margin-bottom:104px}
 .betas{display:flex;flex-wrap:wrap;gap:0 24px}
 .last .textlink{color:var(--sign-ink);background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:0% 3px,100% 2px}
 
@@ -265,12 +287,14 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .maker-photos img{width:auto;max-width:none}
   .home .credit{margin-top:-8px}
   .together,.places{grid-template-columns:minmax(0,1fr);gap:44px}
+  .together{gap:14px}
+  .home .maker{margin-top:76px;padding-top:60px;padding-bottom:52px}
   .places .chiprow{flex-wrap:nowrap;margin-top:16px}
   .home .ask-us{grid-template-columns:1fr;gap:22px;padding-bottom:80px}
   .home .last{padding-top:68px;grid-template-columns:minmax(0,1fr)}
   .last h2{font-size:clamp(52px,15.4vw,96px)}
   .last .sign-text{padding-bottom:36px}
-  .big-p{justify-self:end;width:min(56vw,250px);margin:0 4vw 92px 0}
+  .last .big-p{justify-self:end;width:min(56vw,250px);margin:0 4vw 92px 0}
 }
 @media (max-width:600px){
   .next ul{grid-template-columns:1fr}
