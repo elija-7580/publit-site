@@ -29,7 +29,7 @@ API = "https://api.transitous.org"
 # city: stop name for the search and the form, German name, English name, side of the label, grid x and y
 CITIES = {
     "kopenhagen": ("København H", "Kopenhagen", "Copenhagen", "r", 7, 0),
-    "hamburg": ("Hamburg Hbf", "Hamburg", "Hamburg", "l", 5, 2),
+    "hamburg": ("Hamburg Hbf", "Hamburg", "Hamburg", "tl", 5, 2),
     "amsterdam": ("Amsterdam Centraal", "Amsterdam", "Amsterdam", "t", 2, 3),
     "berlin": ("Berlin Hauptbahnhof", "Berlin", "Berlin", "tr", 8, 3),
     "warschau": ("Warszawa Centralna", "Warschau", "Warsaw", "t", 13, 3),
@@ -68,7 +68,7 @@ erfurt nuernberg|erfurt dresden|berlin dresden|berlin breslau|berlin posen|posen
 dresden prag|warschau krakau|krakau kattowitz|kattowitz ostrava|ostrava wien|prag bruenn|bruenn wien 11,8|mannheim strassburg|mannheim basel 4,8
 mannheim stuttgart|strassburg paris|strassburg basel|stuttgart muenchen 6,9|nuernberg muenchen|nuernberg regensburg|regensburg linz|regensburg muenchen|prag regensburg 9,7|muenchen salzburg|muenchen innsbruck
 muenchen bregenz 6,10|bregenz zuerich|basel zuerich|basel bern|bern mailand 3,11|zuerich bern|zuerich lugano|lugano mailand|innsbruck verona|mailand verona
-verona venedig|verona bologna|bologna florenz|florenz rom|salzburg linz|salzburg villach|linz wien|wien budapest 12,10|krakau budapest|wien graz
+verona venedig|verona bologna|bologna florenz|florenz rom|salzburg linz|salzburg villach|linz wien|wien budapest 12,10|budapest zagreb|paris mailand|venedig bologna 8,14|venedig ljubljana 10,12|bruenn ostrava|salzburg innsbruck|innsbruck bregenz|krakau budapest|wien graz
 graz zagreb|graz villach|villach venedig|villach ljubljana|ljubljana zagreb"""
 
 
@@ -85,12 +85,15 @@ def get(path, **q):
 
 
 def fetch(day, cache):
-    pos = {}
+    kept = cache / "pos.json"
+    pos = json.loads(kept.read_text()) if kept.exists() else {}
     for k, c in CITIES.items():
+        if k in pos:
+            continue
         s = next(p for p in get("/api/v1/geocode", text=c[0], language="en") if p["type"] == "STOP")
         pos[k] = {"id": s["id"], "lat": s["lat"], "lon": s["lon"]}
         time.sleep(.5)
-    (cache / "pos.json").write_text(json.dumps(pos))
+    kept.write_text(json.dumps(pos))
     for a, b in itertools.combinations(CITIES, 2):
         f, t = cache / f"{a}_{b}.json", time.time()
         if f.exists():
@@ -128,7 +131,7 @@ def reduce(cache):
             seen.add(path[-1])
             for (p, q), w in length.items():
                 if p == path[-1]:
-                    heapq.heappush(heap, (d + w, path + [q]))
+                    heapq.heappush(heap, (d + w + .1 * (q in CITIES), path + [q]))  # not through a city unless the train stops there
 
     km = lambda a, b: math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * math.cos(math.radians(a[0])))
     trips = {}

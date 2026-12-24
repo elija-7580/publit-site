@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich
 /* The line from the logo runs down every page like a route: it leaves the stem of the P in the header, follows the
    gutter, stops at every heading and draws itself as the page scrolls. On the home page it changes sides between
-   sections (data-line="r") and ends in the big P (.big-p). Styles: "The line" in site.css.
+   sections (data-line="r", or "wide" for wide screens only) and ends in the big P (.big-p). Styles: "The line" in site.css.
    Straight parts are plain boxes scaled by transform and only the bends are small SVGs, so even a very long page
    repaints next to nothing while it scrolls. */
 (() => {
@@ -13,7 +13,7 @@ if (top) {
 }
 if (!main || !top || document.documentElement.classList.contains('superapp')) return;
 
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('shot');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]shot/.test(location.search);
 const NS = 'http://www.w3.org/2000/svg', R = 18;
 const box = document.createElement('div');
 box.className = 'ln'; box.setAttribute('aria-hidden', 'true');
@@ -23,12 +23,13 @@ const bigP = main.querySelector('.big-p');
 
 let legs = [], stops = [], tip = null, total = 0, cur = 0, goal = 0, frame = 0, last = 0;
 
-const headings = () => [...main.querySelectorAll('h2')].filter(h => h.offsetParent && !h.closest('.card,.tile,.contact-card,.vband,.bcol,.rp-app,.rp-out,.wish-form,.wk-topic,.big-p,.ln'));
+// a page without headings of its own beside the gutter gets one stop, at its title
+const headings = () => { const all = [...main.querySelectorAll('h2')].filter(h => h.offsetParent && !h.closest('.cov,.card,.tile,.contact-card,.vband,.bcol,.rp-app,.rp-out,.wish-form,.wk-topic,.big-p,.ln')); return all.length || bigP ? all : [...main.querySelectorAll('h1')]; };
 
 function build() {
   const m = main.getBoundingClientRect(), H = main.offsetHeight, W = main.clientWidth;
   const sec = main.querySelector('section'); if (!sec) return;
-  const pad = parseFloat(getComputedStyle(sec).paddingLeft), out = Math.min(pad * .55, 44);
+  const pad = parseFloat(getComputedStyle(sec).paddingLeft), out = Math.min(pad * .55, pad - 14, 44);
   const X = { l: pad - out, r: W - pad + out };
   const at = e => { const r = e.getBoundingClientRect(); return { x: r.left - m.left, y: r.top - m.top, w: r.width, h: r.height }; };
 
@@ -56,7 +57,7 @@ function build() {
 
   // out of the P: the foot of its stem in the header
   const logo = top.querySelector('.brand svg').getBoundingClientRect();
-  const lx = logo.left - m.left + logo.width * 362 / 1024, ly = logo.top + logo.height * 772 / 1024 + (top.offsetTop ? 0 : 0);
+  const lx = logo.left - m.left + logo.width * 362 / 1024, ly = logo.top + logo.height * 772 / 1024;
   let side = 'l', x = X.l, y = ly;
   const dx = lx - x;
   bend(`M${lx} 0 V4 Q${lx} 10 ${lx - 5} 15 L${x + 5} ${dx + 5} Q${x} ${dx + 10} ${x} ${dx + 16}`, y, y + dx + 16, zone(y + 4) || zone(80), dx + 16);
@@ -64,7 +65,7 @@ function build() {
 
   // changes of side, in the free space above a section
   for (const e of main.querySelectorAll(':scope > section')) {
-    const to = e.dataset.line === 'r' ? 'r' : 'l';
+    const to = e.dataset.line === 'r' || (e.dataset.line === 'wide' && innerWidth > 900) ? 'r' : 'l';
     if (to === side || e.classList.contains('last')) continue;
     const r = at(e), c = r.y + Math.min(parseFloat(getComputedStyle(e).paddingTop) * .42, 52);
     if (c - R < y) continue;
@@ -82,7 +83,7 @@ function build() {
     bend(`M${x} 0 Q${x} ${R} ${x + k * R} ${R} H${px - k * R} Q${px} ${R} ${px} ${0} V${py - (low - R)}`, low - R, low, zone(low - R), R + 4).last = true;
   } else {
     const end = hs.filter(h => Math.abs(h.x - pad) < 6).map(h => h.y).pop();
-    if (!end || end < y + 80) { box.textContent = ''; legs = []; return; }
+    if (!end || end < y + 10) { box.textContent = ''; legs = []; return; }
     down(x, y, end);
   }
   total = s;

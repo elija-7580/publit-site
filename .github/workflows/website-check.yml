@@ -18,6 +18,8 @@ jobs:
       - name: Validate scripts, coverage data and homepage assets
         run: |
           node --check site.js
+          node --check line.js
+          node --check netz.js
           node --check account.js
           node --check coverage.js
           node --check abdeckung/cov.js

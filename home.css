@@ -13,7 +13,7 @@ html[lang=en] .home .nw-en{display:inline}
 
 /* The sign */
 .home .sign{background:var(--sign-bg);color:var(--sign-ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:0 40px;padding-top:104px;overflow:clip}
-.sign h1{font-size:clamp(42px,6.1vw,92px);max-width:9em;line-height:.94;letter-spacing:-.04em}
+.sign h1{font-size:clamp(42px,6.1vw,80px);max-width:9em;line-height:.94;letter-spacing:-.04em}
 html[lang=en] .sign h1{text-wrap:wrap}
 .sign p{color:var(--sign-soft)}
 .sign .lead{margin-top:20px;max-width:30em}
@@ -57,18 +57,18 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .netz .via{fill:var(--sign-bg);stroke:none;transition:opacity .2s;opacity:0}
 .netz .via.on{opacity:1}
 .netz .train{fill:#fff;stroke:var(--sign-ink);stroke-width:6}
-.netz button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;z-index:2;touch-action:manipulation}
-.netz button i{width:19px;height:19px;border-radius:50%;border:4.5px solid var(--sign-ink);background:var(--sign-bg);transition:transform .4s var(--spring),background .2s}
-.netz button b{position:absolute;white-space:nowrap;padding:3px 7px 2px;border-radius:5px;font-family:var(--sign);font-size:15.5px;font-weight:700;line-height:1.2;color:var(--sign-ink);transition:background .2s,color .2s}
-.netz button[data-l=r] b{left:36px}.netz button[data-l=l] b{right:36px}.netz button[data-l=t] b{bottom:35px}.netz button[data-l=b] b{top:34px}
-.netz button[data-l=tr] b{left:29px;bottom:29px}.netz button[data-l=br] b{left:29px;top:29px}.netz button[data-l=tl] b{right:29px;bottom:29px}
-.netz button.from i{background:#fff;transform:scale(1.5)}
-.netz button.to i{background:var(--dot);transform:scale(1.5);box-shadow:inset 0 0 0 1px var(--sign-ink)}
-.netz button:is(.from,.to) b{background:var(--sign-ink);color:var(--sign-bg);z-index:3}
-.netz button:is(.from,.to){z-index:3}
-.netz button:focus-visible{outline:3px solid var(--sign-ink);outline-offset:-4px;border-radius:50%}
-@media (hover:hover){.netz button:hover i{transform:scale(1.35);background:#fff}.netz button:hover b{background:var(--sign-ink);color:var(--sign-bg)}}
-.netz.asks button:not(.from) i{animation:wait 1.5s ease-in-out infinite}
+.netz .netz-map button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;z-index:2;touch-action:manipulation}
+.netz .netz-map button i{width:19px;height:19px;border-radius:50%;border:4.5px solid var(--sign-ink);background:var(--sign-bg);transition:transform .4s var(--spring),background .2s}
+.netz .netz-map button b{position:absolute;white-space:nowrap;padding:3px 7px 2px;border-radius:5px;font-family:var(--sign);font-size:15.5px;font-weight:700;line-height:1.2;color:var(--sign-ink);background:var(--sign-bg);transition:background .2s,color .2s}
+.netz .netz-map button[data-l=r] b{left:36px}.netz .netz-map button[data-l=l] b{right:36px}.netz .netz-map button[data-l=t] b{bottom:35px}.netz .netz-map button[data-l=b] b{top:34px}
+.netz .netz-map button[data-l=tr] b{left:29px;bottom:29px}.netz .netz-map button[data-l=br] b{left:29px;top:29px}.netz .netz-map button[data-l=tl] b{right:29px;bottom:29px}
+.netz .netz-map button.from i{background:#fff;transform:scale(1.5)}
+.netz .netz-map button.to i{background:var(--dot);transform:scale(1.5);box-shadow:inset 0 0 0 1px var(--sign-ink)}
+.netz .netz-map button:is(.from,.to) b{background:var(--sign-ink);color:var(--sign-bg);z-index:3}
+.netz .netz-map button:is(.from,.to){z-index:3}
+.netz .netz-map button:focus-visible{outline:3px solid var(--sign-ink);outline-offset:-4px;border-radius:50%}
+@media (hover:hover){.netz .netz-map button:hover i{transform:scale(1.35);background:#fff}.netz .netz-map button:hover b{background:var(--sign-ink);color:var(--sign-bg)}}
+.netz.asks .netz-map button:not(.from) i{animation:wait 1.5s ease-in-out infinite}
 @keyframes wait{50%{transform:scale(1.28)}}
 .netz-board{position:relative;z-index:4;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;min-height:86px;padding:13px 14px 13px 20px;border-radius:10px;background:#111;color:#f5f5f3}
 .sign .netz-board p{color:#f5f5f3;max-width:none}
@@ -192,7 +192,7 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .betas{display:flex;flex-wrap:wrap;gap:0 24px}
 .last .textlink{color:var(--sign-ink);background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:0% 3px,100% 2px}
 
-@media (max-width:1100px){.next ul{grid-template-columns:1fr 1fr}.sign h1{font-size:clamp(40px,5.9vw,64px)}.netz button b{font-size:14px}}
+@media (max-width:1100px){.next ul{grid-template-columns:1fr 1fr}.sign h1{font-size:clamp(40px,5.9vw,64px)}.netz .netz-map button b{font-size:14px}}
 
 /* Phones and small tablets */
 @media (max-width:900px){
@@ -211,13 +211,13 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .is-ios .sign:not(.last) .app-android,.is-android .sign:not(.last) .app-ios{display:none}
   .netz{padding-bottom:32px}
   .netz-map{margin:0 -6px}
-  .netz button b{font-size:13.5px;padding:2px 5px 1px}
-  .netz button i{width:16px;height:16px;border-width:4px}
-  .netz button[data-l=r] b{left:32px}.netz button[data-l=l] b{right:32px}.netz button[data-l=t] b{bottom:32px}.netz button[data-l=b] b{top:31px}
-  .netz-board{padding:12px 12px 12px 16px}.netz-board .netz-to{font-size:20px}
+  .netz .netz-map button b{font-size:13.5px;padding:2px 5px 1px}
+  .netz .netz-map button i{width:16px;height:16px;border-width:4px}
+  .netz .netz-map button[data-l=r] b{left:32px}.netz .netz-map button[data-l=l] b{right:32px}.netz .netz-map button[data-l=t] b{bottom:32px}.netz .netz-map button[data-l=b] b{top:31px}
+  .netz-board{padding:13px 14px 14px;gap:2px}.netz-board .netz-to{font-size:21px}.netz-board .key{grid-column:1;grid-row:3;margin-top:10px}
   .home .numbers{padding-top:32px;padding-bottom:34px}
   .numbers ul{grid-template-columns:1fr 1fr;justify-content:stretch;gap:26px 14px}
-  .numbers b{font-size:clamp(29px,8.6vw,46px)}
+  .numbers b{font-size:clamp(25px,7.7vw,46px)}
 
   .trip-head{align-items:flex-end}
   .trip{display:flex;gap:0;min-height:0;margin:22px calc(-1*var(--pad)) 0;padding:0 var(--pad) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
@@ -289,9 +289,9 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .home .sign{border-bottom:1px solid var(--line)}
   .home .sign .key-main{--fill-in:#fff}
   .ask label:first-child::after{background:var(--field-ink)}
-  .netz button.from i,.netz .train{fill:#111;background:#111}
+  .netz .netz-map button.from i,.netz .train{fill:#111;background:#111}
   .netz-board{background:#1b1b1c}
   .home .numbers{background:#0a0a0a;border-bottom:1px solid var(--line)}
   .home .last{border-top:1px solid var(--line);border-bottom:0}
 }
-@media (prefers-reduced-motion:reduce){.netz.asks button:not(.from) i,.flap i.turn{animation:none}.lines-on .big-p.on path,.lines-on .big-p.on circle{transition:none}}
+@media (prefers-reduced-motion:reduce){.netz.asks .netz-map button:not(.from) i,.flap i.turn{animation:none}.lines-on .big-p.on path,.lines-on .big-p.on circle{transition:none}}
