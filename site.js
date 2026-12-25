@@ -57,12 +57,19 @@ navSupport: 'Support', skip: 'Skip to content', donTitle: 'A community project.'
   covAria:'Map of Transitous coverage worldwide', covMore:'Detailed map of all countries and regions →',
   footPrivacy:'Privacy',
   footVienna:'Vienna transit app', footEurope:'Transit across Europe', footTickets:'KlimaTicket & Deutschlandticket', footAlt:'Alternatives & comparisons', footGuides:'Guides',
-  hubCityTitle:'Public transport in your city.', hubCityText:'What leaves the main station, example trips and a route planner for every city.', hubWien:'Vienna', hubPrag:'Prague', hubMuenchen:'Munich', hubAll:'All countries and cities →', hubGuideTitle:'Guides and comparisons.', hubGuideText:'To the airport, to the slopes or by night train across Europe, and honest comparisons with other apps.', hubSki:'Skiing by public transport', hubNight:'Night trains from Vienna', hubAirport:'To the airport', hubInterrail:'Plan Interrail', hubWB:'Vienna – Bratislava', hubWBu:'Vienna – Budapest', hubAlt:'Alternatives to Moovit, Google Maps & co. →',
+  hubCityTitle:'Public transport in your city.', hubCityText:'What leaves the main station, example trips and a route planner for every city.', hubWien:'Vienna', hubPrag:'Prague', hubMuenchen:'Munich', hubAll:'All countries and cities', hubGuideTitle:'Guides and comparisons.', hubGuideText:'To the airport, to the slopes or by night train across Europe, and honest comparisons with other apps.', hubSki:'Skiing by public transport', hubNight:'Night trains from Vienna', hubAirport:'To the airport', hubInterrail:'Plan Interrail', hubWB:'Vienna – Bratislava', hubWBu:'Vienna – Budapest', hubAlt:'Alternatives to Moovit, Google Maps & co.',
   faqTitle:"Frequently asked questions.", faq0q:"What is Publit?", faq0a:"Publit is a free, open-source app for local and long-distance public transport across Europe, for iPhone, Apple Watch and Android. It shows departures nearby, plans routes by bus, tram, metro and train across borders and guides you until you get off.", faq1q:"Is Publit free?", faq1a:"Yes. Publit is free, with no ads and no account. If you like, you can support the project voluntarily from €1.50 a month; every feature stays free for everyone.", faq2q:"Which countries does Publit work in?", faq2a:"Wherever open timetable data exists: Publit uses Transitous, with more than 1,000 sources in 49 countries and a focus on Europe. The same app works in Vienna, Munich, Milan or Copenhagen.", faq3q:"Can I buy tickets in Publit?", faq3a:"Not yet. Publit plans to sell tickets on behalf of transport operators right on the route it found; this starts step by step. You can already store and show your own tickets, such as the KlimaTicket or Deutschlandticket.", faq4q:"Is Publit available for Android and the Apple Watch?", faq4a:"Publit is on the App Store for iPhone (iOS 17 and later) and Apple Watch. The Android app is available as a download on GitHub and is in a closed test for Google Play.", faq5q:"Where do the timetable and real-time data come from?", faq5a:"From Transitous, an open, volunteer-run routing service. On top of that come live data from individual operators such as Wiener Linien, ÖBB or search.ch.", faq6q:"Does Publit collect data about me?", faq6a:"No. An account is optional, and there is no tracking and no analytics SDKs. Without an account your places, trips and tickets stay on your device.", faq7q:"Who builds Publit?", faq7a:"Elija Friedrich-Ulrich in Vienna. Since December 2026 Publit is a sole proprietorship in Austria. The apps' code is open on GitHub (AGPL-3.0), and the community collects wishes in public on publit.eu.",
   supTitle:'Questions? Write to us.', supText:'A bug in the app, a missing line or an idea: send an email to support. A real person reads every message.', supAlt:'For detailed bug reports you can also open an <a href="https://github.com/elija-7580/Publit/issues">issue on GitHub</a>.', footSupport:'Support'
 };
 // texts of the refined site (2026-11-27); they win over the older ones above
 Object.assign(EN, {
+ "navAbout": "About Publit",
+ "footCountries": "Route planner by country",
+ "footTerms": "Terms",
+ "footImprint": "Imprint",
+ "tripTitle": "One trip with Publit.",
+ "allFeatures": "See all features",
+ "covMore": "Detailed map of all countries and regions",
  "navFeat": "Features",
  "navRoute": "Route planner",
  "navCov": "Coverage",
@@ -94,7 +101,7 @@ Object.assign(EN, {
  "footData": "Timetable data: Transitous and open data sources",
  "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",
  "kicker": "For iPhone, Apple Watch and Android",
- "heroTitle": "One app for local and long-distance transport across Europe.",
+ "heroTitle": "One app for local and long-⁠distance transport across Europe.",
  "heroLead": "Publit plans your trip by bus, tram, metro and train across borders and guides you until you get off. Free, with no account and no ads.",
  "androidDownload": "Get the Android app (APK)",
  "androidTest": "Android test on Google Play",
@@ -175,8 +182,11 @@ function applyLang() {
   // Android screens exist per language: web-x-android.webp (de) and web-x-android-en.webp
   $$('img[data-lang-src]').forEach(i => { const a = i.hasAttribute('src') ? 'src' : 'data-src', s = i.getAttribute(a).replace(/-en\.webp$/, '.webp'); i.setAttribute(a, lang === 'en' ? s.replace(/\.webp$/, '-en.webp') : s); });
   // the route planner and the business page open in the same language
-  $$('.planbar').forEach(f => { let h = $('input[name=lang]', f); if (lang === 'en' && !h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'lang'; h.value = 'en'; f.appendChild(h); } else if (lang !== 'en' && h) h.remove(); });
+  $$('form.ask').forEach(f => { let h = $('input[name=lang]', f); if (lang === 'en' && !h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'lang'; h.value = 'en'; f.appendChild(h); } else if (lang !== 'en' && h) h.remove(); });
+  if (window.renderAskHere) renderAskHere();
   if (window.renderWishTop) renderWishTop();
+  drawBoards();
+  if (window.renderNetz) renderNetz();
 }
 langBtn.addEventListener('click', () => {
   lang = lang === 'de' ? 'en' : 'de';
@@ -188,30 +198,41 @@ langBtn.addEventListener('click', () => {
 });
 
 // ref eb8825712d52
-/* ---------- Header: a hairline once the page has moved ---------- */
-const top = $('.top');
-const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
+/* ---------- Numbers: a departure board ----------
+   Every digit flaps through a few others before it stays, once, when the board comes into view; a word is one wide flap. */
+const boards = $$('.numbers b'), seen = new WeakSet();
+const setBoard = b => {
+  const text = b.dataset.text = b.querySelector('.sr') ? $('.sr', b).textContent : b.textContent;
+  b.innerHTML = '<span class="sr"></span><span class="flap" aria-hidden="true"></span>';
+  $('.sr', b).textContent = text;
+  for (const c of text.match(/\p{L}{2,}|./gu)) { const i = document.createElement('i'); i.textContent = c; if (c === ' ') i.className = 'gap'; else if (/^[.,]$/.test(c)) i.className = 'thin'; $('.flap', b).appendChild(i); }
+};
+const turnBoard = b => {
+  $$('.flap i', b).forEach((i, n) => {
+    const end = i.textContent; if (!/[\p{L}\d]/u.test(end)) return;
+    let left = 5 + n * 2;
+    const turn = () => { i.classList.remove('turn'); void i.offsetWidth; i.classList.add('turn'); i.textContent = left-- > 0 && end.length < 2 ? Math.random() * 10 | 0 : end; if (i.textContent !== end || left >= 0) setTimeout(turn, 62); };
+    turn();
+  });
+};
+const drawBoards = () => boards.forEach(setBoard);
+if (!reduce) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen.has(e.target)) { seen.add(e.target); turnBoard(e.target); } }), { threshold: .9 }); boards.forEach(b => io.observe(b)); }
 
-/* ---------- Reveal ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
-  { rootMargin: '0px 0px -6% 0px', threshold: .08 });
-$$('.reveal').forEach(e => io.observe(e));
-
-/* ---------- Hero: the screens take turns ---------- */
-const cycle = $('[data-cycle]'), shots = $$('.slide', cycle), tabs = $$('.cycle-tabs button');
-let ci = 0, timer;
-const CYCLE = 5000;
-document.documentElement.style.setProperty('--cycle', CYCLE + 'ms');
-function show(i) {
-  ci = (i + shots.length) % shots.length;
-  shots.forEach((s, k) => s.classList.toggle('on', k === ci));
-  tabs.forEach((t, k) => { t.classList.remove('on'); t.setAttribute('aria-pressed', k === ci); if (k === ci) { void t.offsetWidth; t.classList.add('on'); } });
-}
-function play() { clearInterval(timer); if (!reduce) timer = setInterval(() => show(ci + 1), CYCLE); }
-tabs.forEach(t => t.addEventListener('click', () => { show(+t.dataset.i); play(); }));
-play();
-document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : play());
+/* ---------- One trip, six stops ----------
+   Wide screens: choosing a stop shows its text and its screens beside the line.
+   Phones (home.css): the line lies flat, every stop is open and the reader swipes along it. */
+const trip = $('.trip'), stops = $$('.stop', trip), flat = matchMedia('(max-width: 900px)');
+const openStop = li => stops.forEach(s => { const on = s === li; s.classList.toggle('on', on); $('button', s).setAttribute('aria-expanded', on || flat.matches); });
+stops.forEach(li => $('button', li).addEventListener('click', () => {
+  if (flat.matches) trip.scrollTo({ left: li.offsetLeft - stops[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+  else openStop(li);
+}));
+// links such as /#watch open their stop
+const openHash = () => { const li = stops.find(s => '#' + s.id === location.hash); if (li) openStop(li); };
+openHash(); addEventListener('hashchange', openHash);
+const atStop = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('here', e.isIntersecting)), { root: trip, threshold: .7 });
+stops.forEach(s => atStop.observe(s));
+flat.addEventListener('change', () => openStop($('.stop.on', trip)));
 
 /* ---------- Screens: light or dark, one switch for all phones ---------- */
 // dark screenshots are only downloaded once someone sees dark screens
@@ -244,6 +265,36 @@ if (film) {
     if (e.isIntersecting) { scene(fi); playFilm(); } else { clearInterval(ft); clearInterval(tick); }
   }), { threshold: .4 }).observe(film);
   if (reduce) scene(0);
+}
+
+/* ---------- Home form: start from here. The position never goes into the address (it would end up in server logs);
+   the route planner picks it up from this tab's session storage and deletes it. ---------- */
+const ask = $('form.ask'), here = ask && $('.ask-here', ask);
+if (here && navigator.geolocation) {
+  const from = ask.elements.from, note = $('.ask-note', ask);
+  const T = () => lang === 'de'
+    ? { here: 'Mein Standort', denied: 'Der Browser darf den Standort nicht verwenden. Erlaube ihn in den Website-Einstellungen oder gib den Start ein.', err: 'Der Standort konnte nicht bestimmt werden. Versuch es noch einmal oder gib den Start ein.' }
+    : { here: 'My location', denied: 'The browser is not allowed to use your location. Allow it in the site settings or type your origin.', err: 'Your location could not be determined. Try again or type your origin.' };
+  let me = null;
+  window.renderAskHere = () => { here.title = T().here; here.setAttribute('aria-label', T().here); if (me) from.value = T().here; note.textContent = ''; };
+  here.hidden = false;
+  from.addEventListener('input', () => { me = null; note.textContent = ''; });
+  here.addEventListener('click', () => {
+    if (here.getAttribute('aria-busy') === 'true') return;
+    here.setAttribute('aria-busy', 'true'); note.textContent = '';
+    navigator.geolocation.getCurrentPosition(p => {
+      here.removeAttribute('aria-busy');
+      me = { lat: +p.coords.latitude.toFixed(5), lon: +p.coords.longitude.toFixed(5) };
+      from.value = T().here;
+      if (!ask.elements.to.value) ask.elements.to.focus();
+    }, e => { here.removeAttribute('aria-busy'); note.textContent = e && e.code === 1 ? T().denied : T().err; }, { timeout: 15000, maximumAge: 60000 });
+  });
+  ask.addEventListener('submit', () => {
+    if (!me) return;
+    try { sessionStorage.setItem('publit-here', JSON.stringify({ ...me, t: Date.now() })); } catch (e) { /* the planner then asks for the location itself */ }
+    from.disabled = true; // only the destination goes into the address
+  });
+  addEventListener('pageshow', () => { from.disabled = false; if (from.value === T().here && !me) from.value = ''; });
 }
 
 applyLang();

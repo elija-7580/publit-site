@@ -144,7 +144,7 @@ def chrome_parts(lang, depth):
     up = "../" * depth
     top, foot = chrome.header(up, "features/"), chrome.footer(up)
     if lang == "en":
-        top, foot = translate(top, chrome.EN), translate(foot, chrome.EN)
+        top, foot = (chrome.english_links(translate(x, chrome.EN)) for x in (top, foot))
         top = top.replace('aria-label="Sprache / Language">EN<', 'aria-label="Sprache / Language">DE<')
     return top, foot
 
@@ -313,7 +313,7 @@ def outputs():
     for p in PAGES:
         out[f"wiki/{p['slug']}/index.html"] = topic_page(p, "de")
         out[f"en/wiki/{p['slug_en']}/index.html"] = topic_page(p, "en")
-    return out
+    return {rel: chrome.sign_head(text) for rel, text in out.items()}
 
 
 def main():

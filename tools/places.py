@@ -38,7 +38,7 @@ ROUTES = {"en": "routes", "de": "verbindungen"}
 VISITORS = {"en": "visitors", "de": "besucher"}  # guide for first-time visitors, inside HUB
 ASIA = [("zh-Hant", "zh-hant/", "繁體中文"), ("zh-Hans", "zh-hans/", "简体中文"), ("ja", "ja/", "日本語"), ("ko", "ko/", "한국어"), ("ar", "ar/", "العربية"), ("th", "th/", "ไทย")]  # visitor guide, tools/visitors_asia.py
 MAP = {"en": "map", "de": "karte"}
-MAP_DATE = "2026-12-21"  # lastmod of the live map pages: set it when the map or its texts change  # live map of stops and vehicles, inside HUB (assets/livemap.js)
+MAP_DATE = "2026-12-24"  # lastmod of the live map pages: set it when the map or its texts change  # live map of stops and vehicles, inside HUB (assets/livemap.js)
 GAPS = {"en": {"L": "local and regional buses", "C": "city buses", "M": "metro", "T": "trams", "F": "ferries", "S": "suburban trains"},
         "de": {"L": "Lokal- und Regionalbusse", "C": "Stadtbusse", "M": "U-Bahn", "T": "Straßenbahnen", "F": "Fähren", "S": "S-Bahnen"}}
 # English for the planner form, which the German pages carry as static text
@@ -158,7 +158,7 @@ def english(block):
     block = re.sub(r'(<[^>]*data-t="(\w+)"[^>]*>)[^<]*<', lambda m: m.group(1) + html.escape(chrome.EN.get(m.group(2), ""), quote=False) + "<"
                    if m.group(2) in chrome.EN else m.group(0), block)
     block = re.sub(r'(<span data-t-html="footDev">).*?</span>', lambda m: m.group(1) + chrome.EN["footDev"] + "</span>", block, flags=re.S)
-    return block.replace('href="../../oeffis/"', 'href="../../public-transport/"').replace('href="../../oeffis/karte/"', 'href="../../public-transport/map/"').replace('aria-label="Produkt"', 'aria-label="Product"') \
+    return chrome.english_links(block).replace('aria-label="Produkt"', 'aria-label="Product"') \
         .replace('aria-label="Für Unternehmen"', 'aria-label="Business"').replace('aria-label="Mehr"', 'aria-label="More"').replace('aria-label="Projekt"', 'aria-label="Project"')
 
 
@@ -197,7 +197,7 @@ def shell(lang, path, alt, title, desc, crumbs, body, graph, versions, rp_attrs=
     ld = json.dumps({"@context": "https://schema.org", "@graph": [page, crumb_ld, tool, *graph]}, ensure_ascii=False)
     ex = f"<script>window.PUBLIT_EXAMPLES = {json.dumps(examples, ensure_ascii=False)};</script>\n" if examples else ""
     t, d = esc(title), esc(desc)
-    return f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
+    return chrome.sign_head(f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
 <!-- SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich -->
 <!-- {MARK}. Edit tools/places.json or the script, then run it. -->
 <!doctype html>
@@ -248,7 +248,7 @@ def shell(lang, path, alt, title, desc, crumbs, body, graph, versions, rp_attrs=
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>
-'''
+''')
 
 
 def faq_block(lang, faq):
@@ -716,9 +716,10 @@ def visitors_page(lang, cities, versions):
 
 
 def map_at(city, zoom=14):
-    """?at= for the live map, centred on the city's main station."""
+    """#at= for the live map, centred on the city's main station. A fragment, because Google crawls every ?at= address
+    as a page of its own ("Alternative page with proper canonical tag")."""
     h = city["snap"]["hub"]
-    return f"?at={h['lat']:.4f},{h['lon']:.4f},{zoom}"
+    return f"#at={h['lat']:.4f},{h['lon']:.4f},{zoom}"
 
 
 def map_page(lang, cities, versions):

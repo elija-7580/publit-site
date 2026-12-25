@@ -101,6 +101,8 @@ subprocess.run([sys.executable, "tools/visitors_asia.py", "--check"], check=True
 subprocess.run([sys.executable, "tools/chrome.py", "--check"], check=True)
 # English home page /en/ matches index.html and the EN table in site.js
 subprocess.run([sys.executable, "tools/english_home.py", "--check"], check=True)
+# English pages under /en/ match their German originals and the texts in tools/landing_pages.json
+subprocess.run([sys.executable, "tools/english_pages.py", "--check"], check=True)
 # Google Search Console: no "Not found (404)" or "Page with redirect" from our own links. Template links in
 # scripts (href="${…}") are crawled as URLs, and internal links must hit a file or a folder with a slash.
 import posixpath
@@ -114,8 +116,8 @@ for f in [*Path(".").glob("**/*.html"), *Path(".").glob("**/*.js")]:
         continue
     for link in re.findall(r'(?:href|src)="([^"]*)"', re.sub(r"<script\b(?![^>]*ld\+json).*?</script>", "", text, flags=re.S)):
         # every ?q= address is crawled as a page of its own ("Alternative page with proper canonical tag"): link #q=
-        if re.search(r"routenplaner/\?q=", link) and "{search_term_string}" not in link:
-            raise SystemExit(f"{f}: link {link} should use routenplaner/#q=… (Google crawls each ?q= address)")
+        if (re.search(r"routenplaner/\?q=", link) and "{search_term_string}" not in link) or "?at=" in link:
+            raise SystemExit(f"{f}: link {link} should use #q=… or #at=… (Google crawls each ?q= and ?at= address)")
         target = link.split("#")[0].split("?")[0]
         if not target or re.match(r"[a-z]+:|//", target):
             continue

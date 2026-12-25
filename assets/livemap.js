@@ -85,8 +85,8 @@ const planner = (lat, lon, which) => `${BASE}routenplaner/?${which}=${(+lat).toF
 const langBtn = $('.lang');
 if (langBtn && SEC) langBtn.addEventListener('click', () => {
   try { localStorage.setItem('lang', LANG === 'de' ? 'en' : 'de'); } catch (e) {}
-  const at = new URLSearchParams(location.search).get('at');
-  location.href = SEC.dataset.alt + (at ? '?at=' + encodeURIComponent(at) : '');
+  const at = askedAt();
+  location.href = SEC.dataset.alt + (at ? '#at=' + at : '');
 });
 const top = $('.top');
 if (top) addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
@@ -120,9 +120,15 @@ function loadGL() {
   });
 }
 function hasGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
+// The place to show is in the fragment (#at=lat,lon,zoom): links to it are not crawled as pages of their own. ?at= still works.
+function askedAt() { return new URLSearchParams(location.hash.slice(1)).get('at') || new URLSearchParams(location.search).get('at') || ''; }
+function viewOf(s) {
+  const at = s.split(',').map(Number);
+  return at.length >= 2 && at.every(isFinite) && Math.abs(at[0]) <= 90 && Math.abs(at[1]) <= 180 ? { center: [at[1], at[0]], zoom: at[2] || 13 } : null;
+}
 function startView() {
-  const at = (new URLSearchParams(location.search).get('at') || ROOT.dataset.at || '').split(',').map(Number);
-  if (at.length >= 2 && at.every(isFinite) && Math.abs(at[0]) <= 90 && Math.abs(at[1]) <= 180) return { center: [at[1], at[0]], zoom: at[2] || 13 };
+  const v = viewOf(askedAt() || ROOT.dataset.at || '');
+  if (v) return v;
   return { center: [12.5, 49.5], zoom: innerWidth < 700 ? 3.4 : 4.2 };
 }
 const empty = () => ({ type: 'FeatureCollection', features: [] });
@@ -172,9 +178,11 @@ loadGL().then(() => {
 let moveT = 0;
 function keepURL() {
   const c = map.getCenter(), p = new URLSearchParams(location.search);
-  p.set('at', `${c.lat.toFixed(4)},${c.lng.toFixed(4)},${map.getZoom().toFixed(1)}`);
-  history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+  p.delete('at');
+  history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + `#at=${c.lat.toFixed(4)},${c.lng.toFixed(4)},${map.getZoom().toFixed(1)}`);
 }
+// the city links on this page only change the fragment
+addEventListener('hashchange', () => { const v = map && viewOf(new URLSearchParams(location.hash.slice(1)).get('at') || ''); if (v) { map.jumpTo(v); scrollTo({ top: 0 }); } });
 
 /* ---------- Vehicles: stop-to-stop segments, moved along their shape by the clock ---------- */
 const VEH_ZOOM = 9, STOP_ZOOM = 13.5;

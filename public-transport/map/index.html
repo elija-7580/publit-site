@@ -10,11 +10,11 @@
 <meta name="apple-itunes-app" content="app-id=6824481988">
 <title>Live public transport map of Europe: trains, trams, buses | Publit</title>
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f5f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/publit.svg">
-<link rel="stylesheet" href="../../site.css?v=dc3844b">
-<link rel="stylesheet" href="../../assets/livemap.css?v=b73f7a0">
+<link rel="stylesheet" href="../../site.css?v=2a3f999">
+<link rel="stylesheet" href="../../assets/livemap.css?v=900e751">
 <link rel="preconnect" href="https://api.transitous.org" crossorigin>
 <link rel="search" type="application/opensearchdescription+xml" title="Publit" href="/opensearch.xml">
 <meta name="description" content="Free live public transport map for Europe: watch trains, metros, trams and buses move, and tap any stop for departures and arrivals with delays and platforms. No sign-up, no ads.">
@@ -49,7 +49,7 @@
     <a href="../../abdeckung/" data-t="navCov">Coverage</a>
     <a href="../../wuensche/" data-t="navWishes">Wishes</a>
     <a class="nav-tickets" href="https://tickets.publit.eu/#/konto" data-tickets aria-label="Konto"><svg class="tk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0"/></svg><span class="tk-label" data-t="navAccount">Account</span><b class="tk-count" hidden></b></a>
-    <a class="nav-biz" href="../../partner/" data-t="navBiz">For business</a>
+    <a class="nav-biz" href="../../en/partner/" data-t="navBiz">For business</a>
     <button class="lang" type="button" aria-label="Sprache / Language">DE</button>
     <a class="nav-cta" href="../../#laden" data-t="navGet">Get the app</a>
     <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu"><svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary>
@@ -59,11 +59,11 @@
         <a href="../../abdeckung/" data-t="navCov">Coverage</a>
         <a href="../../wuensche/" data-t="navWishes">Wishes</a>
         <a href="https://tickets.publit.eu/#/konto" data-tickets><span><span class="tk-label" data-t="navAccount">Account</span><b class="tk-count" hidden></b></span></a>
-        <a href="../../partner/" data-t="navBiz">For business</a>
+        <a href="../../en/partner/" data-t="navBiz">For business</a>
         <hr>
         <a class="mnav-small" href="../../staedte/" data-t="navCities">For cities</a>
-        <a class="mnav-small" href="../../presse/" data-t="navPress">Press</a>
-        <a class="mnav-small" href="../../ueber/" data-t="navAbout">About Publit</a>
+        <a class="mnav-small" href="../../en/press/" data-t="navPress">Press</a>
+        <a class="mnav-small" href="../../en/about/" data-t="navAbout">About Publit</a>
         <a class="mnav-small" href="../../unterstuetzen/" data-t="navSupport">Support Publit</a>
         <a class="mnav-cta" href="../../#laden" data-t="navGet">Get the app</a>
       </div>
@@ -72,9 +72,11 @@
 </header>
 <main id="main">
 <section class="rp rp-place" data-lang="en" data-alt="../../oeffis/karte/" data-base="../../">
+<div class="signhead">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Publit</a> › <a href="../../public-transport/">Public transport in Europe</a> › <span>Live map</span></nav>
   <h1>Public transport map of Europe, live.</h1>
   <p class="rp-sub">See where trains, metros, trams and buses are right now, from Vienna to Lisbon. Tap a stop for its departures and arrivals, tap a vehicle for its whole trip with every stop, and plan a route from or to any stop. Free, no sign-up.</p>
+</div>
   <div class="lm" data-lang="en" data-base="../../">
     <div class="lm-map" id="lm-map" role="application" aria-label="Live map of public transport in Europe"></div>
     <div class="lm-top">
@@ -99,52 +101,52 @@
     <h2>Open the map in a city</h2>
     <p class="rp-note">Jump straight to the main station:</p>
     <div class="rp-routes">
-      <a class="rp-route" href="?at=52.3792,4.8994,14"><b>Amsterdam</b><span>Amsterdam Centraal</span></a>
-      <a class="rp-route" href="?at=41.3794,2.1406,14"><b>Barcelona</b><span>Barcelona Sants</span></a>
-      <a class="rp-route" href="?at=52.5250,13.3691,14"><b>Berlin</b><span>Berlin Hauptbahnhof</span></a>
-      <a class="rp-route" href="?at=46.4964,11.3588,14"><b>Bolzano</b><span>Bolzano/Bozen</span></a>
-      <a class="rp-route" href="?at=48.1581,17.1056,14"><b>Bratislava</b><span>Bratislava hl st</span></a>
-      <a class="rp-route" href="?at=45.6619,25.6136,14"><b>Brașov</b><span>Braşov</span></a>
-      <a class="rp-route" href="?at=47.5024,9.7398,14"><b>Bregenz</b><span>Bregenz Bahnhof</span></a>
-      <a class="rp-route" href="?at=49.1904,16.6123,14"><b>Brno</b><span>Brno hl.n.</span></a>
-      <a class="rp-route" href="?at=44.4464,26.0742,14"><b>Bucharest</b><span>București Nord</span></a>
-      <a class="rp-route" href="?at=47.5004,19.0846,14"><b>Budapest</b><span>Budapest-Keleti</span></a>
-      <a class="rp-route" href="?at=46.7850,23.5872,14"><b>Cluj-Napoca</b><span>Cluj Napoca</span></a>
-      <a class="rp-route" href="?at=47.5199,21.6297,14"><b>Debrecen</b><span>Debrecen</span></a>
-      <a class="rp-route" href="?at=53.3513,-6.2497,14"><b>Dublin</b><span>Dublin Connolly</span></a>
-      <a class="rp-route" href="?at=43.7769,11.2474,14"><b>Florence</b><span>Firenze Santa Maria Novella</span></a>
-      <a class="rp-route" href="?at=47.0725,15.4175,14"><b>Graz</b><span>Graz Hbf</span></a>
-      <a class="rp-route" href="?at=47.6822,17.6356,14"><b>Győr</b><span>Győr</span></a>
-      <a class="rp-route" href="?at=47.1654,27.5697,14"><b>Iași</b><span>Iași</span></a>
-      <a class="rp-route" href="?at=47.2635,11.4003,14"><b>Innsbruck</b><span>Innsbruck Hbf</span></a>
-      <a class="rp-route" href="?at=46.6162,14.3131,14"><b>Klagenfurt</b><span>Klagenfurt Hbf</span></a>
-      <a class="rp-route" href="?at=48.2907,14.2912,14"><b>Linz</b><span>Linz/Donau Hauptbahnhof</span></a>
-      <a class="rp-route" href="?at=38.7676,-9.1013,14"><b>Lisbon</b><span>Lisboa Oriente</span></a>
-      <a class="rp-route" href="?at=46.0587,14.5129,14"><b>Ljubljana</b><span>Ljubljana railway station</span></a>
-      <a class="rp-route" href="?at=51.5309,-0.1229,14"><b>London</b><span>London King&#x27;s Cross</span></a>
-      <a class="rp-route" href="?at=46.5622,15.6580,14"><b>Maribor</b><span>Maribor</span></a>
-      <a class="rp-route" href="?at=48.1399,11.5575,14"><b>Munich</b><span>München Hbf</span></a>
-      <a class="rp-route" href="?at=49.4458,11.0821,14"><b>Nuremberg</b><span>Nürnberg Hbf</span></a>
-      <a class="rp-route" href="?at=49.5935,17.2785,14"><b>Olomouc</b><span>Olomouc hl.n.</span></a>
-      <a class="rp-route" href="?at=49.8521,18.2673,14"><b>Ostrava</b><span>Ostrava hl.n.</span></a>
-      <a class="rp-route" href="?at=48.8446,2.3752,14"><b>Paris</b><span>Paris Gare de Lyon</span></a>
-      <a class="rp-route" href="?at=42.1344,24.7414,14"><b>Plovdiv</b><span>Plovdiv</span></a>
-      <a class="rp-route" href="?at=50.0835,14.4359,14"><b>Prague</b><span>Praha hl.n.</span></a>
-      <a class="rp-route" href="?at=49.0117,12.0996,14"><b>Regensburg</b><span>Regensburg Hbf</span></a>
-      <a class="rp-route" href="?at=45.3300,14.4303,14"><b>Rijeka</b><span>Rijeka</span></a>
-      <a class="rp-route" href="?at=41.9005,12.5020,14"><b>Rome</b><span>Roma Termini</span></a>
-      <a class="rp-route" href="?at=47.8131,13.0451,14"><b>Salzburg</b><span>Salzburg Hbf</span></a>
-      <a class="rp-route" href="?at=42.7102,23.3222,14"><b>Sofia</b><span>Sofia Central Station</span></a>
-      <a class="rp-route" href="?at=43.5047,16.4430,14"><b>Split</b><span>Split</span></a>
-      <a class="rp-route" href="?at=48.2082,15.6240,14"><b>St. Pölten</b><span>St.Pölten Hbf</span></a>
-      <a class="rp-route" href="?at=45.7506,21.2075,14"><b>Timișoara</b><span>Timișoara Nord</span></a>
-      <a class="rp-route" href="?at=43.1983,27.9120,14"><b>Varna</b><span>Varna</span></a>
-      <a class="rp-route" href="?at=45.4424,12.3197,14"><b>Venice</b><span>Venezia Santa Lucia</span></a>
-      <a class="rp-route" href="?at=48.1852,16.3764,14"><b>Vienna</b><span>Wien Hauptbahnhof</span></a>
-      <a class="rp-route" href="?at=46.6182,13.8486,14"><b>Villach</b><span>Villach Hbf</span></a>
-      <a class="rp-route" href="?at=47.8113,16.2336,14"><b>Wiener Neustadt</b><span>Wiener Neustadt Hbf</span></a>
-      <a class="rp-route" href="?at=45.8044,15.9791,14"><b>Zagreb</b><span>Zagreb Glavni kolodvor</span></a>
-      <a class="rp-route" href="?at=47.3781,8.5375,14"><b>Zurich</b><span>Zürich HB</span></a>
+      <a class="rp-route" href="#at=52.3792,4.8994,14"><b>Amsterdam</b><span>Amsterdam Centraal</span></a>
+      <a class="rp-route" href="#at=41.3794,2.1406,14"><b>Barcelona</b><span>Barcelona Sants</span></a>
+      <a class="rp-route" href="#at=52.5250,13.3691,14"><b>Berlin</b><span>Berlin Hauptbahnhof</span></a>
+      <a class="rp-route" href="#at=46.4964,11.3588,14"><b>Bolzano</b><span>Bolzano/Bozen</span></a>
+      <a class="rp-route" href="#at=48.1581,17.1056,14"><b>Bratislava</b><span>Bratislava hl st</span></a>
+      <a class="rp-route" href="#at=45.6619,25.6136,14"><b>Brașov</b><span>Braşov</span></a>
+      <a class="rp-route" href="#at=47.5024,9.7398,14"><b>Bregenz</b><span>Bregenz Bahnhof</span></a>
+      <a class="rp-route" href="#at=49.1904,16.6123,14"><b>Brno</b><span>Brno hl.n.</span></a>
+      <a class="rp-route" href="#at=44.4464,26.0742,14"><b>Bucharest</b><span>București Nord</span></a>
+      <a class="rp-route" href="#at=47.5004,19.0846,14"><b>Budapest</b><span>Budapest-Keleti</span></a>
+      <a class="rp-route" href="#at=46.7850,23.5872,14"><b>Cluj-Napoca</b><span>Cluj Napoca</span></a>
+      <a class="rp-route" href="#at=47.5199,21.6297,14"><b>Debrecen</b><span>Debrecen</span></a>
+      <a class="rp-route" href="#at=53.3513,-6.2497,14"><b>Dublin</b><span>Dublin Connolly</span></a>
+      <a class="rp-route" href="#at=43.7769,11.2474,14"><b>Florence</b><span>Firenze Santa Maria Novella</span></a>
+      <a class="rp-route" href="#at=47.0725,15.4175,14"><b>Graz</b><span>Graz Hbf</span></a>
+      <a class="rp-route" href="#at=47.6822,17.6356,14"><b>Győr</b><span>Győr</span></a>
+      <a class="rp-route" href="#at=47.1654,27.5697,14"><b>Iași</b><span>Iași</span></a>
+      <a class="rp-route" href="#at=47.2635,11.4003,14"><b>Innsbruck</b><span>Innsbruck Hbf</span></a>
+      <a class="rp-route" href="#at=46.6162,14.3131,14"><b>Klagenfurt</b><span>Klagenfurt Hbf</span></a>
+      <a class="rp-route" href="#at=48.2907,14.2912,14"><b>Linz</b><span>Linz/Donau Hauptbahnhof</span></a>
+      <a class="rp-route" href="#at=38.7676,-9.1013,14"><b>Lisbon</b><span>Lisboa Oriente</span></a>
+      <a class="rp-route" href="#at=46.0587,14.5129,14"><b>Ljubljana</b><span>Ljubljana railway station</span></a>
+      <a class="rp-route" href="#at=51.5309,-0.1229,14"><b>London</b><span>London King&#x27;s Cross</span></a>
+      <a class="rp-route" href="#at=46.5622,15.6580,14"><b>Maribor</b><span>Maribor</span></a>
+      <a class="rp-route" href="#at=48.1399,11.5575,14"><b>Munich</b><span>München Hbf</span></a>
+      <a class="rp-route" href="#at=49.4458,11.0821,14"><b>Nuremberg</b><span>Nürnberg Hbf</span></a>
+      <a class="rp-route" href="#at=49.5935,17.2785,14"><b>Olomouc</b><span>Olomouc hl.n.</span></a>
+      <a class="rp-route" href="#at=49.8521,18.2673,14"><b>Ostrava</b><span>Ostrava hl.n.</span></a>
+      <a class="rp-route" href="#at=48.8446,2.3752,14"><b>Paris</b><span>Paris Gare de Lyon</span></a>
+      <a class="rp-route" href="#at=42.1344,24.7414,14"><b>Plovdiv</b><span>Plovdiv</span></a>
+      <a class="rp-route" href="#at=50.0835,14.4359,14"><b>Prague</b><span>Praha hl.n.</span></a>
+      <a class="rp-route" href="#at=49.0117,12.0996,14"><b>Regensburg</b><span>Regensburg Hbf</span></a>
+      <a class="rp-route" href="#at=45.3300,14.4303,14"><b>Rijeka</b><span>Rijeka</span></a>
+      <a class="rp-route" href="#at=41.9005,12.5020,14"><b>Rome</b><span>Roma Termini</span></a>
+      <a class="rp-route" href="#at=47.8131,13.0451,14"><b>Salzburg</b><span>Salzburg Hbf</span></a>
+      <a class="rp-route" href="#at=42.7102,23.3222,14"><b>Sofia</b><span>Sofia Central Station</span></a>
+      <a class="rp-route" href="#at=43.5047,16.4430,14"><b>Split</b><span>Split</span></a>
+      <a class="rp-route" href="#at=48.2082,15.6240,14"><b>St. Pölten</b><span>St.Pölten Hbf</span></a>
+      <a class="rp-route" href="#at=45.7506,21.2075,14"><b>Timișoara</b><span>Timișoara Nord</span></a>
+      <a class="rp-route" href="#at=43.1983,27.9120,14"><b>Varna</b><span>Varna</span></a>
+      <a class="rp-route" href="#at=45.4424,12.3197,14"><b>Venice</b><span>Venezia Santa Lucia</span></a>
+      <a class="rp-route" href="#at=48.1852,16.3764,14"><b>Vienna</b><span>Wien Hauptbahnhof</span></a>
+      <a class="rp-route" href="#at=46.6182,13.8486,14"><b>Villach</b><span>Villach Hbf</span></a>
+      <a class="rp-route" href="#at=47.8113,16.2336,14"><b>Wiener Neustadt</b><span>Wiener Neustadt Hbf</span></a>
+      <a class="rp-route" href="#at=45.8044,15.9791,14"><b>Zagreb</b><span>Zagreb Glavni kolodvor</span></a>
+      <a class="rp-route" href="#at=47.3781,8.5375,14"><b>Zurich</b><span>Zürich HB</span></a>
     </div>
   </div>
   <div class="rp-info" id="faq">
@@ -163,12 +165,16 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=dc3844b" defer></script>
-  <div class="foot-grid">
-    <div class="foot-brand">
-      <a class="brand" href="../../" aria-label="Publit"><svg viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><g transform="translate(-38 -18)"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" fill="none" stroke="currentColor" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/><circle cx="550" cy="420" r="58" fill="#ffc531"/></g></svg><span>publit</span></a>
+  <script src="/account.js?v=2a3f999" defer></script>
+  <script src="/line.js?v=a44dbbe" defer></script>
+  <div class="foot-sign">
+    <a class="foot-word" href="../../" aria-label="Publit"><svg class="big-p" data-x=".1429" data-y=".93" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
+    <div class="foot-claim">
       <p data-t="footClaim">One app for local and long-distance public transport across Europe. Made in Vienna, open source.</p>
+      <a class="key" href="../../#laden" data-t="navGet">Get the app</a>
     </div>
+  </div>
+  <div class="foot-grid">
     <nav class="foot-col" aria-label="Product">
       <b data-t="fProd">Product</b>
       <a href="../../features/" data-t="navFeat">Features</a>
@@ -182,24 +188,24 @@
     </nav>
     <nav class="foot-col" aria-label="Business">
       <b data-t="fBiz">Business</b>
-      <a href="../../partner/" data-t="footOps">Transit operators</a>
+      <a href="../../en/partner/" data-t="footOps">Transit operators</a>
       <a href="../../staedte/" data-t="navCities">For cities</a>
-      <a href="../../presse/" data-t="footPress">Press</a>
+      <a href="../../en/press/" data-t="footPress">Press</a>
       <a href="mailto:support@publit.eu" data-t="footContact">Contact</a>
     </nav>
     <nav class="foot-col" aria-label="More">
       <b data-t="fMore">More</b>
-      <a href="../../oeffi-app-wien/" data-t="footVienna">Vienna transit app</a>
-      <a href="../../oeffis-europa/" data-t="footEurope">Transit app for Europe</a>
+      <a href="../../en/vienna-transit-app/" data-t="footVienna">Vienna transit app</a>
+      <a href="../../en/public-transport-app-europe/" data-t="footEurope">Transit app for Europe</a>
       <a href="../../public-transport/" data-t="footCountries">Route planner by country</a>
-      <a href="../../klimaticket-deutschlandticket/" data-t="footTickets">KlimaTicket &amp; Deutschlandticket</a>
-      <a href="../../alternativen/" data-t="footAlt">Alternatives &amp; comparisons</a>
-      <a href="../../ratgeber/" data-t="footGuides">Guides</a>
+      <a href="../../en/klimaticket-deutschlandticket-app/" data-t="footTickets">KlimaTicket &amp; Deutschlandticket</a>
+      <a href="../../en/best-public-transport-apps-europe/" data-t="footAlt">Alternatives &amp; comparisons</a>
+      <a href="../../en/guides/" data-t="footGuides">Guides</a>
       <a href="https://transitous.org/sources/" data-t="footSources">Data sources</a>
     </nav>
     <nav class="foot-col" aria-label="Project">
       <b data-t="fProj">Project</b>
-      <a href="../../ueber/" data-t="navAbout">About Publit</a>
+      <a href="../../en/about/" data-t="navAbout">About Publit</a>
       <a href="../../unterstuetzen/" data-t="navSupport">Support Publit</a>
       <a href="https://github.com/elija-7580/Publit">GitHub iOS</a>
       <a href="https://github.com/elija-7580/Publit/tree/main/android">GitHub Android</a>
@@ -214,7 +220,7 @@
   </div>
 </footer>
 <script>window.PUBLIT_NAV_EN = {};</script>
-<script src="../../assets/livemap.js?v=b73f7a0" defer></script>
+<script src="../../assets/livemap.js?v=900e751" defer></script>
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>

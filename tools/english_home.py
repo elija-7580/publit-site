@@ -18,6 +18,8 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+import chrome
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "en" / "index.html"
 BASE = "https://publit.eu/"
@@ -31,6 +33,8 @@ FEATURES = ["Departures nearby", "Route planning across borders", "Live trip wit
 KNOWS = ["Public transport", "Journey planning", "Route planning", "Real-time data", "GTFS", "GTFS-RT", "Open source"]
 # alt texts and aria-labels have no data-t key; English for the ones on the home page
 ATTRS = {
+    "Mein Standort": "My location",
+    "Liniennetz zum Antippen": "Network map: tap two cities",
     "Elija Friedrich-Ulrich arbeitet am Laptop an Publit": "Elija Friedrich-Ulrich working on Publit on a laptop",
     "Elija Friedrich-Ulrich zeigt Publit auf dem iPhone": "Elija Friedrich-Ulrich showing Publit on an iPhone",
     "Elija Friedrich-Ulrich, Gründer von Publit": "Elija Friedrich-Ulrich, founder of Publit",
@@ -39,6 +43,10 @@ ATTRS = {
     "Publit: Live-Fahrt": "Publit: live trip",
     "Publit: Route mit allen Schritten": "Publit: route with every step",
     "Publit: Verbindungen planen": "Publit: plan connections",
+    "Fotos": "Photos",
+    "Publit: abgelegte Tickets": "Publit: stored tickets",
+    "Publit auf der Apple Watch": "Publit on the Apple Watch",
+    "Öffis nach Stadt und Ratgeber": "Public transport by city, and guides",
     "Für Unternehmen": "For business", "Für wen ist Publit": "Who Publit is for", "Hell / Dunkel": "Light / Dark",
     "Karte der Abdeckung von Transitous weltweit": "Map of Transitous coverage worldwide",
     "Kontakt": "Contact", "Konto": "Account", "Mehr": "More", "Produkt": "Product", "Projekt": "Project",
@@ -179,7 +187,7 @@ def build():
         if not n:
             raise SystemExit(f"index.html: {pattern} not found")
     head = head.replace('<html lang="de">', '<html lang="en">', 1)
-    page = up_one_level(translate(head + "</head>" + body, en))
+    page = chrome.english_links(up_one_level(translate(head + "</head>" + body, en)))
     for de, eng in ATTRS.items():
         page = re.sub(rf'\b(alt|aria-label)="{re.escape(html.escape(de))}"', rf'\1="{html.escape(eng)}"', page)
     page = page.replace("<!doctype html>",
