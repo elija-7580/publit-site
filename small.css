@@ -13,6 +13,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid cur
 .testpage main{padding-top:0;max-width:600px}
 .testpage .head{padding:22px 0 40px;background:var(--sign-bg);color:var(--sign-ink);box-shadow:0 0 0 100vmax var(--sign-bg);clip-path:inset(0 -100vmax)}
 .testpage .head :is(.brand,h1){color:var(--sign-ink)}
+.testpage .head .brand{font-size:29px}.testpage .head .brand svg{width:30px;height:45px}
 .testpage .head .brand path{stroke:currentColor}
 .testpage .head .brand circle{fill:#fff}
 .testpage .head h1{margin:38px 0 14px;font-size:clamp(36px,10vw,56px);line-height:1.02}
@@ -29,9 +30,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid cur
 .testpage .btn:active{transform:scale(.97)}
 
 /* legal pages: the text is a sheet that lies half on the sign */
-.legal{background:linear-gradient(var(--sign-bg),var(--sign-bg)) 0 0/100% 200px no-repeat var(--bg)}
+.legal{background:linear-gradient(var(--sign-bg),var(--sign-bg)) 0 0/100% 200px no-repeat,linear-gradient(var(--sign-bg),var(--sign-bg)) 0 100%/100% 150px no-repeat var(--bg)}
 .legal header{padding-top:18px;padding-bottom:14px}
-.legal header a{color:var(--sign-ink);font-size:19px}
+.legal header a{color:var(--sign-ink);font-size:27px;letter-spacing:-.035em;gap:0}
+.legal header a svg{width:64px;height:64px;margin:-8px -11px -8px -20px}
+.legal footer{padding-top:22px;color:var(--sign-soft)}
+.legal footer a{color:inherit}
 .legal header circle{fill:#fff}
 .legal .switch button{border:2px solid var(--sign-ink);background:transparent;color:var(--sign-ink);border-radius:10px;min-height:38px;font-weight:600}
 .legal .switch button[aria-pressed=true]{background:var(--sign-ink);color:var(--sign-bg)}
@@ -40,6 +44,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid cur
 .legal h2{font-weight:800;font-size:21px;line-height:1.25}
 .legal .lead{border:0;border-radius:10px;padding:14px 16px;background:color-mix(in srgb,#ffc531 24%,var(--card))}
 @media (prefers-color-scheme:dark){.legal .lead{background:color-mix(in srgb,#ffc531 11%,var(--card))}.testpage .head .brand circle,.legal header circle{fill:#ffc531}.testpage .head .brand path,.legal header path{stroke:#f2f2f0}}
+
+/* every small page ends like the others: the five lines of the network */
+.legal,.testpage{position:relative}
+.legal::after,.testpage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;background:linear-gradient(#d3311f 0 4px,#1469bd 4px 8px,#187a43 8px 12px,#ee7f1a 12px 16px,#8a50a8 16px)}
+.testpage footer{padding-bottom:52px}
+.legal footer{padding-bottom:44px}
 
 /* open: the card of a shared trip or stop */
 .shared{--accent:#111;background:var(--sign-bg)}

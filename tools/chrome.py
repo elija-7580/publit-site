@@ -37,6 +37,9 @@ EN = {
 LOGO = ('<svg viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><g transform="translate(-38 -18)">'
         '<path d="M400 790 V420 a150 150 0 1 1 150 150 H400" fill="none" stroke="currentColor" stroke-width="96" '
         'stroke-linecap="round" stroke-linejoin="round"/><circle cx="550" cy="420" r="58" fill="#ffc531"/></g></svg>')
+# The P the line ends in; data-x and data-y say where the foot of its stem is (line.js)
+BIG_P = ('<svg class="big-p" data-x=".1429" data-y=".93" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true">'
+         '<path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg>')
 # The passenger's account on tickets.publit.eu (all tickets, past ones too). Buying starts in the route planner.
 ACCOUNT = ('<svg class="tk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0"/></svg>')
@@ -146,11 +149,14 @@ def footer(prefix):
     return f'''<footer class="foot">
   <script src="/account.js?v={asset_version()}" defer></script>
   <script src="/line.js?v={line_version()}" defer></script>
-  <div class="foot-grid">
-    <div class="foot-brand">
-      <a class="brand" href="{home}" aria-label="Publit">{LOGO}<span>publit</span></a>
+  <div class="foot-sign">
+    <a class="foot-word" href="{home}" aria-label="Publit">{BIG_P}<span aria-hidden="true">publit</span></a>
+    <div class="foot-claim">
       <p data-t="footClaim">Eine App für Nah- und Fernverkehr in ganz Europa. Entwickelt in Wien, Open Source.</p>
+      <a class="key" href="{prefix}#laden" data-t="navGet">App laden</a>
     </div>
+  </div>
+  <div class="foot-grid">
     <nav class="foot-col" aria-label="Produkt">
       <b data-t="fProd">Produkt</b>
       <a href="{prefix}features/" data-t="navFeat">Funktionen</a>
