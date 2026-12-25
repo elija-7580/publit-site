@@ -37,8 +37,8 @@ EN = {
 LOGO = ('<svg viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><g transform="translate(-38 -18)">'
         '<path d="M400 790 V420 a150 150 0 1 1 150 150 H400" fill="none" stroke="currentColor" stroke-width="96" '
         'stroke-linecap="round" stroke-linejoin="round"/><circle cx="550" cy="420" r="58" fill="#ffc531"/></g></svg>')
-# The P the line ends in; data-x and data-y say where the foot of its stem is (line.js)
-BIG_P = ('<svg class="big-p" data-x=".1429" data-y=".93" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true">'
+# The big P at the end of a page; it draws itself once it is in view (line.js)
+BIG_P = ('<svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true">'
          '<path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg>')
 # The passenger's account on tickets.publit.eu (all tickets, past ones too). Buying starts in the route planner.
 ACCOUNT = ('<svg class="tk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
@@ -74,7 +74,7 @@ def english_links(text):
 
 
 NAV = [("features/", "navFeat", "Funktionen"), ("routenplaner/", "navRoute", "Routenplaner"),
-       ("abdeckung/", "navCov", "Abdeckung"), ("wuensche/", "navWishes", "Wünsche")]
+       ("abdeckung/", "navCov", "Abdeckung")]
 
 
 def header(prefix, current=""):
@@ -101,6 +101,7 @@ def header(prefix, current=""):
         <a href="{TICKETS}#/konto" data-tickets><span><span class="tk-label" data-t="navAccount">Konto</span><b class="tk-count" hidden></b></span></a>
         <a href="{prefix}partner/" data-t="navBiz">Für Unternehmen</a>
         <hr>
+        <a class="mnav-small" href="{prefix}wuensche/" data-t="navWishes">Wünsche</a>
         <a class="mnav-small" href="{prefix}staedte/" data-t="navCities">Für Städte</a>
         <a class="mnav-small" href="{prefix}presse/" data-t="navPress">Presse</a>
         <a class="mnav-small" href="{prefix}ueber/" data-t="navAbout">Über Publit</a>
@@ -113,7 +114,7 @@ def header(prefix, current=""):
 
 
 def line_version():
-    """The ?v= of line.js, the line from the logo that runs through every page."""
+    """The ?v= of line.js, the line that leaves the logo and runs down the sign."""
     import hashlib
     return hashlib.sha1((ROOT / "line.js").read_bytes()).hexdigest()[:7]
 

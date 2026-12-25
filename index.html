@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/publit.svg">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/overpass-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=2a3f999">
-<link rel="stylesheet" href="home.css?v=a05e011">
+<link rel="stylesheet" href="site.css?v=f3fe119">
+<link rel="stylesheet" href="home.css?v=e532571">
 <script>/* the store that fits the phone comes first */(u=>{const c=document.documentElement.classList;if(/Android/i.test(u))c.add('is-android');else if(/iPhone|iPad/i.test(u))c.add('is-ios')})(navigator.userAgent)</script>
 <meta name="description" content="Publit plant deine Fahrt mit Öffis und Bahn durch ganz Europa und begleitet dich bis zum Aussteigen. Kostenlos, Open Source, für iPhone und Android. Mit Routenplaner im Browser.">
 <link rel="canonical" href="https://publit.eu/">
@@ -49,7 +49,6 @@
     <a href="features/" data-t="navFeat">Funktionen</a>
     <a href="routenplaner/" data-t="navRoute">Routenplaner</a>
     <a href="abdeckung/" data-t="navCov">Abdeckung</a>
-    <a href="wuensche/" data-t="navWishes">Wünsche</a>
     <a class="nav-tickets" href="https://tickets.publit.eu/#/konto" data-tickets aria-label="Konto"><svg class="tk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0"/></svg><span class="tk-label" data-t="navAccount">Konto</span><b class="tk-count" hidden></b></a>
     <a class="nav-biz" href="partner/" data-t="navBiz">Für Unternehmen</a>
     <button class="lang" type="button" aria-label="Sprache / Language">EN</button>
@@ -59,10 +58,10 @@
         <a href="features/" data-t="navFeat">Funktionen</a>
         <a href="routenplaner/" data-t="navRoute">Routenplaner</a>
         <a href="abdeckung/" data-t="navCov">Abdeckung</a>
-        <a href="wuensche/" data-t="navWishes">Wünsche</a>
         <a href="https://tickets.publit.eu/#/konto" data-tickets><span><span class="tk-label" data-t="navAccount">Konto</span><b class="tk-count" hidden></b></span></a>
         <a href="partner/" data-t="navBiz">Für Unternehmen</a>
         <hr>
+        <a class="mnav-small" href="wuensche/" data-t="navWishes">Wünsche</a>
         <a class="mnav-small" href="staedte/" data-t="navCities">Für Städte</a>
         <a class="mnav-small" href="presse/" data-t="navPress">Presse</a>
         <a class="mnav-small" href="ueber/" data-t="navAbout">Über Publit</a>
@@ -99,7 +98,7 @@
   <div class="netz" role="group" aria-label="Liniennetz zum Antippen"></div>
 </section>
 
-<section class="numbers band" aria-label="Publit in Zahlen">
+<section class="numbers" aria-label="Publit in Zahlen">
   <ul>
     <li><b data-t="st1n">3.000</b><span data-t="st1">Menschen nutzen Publit</span></li>
     <li><b data-t="st2n">1.400</b><span data-t="st2">Downloads an einem einzigen Tag</span></li>
@@ -110,22 +109,15 @@
 
 <!-- One trip as a line with six stops. Wide screens: a line map with the screens beside it.
      Phones: the same line lies flat and you swipe along it. -->
-<section class="trip-sec" data-line="wide" aria-labelledby="trip-title">
+<section class="trip-sec" aria-labelledby="trip-title">
   <div class="trip-head">
     <h2 id="trip-title" data-t="tripTitle">Eine Fahrt mit Publit.</h2>
-    <button class="theme" type="button" aria-label="Hell / Dunkel"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><b data-t="light">Hell</b></span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><b data-t="dark">Dunkel</b></span></button>
   </div>
   <ol class="trip">
   <li id="nearby" class="stop on">
     <h3><button type="button" aria-expanded="true" aria-controls="nearby-text"><span data-t="f1Title">Was fährt jetzt?</span></button></h3>
     <div class="stop-text" id="nearby-text">
       <p data-t="f1Text">Öffne Publit und sieh sofort die nächsten Abfahrten um dich herum: Linie, Richtung, Steig und die Minuten bis zur Abfahrt. Live-Zeiten und Verspätungen stehen direkt daneben.</p>
-      <ul>
-        <li data-t="f1a">Stationen antippen, Route hin mit einem Tipp</li>
-        <li data-t="f1b">Filter nach U-Bahn, Tram, Bus, Fähre</li>
-        <li data-t="f1c">Ist die Haltestelle weit weg, steht die Gehzeit dabei</li>
-        <li data-t="f1d">Auf der Karte Cafés, Apotheken oder Supermärkte in der Nähe finden</li>
-      </ul>
     </div>
     <div class="stop-screens"><div class="phone"><img data-lang-src src="assets/app/web-nearby.webp" alt="Publit: Abfahrten in der Nähe" width="600" height="1305" loading="lazy"><img data-lang-src class="dark" data-src="assets/app/web-nearby-dark.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img data-lang-src src="assets/app/web-nearby-android.webp" alt="" width="600" height="1336" loading="lazy"><img data-lang-src class="dark" data-src="assets/app/web-nearby-android-dark.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
   </li>
@@ -133,11 +125,6 @@
     <h3><button type="button" aria-expanded="false" aria-controls="plan-text"><span data-t="f2Title">Alle Wege auf einer Zeitachse.</span></button></h3>
     <div class="stop-text" id="plan-text">
       <p data-t="f2Text">Publit legt jede Verbindung auf dieselbe Zeitachse. So siehst du auf einen Blick, welche früher ankommt, wo du umsteigst und wo es knapp wird.</p>
-      <ul>
-        <li data-t="f2a">Knappe Umstiege sind markiert</li>
-        <li data-t="f2b">Die letzte Verbindung des Abends finden</li>
-        <li data-t="f2c">Zu Fuß, Rad und Auto zum Vergleich</li>
-      </ul>
     </div>
     <div class="stop-screens"><div class="phone"><img data-lang-src src="assets/app/web-plan.webp" alt="Publit: Verbindungen planen" width="600" height="1305" loading="lazy"><img data-lang-src class="dark" data-src="assets/app/web-plan-dark.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img data-lang-src src="assets/app/web-plan-android.webp" alt="" width="600" height="1336" loading="lazy"><img data-lang-src class="dark" data-src="assets/app/web-plan-android-dark.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
   </li>
@@ -145,11 +132,6 @@
     <h3><button type="button" aria-expanded="false" aria-controls="route-text"><span data-t="f3Title">Wissen, wann’s losgeht.</span></button></h3>
     <div class="stop-text" id="route-text">
       <p data-t="f3Text">Jede Route zeigt, wann du losgehen musst und wann du ankommst, dazu alle Schritte mit Steig, Haltestellen und Verspätungen.</p>
-      <ul>
-        <li data-t="f3a">Erinnerung zum Losgehen und Aussteigen</li>
-        <li data-t="f3b">In den Kalender oder als Link teilen</li>
-        <li data-t="f3c">Tickets direkt an die Fahrt hängen</li>
-      </ul>
     </div>
     <div class="stop-screens"><div class="phone"><img data-lang-src src="assets/app/web-route.webp" alt="Publit: Route mit allen Schritten" width="600" height="1305" loading="lazy"><img data-lang-src class="dark" data-src="assets/app/web-route-dark.webp" alt="" width="600" height="1305" loading="lazy"></div></div>
   </li>
@@ -157,11 +139,6 @@
     <h3><button type="button" aria-expanded="false" aria-controls="live-text"><span data-t="f4Title">Von hier bis zum Aussteigen.</span></button></h3>
     <div class="stop-text" id="live-text">
       <p data-t="f4Text">Während der Fahrt zeigt Publit groß an, welche Linie du nimmst, wie lange es noch dauert und wo du aussteigst. Verspätungen und Gleiswechsel siehst du sofort, auch auf dem Sperrbildschirm und in der Dynamic Island.</p>
-      <ul>
-        <li data-t="f4a">Die ganze Fahrt im Überblick</li>
-        <li data-t="f4b">Neue Verbindung ab hier</li>
-        <li data-t="f4c">Erinnerung zum Aussteigen</li>
-      </ul>
     </div>
     <div class="stop-screens"><div class="film"><div class="phone" data-film>
       <div class="slide on"><img data-lang-src src="assets/app/web-live-up.webp" alt="" loading="lazy" width="600" height="1305"><img data-lang-src class="dark" data-src="assets/app/web-live-up-dark.webp" alt="" loading="lazy" width="600" height="1305"></div>
@@ -176,11 +153,6 @@
     <h3><button type="button" aria-expanded="false" aria-controls="tickets-text"><span data-t="f5Title">Das Ticket ist schon da.</span></button></h3>
     <div class="stop-text" id="tickets-text">
       <p data-t="f5Text">Füge Tickets aus einem PDF, Foto oder Screenshot hinzu. Publit liest die Angaben auf deinem iPhone aus und lädt dabei nichts hoch. Bei der Kontrolle ist der Code sofort da.</p>
-      <ul>
-        <li data-t="f5a">Klimaticket, Deutschlandticket, Einzelfahrten</li>
-        <li data-t="f5b">Code hell und groß für die Kontrolle</li>
-        <li data-t="f5c">Bald: Tickets direkt in Publit kaufen</li>
-      </ul>
     </div>
     <div class="stop-screens"><div class="phone"><img data-lang-src src="assets/app/web-passes.webp" alt="Publit: abgelegte Tickets" width="600" height="1305" loading="lazy"></div></div>
   </li>
@@ -188,11 +160,6 @@
     <h3><button type="button" aria-expanded="false" aria-controls="watch-text"><span data-t="wTitle">Am Handgelenk.</span></button></h3>
     <div class="stop-text" id="watch-text">
       <p data-t="wText">Die Apple-Watch-App zeigt die Abfahrten in der Nähe und begleitet dich durch die Fahrt: welche Linie, wie lange noch, wo du aussteigst. Ein Tippen aufs Handgelenk erinnert dich ans Aussteigen.</p>
-      <ul>
-        <li data-t="wa">Abfahrten in der Nähe, auch ohne iPhone in der Hand</li>
-        <li data-t="wb">Live-Fahrt mit Umstiegen und Steig</li>
-        <li data-t="wc">Tickets mit Code direkt auf der Uhr</li>
-      </ul>
     </div>
     <div class="stop-screens"><div class="watches"><img data-lang-src src="assets/app/watch-nearby.webp" alt="Publit auf der Apple Watch" loading="lazy" width="628" height="1000"><img data-lang-src src="assets/app/watch-leg.webp" alt="" loading="lazy" width="628" height="1000"></div></div>
   </li>
@@ -219,26 +186,11 @@
     <p class="status" data-t="visStatus">Stand heute: Route, Live-Fahrt und das Ablegen eigener Tickets funktionieren. Der Kauf in der App startet nach und nach, ein Verkehrsunternehmen nach dem anderen.</p>
   </div>
   <figure class="photo"><img src="assets/team/publit-in-der-hand-800.webp?v=3" srcset="assets/team/publit-in-der-hand-800.webp?v=3 800w, assets/team/publit-in-der-hand-1600.webp?v=3 1600w" sizes="(max-width:900px) 92vw, 460px" alt="Publit auf einem iPhone in der Hand" loading="lazy" width="800" height="1000"></figure>
-  <div id="zukunft" class="next">
-    <h3 data-t="futTitle">Wohin die Reise geht.</h3>
-    <ul>
-      <li><b data-t="fu1">Eine Reise, ein Einkauf</b><span data-t="fu1t">Wien nach Venedig mit Zug, Vaporetto und Bus: alle Tickets in einem Einkauf, auch wenn drei Betriebe fahren.</span></li>
-      <li><b data-t="fu2">Was du hast, zählt mit</b><span data-t="fu2t">Gilt dein Klimaticket oder Deutschlandticket schon? Dann schlägt Publit nur vor, was auf der Strecke noch fehlt.</span></li>
-      <li><b data-t="fu3">Ankommen und losfahren</b><span data-t="fu3t">Neue Stadt, keine lokale App: die Tageskarte in Publit kaufen und in die nächste Bim steigen.</span></li>
-      <li><b data-t="fu4">Ein Schalter für viele Betriebe</b><span data-t="fu4t">Auch kleine Verkehrsbetriebe verkaufen an Fahrgäste aus ganz Europa, in deren Sprache, ohne dafür eine eigene App zu bauen.</span></li>
-    </ul>
-    <p class="status" data-t="futStatus">Das ist die Richtung, nicht der heutige Stand.</p>
-  </div>
 </section>
 
-<section id="partner" class="band ops" data-line="r">
+<section id="partner" class="band ops">
   <h2 data-t="parTitle">Ihre Tickets dort, wo die Reise geplant wird.</h2>
   <p class="ops-lead" data-t="parText">Publit vermittelt Ihr Ticket direkt an der geplanten Verbindung, an Fahrgäste aus ganz Europa. Sie bleiben Anbieter und bestimmen Tarife und Preise, der Fahrgast zahlt den normalen Preis. Publit erhält eine Provision pro verkauftem Ticket.</p>
-  <ul>
-    <li><b data-t="pg1">Neue Fahrgäste erreichen</b><span data-t="pg1t">Pendler aus dem Nachbarland, Gäste auf Städtereise: Menschen, die Ihre eigene App nie geladen hätten.</span></li>
-    <li><b data-t="pg2">Kein eigenes Projekt</b><span data-t="pg2t">Keine Lizenzgebühr und keine App-Entwicklung auf Ihrer Seite. Der Einstieg ist ein Link in Ihren bestehenden Ticketshop.</span></li>
-    <li><b data-t="pg3">Schritt für Schritt</b><span data-t="pg3t">Der Kauf in der App ist in Arbeit und startet mit Pilotpartnern: ein Verkehrsverbund für den Nahverkehr, eine Bahn- oder Busgesellschaft für den Fernverkehr.</span></li>
-  </ul>
   <div class="cta">
     <a class="key key-dot" href="partner/" data-t="parMore">Zusammenarbeit ansehen</a>
     <a class="key" href="mailto:support@publit.eu?subject=Zusammenarbeit%20mit%20Publit" data-t="parMail">Gespräch vereinbaren</a>
@@ -246,15 +198,12 @@
   </div>
 </section>
 
-<section id="prinzip" class="built" data-line="r">
+<section id="prinzip" class="built">
   <h2 data-t="whyTitle">So ist Publit gebaut.</h2>
   <dl>
     <div><dt data-t="w1">Made in EU</dt><dd data-t="w1t">Entwickelt in Europa, für Europa. Fahrplandaten aus offenen europäischen Quellen, ohne Umweg über große Plattformen.</dd></div>
     <div><dt data-t="w2">Privat</dt><dd data-t="w2t">Konto freiwillig, kein Tracking, keine Analyse-SDKs. Ohne Konto bleiben deine Orte, Fahrten und Tickets auf deinem Gerät.</dd></div>
     <div><dt data-t="w3">Unabhängig</dt><dd data-t-html="w3t">Gegründet und entwickelt von <a href="https://friedrich-ulrich.com/" rel="author">Elija Friedrich-Ulrich</a> in Wien, nicht von einem Konzern. Keine Werbung, kein Datenhandel.</dd></div>
-    <div><dt data-t="w4">Offene Daten</dt><dd data-t="w4t">Publit nutzt offene Fahrpläne (GTFS) und Live-Daten (GTFS-RT) über Transitous. Der ganze Code liegt offen auf GitHub.</dd></div>
-    <div><dt data-t="w5">Einfach</dt><dd data-t="w5t">Öffnen und losfahren. Das Wichtigste steht groß da, alles andere ist einen Tipp entfernt.</dd></div>
-    <div><dt data-t="w6">Smart Routing</dt><dd data-t="w6t">Publit bewertet jeden Umstieg: Wie sicher klappt er, wie lange wartest und gehst du? So gewinnt die Route, die sich am kürzesten anfühlt.</dd></div>
   </dl>
 </section>
 
@@ -266,12 +215,6 @@
     <p data-t="teamText">Publit entsteht in Wien. Elija Friedrich-Ulrich hat Publit gegründet und entwickelt die Apps für iPhone, Apple Watch und Android. Was als Nächstes kommt, entscheidet die Community mit, über die Wunschliste auf dieser Seite.</p>
     <p class="maker-links"><a class="textlink" href="https://friedrich-ulrich.com/" rel="author" data-t="teamMore">Mehr über Elija</a> <a class="textlink" href="presse/" data-t="teamPress">Presse und Fotos</a></p>
   </div>
-  <!-- These three files are swapped by hand, see assets/startseite/LIESMICH.md -->
-  <ul class="maker-photos" tabindex="0" aria-label="Fotos">
-    <li><img src="assets/startseite/laptop.jpg?v=3" width="2400" height="1600" alt="Elija Friedrich-Ulrich arbeitet am Laptop an Publit" loading="lazy"></li>
-    <li><img src="assets/startseite/mit-iphone.jpg" width="1600" height="2000" alt="Elija Friedrich-Ulrich zeigt Publit auf dem iPhone" loading="lazy"></li>
-    <li><img src="assets/startseite/am-tisch.jpg?v=3" width="1600" height="2400" alt="Elija Friedrich-Ulrich arbeitet am Laptop an Publit" loading="lazy"></li>
-  </ul>
   <p class="credit" data-t="teamCredit">Fotos: Christoph Grossberger, Gross Digital</p>
 </section>
 
@@ -349,15 +292,15 @@
     </div>
     <p class="betas"><a class="textlink" href="iphone/" data-t="iphoneBeta">iPhone-Beta (TestFlight)</a> <a class="textlink" href="android/" data-t="androidTest">Android-Test bei Google Play</a></p>
   </div>
-  <svg class="big-p" data-x=".1429" data-y=".93" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg>
+  <svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg>
 </section>
 </main>
 
 <footer class="foot">
-  <script src="/account.js?v=2a3f999" defer></script>
-  <script src="/line.js?v=a44dbbe" defer></script>
+  <script src="/account.js?v=f3fe119" defer></script>
+  <script src="/line.js?v=1c5933e" defer></script>
   <div class="foot-sign">
-    <a class="foot-word" href="./" aria-label="Publit"><svg class="big-p" data-x=".1429" data-y=".93" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
+    <a class="foot-word" href="./" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
     <div class="foot-claim">
       <p data-t="footClaim">Eine App für Nah- und Fernverkehr in ganz Europa. Entwickelt in Wien, Open Source.</p>
       <a class="key" href="#laden" data-t="navGet">App laden</a>
@@ -409,9 +352,9 @@
   </div>
 </footer>
 
-<script src="site.js?v=2a3f999" defer></script>
+<script src="site.js?v=f3fe119" defer></script>
 <script src="/analytics-consent.js" defer></script>
-<script src="netz.js?v=04c02a2" defer></script>
+<script src="netz.js?v=9803e91" defer></script>
 <script src="coverage.js?v=europe-20261210" defer></script>
 </body>
 </html>

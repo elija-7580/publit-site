@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich -->
 # Fotos auf der Startseite
 
-Die Startseite (Abschnitt „Wer Publit baut“) zeigt diese drei Dateien unverändert:
+Seit 25.12.2026 zeigt die Startseite nur noch das Porträt. Diese drei Dateien bleiben hier liegen, falls sie wieder gebraucht werden (die Pressefotos liegen in `presse/bilder/`):
 
 - `laptop.jpg`: großes Foto oben
 - `mit-iphone.jpg`: unten links
