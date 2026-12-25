@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich
 /* The line from the logo: it leaves the stem of the P in the header, runs down the yellow sign and ends in one stop
    at its lower edge. Below the sign the page is plain. The big P at the end of a page draws itself when it comes into
-   view. Styles: "The line" in site.css. */
+   view. Below 1280 px there is no room for it: only the logo. Styles: "The line" in site.css. */
 (() => {
 const top = document.querySelector('.top'), main = document.getElementById('main');
 if (top) {
@@ -27,9 +27,14 @@ line.className = still ? 'stem on' : 'stem'; line.setAttribute('aria-hidden', 't
 main.appendChild(line);
 root.classList.add('line-in');
 function place() {
+  stem.style.left = '';
+  if (getComputedStyle(line).display === 'none') return;
   const m = main.getBoundingClientRect(), s = sign.getBoundingClientRect(), l = stem.getBoundingClientRect(), y = top.offsetHeight - 1;
-  // the stem stands at 362 of 1024 in the mark
-  line.style.cssText = `left:${l.left - m.left + l.width * 362 / 1024}px;top:${y}px;height:${Math.max(0, s.bottom - m.top - y)}px`;
+  // the stem is 96 of 1056 wide and starts at 336; its left edge goes to a whole pixel, so that P and line meet without a step
+  const edge = l.left + l.width * 336 / 1056, x = Math.round(edge);
+  stem.style.left = `${x - edge}px`;
+  root.style.setProperty('--stem-x', `${x - top.getBoundingClientRect().left}px`);
+  line.style.cssText = `left:${x - m.left + l.width * 48 / 1056}px;top:${y}px;height:${Math.max(0, s.bottom - m.top - y)}px`;
 }
 new ResizeObserver(place).observe(main);
 addEventListener('resize', place);

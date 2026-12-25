@@ -12,7 +12,7 @@
   --ok:#1b7a33; --warn:#b3261e;
   --sign-bg:#ffc531; --sign-ink:#111; --sign-soft:#3b3010; --key:#111; --key-ink:#fff; --field:#fff; --field-ink:#111; --rail:#111; --ln:8px;
   /* the logo in the header stands on the line: same stroke, its stem in the gutter where the line runs (line.js) */
-  --mark:calc(var(--ln)*10.667); --gutter:min(var(--pad)*.55,var(--pad) - 14px,44px);
+  --mark:calc(var(--ln)*11); --gutter:min(var(--pad)*.55,var(--pad) - 14px,44px);
   --pad:max(24px,calc((100vw - 1160px)/2));
   --ease:cubic-bezier(.2,.7,.2,1); --spring:cubic-bezier(.3,1.7,.5,1);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -46,9 +46,12 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   height:64px;padding:0 var(--pad);background:rgba(245,245,243,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
   border-bottom:1px solid transparent;transition:border-color .2s}
 .top.scrolled{border-bottom-color:var(--line)}
-.top .brand svg{flex:none;width:var(--mark);height:var(--mark);margin:0 calc(8px - var(--mark)*.306) 0 calc(var(--mark)*-.3535 - var(--gutter))}
+.top .brand svg{flex:none;width:var(--mark);height:var(--mark);margin:0 calc(8px - var(--mark)*.307) 0 calc(var(--mark)*-.36364 - var(--gutter))}
 .top .brand{font-size:28px;gap:0}
-.line-in .top:not(.scrolled)::before{content:"";position:absolute;left:calc(max(var(--pad),env(safe-area-inset-left)) - var(--gutter) - var(--ln)/2);top:64%;bottom:-1px;width:var(--ln);background:var(--ink)}
+/* on the sign the bowl of the P is level with the name, and the line continues its stem */
+.top .brand svg{position:relative;top:0;transition:top .2s}
+.line-in .top:not(.scrolled) .brand svg{top:9px}
+.line-in .top:not(.scrolled)::before{content:"";position:absolute;left:var(--stem-x);top:64%;bottom:-1px;width:var(--ln);background:var(--ink)}
 :root.line-in:has(.sign,.signhead) .top:not(.scrolled)::before{background:currentColor}
 .brand{display:flex;align-items:center;gap:6px;font-weight:750;font-size:22px;letter-spacing:-.035em}
 .top nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
@@ -402,7 +405,7 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 
 /* The line (line.js): out of the P in the header, down the sign, one stop at its lower edge */
 .stem{position:absolute;z-index:1;width:0;pointer-events:none}
-.stem i{position:absolute;left:calc(var(--ln)/-2);top:0;bottom:0;width:var(--ln);background:var(--sign-ink);transform-origin:50% 0;transform:scaleY(0);transition:transform .8s .25s cubic-bezier(.5,0,.2,1)}
+.stem i{position:absolute;left:calc(var(--ln)/-2);top:0;bottom:0;width:var(--ln);background:var(--rail);transform-origin:50% 0;transform:scaleY(0);transition:transform .8s .25s cubic-bezier(.5,0,.2,1)}
 .stem b{position:absolute;left:-14px;bottom:-14px;width:28px;height:28px;border-radius:50%;border:7px solid var(--rail);background:#fff;transform:scale(0);transition:transform .5s .95s var(--spring)}
 .stem.on i,.stem.on b{transform:none}
 
@@ -682,10 +685,14 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 
 @media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-grid{grid-template-columns:1fr;grid-template-areas:"form" "map" "out";grid-template-rows:auto}.rp-mapwrap{position:relative;top:0;height:clamp(240px,46vh,500px);height:clamp(240px,46svh,500px);min-height:0;scroll-margin-top:70px}.rp-mapwrap:not(.live){display:none}.rp-pin span{max-width:140px;font-size:12px}}
 @media (max-width:1000px) and (orientation:landscape) and (max-height:560px){.rp-mapwrap{height:calc(100svh - 96px)}}
-@media (max-width:900px){
-  :root{--pad:24px;--ln:6px}
+@media (max-width:1279px){
+  /* no room beside the text for the line: the logo stands on its own, on the text edge and level with the name */
   .top .brand{font-size:26px}
-  .stem b{left:-10px;bottom:-10px;width:20px;height:20px;border-width:5px}
+  .top .brand svg,.line-in .top:not(.scrolled) .brand svg{top:0;width:46px;height:46px;margin:0 -8.5px 0 -14.6px}
+  .stem,.line-in .top:not(.scrolled)::before{display:none}
+}
+@media (max-width:900px){
+  :root{--pad:24px}
   .signhead{padding:88px 0 40px;margin-bottom:40px}
   .signhead .crumbs{margin-bottom:18px}
   .signhead:has(+.rp-grid){padding-bottom:76px;margin-bottom:-52px}

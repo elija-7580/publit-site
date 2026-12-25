@@ -34,7 +34,8 @@ EN = {
     "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",
 }
 
-LOGO = ('<svg viewBox="0 0 1024 1024" width="28" height="28" aria-hidden="true"><g transform="translate(-38 -18)">'
+# 12 units are one pixel at the size in the header: the stem of the P (96 wide, from 336) stands on whole pixels, like the line
+LOGO = ('<svg viewBox="0 0 1056 1056" width="28" height="28" aria-hidden="true"><g transform="translate(-16 -2)">'
         '<path d="M400 790 V420 a150 150 0 1 1 150 150 H400" fill="none" stroke="currentColor" stroke-width="96" '
         'stroke-linecap="round" stroke-linejoin="round"/><circle cx="550" cy="420" r="58" fill="#ffc531"/></g></svg>')
 # The big P at the end of a page; it draws itself once it is in view (line.js)
