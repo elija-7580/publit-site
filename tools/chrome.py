@@ -122,6 +122,8 @@ def line_version():
 def sign_head(text):
     """Puts breadcrumbs, heading and lead (and the keys right below) of a subpage into <div class="signhead">,
     the yellow station sign every page starts with. Pages that have one stay as they are."""
+    # one thought per sign: the small line above the heading only repeated the breadcrumb or the lead
+    text = re.sub(r'(<main id="main">(?:(?!<h1).)*?)[ \t]*<p class="kicker">(?:(?!</p>).)*</p>\s*?\n(?=\s*<h1)', r"\1", text, count=1, flags=re.S)
     if 'class="signhead"' in text:
         return text
     m = re.search(r'<main id="main">\s*<section class="(?:fpage|rp)\b[^>]*>\n?', text)

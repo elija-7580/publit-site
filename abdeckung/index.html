@@ -10,8 +10,8 @@
 <meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=f3fe119">
-<link rel="stylesheet" href="cov.css?v=wide-20261214">
+<link rel="stylesheet" href="../site.css?v=dfa8082">
+<link rel="stylesheet" href="cov.css?v=fold-20261225">
 <meta name="description" content="Prüfe auf der Publit-Karte die Abdeckung mit Fahrplan- und Echtzeitdaten von Transitous. Die Darstellung basiert auf erfassten Haltestellen.">
 <link rel="canonical" href="https://publit.eu/abdeckung/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -65,7 +65,6 @@
 <main id="main">
 <section class="fpage covpage">
 <div class="signhead">
-  <p class="kicker"><span class="dot" style="visibility:visible"></span><span data-t="kick">Abdeckung von Transitous</span></p>
   <h1 data-t="title">Wo Transitous fährt.</h1>
   <p class="lead" data-t="lead">Wo hat Transitous offene Fahrpläne und Echtzeitdaten? Die Karte zeigt es für die ganze Welt, berechnet aus den echten Haltestellen aller Quellen und jede Woche automatisch aktualisiert. Tippe auf ein Land, um Bundesländer und Regionen zu sehen.</p>
 </div>
@@ -103,8 +102,10 @@
     <label class="cov-toggle"><input type="checkbox" id="cells" checked> <span data-t="cellsT">Haltestellen zeigen</span></label>
   </div>
 
-  <h2 class="cov-h" data-t="tableT">Alle Länder</h2>
-  <div class="cov-tablewrap"><table class="cov-table" id="table"></table></div>
+  <details class="fold cov-all">
+    <summary><h2 class="cov-h" data-t="tableT">Alle Länder</h2></summary>
+    <div class="cov-tablewrap"><table class="cov-table" id="table"></table></div>
+  </details>
 
   <div class="cov-method">
     <h2 class="cov-h" data-t="methT">So ist die Karte gemessen</h2>
@@ -116,7 +117,7 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=f3fe119" defer></script>
+  <script src="/account.js?v=dfa8082" defer></script>
   <script src="/line.js?v=1c5933e" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href="../" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>

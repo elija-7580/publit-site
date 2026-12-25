@@ -49,7 +49,7 @@ L = {
 STYLE = """<style>
 .wk{max-width:860px}
 .wk .stand{font-size:14px;color:var(--faint);margin-top:10px}
-.wk-toc{margin:30px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.wk-toc{margin:30px 0 0}
 .wk-toc b{display:block;font-size:14px;color:var(--faint);font-weight:600;margin-bottom:8px}
 .wk-toc ul{list-style:none;margin:0;padding:0;columns:2 240px;column-gap:24px}
 .wk-toc li{break-inside:avoid;padding:3px 0;font-size:15.5px}
@@ -64,9 +64,8 @@ STYLE = """<style>
 .wk-more h2{font-size:22px}
 .wk-more .cta{flex-wrap:wrap}
 .wk-search{margin-top:30px;width:100%;max-width:460px;font:inherit;font-size:16px;padding:12px 16px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink)}
-.wk-grid{display:grid;gap:16px;margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.wk-topic{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:20px 20px 16px}
-.wk-topic h2{font-size:19px}
+.wk-grid{display:grid;gap:48px 40px;margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.wk-topic h2{font-size:21px}
 .wk-topic h2 a{text-decoration:none}
 .wk-topic p{font-size:14.5px;color:var(--soft);margin-top:6px;line-height:1.45}
 .wk-topic ul{list-style:none;margin:12px 0 0;padding:0}
