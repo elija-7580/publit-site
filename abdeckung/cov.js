@@ -484,7 +484,7 @@ function flyTo(p) {
   if (mobile.matches) panel.classList.remove('open');
 }
 function runSearch() {
-  const s = norm(q.value.trim()); if (!s) { closeSearch(); return; }
+  const s = norm(q.value.trim()); if (!D || !s) { closeSearch(); return; }
   const idx = searchIndex(), hit = [];
   for (const it of idx) {
     const a = norm(it.t), b = it.alt ? norm(it.alt) : '';
@@ -495,7 +495,7 @@ function runSearch() {
   qres.innerHTML = qi.length ? qi.map((it, i) => `<li role="option" data-i="${i}" aria-selected="${i === qsel}" class="${it.k === 'p' ? 'city' : ''}"><i style="${it.cat ? `background:var(--c-${it.cat})` : ''}"></i>${esc(it.t)}<small>${esc(it.sub)}</small></li>`).join('') : `<li class="none">${T().none}</li>`;
   qres.hidden = false;
 }
-function closeSearch() { qres.hidden = true; }
+function closeSearch() { qi = []; qsel = 0; qres.hidden = true; }
 function pick(i) { const it = qi[i]; if (!it) return; q.value = ''; closeSearch(); q.blur(); it.go(); }
 q.addEventListener('input', runSearch);
 q.addEventListener('focus', () => { if (q.value) runSearch(); });
@@ -641,6 +641,7 @@ Promise.all([fetch('data/europe.json').then(r => r.json()), fetch('data/world.js
   (D.tiles || []).forEach(k => TILE.add(k)); D.places = D.places || [];
   measure(); readColors(); drawEurope(); svg.classList.add('cellson');
   applyLang();
+  if (document.activeElement === q && q.value) runSearch();
   // Start on Europe: that is where Publit is used. The whole world is one tap away (home button).
   view = fitBox(EUROPE, .02); apply();
   const [h, r] = decodeURIComponent(location.hash.slice(1)).split('/');
