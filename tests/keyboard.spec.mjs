@@ -17,8 +17,8 @@ const test = base.extend({
 async function tabTo(page, selector) {
   const target = page.locator(selector).first();
   await expect(target).toBeVisible();
-  for (let i = 0; i < 25; i++) {
-    await page.keyboard.press('Tab');
+  for (let i = 0; i <= 25; i++) {
+    if (i) await page.keyboard.press('Tab');
     if (await target.evaluate(el => el === document.activeElement)) {
       await visibleFocus(target);
       return;
