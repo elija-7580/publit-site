@@ -257,4 +257,7 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .netz .netz-map button.from i,.netz .train{fill:#111;background:#111}
   .home .last{border-top:1px solid var(--line);border-bottom:0}
 }
-@media (prefers-reduced-motion:reduce){.lines-on .big-p.on path,.lines-on .big-p.on circle{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  .lines-on .big-p.on path,.lines-on .big-p.on circle{transition:none}
+  .film-steps li.on::after{animation:none}
+}
