@@ -3,6 +3,7 @@
 
 import { test as base, expect } from '@playwright/test';
 import { watch } from './network.mjs';
+import { createRequire } from 'node:module';
 
 const test = base.extend({
   network: [async ({ context, page, baseURL }, use) => {
@@ -36,7 +37,9 @@ async function visibleFocus(locator) {
     return el.matches(':focus-visible') && el.contains(hit) &&
       ((parseFloat(s.outlineWidth) >= 1 && s.outlineStyle !== 'none' && s.outlineColor !== 'rgba(0, 0, 0, 0)') ||
        s.textDecorationLine.includes('underline') || s.boxShadow !== 'none' ||
-       (el.parentElement.classList.contains('m-search') && getComputedStyle(el.parentElement).boxShadow.includes('inset')));
+       (el.parentElement.classList.contains('m-search') &&
+        getComputedStyle(el.parentElement).boxShadow.split(/,(?![^(]*\))/).some(shadow =>
+          shadow.includes('inset') && shadow.includes('0px 0px 0px 2px'))));
   })).toBe(true);
 }
 
@@ -85,18 +88,55 @@ for (const lang of ['de', 'en']) test.describe(lang + ' keyboard', () => {
   test('search the coverage map and open a country', async ({ page }) => {
     await page.goto('/abdeckung/');
     await expect(page.locator('#m')).toHaveClass(/cellson/);
+    const input = page.locator('#q');
+    const list = page.locator('#qres');
+    const selected = list.getByRole('option', { selected: true });
+    const closed = async () => {
+      await expect(list).toBeHidden();
+      await expect(input).toHaveAttribute('aria-expanded', 'false');
+      await expect(input).not.toHaveAttribute('aria-activedescendant');
+    };
     await tabTo(page, '#q');
-    await page.keyboard.type('Austria');
-    const selected = page.locator('#qres [aria-selected=true]');
-    await expect(selected).toContainText(lang === 'de' ? 'Österreich' : 'Austria');
+    await expect(input).toHaveRole('combobox');
+    await expect(input).toHaveAttribute('aria-controls', 'qres');
+    await page.keyboard.type('Au');
+    await expect(input).toHaveAttribute('aria-expanded', 'true');
+    await expect(list).toHaveAccessibleName(await input.getAttribute('aria-label'));
+    await expect(selected).toHaveAttribute('id', 'qres-0');
+    await page.keyboard.press('ArrowDown');
+    await expect(input).toHaveAttribute('aria-activedescendant', 'qres-1');
+    await expect(selected).toHaveAttribute('id', 'qres-1');
+    await page.keyboard.press('ArrowUp');
+    await expect(selected).toHaveAttribute('id', 'qres-0');
+    await expect(input).toHaveAttribute('aria-activedescendant', 'qres-0');
+
+    await page.addScriptTag({ path: createRequire(import.meta.url).resolve('axe-core/axe.min.js') });
+    const violations = await page.locator('.m-search').evaluate(async el => {
+      const result = await window.axe.run(el, {
+        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+        resultTypes: ['violations']
+      });
+      return result.violations.map(v => [v.id, v.nodes[0].target, v.nodes[0].failureSummary]);
+    });
+    expect(violations).toEqual([]);
+
+    await page.keyboard.press('Tab');
+    await closed();
+    await expect(input).not.toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await visibleFocus(input);
+    await expect(input).toHaveValue('Au');
+    await expect(selected).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.locator('#qres')).toBeHidden();
-    await page.locator('#q').press('Enter');
+    await closed();
+    await expect(input).toBeFocused();
+    await expect(input).toHaveValue('');
+    await page.keyboard.press('Enter');
     await expect(page.locator('#back')).toBeHidden();
     await page.keyboard.type('Austria');
-    await expect(selected).toBeVisible();
+    await expect(selected).toContainText(lang === 'de' ? 'Österreich' : 'Austria');
     await page.keyboard.press('Enter');
-    await expect(page.locator('#qres')).toBeHidden();
+    await closed();
     await expect(page).toHaveURL(/#at$/);
   });
 

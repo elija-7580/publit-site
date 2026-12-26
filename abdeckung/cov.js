@@ -469,6 +469,10 @@ function modeChip(k, pending) {
 
 /* ---------- search ---------- */
 const q = $('#q'), qres = $('#qres');
+q.setAttribute('role', 'combobox');
+q.setAttribute('aria-autocomplete', 'list');
+q.setAttribute('aria-controls', qres.id);
+q.setAttribute('aria-expanded', 'false');
 const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 let qi = [], qsel = 0;
 function searchIndex() {
@@ -492,17 +496,37 @@ function runSearch() {
     if (sc >= 0) hit.push([sc * 10 + ({c: 0, r: 1, p: 2}[it.k]) + (it.rank || 0) * .01, it]);
   }
   hit.sort((x, y) => x[0] - y[0]); qi = hit.slice(0, 8).map(h => h[1]); qsel = 0;
-  qres.innerHTML = qi.length ? qi.map((it, i) => `<li role="option" data-i="${i}" aria-selected="${i === qsel}" class="${it.k === 'p' ? 'city' : ''}"><i style="${it.cat ? `background:var(--c-${it.cat})` : ''}"></i>${esc(it.t)}<small>${esc(it.sub)}</small></li>`).join('') : `<li class="none">${T().none}</li>`;
+  qres.innerHTML = qi.length ? qi.map((it, i) => `<li role="option" id="qres-${i}" data-i="${i}" class="${it.k === 'p' ? 'city' : ''}"><i style="${it.cat ? `background:var(--c-${it.cat})` : ''}"></i>${esc(it.t)}<small>${esc(it.sub)}</small></li>`).join('') : `<li class="none" role="option" aria-disabled="true">${T().none}</li>`;
   qres.hidden = false;
+  q.setAttribute('aria-expanded', 'true');
+  showSelection();
 }
-function closeSearch() { qi = []; qsel = 0; qres.hidden = true; }
+function showSelection() {
+  const options = $$('li[data-i]', qres);
+  options.forEach((li, i) => li.setAttribute('aria-selected', String(i === qsel)));
+  if (options[qsel]) q.setAttribute('aria-activedescendant', options[qsel].id);
+  else q.removeAttribute('aria-activedescendant');
+}
+function closeSearch() {
+  qi = []; qsel = 0; qres.hidden = true;
+  q.setAttribute('aria-expanded', 'false');
+  q.removeAttribute('aria-activedescendant');
+  qres.replaceChildren();
+}
 function pick(i) { const it = qi[i]; if (!it) return; q.value = ''; closeSearch(); q.blur(); it.go(); }
 q.addEventListener('input', runSearch);
 q.addEventListener('focus', () => { if (q.value) runSearch(); });
+q.addEventListener('blur', closeSearch);
 q.addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); qsel = (qsel + (e.key === 'ArrowDown' ? 1 : -1) + qi.length) % Math.max(1, qi.length); $$('li', qres).forEach((li, i) => li.setAttribute('aria-selected', i === qsel)); }
-  else if (e.key === 'Enter') { e.preventDefault(); pick(qsel); }
-  else if (e.key === 'Escape') { q.value = ''; closeSearch(); q.blur(); }
+  if (e.isComposing) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!qi.length) return;
+    e.preventDefault();
+    qsel = (qsel + (e.key === 'ArrowDown' ? 1 : -1) + qi.length) % qi.length;
+    showSelection();
+    qres.children[qsel].scrollIntoView({block: 'nearest'});
+  } else if (e.key === 'Enter') { e.preventDefault(); pick(qsel); }
+  else if (e.key === 'Escape') { e.preventDefault(); q.value = ''; closeSearch(); }
 });
 qres.addEventListener('pointerdown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(+li.dataset.i); } });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.m-search')) closeSearch(); });
@@ -627,7 +651,7 @@ function applyLang() {
   els.forEach(e => { if (d[e.dataset.t]) e.textContent = d[e.dataset.t]; });
   document.title = 'Publit · ' + (lang === 'de' ? 'Abdeckung von Transitous' : 'Coverage of Transitous');
   btn.textContent = lang === 'de' ? 'EN' : 'DE';
-  q.placeholder = T().search; q.setAttribute('aria-label', T().search);
+  q.placeholder = T().search; q.setAttribute('aria-label', T().search); qres.setAttribute('aria-label', T().search);
   [['#back', 'back'], ['#zin', 'zin'], ['#zout', 'zout'], ['#zhome', 'home'], ['#grab', 'grab']].forEach(([s, k]) => $(s).setAttribute('aria-label', T()[k]));
   if (D) { legend(); table(); renderPanel(); crumbs(); $('#date').textContent = T().date(new Date(D.date).toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric'})); }
 }
