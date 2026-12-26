@@ -97,6 +97,14 @@ def item(it, lang):
             "w": w_de if lang == "de" else w_en, "dev": dev}
 
 
+# On the index, put the spacing inside the hit area. Wrapped links and
+# device labels still fit their column at 320px.
+HUB_STYLE = """<style>
+.wk-topic li{padding:0}
+.wk-topic li a{display:inline-block;max-width:100%;line-height:24px;min-height:24px}
+</style>"""
+
+
 def head(lang, title, desc, url, alt_de, alt_en, ld, depth):
     up = "../" * depth
     locale = "de_AT" if lang == "de" else "en_GB"
@@ -134,7 +142,7 @@ def head(lang, title, desc, url, alt_de, alt_en, ld, depth):
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="https://publit.eu/assets/publit-social.png">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-{STYLE}
+{STYLE}{HUB_STYLE if url == hub_url(lang) else ""}
 </head>
 <body>'''
 
