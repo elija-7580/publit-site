@@ -258,6 +258,6 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .home .last{border-top:1px solid var(--line);border-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){
-  .lines-on .big-p.on path,.lines-on .big-p.on circle{transition:none}
-  .film-steps li.on::after{animation:none}
+  /* The first scene and map are built on load even when autoplay is off. */
+  .home *,.home *::before,.home *::after{transition:none!important;animation:none!important}
 }
