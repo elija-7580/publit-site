@@ -65,6 +65,9 @@ for (const item of selected) {
       const issues = await watch(context, page, baseURL);
       for (const colorScheme of ['light', 'dark']) {
         const sizes = colorScheme === 'light' ? widths : [...widths].reverse();
+        // A live preference change starts fetching the other screenshots. Do not
+        // abort those requests with the cold navigation under test.
+        if (colorScheme === 'dark') await page.goto('about:blank');
         await page.emulateMedia({ colorScheme });
         await page.setViewportSize(viewport(sizes[0]));
         await page.goto(path);
