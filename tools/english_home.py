@@ -84,6 +84,8 @@ class Spans(HTMLParser):
         end = start + len(self.get_starttag_text())
         if "data-ph" in a:
             self.edits.append(("ph", start, end, a["data-ph"]))
+        if tag == "img" and "data-lang-src" in a:
+            self.edits.append(("image", start, end, None))
         if tag in VOID:
             return
         key = a.get("data-t") and ("t", a["data-t"]) or a.get("data-t-html") and ("html", a["data-t-html"])
@@ -108,6 +110,12 @@ class Spans(HTMLParser):
 def translate(text, en):
     edits = Spans(text).edits
     for kind, a, b, key in sorted(edits, key=lambda e: e[1], reverse=True):
+        if kind == "image":
+            # Use the English screenshots from the first request, even without
+            # JavaScript. Keep dark data-src images lazy until a dark visit.
+            image = re.sub(r'(\s(?:data-)?src="[^"]*?)(?:-en)?\.webp"', r'\1-en.webp"', text[a:b])
+            text = text[:a] + image + text[b:]
+            continue
         if key not in en:
             continue
         if kind == "t":

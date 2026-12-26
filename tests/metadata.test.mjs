@@ -25,6 +25,7 @@ function inspect(file) {
       }
       if ('data-lang-src' in attr) {
         const image = attr.src || attr['data-src']
+        if (file === 'en/index.html') assert.match(image, /-en\.webp$/, 'English screenshot before scripts run')
         result.assets.push(image.replace(/(-en)?\.webp$/, '-en.webp'))
       }
     }
