@@ -48,7 +48,7 @@ const test = base.extend({
 
 test.use({
   viewport: { width: 390, height: 844 },
-  locale: 'de-AT', timezoneId: 'Europe/Vienna', reducedMotion: 'reduce',
+  locale: 'de-AT', timezoneId: 'Europe/Vienna', contextOptions: { reducedMotion: 'reduce' },
 });
 
 test('pick an address and stop by keyboard, swap and verify submitted IDs', async ({ replay, page }) => {

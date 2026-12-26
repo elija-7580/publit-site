@@ -51,36 +51,47 @@ for (const lang of ['de', 'en']) test.describe(lang + ' keyboard', () => {
     await tabTo(page, '.skip');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/#main$/);
+    await page.keyboard.press('Tab');
+    await expect(page.locator('main :focus')).toHaveCount(1);
     await tabTo(page, '.ask [name=from]');
     await page.keyboard.type('Krems');
     await tabTo(page, '.ask [name=to]');
     await page.keyboard.type('Wien');
     // Inspect the native form submission without contacting the router.
+    await page.waitForLoadState('networkidle');
     await page.route('**/routenplaner/?*', route => route.fulfill({ contentType: 'text/html', body: 'OK' }));
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/routenplaner\/\?/);
-    expect(Object.fromEntries(new URL(page.url()).searchParams)).toMatchObject({ from: 'Krems', to: 'Wien' });
+    const params = new URL(page.url()).searchParams;
+    expect(Object.fromEntries(params)).toMatchObject({ from: 'Krems', to: 'Wien' });
+    if (lang === 'en') expect(params.get('lang')).toBe('en');
   });
 
   for (const width of [320, 768, 1280]) test('menu ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: width === 320 ? 568 : 740 });
     await page.goto(home);
-    if (width < 900) {
+    if (width <= 900) {
       await tabTo(page, '.mnav summary');
       await page.keyboard.press('Enter');
       await expect(page.locator('.mnav')).toHaveAttribute('open', '');
       await page.keyboard.press('Tab');
+      // Firefox includes the scrollable container itself at 320 × 568.
+      const sheet = page.locator('.mnav-sheet');
+      if (await sheet.evaluate(el => el === document.activeElement)) await page.keyboard.press('Tab');
       await visibleFocus(page.locator('.mnav-sheet a').first());
       // At 320 × 568 the last entry starts below the sheet's fold.
       await tabTo(page, '.mnav-cta');
       const count = await page.locator('.mnav-sheet a').count();
       for (let i = 0; i < count; i++) await page.keyboard.press('Shift+Tab');
+      if (await sheet.evaluate(el => el === document.activeElement)) await page.keyboard.press('Shift+Tab');
       await visibleFocus(page.locator('.mnav summary'));
       await page.keyboard.press('Space');
       await expect(page.locator('.mnav-sheet')).toBeHidden();
       await page.keyboard.press('Enter');
       await tabTo(page, '.mnav-sheet [data-t=navRoute]');
     } else await tabTo(page, '.top nav > [data-t=navRoute]');
+    // Let lazy screenshots finish before deliberately replacing the document.
+    await page.waitForLoadState('networkidle');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/routenplaner\//);
   });
@@ -138,6 +149,29 @@ for (const lang of ['de', 'en']) test.describe(lang + ' keyboard', () => {
     await page.keyboard.press('Enter');
     await closed();
     await expect(page).toHaveURL(/#at$/);
+  });
+
+  test('scroll the example feed using the keyboard', async ({ page }) => {
+    await page.goto('/staedte/');
+    await tabTo(page, 'pre');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => page.locator('pre').evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+  });
+
+  test('the wish board exposes the active sort to the keyboard', async ({ page }) => {
+    await page.goto('/wuensche/');
+    const top = page.locator('[data-sort=top]');
+    const recent = page.locator('[data-sort=new]');
+    await expect(top).toHaveAttribute('aria-pressed', 'true');
+    await tabTo(page, '[data-sort=new]');
+    await page.keyboard.press('Enter');
+    await expect(recent).toHaveAttribute('aria-pressed', 'true');
+    await expect(top).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Shift+Tab');
+    await visibleFocus(top);
+    await page.keyboard.press('Space');
+    await expect(top).toHaveAttribute('aria-pressed', 'true');
+    await expect(recent).toHaveAttribute('aria-pressed', 'false');
   });
 
   test('filter wiki and follow a matching result', async ({ page }) => {

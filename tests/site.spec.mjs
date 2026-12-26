@@ -95,14 +95,18 @@ for (const item of selected) {
     });
 
     test.describe('motion', () => {
-      test.use({ reducedMotion: 'reduce', viewport: viewport(390) });
+      test.use({ contextOptions: { reducedMotion: 'reduce' }, viewport: viewport(390) });
       test('reduced motion on first paint', async ({ context, page, baseURL }) => {
         const issues = await watch(context, page, baseURL);
         await page.goto(path);
+        expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
         await layout(page, issues, 390, 'reduce', lang);
         const running = await page.evaluate(() => document.getAnimations().filter(a =>
-          a.playState === 'running' && a.effect.getComputedTiming().activeDuration > 100
-        ).map(a => a.animationName || a.transitionProperty || 'animation'));
+          a.playState === 'running' && a.effect.getComputedTiming().activeDuration > 100 &&
+          // A colour-only change (e.g. sticky header border) has no movement.
+          !a.transitionProperty?.endsWith('color')
+        ).map(a => (a.animationName || a.transitionProperty || 'animation') + ' on ' +
+          (a.effect.target.id || a.effect.target.className || a.effect.target.tagName)));
         if (running.length) issues.push('motion ' + running.join(', '));
         check(path, issues);
       });
