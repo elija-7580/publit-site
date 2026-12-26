@@ -57,6 +57,26 @@ export async function watch(context, page, baseURL) {
   page.on('response', r => {
     if (r.status() >= 400) issues.push('HTTP ' + r.status() + ' ' + r.url());
   });
-  page.on('requestfailed', r => issues.push(r.url() + ' ' + r.failure()?.errorText));
-  return issues;
+  // Browsers can drop a lazy image when its source is reassigned or the
+  // document is replaced. Verify that exact local file independently. The
+  // layout pass also decodes every image in the actual page, in both schemes.
+  const interrupted = new Set();
+  page.on('requestfailed', r => {
+    const reason = r.failure()?.errorText;
+    if (r.resourceType() === 'image' && new URL(r.url()).origin === new URL(baseURL).origin &&
+        ['NS_BINDING_ABORTED', 'net::ERR_ABORTED', 'Load request cancelled'].includes(reason)) {
+      interrupted.add(r.url());
+    } else issues.push(r.url() + ' ' + reason);
+  });
+  async function finish() {
+    await Promise.all([...interrupted].map(async url => {
+      const response = await context.request.get(url, { maxRedirects: 0, timeout: 5000 });
+      try {
+        if (!response.ok() || !response.headers()['content-type']?.startsWith('image/') ||
+            !(await response.body()).length) issues.push('unavailable image ' + url);
+      } finally { await response.dispose(); }
+    }));
+    return issues;
+  }
+  return { issues, finish };
 }

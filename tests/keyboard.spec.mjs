@@ -7,10 +7,10 @@ import { createRequire } from 'node:module';
 
 const test = base.extend({
   network: [async ({ context, page, baseURL }, use) => {
-    const issues = await watch(context, page, baseURL);
+    const { finish } = await watch(context, page, baseURL);
     await context.addInitScript(() => localStorage.setItem('publit-site-analytics-consent', 'declined'));
     await use();
-    expect(issues).toEqual([]);
+    expect(await finish()).toEqual([]);
   }, { auto: true }]
 });
 
@@ -58,7 +58,6 @@ for (const lang of ['de', 'en']) test.describe(lang + ' keyboard', () => {
     await tabTo(page, '.ask [name=to]');
     await page.keyboard.type('Wien');
     // Inspect the native form submission without contacting the router.
-    await page.waitForLoadState('networkidle');
     await page.route('**/routenplaner/?*', route => route.fulfill({ contentType: 'text/html', body: 'OK' }));
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/routenplaner\/\?/);
@@ -90,8 +89,6 @@ for (const lang of ['de', 'en']) test.describe(lang + ' keyboard', () => {
       await page.keyboard.press('Enter');
       await tabTo(page, '.mnav-sheet [data-t=navRoute]');
     } else await tabTo(page, '.top nav > [data-t=navRoute]');
-    // Let lazy screenshots finish before deliberately replacing the document.
-    await page.waitForLoadState('networkidle');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/routenplaner\//);
   });

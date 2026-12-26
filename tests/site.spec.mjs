@@ -62,7 +62,7 @@ for (const item of selected) {
     const path = item.type === 'kiosk' ? item.path + '?lang=' + lang
       : item.type === 'handoff' ? item.path + '#plan?from=Krems&to=Wien' : item.path;
     test('layout, assets and WCAG 2.2 AA', async ({ context, page, baseURL }) => {
-      const issues = await watch(context, page, baseURL);
+      const { issues, finish } = await watch(context, page, baseURL);
       for (const colorScheme of ['light', 'dark']) {
         const sizes = colorScheme === 'light' ? widths : [...widths].reverse();
         // A live preference change starts fetching the other screenshots. Do not
@@ -94,13 +94,13 @@ for (const item of selected) {
         });
         issues.push(...broken.map(url => 'image ' + url));
       }
-      check(path, issues);
+      check(path, await finish());
     });
 
     test.describe('motion', () => {
       test.use({ contextOptions: { reducedMotion: 'reduce' }, viewport: viewport(390) });
       test('reduced motion on first paint', async ({ context, page, baseURL }) => {
-        const issues = await watch(context, page, baseURL);
+        const { issues, finish } = await watch(context, page, baseURL);
         await page.goto(path);
         expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
         await layout(page, issues, 390, 'reduce', lang);
@@ -111,7 +111,7 @@ for (const item of selected) {
         ).map(a => (a.animationName || a.transitionProperty || 'animation') + ' on ' +
           (a.effect.target.id || a.effect.target.className || a.effect.target.tagName)));
         if (running.length) issues.push('motion ' + running.join(', '));
-        check(path, issues);
+        check(path, await finish());
       });
     });
   });
@@ -119,7 +119,7 @@ for (const item of selected) {
     test.describe.configure({ timeout: 10_000 });
     test.use({ javaScriptEnabled: false, viewport: viewport(320) });
     test('usable document without JavaScript', async ({ context, page, baseURL }) => {
-      const issues = await watch(context, page, baseURL);
+      const { issues, finish } = await watch(context, page, baseURL);
       await page.goto(item.path);
       await layout(page, issues, 320, 'no-JS', item.lang);
       if (await page.locator('#rp-form').count())
@@ -129,7 +129,7 @@ for (const item of selected) {
         await summary.press('Enter');
         await expect(page.locator('.mnav-sheet a').first()).toBeVisible();
       }
-      check(item.path, issues);
+      check(item.path, await finish());
     });
   });
 }
