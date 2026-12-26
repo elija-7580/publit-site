@@ -4,7 +4,19 @@ on:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: '17 3 * * 1'
   workflow_dispatch:
+    inputs:
+      all_pages:
+        description: Run every page
+        type: boolean
+        default: true
+concurrency:
+  group: website-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+env:
+  FULL_SITE: ${{ (github.event_name == 'schedule' || inputs.all_pages) && '1' || '0' }}
 permissions:
   contents: read
 jobs:
@@ -18,11 +30,67 @@ jobs:
       - name: Validate scripts, coverage data and homepage assets
         run: |
           node --check site.js
+          node --check routenplaner/planner.js
           node --check line.js
           node --check netz.js
           node --check account.js
           node --check coverage.js
           node --check abdeckung/cov.js
           node --check analytics-consent.js
+          python3 tools/lines.py --check
           python3 tools/check_site.py
           python3 tools/test_wishes_sync.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund parse5@8.0.0 acorn@8.15.0
+      - run: node --test tests/*.test.mjs
+
+  browsers:
+    name: ${{ matrix.engine }} · ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.all_pages) && 35 || 10 }}
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+        shard: ${{ fromJSON((github.event_name == 'schedule' || inputs.all_pages) && '["1/4","2/4","3/4","4/4"]' || '["1/1"]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund @playwright/test@1.61.1 axe-core@4.11.1
+      - run: npx --no-install playwright install --with-deps ${{ matrix.engine }}
+      - run: npx --no-install playwright test --project=${{ matrix.engine }} --shard=${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-${{ matrix.engine }}-${{ strategy.job-index }}
+          path: playwright-report/
+          retention-days: 7
+
+  mobile:
+    name: Mobile performance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-save --no-audit --no-fund @playwright/test@1.61.1
+      - run: npx --no-install playwright install --with-deps chromium
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .benchmark-base
+          persist-credentials: false
+      - run: node tests/perf.mjs
+        env:
+          BASELINE_DIR: ${{ github.event_name == 'pull_request' && '.benchmark-base' || '' }}

@@ -66,7 +66,8 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .netz .train{fill:#fff;stroke:var(--sign-ink);stroke-width:6}
 .netz .netz-map button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;z-index:2;touch-action:manipulation}
 .netz .netz-map button i{width:15px;height:15px;border-radius:50%;border:3.5px solid var(--sign-ink);background:var(--sign-bg);transition:transform .4s var(--spring),background .2s}
-.netz .netz-map button b{position:absolute;white-space:nowrap;padding:3px 7px 2px;border-radius:5px;font-family:var(--sign);font-size:15px;font-weight:600;line-height:1.2;color:var(--sign-ink);background:var(--sign-bg);transition:background .2s,color .2s}
+/* Swap foreground and background together. Fading through the midpoint makes the label disappear. */
+.netz .netz-map button b{position:absolute;white-space:nowrap;padding:3px 7px 2px;border-radius:5px;font-family:var(--sign);font-size:15px;font-weight:600;line-height:1.2;color:var(--sign-ink);background:var(--sign-bg)}
 .netz .netz-map button[data-l=r] b{left:36px}.netz .netz-map button[data-l=l] b{right:36px}.netz .netz-map button[data-l=t] b{bottom:35px}.netz .netz-map button[data-l=b] b{top:34px}
 .netz .netz-map button[data-l=tr] b{left:29px;bottom:29px}.netz .netz-map button[data-l=br] b{left:29px;top:29px}.netz .netz-map button[data-l=tl] b{right:29px;bottom:29px}
 .netz .netz-map button.from i{background:#fff;transform:scale(1.5)}
@@ -257,4 +258,7 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .netz .netz-map button.from i,.netz .train{fill:#111;background:#111}
   .home .last{border-top:1px solid var(--line);border-bottom:0}
 }
-@media (prefers-reduced-motion:reduce){.lines-on .big-p.on path,.lines-on .big-p.on circle{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  /* The first scene and map are built on load even when autoplay is off. */
+  .home *,.home *::before,.home *::after{transition:none!important;animation:none!important}
+}

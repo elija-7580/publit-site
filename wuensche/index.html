@@ -115,9 +115,9 @@
     <small data-t="fNote">Wünsche sind öffentlich (deine E-Mail nicht). Wir speichern keine IP-Adressen und kein Konto; dein Browser merkt sich nur eine zufällige Kennung, damit du nicht doppelt abstimmst.</small>
   </form>
   <div class="board" style="margin-top:44px">
-    <div class="chips" id="sort" role="tablist">
-      <button type="button" class="on" data-sort="top" data-t="sortTop">Beliebt</button>
-      <button type="button" data-sort="new" data-t="sortNew">Neu</button>
+    <div class="chips" id="sort">
+      <button type="button" class="on" data-sort="top" aria-pressed="true" data-t="sortTop">Beliebt</button>
+      <button type="button" data-sort="new" aria-pressed="false" data-t="sortNew">Neu</button>
     </div>
     <div class="bcols" id="wishes" aria-live="polite"></div>
     <div class="board-cta">
@@ -276,7 +276,7 @@ $('#wishes').addEventListener('click', async e => {
   render();
 });
 document.querySelectorAll('#sort button').forEach(b => b.addEventListener('click', () => {
-  sort = b.dataset.sort; document.querySelectorAll('#sort button').forEach(x => x.classList.toggle('on', x === b)); load();
+  sort = b.dataset.sort; document.querySelectorAll('#sort button').forEach(x => x.setAttribute('aria-pressed', x.classList.toggle('on', x === b))); load();
 }));
 $('#wishform').addEventListener('submit', async e => {
   e.preventDefault();
@@ -289,7 +289,7 @@ $('#wishform').addEventListener('submit', async e => {
     const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({title, body: f.body.value.trim(), email: f.email.value.trim(), lang, voter, website: f.website.value})});
     const d = await r.json().catch(() => ({}));
-    if (r.ok) { msg.textContent = M().sent; f.reset(); sort = 'new'; document.querySelectorAll('#sort button').forEach(x => x.classList.toggle('on', x.dataset.sort === 'new')); load(); }
+    if (r.ok) { msg.textContent = M().sent; f.reset(); sort = 'new'; document.querySelectorAll('#sort button').forEach(x => x.setAttribute('aria-pressed', x.classList.toggle('on', x.dataset.sort === 'new'))); load(); }
     else { msg.textContent = M()[{422: ['links', 'email'].includes(d.error) ? d.error : 'title', 409: 'exists', 429: 'slow'}[r.status] || 'fail']; msg.classList.add('err'); }
   } catch (err) { msg.textContent = M().down; msg.classList.add('err'); }
   btn.disabled = false;
