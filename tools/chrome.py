@@ -217,6 +217,10 @@ def stamp(text):
     text = re.sub(r"(home\.css)\?v=[0-9a-f]{7}", rf"\1?v={hv}", text)
     nv = hashlib.sha1((ROOT / "netz.js").read_bytes()).hexdigest()[:7]
     text = re.sub(r"(netz\.js)\?v=[0-9a-f]{7}", rf"\1?v={nv}", text)
+    if 'class="cov-map"' in text:
+        for name in ("cov.css", "cov.js"):
+            digest = hashlib.sha1((ROOT / "abdeckung" / name).read_bytes()).hexdigest()[:7]
+            text = re.sub(re.escape(name) + r"\?v=[a-z0-9-]+", f"{name}?v={digest}", text)
     sv = hashlib.sha1((ROOT / "small.css").read_bytes()).hexdigest()[:7]
     text = re.sub(r"(small\.css)\?v=[0-9a-f]{7}", rf"\1?v={sv}", text)
     return re.sub(r"(planner\.js)\?v=[0-9a-f]{7}", rf"\1?v={pv}", text)
