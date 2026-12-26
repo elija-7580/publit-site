@@ -469,6 +469,14 @@
   <url><loc>https://publit.eu/bg/plovdiv/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/bg/varna/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <!-- local:end -->
+  <!-- visitors-asia:start -->
+  <url><loc>https://publit.eu/zh-hant/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/zh-hans/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/ja/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/ko/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/ar/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/th/</loc><lastmod>2026-12-22</lastmod><priority>0.7</priority></url>
+  <!-- visitors-asia:end -->
   <!-- lines:start -->
   <url><loc>https://publit.eu/lines/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/lines/vienna-airport-city-airport-train-cat/</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
