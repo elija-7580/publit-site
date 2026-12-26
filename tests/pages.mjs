@@ -13,10 +13,12 @@ const types = {
   visitors: ['oeffis/besucher', 'public-transport/visitors'],
   lines: ['linien', 'lines'], wiki: ['wiki', 'en/wiki']
 };
+const embeddedEnglish = new Set();
 for (const p of JSON.parse(readFileSync('tools/landing_pages.json', 'utf8'))) {
   const group = (types[p.sections.some(s => s.table) ? 'comparison' : 'landing'] ??= []);
   group.push(p.slug);
   if (p.en_slug) group.push('en/' + p.en_slug);
+  else embeddedEnglish.add(p.slug);
 }
 
 function classify(dir) {
@@ -33,7 +35,7 @@ function classify(dir) {
     else if (prefix === 'wiki' || (prefix === 'en' && second === 'wiki')) type = 'topic';
     else throw Error('Classify new site template in tests/pages.mjs: /' + dir);
   }
-  return { type, lang };
+  return { type, lang, embeddedEnglish: embeddedEnglish.has(dir) };
 }
 
 function* discover(dir = '') {
@@ -53,4 +55,5 @@ export const pages = [...discover()].sort((a, b) => a.bytes - b.bytes || a.file.
 // Raw UTF-8 bytes, including structured data. Keep both extremes *per language*.
 // Small groups and every hand-written page run in full.
 export const sample = Object.values(Object.groupBy(pages, p => p.type + ':' + p.lang))
-  .flatMap(group => group.length <= 4 ? group : [group[0], group.at(-1)]);
+  .flatMap(group => group.filter((item, index) => group.length <= 4 || item.embeddedEnglish ||
+    index === 0 || index === group.length - 1));

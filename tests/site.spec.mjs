@@ -4,26 +4,13 @@
 import { test, expect } from '@playwright/test';
 import { createRequire } from 'node:module';
 import { pages, sample } from './pages.mjs';
-import { offline } from './network.mjs';
+import { watch } from './network.mjs';
 
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const selected = process.env.FULL_SITE === '1' ? pages : sample;
 const widths = [320, 390, 768, 1280, 1920];
 const viewport = width => ({ width, height: width === 320 ? 568 : width <= 390 ? 844 : 960 });
 const inline = new Set(['planner', 'coverage', 'product', 'legal', 'wishes', 'download', 'handoff', 'kiosk']);
-
-async function watch(context, page, baseURL) {
-  const issues = await offline(context, baseURL);
-  page.on('pageerror', e => issues.push('error ' + e.message));
-  page.on('console', m => {
-    if (m.type() === 'error') issues.push('console ' + m.text());
-  });
-  page.on('response', r => {
-    if (r.status() >= 400) issues.push('HTTP ' + r.status() + ' ' + r.url());
-  });
-  page.on('requestfailed', r => issues.push(r.url() + ' ' + r.failure()?.errorText));
-  return issues;
-}
 
 async function audit(page, issues, state) {
   if (!await page.evaluate(() => !!window.axe)) await page.addScriptTag({ path: axe });
@@ -40,9 +27,13 @@ async function audit(page, issues, state) {
 
 async function layout(page, issues, width, scheme, lang) {
   await page.setViewportSize(viewport(width));
-  const result = await page.evaluate(async () => {
-    await document.fonts.ready;
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  if (scheme !== 'no-JS') {
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+  }
+  const result = await page.evaluate(() => {
     const root = document.documentElement;
     const extra = root.scrollWidth - root.clientWidth;
     const overflowing = extra > 0 ? [...document.body.querySelectorAll('*')].filter(el =>
@@ -65,10 +56,11 @@ function check(path, issues) {
 // Each colour starts from a cold navigation. Sweep the responsive breakpoints
 // within that document, also exercising resize handlers. Audit mobile and desktop.
 for (const item of selected) {
-  const langs = inline.has(item.type) ? ['de', 'en'] : [item.lang];
+  const langs = inline.has(item.type) || item.embeddedEnglish ? ['de', 'en'] : [item.lang];
   for (const lang of langs) test.describe(item.type + ' ' + item.path + ' ' + lang, () => {
     test.use({ locale: lang === 'de' ? 'de-AT' : lang === 'en' ? 'en-GB' : lang });
-    const path = item.type === 'kiosk' ? item.path + '?lang=' + lang : item.path;
+    const path = item.type === 'kiosk' ? item.path + '?lang=' + lang
+      : item.type === 'handoff' ? item.path + '#plan?from=Krems&to=Wien' : item.path;
     test('layout, assets and WCAG 2.2 AA', async ({ context, page, baseURL }) => {
       const issues = await watch(context, page, baseURL);
       for (const colorScheme of ['light', 'dark']) {
@@ -76,6 +68,14 @@ for (const item of selected) {
         await page.emulateMedia({ colorScheme });
         await page.setViewportSize(viewport(sizes[0]));
         await page.goto(path);
+        if (item.type === 'handoff') {
+          await expect(page.locator('#open')).toHaveAttribute('href', 'publit://plan?from=Krems&to=Wien');
+          await expect(page.locator('#maps a').first()).toHaveAttribute('href', '/routenplaner/?to=Wien&from=Krems');
+        }
+        if (['line', 'route'].includes(item.type)) {
+          await expect(page.locator('#rp-out [role=status]')).toContainText(
+            lang === 'de' ? 'Keine Verbindung gefunden' : 'No connection found');
+        }
         for (const width of sizes) {
           await layout(page, issues, width, colorScheme, lang);
           if ((colorScheme === 'light' && width === 390) || (colorScheme === 'dark' && width === 1280))
@@ -109,11 +109,14 @@ for (const item of selected) {
     });
   });
   test.describe(item.type + ' ' + item.path, () => {
+    test.describe.configure({ timeout: 10_000 });
     test.use({ javaScriptEnabled: false, viewport: viewport(320) });
     test('usable document without JavaScript', async ({ context, page, baseURL }) => {
       const issues = await watch(context, page, baseURL);
       await page.goto(item.path);
       await layout(page, issues, 320, 'no-JS', item.lang);
+      if (await page.locator('#rp-form').count())
+        await expect(page.locator('#rp-out .rp-msg')).toContainText('JavaScript');
       const summary = page.locator('.mnav > summary');
       if (await summary.isVisible()) {
         await summary.press('Enter');

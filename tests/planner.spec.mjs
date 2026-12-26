@@ -61,16 +61,10 @@ test('pick an address and stop by keyboard, swap and verify submitted IDs', asyn
   await from.press('ArrowDown');
   await expect(from).toHaveAttribute('aria-activedescendant', 'rp-from-o0');
   await from.press('Enter');
-  await expect(from).toHaveValue('Oranienstraße 25');
+  expect.soft(await from.inputValue()).toBe('Oranienstraße 25');
   await expect(from).toHaveAttribute('aria-expanded', 'false');
-  await expect(from).not.toHaveAttribute('aria-activedescendant', /.+/);
+  expect.soft(await from.getAttribute('aria-activedescendant')).toBeNull();
   await expect(to).toBeFocused();
-  await to.fill('Stephansplatz');
-  await expect(page.locator('#rp-to-sugg [role=option]')).toHaveCount(3);
-  await to.press('ArrowUp');
-  await expect(page.locator('#rp-to-sugg [aria-selected=true] b')).toHaveText('City Stephansplatz');
-  await to.press('Escape');
-  await expect(page.locator('#rp-to-sugg')).toBeHidden();
   await to.fill('Wien Stephansplatz');
   await expect(page.locator('#rp-to-sugg')).toBeVisible();
   await to.press('ArrowDown');
@@ -80,9 +74,22 @@ test('pick an address and stop by keyboard, swap and verify submitted IDs', asyn
   expect(replay.plans[0]).toMatchObject({ fromPlace: coords, toPlace: stops[0].id });
   await page.locator('.rp-swap').click();
   await expect(from).toHaveValue(stops[0].name);
-  await expect(to).toHaveValue('Oranienstraße 25');
+  expect.soft(await to.inputValue()).toBe('Oranienstraße 25');
   await search(page);
   await expect.poll(() => replay.plans[1]).toMatchObject({ fromPlace: stops[0].id, toPlace: coords });
+});
+
+test('up from an unselected list chooses the last option, Escape releases it', async ({ replay, page }) => {
+  await page.goto(planner);
+  const to = page.locator('#rp-to');
+  await to.fill('Stephansplatz');
+  await expect(page.locator('#rp-to-sugg [role=option]')).toHaveCount(3);
+  await to.press('ArrowUp');
+  await expect.soft(page.locator('#rp-to-sugg [aria-selected=true] b')).toHaveText('City Stephansplatz');
+  await to.press('Escape');
+  await expect(page.locator('#rp-to-sugg')).toBeHidden();
+  expect.soft(await to.getAttribute('aria-activedescendant')).toBeNull();
+  expect(replay.plans).toHaveLength(0);
 });
 
 test('times use the device zone for input and station zones for the overnight itinerary', async ({ replay, page }) => {
@@ -94,7 +101,7 @@ test('times use the device zone for input and station zones for the overnight it
   await page.locator('#rp-time').fill('22:49');
   await search(page);
   await expect(page.locator('.rp-times')).toContainText('22:49 – 00:19');
-  await expect(page.locator('.rp-times')).toContainText('+1');
+  await expect.soft(page.locator('.rp-times')).toContainText('+1');
   await expect(page.locator('.rp-change')).toContainText('5 min to spare');
   expect(replay.queries.every(q => q.language === 'en')).toBeTruthy();
   expect(replay.plans[0].time).toBe('2026-10-06T20:49:00.000Z');
@@ -152,18 +159,24 @@ test('a slow first lookup cannot replace the next search', async ({ replay, page
   let release, done;
   const gate = new Promise(resolve => { release = resolve; });
   const finished = new Promise(resolve => { done = resolve; });
-  await page.route('**/__replay/api/v1/geocode?text=Slow&*', async route => {
+  await page.route(url => url.pathname === '/__replay/api/v1/geocode' && url.searchParams.get('text') === 'Slow', async route => {
     await gate;
-    try { await route.fulfill({ json: addresses }); } finally { done(); }
+    try {
+      await route.fulfill({ json: addresses });
+    } catch (error) {
+      // The superseded request may already have been cancelled in the browser.
+      if (!route.request().failure()) throw error;
+    } finally { done(); }
   });
   const pending = page.waitForRequest(r => new URL(r.url()).searchParams.get('text') === 'Slow');
-  await page.goto(link.replace('Krems', 'Slow'));
-  await pending;
-  await expect(page.locator('#rp-out [aria-busy=true]')).toBeVisible();
-  await page.locator('#rp-from').fill('Krems');
-  await search(page);
-  await expect(page.locator('.rp-head')).toContainText('Krems → Wien Stephansplatz');
-  release();
+  try {
+    await page.goto(link.replace('Krems', 'Slow'));
+    await pending;
+    await expect(page.locator('#rp-out [aria-busy=true]')).toBeVisible();
+    await page.locator('#rp-from').fill('Krems');
+    await search(page);
+    await expect(page.locator('.rp-head')).toContainText('Krems → Wien Stephansplatz');
+  } finally { release(); }
   await finished;
   await page.waitForLoadState('networkidle');
   await expect(page.locator('#rp-from')).toHaveValue('Krems');
@@ -188,6 +201,16 @@ test('share restores arrival date and time after a fresh navigation', async ({ r
   await expect(page.locator('#rp-date')).toHaveValue('2026-10-07');
   await expect(page.locator('#rp-time')).toHaveValue('00:19');
   expect(replay.plans[2]).toEqual(replay.plans[1]);
+});
+
+test('a shared instant survives the repeated hour when summer time ends', async ({ replay, page }) => {
+  await page.goto(link + '&when=2026-10-25T01%3A05%3A00.000Z&arriveBy=true');
+  await expect(page.locator('.rp-head')).toBeVisible();
+  await expect(page.locator('#rp-time')).toHaveValue('02:05');
+  expect(replay.plans[0]).toMatchObject({ time: '2026-10-25T01:05:00.000Z', arriveBy: 'true' });
+  await page.locator('#rp-time').fill('06:01');
+  await search(page);
+  await expect.poll(() => replay.plans[1]?.time).toBe('2026-10-25T05:01:00.000Z');
 });
 
 test('back and forward restore the matching results and fields', async ({ replay, page }) => {

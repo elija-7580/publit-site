@@ -37,6 +37,7 @@ jobs:
           node --check coverage.js
           node --check abdeckung/cov.js
           node --check analytics-consent.js
+          python3 tools/lines.py --check
           python3 tools/check_site.py
           python3 tools/test_wishes_sync.py
       - uses: actions/setup-node@v4
@@ -84,4 +85,12 @@ jobs:
           node-version: 22
       - run: npm install --ignore-scripts --no-save --no-audit --no-fund @playwright/test@1.61.1
       - run: npx --no-install playwright install --with-deps chromium
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: .benchmark-base
+          persist-credentials: false
       - run: node tests/perf.mjs
+        env:
+          BASELINE_DIR: ${{ github.event_name == 'pull_request' && '.benchmark-base' || '' }}

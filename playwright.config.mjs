@@ -9,11 +9,11 @@ export default defineConfig({
   testMatch: '**/*.spec.mjs',
   fullyParallel: true,
   forbidOnly: true,
-  workers: 2,
+  workers: process.env.CI ? 3 : 2,
   retries: 0,
   timeout: 45_000,
   expect: { timeout: 4_000 },
-  reporter: process.env.CI ? [['dot'], ['html', { open: 'never' }]] : 'list',
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL, locale: 'de-AT', timezoneId: 'Europe/Vienna', serviceWorkers: 'block',
     actionTimeout: 5_000, navigationTimeout: 12_000, screenshot: 'only-on-failure'
