@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich
 
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import test from 'node:test'
 import { parse } from 'parse5'
 import { pages } from './pages.mjs'
@@ -12,9 +12,23 @@ const privatePages = new Set(['/messe/', '/open/'])
 const catalog = new Map(pages.map(page => [origin + page.path, inspect(page.file)]))
 
 function inspect(file) {
-  const result = { canonical: [], alternates: new Map(), blocks: [], noindex: false }
+  const result = { canonical: [], alternates: new Map(), blocks: [], assets: [], noindex: false }
   function visit(node) {
     const attr = Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]))
+    // Include candidates that no headless viewport happened to choose.
+    if (['img', 'source', 'video', 'script'].includes(node.tagName)) {
+      for (const key of ['src', 'data-src', 'poster']) {
+        if (attr[key]) result.assets.push(attr[key])
+      }
+      if (attr.srcset) {
+        for (const candidate of attr.srcset.split(',')) result.assets.push(candidate.trim().split(/\s+/)[0])
+      }
+      if ('data-lang-src' in attr) {
+        const image = attr.src || attr['data-src']
+        result.assets.push(image.replace(/(-en)?\.webp$/, '-en.webp'))
+      }
+    }
+    if (node.tagName === 'link' && ['stylesheet', 'icon', 'preload'].includes(attr.rel)) result.assets.push(attr.href)
     if (node.tagName === 'html') result.lang = attr.lang?.toLowerCase()
     if (node.tagName === 'meta' && attr.name === 'robots' && /\bnoindex\b/i.test(attr.content)) result.noindex = true
     if (node.tagName === 'meta' && attr.property === 'og:locale') result.locale = attr.content
@@ -142,4 +156,27 @@ test('JSON-LD graphs, URLs, lists, coordinates, offers and FAQs', () => {
       throw new Error(url + ': ' + error.message, { cause: error })
     }
   }
+})
+
+test('icons, scripts, stylesheets, fonts and responsive image candidates exist', () => {
+  const seen = new Set()
+  function check(ref, parent) {
+    const url = new URL(ref, parent)
+    if (url.protocol === 'data:') return
+    if (url.origin !== origin) {
+      // The kiosk currently falls back to its own SVG when the optional SDK is offline.
+      assert.equal(parent, origin + '/messe/', parent + ' requests ' + url)
+      assert.match(url.href, /^https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/maplibre-gl\/4\.7\.1\/maplibre-gl\.min\.(js|css)$/)
+      return
+    }
+    const file = decodeURIComponent(url.pathname.slice(1))
+    if (seen.has(file)) return
+    seen.add(file)
+    const stat = statSync(file, { throwIfNoEntry: false })
+    assert(stat?.isFile() && stat.size, parent + ' missing ' + file)
+    if (file.endsWith('.css')) {
+      for (const [, href] of readFileSync(file, 'utf8').matchAll(/url\(\s*['"]?([^'")\s]+)['"]?\s*\)/g)) check(href, url)
+    }
+  }
+  for (const [url, page] of catalog) for (const asset of page.assets) check(asset, url)
 })
