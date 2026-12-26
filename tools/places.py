@@ -84,10 +84,31 @@ def changes(n, lang):
     return "direkt" if n == 0 else "1 Umstieg" if n == 1 else f"{n} Umstiege"
 
 
+def direct_trips(snap):
+    """The direct trains and buses of the day: each departure time once (two feeds can list the same train),
+    in the order of a day that starts at 03:00."""
+    return {k: dict(d, times=sorted(set(d["times"]), key=lambda t: (t < "03:00", t))) for k, d in snap.get("direct", {}).items()}
+
+
+def main_direct(snap):
+    """'rail' or 'coach': what people take on this route. Trains, unless buses are clearly faster or far more frequent.
+    None without a direct trip, or if the best connection with a change is clearly faster than the direct one."""
+    rail, coach = snap["direct"].get("rail"), snap["direct"].get("coach")
+    kind = "rail" if rail else "coach"
+    if rail and coach and (rail["fastest"] > 1.3 * coach["fastest"] or len(coach["times"]) >= 3 * len(rail["times"])):
+        kind = "coach"
+    d = snap["direct"].get(kind)
+    return kind if d and d["fastest"] <= 1.25 * snap["fastest"] else None
+
+
 class Route:
-    def __init__(self, text, snap):
+    def __init__(self, text, snap, note=None):
+        self.note = note  # {"en", "de"}: what the open data does not know about this route
         a, b = (x.strip().split("|") for x in text.split(">"))
-        self.key, self.snap = text, snap
+        self.key, self.snap = text, dict(snap, direct=direct_trips(snap))
+        self.main = main_direct(self.snap)
+        if self.main:  # links to this route name the direct trip its page is about
+            self.snap.update(fastest=self.snap["direct"][self.main]["fastest"], fastest_transfers=0)
         self.a = {"station": a[0], "en": a[1], "de": a[2]}
         self.b = {"station": b[0], "en": b[1], "de": b[2]}
         self.slug = {l: f"{slug(self.a[l])}-{slug(self.b[l])}" for l in ("en", "de")}
@@ -119,7 +140,7 @@ def load():
         for r in c["routes"]:
             if r not in snap["routes"]:
                 continue
-            routes.setdefault(r, Route(r, snap["routes"][r]))
+            routes.setdefault(r, Route(r, snap["routes"][r], data.get("route_notes", {}).get(r)))
             c["route_list"].append(routes[r])
         c["city_list"] = []
         for city in c.get("cities", []):
@@ -132,8 +153,11 @@ def load():
                         gaps=[g for g in partial if g.get("en") == city["en"]])
             c["city_list"].append(city)
         countries.append(c)
+    line_snap = json.loads((ROOT / "tools" / "lines_snapshot.json").read_text())["lines"]
+    lines = [l for l in json.loads((ROOT / "tools" / "lines.json").read_text())["lines"] if l["slug_en"] in line_snap]
     for c in countries:
         for city in c["city_list"]:
+            city["lines"] = [l for l in lines if l.get("city") == city["slug_en"] and l["iso"] == c["iso"]]
             city["routes"] = [r for r in routes.values() if city["de"] in (r.a["de"], r.b["de"])]
     return countries, list(routes.values()), eu["date"], snap["date"], cities_snap["date"]
 
@@ -190,6 +214,8 @@ def shell(lang, path, alt, title, desc, crumbs, body, graph, versions, rp_attrs=
             "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
     ld = json.dumps({"@context": "https://schema.org", "@graph": [page, crumb_ld, tool, *graph]}, ensure_ascii=False)
     ex = f"<script>window.PUBLIT_EXAMPLES = {json.dumps(examples, ensure_ascii=False)};</script>\n" if examples else ""
+    # operator names and "Min." end with a full stop of their own: "… a.s.." becomes "… a.s."
+    ld, body, desc = (re.sub(r'(?<=\w)\.\.(?=[\s<"]|$)', ".", x) for x in (ld, body, desc))
     t, d = esc(title), esc(desc)
     return chrome.sign_head(f'''<!-- SPDX-License-Identifier: LicenseRef-AllRightsReserved -->
 <!-- SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich -->
@@ -359,13 +385,126 @@ def country_page(c, lang, cov_date, versions):
                        local=local_path(c))
 
 
+HOURS_STYLE = """<style>
+.ln-tt{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums;font-size:14.5px}
+.ln-tt th,.ln-tt td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line,rgba(127,127,127,.2));vertical-align:top}
+.ln-tt th:first-child,.ln-tt td:first-child{width:3em;font-weight:600}
+.ln-tt td{word-spacing:4px}
+.ln-wrap{overflow-x:auto}
+.ln-wrap+.rp-note{margin-top:14px}
+</style>"""
+
+
+def hour_table(columns, lang):
+    """Rows by hour, one column per (name, times), minutes in each cell. The day starts at 03:00."""
+    hours = sorted({t[:2] for _, times in columns for t in times}, key=lambda h: (int(h) < 3, int(h)))
+    if not hours:
+        return ""
+    head = "".join(f"<th>{esc(name)}</th>" for name, _ in columns)
+    rows = []
+    for h in hours:
+        cells = "".join("<td>" + (" ".join(t[3:] for t in times if t[:2] == h) or "–") + "</td>" for _, times in columns)
+        rows.append(f"<tr><td>{h}</td>{cells}</tr>")
+    return (f'    <div class="ln-wrap"><table class="ln-tt"><thead><tr><th>{"Hour" if lang == "en" else "Std."}</th>{head}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div>')
+
+
+def last_time(d, lang):
+    """The last departure of the day; a night train or bus after midnight says so."""
+    t = d["times"][-1]
+    return t if t >= "03:00" or len(d["times"]) == 1 else t + (" (after midnight)" if lang == "en" else " (nach Mitternacht)")
+
+
+def direct_text(d, kind, lang):
+    """One plain sentence with the figures people search for: how many, first, last, fastest."""
+    n, first, last, fast = len(d["times"]), d["times"][0], last_time(d, lang), dur(d["fastest"], lang)
+    ops = ", ".join(operators(d["operators"], 4))
+    if lang == "en":
+        what = {"rail": "train", "coach": "bus"}[kind]
+        if n == 1:
+            return f"The timetable data has one direct {what} from {d['from']} to {d['to']}: it leaves at {first} and takes {fast}. Operator: {sentence(ops)}"
+        return (f"The timetable data has {n} direct {what + ('es' if kind == 'coach' else 's')} from {d['from']} to {d['to']}. The first leaves at {first}, the last at {last}, "
+                f"the fastest takes {fast}. Operator{'s' if ', ' in ops else ''}: {sentence(ops)}")
+    what = {"rail": ("direkter Zug", "direkte Züge", "direkten Zug"), "coach": ("direkter Bus", "direkte Busse", "direkten Bus")}[kind]
+    if n == 1:
+        return f"Die Fahrplandaten nennen einen {what[2]} von {d['from']} nach {d['to']}: Abfahrt um {first}, Fahrzeit {fast} Betrieb: {sentence(ops)}"
+    return (f"Die Fahrplandaten nennen {n} {what[1]} von {d['from']} nach {d['to']}. Der erste fährt um {first} ab, der letzte um {last}, "
+            f"der schnellste braucht {fast} Betrieb: {sentence(ops)}")
+
+
+def direct_route(r, lang, snap_date):
+    """Texts of a route page with direct trains or buses: how many a day, first, last and fastest, trains and buses apart.
+    None if the search found no direct trip; the page then describes the best connection with changes."""
+    en, s = lang == "en", r.snap
+    rail, coach = s["direct"].get("rail"), s["direct"].get("coach")
+    kind = r.main
+    if not kind:
+        return None
+    main, train = s["direct"][kind], kind == "rail"
+    a, b, when = r.a[lang], r.b[lang], day(snap_date, lang)
+    n, first, last, fast = len(main["times"]), main["times"][0], last_time(main, lang), dur(main["fastest"], lang)
+    texts = {k: direct_text(d, k, lang) for k, d in (("rail", rail), ("coach", coach)) if d}
+    ops = operators([o for d in (rail, coach) if d for o in d["operators"]], 8)
+    if en:
+        what = "train" if train else "bus"
+        many = f"{n} direct {what + ('es' if what == 'bus' else 's')}" if n > 1 else f"one direct {what}"
+        title = f"{a} to {b}: {what} times" + (", first and last train" if train and n > 1 else "") + " | Publit"
+        desc = (f"{a} to {b} by {what}: {many} on a weekday, " + (f"first {first}, last {last}, fastest {fast}. " if n > 1 else f"at {first}, {fast}. ") +
+                ("Direct buses too. " if train and coach else "Direct trains too. " if rail and not train else "") + "All departures by hour, live times in the free route planner.")
+        h1 = f"{a} to {b}: {what} times and connections."
+        sub = (f"{many[0].upper() + many[1:]} a day {'link' if n > 1 else 'links'} {a} with {b}, {'the fastest ' if n > 1 else ''}in {fast}. " +
+               (f"The first leaves at {first}, the last at {last}. " if n > 1 else f"It leaves at {first}. ") +
+               f"Timetable of {when}. The search below shows the next departures with live times.")
+        facts = [({"rail": "Direct trains", "coach": "Direct buses"}[k], t) for k, t in texts.items()]
+        facts.append(("Door to door", "Type an address instead of the station and Publit adds the tram, bus or walk at both ends."))
+        faq = [(f"How do I get from {a} to {b} by public transport?", f"By direct {what}. {texts[kind]} The route planner on this page adds the way to the station and shows live times.")]
+        if n > 1:
+            faq += [(f"How long does the {what} take from {a} to {b}?", f"The fastest direct {what} takes {fast}, the slowest in the list {dur(main['slowest'], lang)} (timetable of {when})."),
+                    (f"When is the first and the last direct {what} from {a} to {b}?", f"On {when} the first direct {what} leaves {main['from']} at {first} and the last at {last}. Weekends and holidays can differ.")]
+        if rail and coach:
+            other = "coach" if train else "rail"
+            faq.append((f"Is there a direct {'bus' if train else 'train'} from {a} to {b}?", f"Yes. {texts[other]}"))
+        faq.append(("Where do I buy the ticket?", f"From the operators: {', '.join(ops)}. Publit does not sell tickets yet, it shows the connection."))
+        table_h = "Direct departures by hour"
+        names = {"rail": "Trains", "coach": "Buses"}
+        note = (f"Departures from {a} in the open timetable data (via Transitous) for {when}. A slower trip that a faster one overtakes is left out. "
+                "Weekends, holidays and timetable changes can differ; check the live search above before you travel.")
+    else:
+        what = "Zug" if train else "Bus"
+        many = {"Zug": f"{n} direkte Züge" if n > 1 else "ein direkter Zug", "Bus": f"{n} direkte Busse" if n > 1 else "ein direkter Bus"}[what]
+        title = f"{a} – {b}: {what}fahrplan" + (", erster und letzter Zug" if train and n > 1 else "") + " | Publit"
+        desc = (f"Von {a} nach {b} mit dem {what}: {many} an einem Werktag, " + (f"erster {first}, letzter {last}, schnellster {fast}" if n > 1 else f"um {first}, {fast}") + " " +
+                ("Dazu direkte Busse. " if train and coach else "Dazu direkte Züge. " if rail and not train else "") + "Alle Abfahrten nach Stunde, Live-Zeiten im kostenlosen Routenplaner.")
+        h1 = f"{a} – {b}: {what}fahrplan und Verbindungen."
+        sub = (f"{many[0].upper() + many[1:]} am Tag {'verbinden' if n > 1 else 'verbindet'} {a} mit {b}, {'der schnellste ' if n > 1 else ''}in {fast} " +
+               (f"Der erste fährt um {first} ab, der letzte um {last}. " if n > 1 else f"Abfahrt ist um {first}. ") +
+               f"Fahrplan vom {when}. Die Suche unten zeigt die nächsten Abfahrten mit Live-Zeiten.")
+        facts = [({"rail": "Direkte Züge", "coach": "Direkte Busse"}[k], t) for k, t in texts.items()]
+        facts.append(("Von Tür zu Tür", "Gib statt des Bahnhofs eine Adresse ein, dann plant Publit Bim, Bus oder Fußweg an beiden Enden dazu."))
+        faq = [(f"Wie komme ich mit Öffis von {a} nach {b}?", f"Mit dem direkten {what}. {texts[kind]} Der Routenplaner auf dieser Seite plant den Weg zum Bahnhof dazu und zeigt Live-Zeiten.")]
+        if n > 1:
+            faq += [(f"Wie lange dauert die Fahrt mit dem {what} von {a} nach {b}?", f"Der schnellste direkte {what} braucht {fast[:-1]}, der langsamste in der Liste {dur(main['slowest'], lang)[:-1]} (Fahrplan vom {when})."),
+                    (f"Wann fährt der erste und der letzte direkte {what} von {a} nach {b}?", f"Am {when} fährt der erste direkte {what} um {first} ab {main['from']}, der letzte um {last}. Am Wochenende und an Feiertagen kann es anders sein.")]
+        if rail and coach:
+            other = "coach" if train else "rail"
+            faq.append((f"Gibt es einen direkten {'Bus' if train else 'Zug'} von {a} nach {b}?", f"Ja. {texts[other]}"))
+        faq.append(("Wo kaufe ich das Ticket?", f"Bei den Betrieben: {', '.join(ops)}. Publit verkauft noch keine Tickets, sondern zeigt die Verbindung."))
+        table_h = "Direkte Abfahrten nach Stunde"
+        names = {"rail": "Züge", "coach": "Busse"}
+        note = (f"Abfahrten ab {a} laut offenen Fahrplandaten (über Transitous) für den {when}. Eine langsamere Fahrt, die von einer schnelleren überholt wird, fehlt in der Liste. "
+                "An Wochenenden, Feiertagen und nach Fahrplanwechseln kann es anders sein; prüf vor der Fahrt die Live-Suche oben.")
+    table = HOURS_STYLE + (f'\n  <div class="rp-info">\n    <h2>{table_h}</h2>\n' + hour_table([(names[k], d["times"]) for k, d in (("rail", rail), ("coach", coach)) if d], lang) +
+                           f'\n    <p class="rp-note">{esc(note)}</p>\n  </div>')
+    return title, desc, h1, sub, facts, faq, table
+
+
 def route_page(r, lang, snap_date, versions, countries):
     en, s = lang == "en", r.snap
     snap_date = s.get("date", snap_date)  # a route the last search did not find keeps its older result and date
     a, b = r.a[lang], r.b[lang]
     path, alt = r.path(lang), r.path("de" if en else "en")
-    fast, lines, ops = dur(s["fastest"], lang), ", ".join(s["lines"]), ", ".join(s["operators"])
-    direct = s["transfers"] == 0
+    fast, lines, ops = dur(s["fastest"], lang), ", ".join(s["lines"]), ", ".join(operators(s["operators"], 6))
+    direct = s["transfers"] == 0 or bool(s["direct"])
     homes = [c for c in countries if r in c["route_list"]]
     if en:
         title = f"{a} to {b}: train and bus connections | Publit"
@@ -405,10 +544,16 @@ def route_page(r, lang, snap_date, versions, countries):
                ("Kann ich das Ticket hier kaufen?", "Noch nicht. Publit zeigt die Verbindung, das Ticket kaufst du vorerst beim Verkehrsunternehmen. Der Ticketkauf in Publit ist geplant.")]
         facts_h, more_h = "Die Strecke im Überblick", "Mehr"
         crumbs = [("Publit", ""), ("Öffis in Europa", HUB["de"] + "/"), (f"{a} – {b}", None)]
+    table, found = "", direct_route(r, lang, snap_date)
+    if found:
+        title, desc, h1, sub, facts, faq, table = found
+    if r.note:
+        facts.insert(0, ("Good to know" if en else "Gut zu wissen", r.note[lang]))
+        faq[0] = (faq[0][0], f"{faq[0][1]} {r.note[lang]}")
     more = [(c[lang][0].upper() + c[lang][1:], f"../../{HUB[lang]}/{c['slug_' + lang]}/") for c in homes]
     more.append(("All countries" if en else "Alle Länder", f"../../{HUB[lang]}/"))
     body = [f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang),
-            f'  <div class="rp-info">\n    <h2>{esc(facts_h)}</h2>\n{cards(facts)}\n  </div>', faq_block(lang, faq),
+            f'  <div class="rp-info">\n    <h2>{esc(facts_h)}</h2>\n{cards(facts)}\n  </div>', *([table] if table else []), faq_block(lang, faq),
             f'  <div class="rp-info">\n    <h2>{more_h}</h2>\n    <div class="cta">' + "".join(f'<a class="key" href="{h}">{esc(t)}</a>' for t, h in more) + "</div>\n  </div>"]
     attrs = f' data-from="{esc(s["from"]["name"])}" data-to="{esc(s["to"]["name"])}"'
     trip = {"@type": "Trip", "name": f"{a} – {b}", "itinerary": {"@type": "ItemList", "itemListElement": [
@@ -454,7 +599,7 @@ def operators(names, limit):
         n = n.replace(" Kundenservice", "").strip()
         # Bulgarian feeds put the licence number in front: '26ДГ-677,,Автобусни превози Пловдив' ЕООД' -> 'Автобусни превози Пловдив ЕООД'
         n = re.sub(r"^\d+[^\W\d_]+-\d+,+", "", n).replace("'", "").replace('"', "").strip()
-        n = {"FlixBus-eu": "FlixBus", "FlixBus-tr": "FlixBus"}.get(n, n)
+        n = {"FlixBus-eu": "FlixBus", "FlixBus-tr": "FlixBus", "OEBB Personenverkehr AG": "ÖBB", "Österreichische Bundesbahnen": "ÖBB"}.get(n, n)
         key = slug(n).split("-")[0]
         if key not in seen:
             seen.add(key)
@@ -617,6 +762,11 @@ def city_page(city, lang, snap_date, versions, all_cities):
         body.append(visitor_block(name, city["visitor"]))
     if trips:
         body.append(f'  <div class="rp-info">\n    <h2>{esc(trips_h)}</h2>\n    <div class="rp-routes">\n' + "\n".join(trips) + "\n    </div>\n  </div>")
+    if city["lines"]:
+        links = "\n".join(f'      <a class="rp-route" href="../../../{"lines" if en else "linien"}/{l["slug_" + lang]}/"><b>{esc(l["label_" + lang])}</b>'
+                          f'<span>{esc(l["place_" + lang])}</span></a>' for l in city["lines"])
+        head = "Airport buses and shuttles: timetables and tickets" if en else "Flughafenbusse und Shuttles: Fahrpläne und Tickets"
+        body.append(f'  <div class="rp-info">\n    <h2>{head}</h2>\n    <div class="rp-routes">\n{links}\n    </div>\n  </div>')
     body.append(f'  <div class="rp-info">\n    <h2>{esc(facts_h)}</h2>\n{cards(facts)}\n  </div>')
     if city["routes"]:
         body.append(f'  <div class="rp-info">\n    <h2>{esc(routes_h)}</h2>\n{route_links(lang, city["routes"], "../../../")}\n  </div>')
