@@ -299,10 +299,11 @@ def hub_page(lang, lines, snap_date, versions):
     for l in lines:
         by_country.setdefault(l["country"][0 if en else 1], []).append(l)
     body = [f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang).replace('href="../../', 'href="../')]
+    rows = []
     for cname in sorted(by_country):
-        links = "\n".join(f'      <a class="rp-route" href="{l["slug_" + lang]}/"><b>{esc(l["label_" + lang])}</b>'
-                          f'<span>{esc(l["place_" + lang])} · {to_airport(l)[2]} min</span></a>' for l in by_country[cname])
-        body.append(f'  <div class="rp-info">\n    <h2>{esc(cname)}</h2>\n    <div class="rp-routes">\n{links}\n    </div>\n  </div>')
+        rows += [f'      <a class="rp-route" href="{l["slug_" + lang]}/"><b>{esc(l["label_" + lang])}</b>'
+                          f'<span>{esc(cname)}, {esc(l["place_" + lang])} · {to_airport(l)[2]} min</span></a>' for l in by_country[cname]]
+    body.append(f'  <div class="rp-info">\n    <h2>{"All lines, by country" if en else "Alle Linien nach Land"}</h2>\n{places.link_rows(lang, rows)}\n  </div>')
     items = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": l["label_" + lang], "url": BASE + path(l, lang)}
                                                        for i, l in enumerate(lines)]}
     page = shell(lang, p, alt, title, desc, crumbs, "\n".join(body), [items], versions, prefix="../")

@@ -105,6 +105,8 @@
 .cov-toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
 .cov-toggle input{accent-color:#1b7a33;width:16px;height:16px}
 .cov-h{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin-top:90px}
+.cov-all{margin-top:80px}
+.cov-all .cov-h{margin-top:0}
 .cov-tablewrap{margin-top:22px;overflow:auto;background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .cov-table{width:100%;min-width:760px;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .cov-table th{text-align:left;font-size:12px;line-height:1.3;color:var(--soft);font-weight:700;padding:14px 12px 10px;cursor:pointer;user-select:none;vertical-align:bottom}

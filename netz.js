@@ -30,14 +30,12 @@ function line(pts) {
 const corners = new Map(); D.edges.forEach(([a, b, mid]) => { corners.set(a + '-' + b, mid); corners.set(b + '-' + a, [...mid].reverse()); });
 const points = seq => seq.flatMap((n, i) => i ? [...(corners.get(seq[i - 1] + '-' + n) || []), D.grid[n]] : [D.grid[n]]);
 
-box.innerHTML = '<div class="netz-map"></div><div class="netz-board"><p class="netz-to" role="status"></p><p class="netz-x"></p><button class="key" type="button"></button></div><p class="netz-note"></p>';
-const map = box.firstChild, title = box.querySelector('.netz-to'), info = box.querySelector('.netz-x'), go = box.querySelector('.key'), note = box.querySelector('.netz-note');
+box.innerHTML = '<div class="netz-map"></div><p class="netz-to" role="status"></p><p class="netz-note"></p>';
+const map = box.firstChild, title = box.querySelector('.netz-to'), note = box.querySelector('.netz-note');
 map.style.aspectRatio = `${W}/${H}`;
 const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, map);
 D.edges.forEach(([a, b, mid]) => el('path', { class: 'edge', d: line([D.grid[a], ...mid, D.grid[b]]) }, svg));
 const way = el('path', { class: 'way' }, svg), vias = [];
-D.grid.forEach(([x, y], i) => { if (i >= D.cities.length) { el('circle', { class: 'hub', cx: px(x), cy: py(y), r: 6 }, svg); } });
-svg.appendChild(way);
 D.grid.forEach(([x, y], i) => { vias[i] = i < D.cities.length ? null : el('circle', { class: 'via', cx: px(x), cy: py(y), r: 3.6 }, svg); });
 const train = el('circle', { class: 'train', r: 11, visibility: 'hidden' }, svg);
 const keys = D.cities.map((c, i) => {
@@ -52,18 +50,15 @@ const trip = () => { const t = D.trips[from + '-' + to], r = D.trips[to + '-' + 
 function text() {
   const g = de();
   keys.forEach((b, i) => { b.lastChild.textContent = name(i); b.setAttribute('aria-pressed', i === from || i === to); });
-  go.textContent = g ? 'Verbindung suchen' : 'Find connections';
   const [y, m, d] = D.date.split('-').map(Number), day = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(g ? 'de-AT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   note.textContent = g ? `Fahrzeiten gerundet, nach dem Fahrplan vom ${day}. Daten: Transitous.` : `Travel times rounded, from the timetable of ${day}. Data: Transitous.`;
   const t = from != null && to != null && trip();
-  go.hidden = to == null;
-  if (from == null) { title.textContent = g ? 'Wohin geht’s?' : 'Where to?'; info.textContent = g ? 'Tipp zwei Städte an.' : 'Tap two cities.'; }
-  else if (to == null) { title.textContent = g ? `Ab ${name(from)}` : `From ${name(from)}`; info.textContent = g ? 'Und wohin? Tipp das Ziel an.' : 'Where to? Tap your destination.'; }
+  if (from == null) title.textContent = g ? 'Tipp zwei Städte an.' : 'Tap two cities.';
+  else if (to == null) title.textContent = g ? `Ab ${name(from)}. Und wohin?` : `From ${name(from)}. Where to?`;
   else {
-    title.textContent = `${name(from)} – ${name(to)}`;
     const h = t && Math.floor(t.min / 60), r = t && t.min % 60;
-    info.textContent = !t ? '' : (g ? `rund ${h} Std.${r ? ` ${r} Min.` : ''}, ` : `about ${h} h${r ? ` ${r} min` : ''}, `)
-      + (t.ch ? (g ? `${t.ch}-mal umsteigen` : `${t.ch} ${t.ch > 1 ? 'changes' : 'change'}`) : (g ? 'ohne Umsteigen' : 'no changes'));
+    title.textContent = `${name(from)} – ${name(to)}` + (!t ? '' : ', ' + (g ? `rund ${h} Std.${r ? ` ${r} Min.` : ''}, ` : `about ${h} h${r ? ` ${r} min` : ''}, `)
+      + (t.ch ? (g ? `${t.ch}-mal umsteigen` : `${t.ch} ${t.ch > 1 ? 'changes' : 'change'}`) : (g ? 'ohne Umsteigen' : 'no changes')));
   }
 }
 function fill() {
@@ -92,7 +87,7 @@ function draw() {
 }
 function show() {
   keys.forEach((b, i) => { b.classList.toggle('from', i === from); b.classList.remove('to'); });
-  box.classList.toggle('asks', own && to == null); text(); draw();
+  text(); draw();
 }
 function tap(i) {
   if (!own || from == null || to != null) { own = true; from = i; to = null; }
@@ -100,7 +95,6 @@ function tap(i) {
   else to = i;
   fill(); show();
 }
-go.addEventListener('click', () => { if (!form) return; fill(); form.requestSubmit(); });
 window.renderNetz = text;
 
 // one trip draws itself as an example once the network is in view; the form stays empty until someone taps

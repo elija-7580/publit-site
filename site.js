@@ -185,7 +185,6 @@ function applyLang() {
   $$('form.ask').forEach(f => { let h = $('input[name=lang]', f); if (lang === 'en' && !h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'lang'; h.value = 'en'; f.appendChild(h); } else if (lang !== 'en' && h) h.remove(); });
   if (window.renderAskHere) renderAskHere();
   if (window.renderWishTop) renderWishTop();
-  drawBoards();
   if (window.renderNetz) renderNetz();
 }
 langBtn.addEventListener('click', () => {
@@ -198,26 +197,6 @@ langBtn.addEventListener('click', () => {
 });
 
 // ref eb8825712d52
-/* ---------- Numbers: a departure board ----------
-   Every digit flaps through a few others before it stays, once, when the board comes into view; a word is one wide flap. */
-const boards = $$('.numbers b'), seen = new WeakSet();
-const setBoard = b => {
-  const text = b.dataset.text = b.querySelector('.sr') ? $('.sr', b).textContent : b.textContent;
-  b.innerHTML = '<span class="sr"></span><span class="flap" aria-hidden="true"></span>';
-  $('.sr', b).textContent = text;
-  for (const c of text.match(/\p{L}{2,}|./gu)) { const i = document.createElement('i'); i.textContent = c; if (c === ' ') i.className = 'gap'; else if (/^[.,]$/.test(c)) i.className = 'thin'; $('.flap', b).appendChild(i); }
-};
-const turnBoard = b => {
-  $$('.flap i', b).forEach((i, n) => {
-    const end = i.textContent; if (!/[\p{L}\d]/u.test(end)) return;
-    let left = 5 + n * 2;
-    const turn = () => { i.classList.remove('turn'); void i.offsetWidth; i.classList.add('turn'); i.textContent = left-- > 0 && end.length < 2 ? Math.random() * 10 | 0 : end; if (i.textContent !== end || left >= 0) setTimeout(turn, 62); };
-    turn();
-  });
-};
-const drawBoards = () => boards.forEach(setBoard);
-if (!reduce) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen.has(e.target)) { seen.add(e.target); turnBoard(e.target); } }), { threshold: .9 }); boards.forEach(b => io.observe(b)); }
-
 /* ---------- One trip, six stops ----------
    Wide screens: choosing a stop shows its text and its screens beside the line.
    Phones (home.css): the line lies flat, every stop is open and the reader swipes along it. */
@@ -237,8 +216,7 @@ flat.addEventListener('change', () => openStop($('.stop.on', trip)));
 /* ---------- Screens: light or dark, one switch for all phones ---------- */
 // dark screenshots are only downloaded once someone sees dark screens
 const darkOn = on => { document.body.classList.toggle('screens-dark', on); if (on) $$('img.dark[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
-$$('.theme').forEach(b => b.addEventListener('click', () => darkOn(!document.body.classList.contains('screens-dark'))));
-// screens follow the system appearance until someone picks one
+// screens follow the system appearance
 const dm = matchMedia('(prefers-color-scheme: dark)'), syncScreens = () => darkOn(dm.matches);
 syncScreens(); dm.addEventListener('change', syncScreens);
 

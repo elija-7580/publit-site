@@ -286,13 +286,25 @@ def cards(items):
     return '    <div class="cards">\n' + "\n".join(f'      <article class="card"><h3>{esc(t)}</h3><p>{esc(x)}</p></article>' for t, x in items) + "\n    </div>"
 
 
+OPEN = 12  # entries of a long list that show at once
+
+
+def link_rows(lang, rows, more=None):
+    """A list of links. With more = "weitere Städte", everything after the first OPEN rows waits in a <details>."""
+    grid = lambda part: '    <div class="rp-routes">\n' + "\n".join(part) + "\n    </div>"
+    if not more or len(rows) <= OPEN + 3:
+        return grid(rows)
+    return (grid(rows[:OPEN]) + f'\n    <details class="fold"><summary>{num(len(rows) - OPEN, lang)} {esc(more)}</summary>\n'
+            + grid(rows[OPEN:]) + "\n    </details>")
+
+
 def route_links(lang, routes, prefix="../../"):
     out = []
     for r in routes:
         s = r.snap
         out.append(f'      <a class="rp-route" href="{prefix}{r.path(lang)}"><b>{esc(r.a[lang])} → {esc(r.b[lang])}</b>'
                    f'<span>{dur(s["fastest"], lang)} · {changes(s["fastest_transfers"], lang)}</span></a>')
-    return '    <div class="rp-routes">\n' + "\n".join(out) + "\n    </div>"
+    return link_rows(lang, out, "more connections" if lang == "en" else "weitere Verbindungen")
 
 
 def live_text(c, lang):
@@ -379,6 +391,7 @@ HOURS_STYLE = """<style>
 .ln-tt th:first-child,.ln-tt td:first-child{width:3em;font-weight:600}
 .ln-tt td{word-spacing:4px}
 .ln-wrap{overflow-x:auto}
+.ln-wrap+.rp-note{margin-top:14px}
 </style>"""
 
 
@@ -976,14 +989,14 @@ def hub_page(lang, countries, routes, cov_date, versions):
             f'  <div class="rp-info">\n    <h2>{rh}</h2>\n{route_links(lang, routes, "../")}\n  </div>']
     cities = [x for c in countries for x in c["city_list"]]
     if cities:
-        cl = "\n".join(f'      <a class="rp-route" href="{city_path(x, lang)[len(HUB[lang]) + 1:]}"><b>{esc(x[lang])}</b><span>{esc(x["country"][lang][0].upper() + x["country"][lang][1:])}</span></a>'
-                       for x in sorted(cities, key=lambda x: x[lang]))
+        cl = link_rows(lang, [f'      <a class="rp-route" href="{city_path(x, lang)[len(HUB[lang]) + 1:]}"><b>{esc(x[lang])}</b><span>{esc(x["country"][lang][0].upper() + x["country"][lang][1:])}</span></a>'
+                              for x in sorted(cities, key=lambda x: x[lang])], "more cities" if en else "weitere Städte")
         guide = (("First time in Europe?", "How tickets, stamping, tap to pay and airports work, city by city") if en else
                  ("Zum ersten Mal unterwegs?", "Wie Tickets, Entwerten, Kartenzahlung und Flughäfen funktionieren"))
         live = (("Live public transport map", "Trains, trams and buses moving now, departures and arrivals at every stop") if en else
                 ("Live-Karte der Öffis", "Züge, Bim und Busse in Bewegung, Abfahrten und Ankünfte jeder Haltestelle"))
         body.insert(4, f'  <div class="rp-info">\n    <div class="rp-routes">\n      <a class="rp-route" href="{MAP[lang]}/"><b>{esc(live[0])}</b><span>{esc(live[1])}</span></a>\n      <a class="rp-route" href="{VISITORS[lang]}/"><b>{esc(guide[0])}</b><span>{esc(guide[1])}</span></a>\n    </div>\n  </div>')
-        body.insert(5, f'  <div class="rp-info">\n    <h2>{"Cities" if en else "Städte"}</h2>\n    <div class="rp-routes">\n{cl}\n    </div>\n  </div>')
+        body.insert(5, f'  <div class="rp-info">\n    <h2>{"Cities" if en else "Städte"}</h2>\n{cl}\n  </div>')
     items = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": label(c)[0], "url": f"{BASE}{path}{c['slug_' + lang]}/"}
                                                        for i, c in enumerate(sorted(countries, key=lambda c: label(c)[0]))]}
     return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [items], versions, prefix="../")
