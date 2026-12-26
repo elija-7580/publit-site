@@ -1,10 +1,10 @@
 /* SPDX-License-Identifier: LicenseRef-AllRightsReserved */
 /* SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich */
 /* Home page only (/, /en/). Shared type, buttons, header and footer are in site.css.
-   One idea carries the page: signage. By day a station sign (black on yellow), in dark mode a departure board
-   (yellow on black), and the line with its yellow stop from the logo as the way through the app. */
+   One idea carries the page: signage. A station sign (black on yellow, at night yellow on black) opens and closes it.
+   Everything between is plain: one thought per section, no second colour. */
 .home{--rail-w:8px;--stage:var(--sign-bg)}
-.home section{padding-top:112px;padding-bottom:0}
+.home section{padding-top:128px;padding-bottom:0}
 .home p{max-width:38em}
 .home h2{max-width:16em}
 .home .nw-en,html[lang=en] .home .nw-de{display:none}
@@ -20,14 +20,14 @@ html[lang=en] .home .nw-en{display:inline}
 @keyframes mark-dot{from{transform:scale(0)}}
 
 /* The sign */
-.home .sign{background:var(--sign-bg);color:var(--sign-ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:0 40px;padding-top:104px;overflow:clip}
+.home .sign{background:var(--sign-bg);color:var(--sign-ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:0 72px;padding-top:104px;overflow:clip}
 .sign h1{font-size:clamp(42px,6.1vw,80px);max-width:9em;line-height:.94;letter-spacing:-.04em}
 html[lang=en] .sign h1{text-wrap:wrap}
 .sign p{color:var(--sign-soft)}
 .sign .lead{margin-top:20px;max-width:30em}
 .sign-text{position:relative;z-index:2;padding-bottom:76px;align-self:center}
 .news{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;font-size:15px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.news[hidden]{display:none}
+.news[hidden],html:not(.is-android) .news{display:none}
 .apps{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 /* Android phones get the Android app as the main key */
 .is-android .apps .app-android{order:-1;--fill-in:#fff;--fill-ink:#111;background-color:var(--key);border-color:var(--key);color:var(--key-ink)}
@@ -59,15 +59,14 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .netz{position:relative;align-self:center;padding-bottom:40px;min-width:0}
 .netz-map{position:relative}
 .netz svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.netz .edge{fill:none;stroke:color-mix(in srgb,var(--sign-ink) 21%,var(--sign-bg));stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.netz .hub{fill:color-mix(in srgb,var(--sign-ink) 21%,var(--sign-bg))}
+.netz .edge{fill:none;stroke:color-mix(in srgb,var(--sign-ink) 15%,var(--sign-bg));stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .netz .way{fill:none;stroke:var(--sign-ink);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
 .netz .via{fill:var(--sign-bg);stroke:none;transition:opacity .2s;opacity:0}
 .netz .via.on{opacity:1}
 .netz .train{fill:#fff;stroke:var(--sign-ink);stroke-width:6}
 .netz .netz-map button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center;z-index:2;touch-action:manipulation}
-.netz .netz-map button i{width:19px;height:19px;border-radius:50%;border:4.5px solid var(--sign-ink);background:var(--sign-bg);transition:transform .4s var(--spring),background .2s}
-.netz .netz-map button b{position:absolute;white-space:nowrap;padding:3px 7px 2px;border-radius:5px;font-family:var(--sign);font-size:15.5px;font-weight:700;line-height:1.2;color:var(--sign-ink);background:var(--sign-bg);transition:background .2s,color .2s}
+.netz .netz-map button i{width:15px;height:15px;border-radius:50%;border:3.5px solid var(--sign-ink);background:var(--sign-bg);transition:transform .4s var(--spring),background .2s}
+.netz .netz-map button b{position:absolute;white-space:nowrap;padding:3px 7px 2px;border-radius:5px;font-family:var(--sign);font-size:15px;font-weight:600;line-height:1.2;color:var(--sign-ink);background:var(--sign-bg);transition:background .2s,color .2s}
 .netz .netz-map button[data-l=r] b{left:36px}.netz .netz-map button[data-l=l] b{right:36px}.netz .netz-map button[data-l=t] b{bottom:35px}.netz .netz-map button[data-l=b] b{top:34px}
 .netz .netz-map button[data-l=tr] b{left:29px;bottom:29px}.netz .netz-map button[data-l=br] b{left:29px;top:29px}.netz .netz-map button[data-l=tl] b{right:29px;bottom:29px}
 .netz .netz-map button.from i{background:#fff;transform:scale(1.5)}
@@ -76,37 +75,24 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .netz .netz-map button:is(.from,.to){z-index:3}
 .netz .netz-map button:focus-visible{outline:3px solid var(--sign-ink);outline-offset:-4px;border-radius:50%}
 @media (hover:hover){.netz .netz-map button:hover i{transform:scale(1.35);background:#fff}.netz .netz-map button:hover b{background:var(--sign-ink);color:var(--sign-bg)}}
-.netz.asks .netz-map button:not(.from) i{animation:wait 1.5s ease-in-out infinite}
-@keyframes wait{50%{transform:scale(1.28)}}
-.netz-board{position:relative;z-index:4;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;min-height:86px;padding:13px 14px 13px 20px;border-radius:10px;background:#111;color:#f5f5f3}
-.sign .netz-board p{color:#f5f5f3;max-width:none}
-.netz-board .netz-to{font-family:var(--sign);font-size:23px;font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--dot)}
-.netz-board .netz-x{grid-column:1;font-size:15px;line-height:1.35;color:#c9c9c4}
-.netz-board .key{grid-column:2;grid-row:1/3;min-height:46px;--fill-in:#fff;--fill-ink:#111;background-color:var(--dot);border-color:var(--dot);color:#111}
-.netz-board .key[hidden]{display:none}
-.sign .netz-note{margin-top:10px;font-size:13px;line-height:1.45;color:var(--sign-soft);max-width:none}
+.sign .netz-to{max-width:none;font-family:var(--sign);font-size:19px;font-weight:700;line-height:1.3;color:var(--sign-ink)}
+.sign .netz-note{margin-top:4px;font-size:13px;line-height:1.45;color:var(--sign-soft);max-width:none}
 
-/* Numbers: a departure board whose letters flap into place (site.js) */
-.home .numbers{padding-top:44px;padding-bottom:44px;background:#111;color:#f5f5f3}
+/* Numbers */
+.home .numbers{padding-top:64px}
 .numbers ul{list-style:none;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:26px 32px}
-.numbers li{display:grid;align-content:start;gap:12px}
-.numbers b{font-family:var(--sign);font-size:clamp(34px,3.9vw,54px);font-weight:800;line-height:1;color:var(--dot);font-variant-numeric:tabular-nums;white-space:nowrap}
-.numbers li>span{font-size:15px;line-height:1.4;color:#c9c9c4;max-width:15em}
-.flap{display:inline-flex;gap:3px;perspective:400px}
-.flap i{position:relative;display:grid;place-items:center;min-width:.74em;height:1.34em;padding:.1em .07em 0;border-radius:5px;background:linear-gradient(#262626 0 49%,#0b0b0b 49% 51%,#1d1d1d 51%);font-style:normal}
-.flap i.thin{min-width:.36em}.flap i.gap{min-width:.26em;background:none}
-.flap i.turn{animation:flap .09s linear}
-@keyframes flap{0%{transform:rotateX(0)}50%{transform:rotateX(-58deg);filter:brightness(.6)}100%{transform:none}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.numbers li{display:grid;align-content:start;gap:6px}
+.numbers b{font-family:var(--sign);font-size:clamp(30px,3.2vw,44px);font-weight:800;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.numbers li>span{font-size:15px;line-height:1.4;color:var(--soft);max-width:15em}
+
 
 /* The trip: a line map */
-.trip-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
 .trip{list-style:none;position:relative;z-index:2;margin-top:44px;min-height:660px;padding-right:calc(54% + 40px)}
 .stop{position:static}
 .stop h3{position:relative;font-size:clamp(20px,1.9vw,25px);letter-spacing:-.015em;line-height:1.2}
 .stop h3 button{position:relative;display:flex;align-items:center;width:100%;min-height:60px;padding:10px 0 10px 48px;text-align:left;font-weight:700;letter-spacing:inherit;color:var(--soft);font-family:inherit}
 .stop h3 button:hover,.stop.on h3 button{color:var(--ink)}
-.stop h3 button::before{content:"";position:absolute;z-index:1;left:0;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;border:5px solid var(--rail);background:var(--ground)}
+.stop h3 button::before{content:"";position:absolute;z-index:1;left:0;top:50%;width:26px;height:26px;margin-top:-16px;border-radius:50%;border:5px solid var(--rail);background:var(--ground)}
 .stop.on h3 button::before{background:var(--dot)}
 /* the rail runs through heading and text of every stop, and ends in the first and the last ring */
 .stop h3::before,.stop-text::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:var(--rail-w);background:var(--rail)}
@@ -118,11 +104,11 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .stop-text{position:relative;display:none;padding:0 0 22px 48px}
 .stop.on .stop-text{display:block}
 .stop-text p{font-size:17px;line-height:1.55}
-.stop-text ul{list-style:none;margin-top:12px;display:grid;gap:6px;font-size:15.5px;font-weight:550;line-height:1.4}
+
 .stop-screens{position:absolute;top:0;right:0;width:54%;height:660px;display:flex;justify-content:center;align-items:flex-start;gap:min(28px,2.4vw);padding:56px 20px 0;border-radius:var(--radius);background:var(--stage);overflow:hidden;visibility:hidden}
 .stop.on .stop-screens{visibility:visible}
-.stop-screens .phone{--w:min(276px,19vw);filter:none}
-.stop-screens .phone.android{margin-top:64px}
+.stop-screens .phone{--w:min(276px,21vw);filter:none}
+.stop-screens .phone.android{display:none}
 .stop-screens .watches{align-items:center;height:100%;padding-bottom:56px}
 .stop-screens .watches img{height:min(440px,34vw);filter:none}
 .stop-screens .film{gap:0}
@@ -138,26 +124,20 @@ html[lang=en] .sign h1{text-wrap:wrap}
 /* Route and ticket in one place, and where it goes from there */
 .idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:44px 72px;align-items:center}
 .idea p{margin-top:18px;font-size:18px}
-.idea .status,.next .status{font-size:16px;font-weight:550;color:var(--ink)}
+.idea .status{font-size:16px;font-weight:550;color:var(--ink)}
 .idea .photo{border-radius:var(--radius)}
-.next{grid-column:1/-1}
-.next h3{font-size:clamp(26px,2.8vw,38px);font-weight:900;letter-spacing:-.025em}
-.next ul,.ops ul{list-style:none;display:grid;gap:0 32px;margin-top:18px}
-.next ul{grid-template-columns:repeat(4,1fr)}
-.next li,.ops li,.built dl>div{display:grid;align-content:start;gap:6px;padding:18px 0 22px;border-top:3px solid var(--ink)}
-.next b,.ops b,.built dt{font-family:var(--sign);font-size:21px;font-weight:700;line-height:1.25}
-.next span,.ops span,.built dd{font-size:15.5px;line-height:1.5;color:var(--soft)}
 
 /* For operators */
 .home .ops{margin-top:120px;padding-top:88px;padding-bottom:88px}
 .ops-lead{margin-top:18px;font-size:19px;line-height:1.55}
-.ops ul{grid-template-columns:repeat(3,1fr);margin-top:36px}
-.ops li{border-color:var(--dot)}
-.ops span{color:var(--band-soft)}
 .ops .cta{align-items:center;margin-top:28px}
 .ops .textlink{margin-left:12px}
 
-.built dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-top:32px}
+/* How it is built */
+.built dl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 48px;margin-top:32px}
+.built dl>div{display:grid;align-content:start;gap:6px}
+.built dt{font-family:var(--sign);font-size:21px;font-weight:700;line-height:1.25}
+.built dd{font-size:16px;line-height:1.5;color:var(--soft)}
 .built dd a{text-decoration:underline;text-underline-offset:3px}
 
 /* Who builds it */
@@ -166,14 +146,9 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .maker cite{display:block;margin-top:12px;font-style:normal;font-size:15px;color:var(--soft)}
 .maker-text>p{margin-top:24px}
 .maker .maker-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
-.maker-photos{grid-column:1/-1;list-style:none;display:flex;gap:14px;height:clamp(300px,30vw,400px)}
-.maker-photos li{border-radius:var(--radius);overflow:hidden;background:var(--fill)}
-.maker-photos li:nth-child(1){flex:1.875}.maker-photos li:nth-child(2){flex:1}.maker-photos li:nth-child(3){flex:.8333}
-.maker-photos img{width:100%;height:100%;object-fit:cover}
-.home .credit{grid-column:1/-1;margin:-14px 0 0}
+.home .credit{grid-column:1/-1;margin:-8px 0 0}
 
 .together,.places{display:grid;grid-template-columns:1fr 1fr;gap:56px 72px}
-.together{gap:24px}
 .together h2,.places h2{font-size:clamp(28px,3vw,42px)}
 .together p{margin-top:12px}
 .together .key{margin-top:22px}
@@ -187,25 +162,7 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .ask-side .sup-alt{font-size:15px}.ask-side .sup-alt a{text-decoration:underline;text-underline-offset:3px}
 .home .faq{margin-top:4px;max-width:none}
 
-/* Colour below the sign: every column is a line of its own, the maker stands on the sign, the community gets two boards */
-:is(.next,.built,.ops) :is(li,dl>div){--c:var(--l1);position:relative;border-top:8px solid var(--c);padding-top:24px}
-:is(.next,.built,.ops) :is(li,dl>div)::before{content:"";box-sizing:border-box;position:absolute;left:0;top:-16px;width:24px;height:24px;border-radius:50%;border:5px solid var(--ink);background:var(--ground)}
-:is(.next,.built,.ops) :is(li,dl>div):nth-child(2){--c:var(--l2)}:is(.next,.built,.ops) :is(li,dl>div):nth-child(3){--c:var(--l3)}
-:is(.next,.built,.ops) :is(li,dl>div):nth-child(4){--c:var(--l4)}:is(.next,.built,.ops) :is(li,dl>div):nth-child(5){--c:var(--l5)}:is(.next,.built,.ops) :is(li,dl>div):nth-child(6){--c:var(--dot)}
-.home .ops li::before{border-color:#f5f5f3;background:#111}
-.home .maker{margin-top:112px;padding-top:96px;padding-bottom:88px;background:var(--sign-bg);color:var(--sign-ink)}
-.maker h2,.maker blockquote p{color:var(--sign-ink)}.maker :is(cite,.maker-text>p,.credit){color:var(--sign-soft)}
-.maker .textlink{color:var(--sign-ink);background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:0% 3px,100% 2px}
-.together>div{padding:clamp(26px,3.4vw,48px);border-radius:var(--radius);background:var(--board);color:#fff;--board:#1469bd}
-.together>div+div{--board:#187a43}
-.together h2{color:#fff}.together p{color:#fff}
-.together .key{--fill-in:var(--dot);--fill-ink:#111;background-color:#fff;border-color:#fff;color:#111}
-.together .wish-top{color:#fff}
-.places .chip::before{content:"";flex:none;width:10px;height:10px;margin-right:9px;border-radius:50%;background:var(--c,var(--l1))}
-.places .chip:nth-child(5n+2){--c:var(--l2)}.places .chip:nth-child(5n+3){--c:var(--l3)}.places .chip:nth-child(5n+4){--c:var(--l4)}.places .chip:nth-child(5n){--c:var(--l5)}
-@media (max-width:900px){.home :is(.next,.built,.ops) :is(li,dl>div){padding:22px 0 26px}}
-
-/* The end of the line: it runs into the foot of the P, the P is drawn, the dot lands */
+/* The end: the sign again, with the big P */
 .home .last{padding-top:104px;padding-bottom:0;margin-top:0;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:center}
 .last h2{font-size:clamp(46px,7.4vw,112px);line-height:.92;letter-spacing:-.045em}
 .last p{margin-top:18px;font-size:18px}
@@ -214,7 +171,7 @@ html[lang=en] .sign h1{text-wrap:wrap}
 .betas{display:flex;flex-wrap:wrap;gap:0 24px}
 .last .textlink{color:var(--sign-ink);background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:0% 3px,100% 2px}
 
-@media (max-width:1100px){.next ul{grid-template-columns:1fr 1fr}.sign h1{font-size:clamp(40px,5.9vw,64px)}.netz .netz-map button b{font-size:14px}}
+@media (max-width:1100px){.sign h1{font-size:clamp(40px,5.9vw,64px)}.netz .netz-map button b{font-size:14px}}
 
 /* Phones and small tablets */
 @media (max-width:900px){
@@ -231,23 +188,16 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .sign .apps{margin-top:22px}
   .sign .ask{order:2;margin-top:22px;max-width:none;width:100%}
   .is-ios .sign:not(.last) .app-android,.is-android .sign:not(.last) .app-ios{display:none}
-  .netz{padding-bottom:32px}
-  .netz-map{margin:0 -6px}
-  .netz .netz-map button b{font-size:13.5px;padding:2px 5px 1px}
-  .netz .netz-map button i{width:16px;height:16px;border-width:4px}
-  .netz .netz-map button[data-l=r] b{left:32px}.netz .netz-map button[data-l=l] b{right:32px}.netz .netz-map button[data-l=t] b{bottom:32px}.netz .netz-map button[data-l=b] b{top:31px}
-  .netz-board{padding:13px 14px 14px;gap:2px}.netz-board .netz-to{font-size:21px}.netz-board .key{grid-column:1;grid-row:3;margin-top:10px}
-  .home .numbers{padding-top:32px;padding-bottom:34px}
+  .netz{display:none}
+  .home .numbers{padding-top:44px}
   .numbers ul{grid-template-columns:1fr 1fr;justify-content:stretch;gap:26px 14px}
   .numbers b{font-size:clamp(25px,7.7vw,46px)}
 
-  .trip-head{align-items:flex-end}
   .trip{display:flex;gap:0;min-height:0;margin:22px calc(-1*var(--pad)) 0;padding:0 var(--pad) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
   .trip::-webkit-scrollbar{display:none}
   .stop{position:relative;flex:none;width:min(80vw,340px);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column}
   .stop-screens,.stop.on .stop-screens{order:-1;position:relative;visibility:visible;width:calc(100% - 14px);height:min(92vw,390px);padding:26px 0 0}
   .stop-screens .phone{--w:min(54vw,230px)}
-  .stop-screens .phone.android{display:none}
   .is-android .stop-screens:has(.phone.android)>.phone:not(.android),.is-android .stop-screens:has(.phone.android)>.film{display:none}
   .is-android .stop-screens .phone.android{display:block;margin-top:0}
   .stop-screens .watches{padding:0 18px 26px;gap:14px}
@@ -264,7 +214,6 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .stop-text::before{content:none}
   .stop-text,.stop.on .stop-text{display:block;padding:8px 22px 0 0}
   .stop-text p{font-size:16px;line-height:1.5}
-  .stop-text ul{display:none}
   .trip-more{margin-top:12px}
 
   .home .covwrap{gap:18px}
@@ -274,21 +223,15 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .idea .photo{aspect-ratio:5/4;max-width:none}.idea .photo img{object-position:50% 40%}
   .home .ops{margin-top:76px;padding-top:60px;padding-bottom:60px}
   .ops-lead{font-size:17px}
-  .ops ul,.built dl{grid-template-columns:1fr;margin-top:22px}
+  .built dl{grid-template-columns:1fr;margin-top:22px}
   .ops .cta .key{flex:1 1 100%}.ops .textlink{margin-left:0}
-  .built dl>div{padding:14px 0}
   .maker{grid-template-columns:minmax(0,1fr);gap:22px}
   .maker-main{aspect-ratio:1/1;max-width:none}.maker-main img{object-position:50% 25%}
   .maker blockquote p{margin-top:16px}
-  .maker-photos,.places .chiprow{position:relative;z-index:2;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
-  .maker-photos::-webkit-scrollbar,.places .chiprow::-webkit-scrollbar{display:none}
-  .maker-photos{height:250px;scroll-snap-type:x proximity;scroll-padding-left:var(--pad)}
-  .maker-photos li,.maker-photos li:nth-child(n){flex:none;scroll-snap-align:start}
-  .maker-photos img{width:auto;max-width:none}
+  .places .chiprow{position:relative;z-index:2;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .places .chiprow::-webkit-scrollbar{display:none}
   .home .credit{margin-top:-8px}
   .together,.places{grid-template-columns:minmax(0,1fr);gap:44px}
-  .together{gap:14px}
-  .home .maker{margin-top:76px;padding-top:60px;padding-bottom:52px}
   .places .chiprow{flex-wrap:nowrap;margin-top:16px}
   .home .ask-us{grid-template-columns:1fr;gap:22px;padding-bottom:80px}
   .home .last{padding-top:68px;grid-template-columns:minmax(0,1fr)}
@@ -297,8 +240,6 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .last .big-p{justify-self:end;width:min(56vw,250px);margin:0 4vw 92px 0}
 }
 @media (max-width:600px){
-  .next ul{grid-template-columns:1fr}
-  .next li{padding:14px 0}
   .ask{grid-template-columns:1fr;padding:0;border-radius:8px}
   .ask label{grid-template-columns:48px 46px 1fr}
   .ask label:first-child::after{left:21px}
@@ -314,8 +255,6 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .home .sign .key-main{--fill-in:#fff}
   .ask label:first-child::after{background:var(--field-ink)}
   .netz .netz-map button.from i,.netz .train{fill:#111;background:#111}
-  .netz-board{background:#1b1b1c}
-  .home .numbers{background:#0a0a0a;border-bottom:1px solid var(--line)}
   .home .last{border-top:1px solid var(--line);border-bottom:0}
 }
-@media (prefers-reduced-motion:reduce){.netz.asks .netz-map button:not(.from) i,.flap i.turn{animation:none}.lines-on .big-p.on path,.lines-on .big-p.on circle{transition:none}}
+@media (prefers-reduced-motion:reduce){.lines-on .big-p.on path,.lines-on .big-p.on circle{transition:none}}
