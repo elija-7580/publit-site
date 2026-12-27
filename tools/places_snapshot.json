@@ -1,10 +1,10 @@
 {
- "date": "2026-12-15",
+ "date": "2027-01-12",
  "routes": {
   "Wien Hauptbahnhof|Vienna|Wien > Salzburg Hauptbahnhof|Salzburg|Salzburg": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
@@ -14,24 +14,77 @@
     "lat": 47.81306,
     "lon": 13.04513
    },
-   "found": 36,
+   "found": 35,
    "fastest": 145,
    "slowest": 172,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "RJX 560"
+    "RJX 160"
    ],
    "operators": [
     "OEBB Personenverkehr AG Kundenservice",
     "WESTbahn",
     "WESTbahn Management GmbH"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:28",
+      "05:38",
+      "05:57",
+      "06:28",
+      "06:57",
+      "07:28",
+      "07:57",
+      "08:28",
+      "08:57",
+      "09:28",
+      "09:57",
+      "10:28",
+      "10:57",
+      "11:28",
+      "11:57",
+      "12:28",
+      "12:57",
+      "13:28",
+      "13:57",
+      "14:28",
+      "14:57",
+      "15:28",
+      "15:57",
+      "16:28",
+      "16:57",
+      "17:28",
+      "17:57",
+      "18:28",
+      "18:57",
+      "19:28",
+      "19:36",
+      "19:57",
+      "20:28",
+      "21:28",
+      "21:39",
+      "21:57",
+      "22:28",
+      "22:44",
+      "23:28"
+     ],
+     "fastest": 145,
+     "slowest": 185,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Salzburg Hauptbahnhof"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Graz Hauptbahnhof|Graz|Graz": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
@@ -41,7 +94,7 @@
     "lat": 47.07248,
     "lon": 15.41751
    },
-   "found": 37,
+   "found": 36,
    "fastest": 146,
    "slowest": 202,
    "transfers": 0,
@@ -50,24 +103,79 @@
     "EC 71"
    ],
    "operators": [
+    "Ceske Drahy",
     "FlixBus-eu",
     "Graz Linien",
     "OEBB Personenverkehr AG Kundenservice",
     "RegioBus Steiermark",
-    "Verkehrsbetriebe Burgenland GmbH",
-    "WESTbahn Management GmbH"
-   ]
+    "Verkehrsbetriebe Burgenland GmbH"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:24",
+      "05:53",
+      "06:24",
+      "06:53",
+      "07:15",
+      "07:24",
+      "07:53",
+      "08:24",
+      "08:53",
+      "09:24",
+      "09:53",
+      "10:15",
+      "10:24",
+      "10:53",
+      "11:24",
+      "11:53",
+      "12:24",
+      "12:53",
+      "13:15",
+      "13:24",
+      "14:24",
+      "14:53",
+      "15:24",
+      "15:53",
+      "16:15",
+      "16:24",
+      "16:53",
+      "17:24",
+      "17:53",
+      "18:15",
+      "18:24",
+      "18:53",
+      "19:24",
+      "19:53",
+      "20:05",
+      "20:24",
+      "21:24",
+      "22:24",
+      "23:24"
+     ],
+     "fastest": 146,
+     "slowest": 156,
+     "operators": [
+      "Ceske Drahy",
+      "OEBB Personenverkehr AG Kundenservice",
+      "WESTbahn Management GmbH",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Graz Hauptbahnhof"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Innsbruck Hauptbahnhof|Innsbruck|Innsbruck": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:47:1187",
-    "name": "Innsbruck Hbf",
+    "name": "Innsbruck Hauptbahnhof",
     "lat": 47.26354,
     "lon": 11.40028
    },
@@ -77,30 +185,58 @@
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "RJX"
+    "RJX 662"
    ],
    "operators": [
     "OEBB Personenverkehr AG Kundenservice",
-    "Schweizerische Bundesbahnen SBB",
     "WESTbahn Management GmbH"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:28",
+      "06:28",
+      "07:28",
+      "08:28",
+      "09:28",
+      "10:28",
+      "11:28",
+      "12:28",
+      "13:28",
+      "14:28",
+      "15:28",
+      "16:28",
+      "17:28",
+      "18:28",
+      "19:28",
+      "23:28"
+     ],
+     "fastest": 255,
+     "slowest": 295,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Innsbruck Hauptbahnhof"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > München Hauptbahnhof|Munich|München": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
-    "name": "München Hbf",
+    "name": "München Hauptbahnhof",
     "lat": 48.13988,
     "lon": 11.55749
    },
-   "found": 22,
+   "found": 18,
    "fastest": 243,
-   "slowest": 289,
+   "slowest": 288,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -108,32 +244,70 @@
    ],
    "operators": [
     "Bayerische Regiobahn",
-    "MÁV Személyszállítási Zrt.",
+    "DB Fernverkehr AG",
     "OEBB Personenverkehr AG Kundenservice",
     "WESTbahn",
     "Österreichische Bundesbahnen"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:38",
+      "05:38",
+      "06:28",
+      "08:28",
+      "10:28",
+      "12:28",
+      "14:28",
+      "16:28",
+      "18:28",
+      "21:57"
+     ],
+     "fastest": 243,
+     "slowest": 287,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "PKP Intercity",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "München Hauptbahnhof"
+    },
+    "coach": {
+     "times": [
+      "02:20",
+      "23:45"
+     ],
+     "fastest": 360,
+     "slowest": 375,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Vienna Central Station",
+     "to": "Munich central bus station"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Linz Hauptbahnhof|Linz|Linz": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
-    "name": "Linz Hbf",
+    "name": "Linz Hauptbahnhof",
     "lat": 48.29068,
     "lon": 14.29117
    },
-   "found": 47,
+   "found": 45,
    "fastest": 75,
    "slowest": 91,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "RJX 560"
+    "RJX 160"
    ],
    "operators": [
     "OEBB Personenverkehr AG Kundenservice",
@@ -141,18 +315,83 @@
     "WESTbahn Management GmbH",
     "Wiener Linien GmbH & Co KG",
     "Österreichische Bundesbahnen"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:28",
+      "04:56",
+      "05:28",
+      "05:38",
+      "05:57",
+      "06:28",
+      "06:57",
+      "07:13",
+      "07:28",
+      "07:57",
+      "08:13",
+      "08:28",
+      "08:57",
+      "09:13",
+      "09:28",
+      "09:57",
+      "10:28",
+      "10:57",
+      "11:13",
+      "11:28",
+      "11:57",
+      "12:13",
+      "12:28",
+      "12:57",
+      "13:13",
+      "13:28",
+      "13:57",
+      "14:28",
+      "14:57",
+      "15:13",
+      "15:28",
+      "15:57",
+      "16:28",
+      "16:57",
+      "17:13",
+      "17:28",
+      "17:57",
+      "18:28",
+      "18:57",
+      "19:13",
+      "19:28",
+      "19:36",
+      "19:57",
+      "20:04",
+      "20:28",
+      "20:57",
+      "21:28",
+      "21:57",
+      "22:28",
+      "22:57",
+      "23:28"
+     ],
+     "fastest": 75,
+     "slowest": 95,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Linz/Donau Hauptbahnhof"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Klagenfurt Hbf|Klagenfurt|Klagenfurt": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3642",
-    "name": "Klagenfurt Hbf",
+    "name": "Klagenfurt Hauptbahnhof",
     "lat": 46.61621,
     "lon": 14.31314
    },
@@ -166,8 +405,67 @@
    ],
    "operators": [
     "OEBB Personenverkehr AG Kundenservice",
-    "WESTbahn Management GmbH"
-   ]
+    "WESTbahn Management GmbH",
+    "Österreichische Bundesbahnen"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:53",
+      "06:24",
+      "06:53",
+      "07:15",
+      "07:24",
+      "08:24",
+      "08:53",
+      "09:24",
+      "10:15",
+      "10:24",
+      "10:53",
+      "11:24",
+      "12:24",
+      "12:53",
+      "13:15",
+      "13:24",
+      "14:24",
+      "14:53",
+      "15:24",
+      "16:15",
+      "16:24",
+      "16:53",
+      "17:24",
+      "17:53",
+      "18:15",
+      "18:24",
+      "18:53",
+      "19:24",
+      "20:05",
+      "21:24"
+     ],
+     "fastest": 190,
+     "slowest": 217,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "WESTbahn Management GmbH",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Klagenfurt Hauptbahnhof"
+    },
+    "coach": {
+     "times": [
+      "00:10",
+      "22:15"
+     ],
+     "fastest": 230,
+     "slowest": 255,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Vienna Central Station",
+     "to": "Klagenfurt central train station (bus station)"
+    }
+   }
   },
   "Graz Hauptbahnhof|Graz|Graz > Klagenfurt Hbf|Klagenfurt|Klagenfurt": {
    "from": {
@@ -178,7 +476,7 @@
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:42:3642",
-    "name": "Klagenfurt Hbf",
+    "name": "Klagenfurt Hauptbahnhof",
     "lat": 46.61621,
     "lon": 14.31314
    },
@@ -192,8 +490,61 @@
    ],
    "operators": [
     "OEBB Personenverkehr AG Kundenservice",
-    "WESTbahn Management GmbH"
-   ]
+    "WESTbahn Management GmbH",
+    "Österreichische Bundesbahnen"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:03",
+      "04:50",
+      "06:03",
+      "07:03",
+      "08:03",
+      "08:22",
+      "09:03",
+      "09:22",
+      "09:45",
+      "10:00",
+      "10:03",
+      "11:03",
+      "11:22",
+      "12:03",
+      "12:45",
+      "13:03",
+      "13:22",
+      "14:03",
+      "15:03",
+      "15:22",
+      "15:45",
+      "16:03",
+      "17:03",
+      "17:22",
+      "18:03",
+      "18:45",
+      "19:03",
+      "19:22",
+      "20:03",
+      "20:22",
+      "20:45",
+      "21:03",
+      "21:22",
+      "21:43",
+      "22:03",
+      "22:45",
+      "23:23"
+     ],
+     "fastest": 41,
+     "slowest": 70,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "WESTbahn Management GmbH",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Graz Hauptbahnhof",
+     "to": "Klagenfurt Hauptbahnhof"
+    }
+   }
   },
   "Salzburg Hauptbahnhof|Salzburg|Salzburg > München Hauptbahnhof|Munich|München": {
    "from": {
@@ -204,7 +555,7 @@
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
-    "name": "München Hbf",
+    "name": "München Hauptbahnhof",
     "lat": 48.13988,
     "lon": 11.55749
    },
@@ -220,15 +571,73 @@
     "Bayerische Regiobahn",
     "DB Fernverkehr AG",
     "DB RegioNetz Verkehrs GmbH Südostbayernbahn",
-    "Deutsche Bahn AG",
     "OEBB Personenverkehr AG Kundenservice",
-    "U-Bahn München"
-   ]
+    "WESTbahn",
+    "Österreichische Bundesbahnen"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:51",
+      "03:47",
+      "05:05",
+      "05:43",
+      "06:05",
+      "06:41",
+      "07:08",
+      "08:00",
+      "08:05",
+      "08:39",
+      "09:00",
+      "09:05",
+      "10:00",
+      "10:05",
+      "10:39",
+      "11:00",
+      "11:05",
+      "12:00",
+      "12:05",
+      "12:39",
+      "13:00",
+      "13:05",
+      "14:00",
+      "14:05",
+      "15:00",
+      "15:05",
+      "16:00",
+      "16:05",
+      "17:00",
+      "17:05",
+      "18:00",
+      "18:05",
+      "18:39",
+      "19:00",
+      "19:05",
+      "20:00",
+      "20:05",
+      "20:39",
+      "21:00",
+      "21:05",
+      "22:05",
+      "23:05"
+     ],
+     "fastest": 91,
+     "slowest": 136,
+     "operators": [
+      "Bayerische Regiobahn",
+      "DB Fernverkehr AG",
+      "OEBB Personenverkehr AG Kundenservice",
+      "WESTbahn"
+     ],
+     "from": "Salzburg Hbf",
+     "to": "München Hbf"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > St. Pölten Hbf|St. Pölten|St. Pölten": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
@@ -238,24 +647,90 @@
     "lat": 48.2082,
     "lon": 15.62404
    },
-   "found": 46,
+   "found": 47,
    "fastest": 29,
    "slowest": 56,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "RJX 560"
+    "RJX 160"
    ],
    "operators": [
     "OEBB Personenverkehr AG Kundenservice",
     "Wiener Linien GmbH & Co KG",
     "Österreichische Bundesbahnen"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:28",
+      "04:56",
+      "05:28",
+      "05:38",
+      "05:57",
+      "06:28",
+      "06:57",
+      "07:13",
+      "07:28",
+      "07:57",
+      "08:13",
+      "08:28",
+      "08:57",
+      "09:13",
+      "09:28",
+      "09:57",
+      "10:28",
+      "10:57",
+      "11:13",
+      "11:28",
+      "11:57",
+      "12:13",
+      "12:28",
+      "12:57",
+      "13:13",
+      "13:28",
+      "13:57",
+      "14:28",
+      "14:57",
+      "15:13",
+      "15:28",
+      "15:57",
+      "16:28",
+      "16:40",
+      "16:57",
+      "17:13",
+      "17:28",
+      "17:57",
+      "18:28",
+      "18:57",
+      "19:13",
+      "19:28",
+      "19:36",
+      "19:57",
+      "20:04",
+      "20:28",
+      "20:57",
+      "21:28",
+      "21:57",
+      "22:28",
+      "22:57",
+      "23:28"
+     ],
+     "fastest": 29,
+     "slowest": 38,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "St. Pölten Hauptbahnhof"
+    }
+   }
   },
   "Linz Hauptbahnhof|Linz|Linz > Salzburg Hauptbahnhof|Salzburg|Salzburg": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
-    "name": "Linz Hbf",
+    "name": "Linz Hauptbahnhof",
     "lat": 48.29068,
     "lon": 14.29117
    },
@@ -265,7 +740,7 @@
     "lat": 47.81306,
     "lon": 13.04513
    },
-   "found": 49,
+   "found": 48,
    "fastest": 67,
    "slowest": 79,
    "transfers": 0,
@@ -277,7 +752,96 @@
     "OEBB Personenverkehr AG Kundenservice",
     "WESTbahn",
     "WESTbahn Management GmbH"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:26",
+      "00:51",
+      "01:26",
+      "05:03",
+      "05:30",
+      "05:49",
+      "06:23",
+      "06:30",
+      "06:46",
+      "06:56",
+      "07:15",
+      "07:26",
+      "07:30",
+      "07:46",
+      "07:56",
+      "08:26",
+      "08:30",
+      "08:46",
+      "08:56",
+      "09:26",
+      "09:30",
+      "09:46",
+      "09:56",
+      "10:26",
+      "10:30",
+      "10:46",
+      "10:56",
+      "11:26",
+      "11:30",
+      "11:46",
+      "11:56",
+      "12:26",
+      "12:30",
+      "12:46",
+      "12:56",
+      "13:26",
+      "13:30",
+      "13:46",
+      "13:56",
+      "14:30",
+      "14:46",
+      "14:56",
+      "15:30",
+      "15:46",
+      "15:56",
+      "16:26",
+      "16:30",
+      "16:46",
+      "16:56",
+      "17:26",
+      "17:30",
+      "17:46",
+      "17:56",
+      "18:26",
+      "18:30",
+      "18:46",
+      "18:56",
+      "19:26",
+      "19:30",
+      "19:46",
+      "19:56",
+      "20:26",
+      "20:30",
+      "20:46",
+      "20:56",
+      "21:04",
+      "21:30",
+      "21:46",
+      "21:56",
+      "22:46",
+      "23:10",
+      "23:30",
+      "23:46"
+     ],
+     "fastest": 67,
+     "slowest": 112,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "WESTbahn",
+      "WESTbahn Management GmbH",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Linz/Donau Hauptbahnhof",
+     "to": "Salzburg Hauptbahnhof"
+    }
+   }
   },
   "Berlin Hauptbahnhof|Berlin|Berlin > Hamburg Hauptbahnhof|Hamburg|Hamburg": {
    "from": {
@@ -288,7 +852,7 @@
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
-    "name": "Hamburg Hbf",
+    "name": "Hamburg Hauptbahnhof",
     "lat": 53.55238,
     "lon": 10.00749
    },
@@ -298,20 +862,73 @@
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "ICE 384"
+    "ICE 870"
    ],
    "operators": [
     "DB Fernverkehr AG",
+    "Deutsche Bahn AG",
     "FlixTrain-de",
-    "FlixTrain-eu",
     "MÁV Személyszállítási Zrt.",
     "S-Bahn Hamburg"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:09",
+      "06:09",
+      "06:37",
+      "07:09",
+      "07:37",
+      "08:06",
+      "08:13",
+      "08:38",
+      "09:37",
+      "10:09",
+      "10:12",
+      "10:37",
+      "11:09",
+      "11:37",
+      "12:09",
+      "12:37",
+      "13:09",
+      "13:37",
+      "14:09",
+      "14:13",
+      "14:37",
+      "15:09",
+      "15:37",
+      "16:09",
+      "16:13",
+      "16:37",
+      "17:09",
+      "17:37",
+      "18:09",
+      "18:37",
+      "19:09",
+      "19:37",
+      "20:09",
+      "20:13",
+      "20:38",
+      "21:37",
+      "22:09"
+     ],
+     "fastest": 106,
+     "slowest": 137,
+     "operators": [
+      "DB Fernverkehr AG",
+      "Deutsche Bahn AG",
+      "FlixTrain-de",
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "S+U Berlin Hauptbahnhof",
+     "to": "Hamburg Hbf"
+    }
+   }
   },
   "München Hauptbahnhof|Munich|München > Berlin Hauptbahnhof|Berlin|Berlin": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
-    "name": "München Hbf",
+    "name": "München Hauptbahnhof",
     "lat": 48.13988,
     "lon": 11.55749
    },
@@ -321,9 +938,9 @@
     "lat": 52.52498,
     "lon": 13.36911
    },
-   "found": 25,
+   "found": 20,
    "fastest": 233,
-   "slowest": 270,
+   "slowest": 269,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -331,7 +948,37 @@
    ],
    "operators": [
     "DB Fernverkehr AG"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:25",
+      "06:29",
+      "07:25",
+      "08:30",
+      "09:25",
+      "10:30",
+      "11:25",
+      "12:30",
+      "13:25",
+      "14:30",
+      "15:25",
+      "16:30",
+      "17:25",
+      "18:30",
+      "19:25",
+      "20:30",
+      "23:12"
+     ],
+     "fastest": 233,
+     "slowest": 438,
+     "operators": [
+      "DB Fernverkehr AG"
+     ],
+     "from": "München Hbf",
+     "to": "S+U Berlin Hauptbahnhof"
+    }
+   }
   },
   "Frankfurt (Main) Hauptbahnhof|Frankfurt|Frankfurt > Köln Hauptbahnhof|Cologne|Köln": {
    "from": {
@@ -346,13 +993,13 @@
     "lat": 50.94313,
     "lon": 6.95809
    },
-   "found": 48,
-   "fastest": 63,
-   "slowest": 87,
+   "found": 50,
+   "fastest": 66,
+   "slowest": 84,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "ICE 126"
+    "ICE 16"
    ],
    "operators": [
     "DB Fernverkehr AG",
@@ -361,7 +1008,51 @@
     "NS International",
     "National Express",
     "vlexx1"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "03:11",
+      "04:46",
+      "05:34",
+      "06:34",
+      "07:32",
+      "08:12",
+      "08:33",
+      "09:34",
+      "10:12",
+      "10:34",
+      "11:34",
+      "12:12",
+      "12:34",
+      "13:34",
+      "14:12",
+      "14:34",
+      "15:11",
+      "15:34",
+      "16:12",
+      "16:34",
+      "17:11",
+      "18:11",
+      "18:33",
+      "19:33",
+      "20:14",
+      "22:08",
+      "23:11",
+      "23:23"
+     ],
+     "fastest": 66,
+     "slowest": 162,
+     "operators": [
+      "DB Fernverkehr AG",
+      "NS International",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Frankfurt (Main) Hauptbahnhof",
+     "to": "Köln Hbf"
+    }
+   },
+   "date": "2027-02-16"
   },
   "Berlin Hauptbahnhof|Berlin|Berlin > Praha hl.n.|Prague|Prag": {
    "from": {
@@ -376,27 +1067,60 @@
     "lat": 50.08348,
     "lon": 14.43588
    },
-   "found": 23,
+   "found": 29,
    "fastest": 237,
-   "slowest": 296,
+   "slowest": 334,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
     "ICE 387"
    ],
    "operators": [
-    "Ceske Drahy",
+    "DATA AUTOTRANS s.r.o.",
     "DB Fernverkehr AG",
     "DB Regio AG",
-    "FlixBus-eu",
-    "FlixTrain-de",
-    "MÁV Személyszállítási Zrt."
-   ]
+    "DB Regio AG Nordost",
+    "Deutsche Bahn AG",
+    "FlixBus-eu"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:28",
+      "08:51",
+      "12:51",
+      "16:51",
+      "18:51",
+      "20:06"
+     ],
+     "fastest": 237,
+     "slowest": 286,
+     "operators": [
+      "DB Fernverkehr AG",
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "S+U Berlin Hauptbahnhof",
+     "to": "Praha hl.n."
+    },
+    "coach": {
+     "times": [
+      "14:50"
+     ],
+     "fastest": 330,
+     "slowest": 330,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Berlin Central Station (Invalidenstraße)",
+     "to": "Prague (Central Bus Station Florenc)"
+    }
+   },
+   "date": "2027-02-16"
   },
   "München Hauptbahnhof|Munich|München > Nürnberg Hauptbahnhof|Nuremberg|Nürnberg": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
-    "name": "München Hbf",
+    "name": "München Hauptbahnhof",
     "lat": 48.13988,
     "lon": 11.55749
    },
@@ -406,17 +1130,98 @@
     "lat": 49.44582,
     "lon": 11.08214
    },
-   "found": 46,
+   "found": 29,
    "fastest": 63,
-   "slowest": 74,
+   "slowest": 71,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "ICE 726"
+    "ICE 1508"
    ],
    "operators": [
     "DB Fernverkehr AG"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:14",
+      "04:26",
+      "05:20",
+      "05:25",
+      "05:32",
+      "06:18",
+      "06:29",
+      "06:32",
+      "06:56",
+      "07:15",
+      "07:25",
+      "07:32",
+      "08:14",
+      "08:30",
+      "08:56",
+      "09:20",
+      "10:16",
+      "10:30",
+      "10:56",
+      "11:20",
+      "12:15",
+      "12:30",
+      "12:57",
+      "13:20",
+      "13:55",
+      "14:15",
+      "14:30",
+      "14:56",
+      "15:20",
+      "16:15",
+      "16:30",
+      "16:56",
+      "17:15",
+      "17:20",
+      "18:15",
+      "18:30",
+      "18:56",
+      "19:20",
+      "20:30",
+      "20:57",
+      "21:09",
+      "22:47",
+      "23:09",
+      "23:12"
+     ],
+     "fastest": 63,
+     "slowest": 119,
+     "operators": [
+      "DB Fernverkehr AG",
+      "DB Regio AG Bayern",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "München Hbf",
+     "to": "Nürnberg Hbf"
+    },
+    "coach": {
+     "times": [
+      "00:05",
+      "02:00",
+      "04:45",
+      "06:05",
+      "06:15",
+      "09:05",
+      "13:00",
+      "16:20",
+      "17:20",
+      "22:45"
+     ],
+     "fastest": 125,
+     "slowest": 155,
+     "operators": [
+      "FlixBus-eu",
+      "UAB Kautra"
+     ],
+     "from": "Munich central bus station",
+     "to": "Nuremberg central bus station (Willy-Brandt-Platz)"
+    }
+   }
   },
   "Zürich HB|Zurich|Zürich > Bern|Bern|Bern": {
    "from": {
@@ -427,7 +1232,7 @@
    },
    "to": {
     "id": "de-DELFI_ch:1:sloid:7000",
-    "name": "BERN",
+    "name": "Bern",
     "lat": 46.94883,
     "lon": 7.43913
    },
@@ -441,14 +1246,68 @@
    ],
    "operators": [
     "Schweizerische Bundesbahnen SBB"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:02",
+      "05:19",
+      "06:02",
+      "06:06",
+      "06:32",
+      "06:49",
+      "07:02",
+      "07:32",
+      "07:49",
+      "08:02",
+      "08:32",
+      "09:02",
+      "09:32",
+      "10:02",
+      "10:32",
+      "11:02",
+      "11:32",
+      "12:02",
+      "12:32",
+      "13:02",
+      "13:32",
+      "14:02",
+      "14:32",
+      "15:02",
+      "15:32",
+      "16:02",
+      "16:32",
+      "17:02",
+      "17:32",
+      "18:02",
+      "18:32",
+      "19:02",
+      "19:32",
+      "20:02",
+      "20:32",
+      "21:02",
+      "21:32",
+      "22:02",
+      "22:32",
+      "23:02",
+      "23:32"
+     ],
+     "fastest": 56,
+     "slowest": 78,
+     "operators": [
+      "Schweizerische Bundesbahnen SBB"
+     ],
+     "from": "Zürich HB",
+     "to": "Bern"
+    }
+   }
   },
-  "Genève|Geneva|Genf > Zürich HB|Zurich|Zürich": {
+  "Genève Cornavin|Geneva|Genf > Zürich HB|Zurich|Zürich": {
    "from": {
-    "id": "be-stib_2695",
-    "name": "Genève",
-    "lat": 50.86383,
-    "lon": 4.40324
+    "id": "fr-horaires-sncf_FR::LMO:70e98500-3a69-11e9-8417-bb1d8a705241:",
+    "name": "Genève Cornavin",
+    "lat": 46.21022,
+    "lon": 6.14244
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_ch:23026:688:91:3",
@@ -456,26 +1315,62 @@
     "lat": 47.37814,
     "lon": 8.53746
    },
-   "found": 50,
-   "fastest": 385,
-   "slowest": 761,
-   "transfers": 2,
-   "fastest_transfers": 4,
+   "found": 26,
+   "fastest": 173,
+   "slowest": 184,
+   "transfers": 0,
+   "fastest_transfers": 0,
    "lines": [
-    "12",
-    "2",
-    "EST 9350",
-    "D",
-    "TGV Lyria 9219"
+    "IC1"
    ],
    "operators": [
-    "CAR Mobigo (71)",
-    "DB Fernverkehr AG",
-    "DB Regio AG NRW",
-    "DB Regio AG S-Bahn Stuttgart",
-    "De Lijn",
-    "European Sleeper"
-   ]
+    "Schweizerische Bundesbahnen SBB"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:35",
+      "06:35",
+      "07:35",
+      "08:35",
+      "09:35",
+      "10:35",
+      "11:35",
+      "12:35",
+      "13:35",
+      "14:35",
+      "15:35",
+      "16:35",
+      "17:35",
+      "18:35",
+      "19:35",
+      "20:35"
+     ],
+     "fastest": 173,
+     "slowest": 186,
+     "operators": [
+      "Schweizerische Bundesbahnen SBB"
+     ],
+     "from": "Genève",
+     "to": "Zürich HB"
+    },
+    "coach": {
+     "times": [
+      "06:00",
+      "11:35",
+      "14:10",
+      "15:55",
+      "23:55"
+     ],
+     "fastest": 230,
+     "slowest": 265,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Geneva (central bus station)",
+     "to": "Bus Station Zürich (Carparkplatz Sihlquai)"
+    }
+   }
   },
   "Zürich HB|Zurich|Zürich > Milano Centrale|Milan|Mailand": {
    "from": {
@@ -486,28 +1381,51 @@
    },
    "to": {
     "id": "it-trenitalia_01700:station",
-    "name": "Milano Centrale",
+    "name": "MILANO CENTRALE",
     "lat": 45.48634,
     "lon": 9.20454
    },
-   "found": 28,
-   "fastest": 198,
-   "slowest": 229,
+   "found": 30,
+   "fastest": 207,
+   "slowest": 305,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "EC 115"
+    "EC 151"
    ],
    "operators": [
-    "ATM",
     "Schweizerische Bundesbahnen SBB",
     "Schweizerische Südostbahn (sob)",
-    "TRENITALIA"
-   ]
+    "TRENITALIA",
+    "Trenord"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:33",
+      "07:33",
+      "08:33",
+      "10:33",
+      "12:33",
+      "14:33",
+      "16:33",
+      "17:33",
+      "18:33"
+     ],
+     "fastest": 198,
+     "slowest": 258,
+     "operators": [
+      "Schweizerische Bundesbahnen SBB",
+      "TRENITALIA"
+     ],
+     "from": "ZUERICH HB",
+     "to": "MILANO CENTRALE"
+    }
+   }
   },
   "Basel SBB|Basel|Basel > Zürich HB|Zurich|Zürich": {
    "from": {
-    "id": "ch-opentransportdataswiss26_Parentch:1:sloid:10",
+    "id": "ch-opentransportdataswiss27_Parentch:1:sloid:10",
     "name": "Basel SBB",
     "lat": 47.54741,
     "lon": 7.58956
@@ -518,28 +1436,131 @@
     "lat": 47.37814,
     "lon": 8.53746
    },
-   "found": 62,
+   "found": 61,
    "fastest": 53,
-   "slowest": 81,
+   "slowest": 79,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
     "IC3"
    ],
    "operators": [
-    "FlixBus-eu",
+    "SNCF VOYAGEURS",
     "Schweizerische Bundesbahnen SBB",
     "Schweizerische Südostbahn (sob)",
     "TRENITALIA",
-    "Verkehrsbetriebe Zürich INFO+"
-   ]
+    "Verkehrsbetriebe Zürich"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:07",
+      "04:36",
+      "05:33",
+      "05:36",
+      "05:43",
+      "06:07",
+      "06:33",
+      "06:36",
+      "07:07",
+      "07:33",
+      "07:36",
+      "07:43",
+      "08:07",
+      "08:33",
+      "08:36",
+      "08:43",
+      "09:07",
+      "09:33",
+      "09:36",
+      "10:07",
+      "10:33",
+      "10:36",
+      "10:43",
+      "11:07",
+      "11:33",
+      "11:36",
+      "11:43",
+      "12:07",
+      "12:33",
+      "12:36",
+      "12:43",
+      "13:07",
+      "13:33",
+      "13:36",
+      "13:43",
+      "14:07",
+      "14:33",
+      "14:36",
+      "14:43",
+      "15:07",
+      "15:33",
+      "15:36",
+      "16:07",
+      "16:33",
+      "16:36",
+      "16:43",
+      "17:07",
+      "17:33",
+      "17:36",
+      "17:43",
+      "18:07",
+      "18:33",
+      "18:36",
+      "18:43",
+      "19:07",
+      "19:33",
+      "19:36",
+      "19:43",
+      "20:07",
+      "20:33",
+      "20:36",
+      "20:43",
+      "21:07",
+      "21:33",
+      "21:36",
+      "21:43",
+      "22:07",
+      "22:43",
+      "23:07"
+     ],
+     "fastest": 53,
+     "slowest": 77,
+     "operators": [
+      "SNCF VOYAGEURS",
+      "Schweizerische Bundesbahnen SBB"
+     ],
+     "from": "Basel SBB",
+     "to": "Zürich HB"
+    },
+    "coach": {
+     "times": [
+      "00:50",
+      "08:25",
+      "10:55",
+      "13:55",
+      "16:05",
+      "18:00",
+      "19:05",
+      "21:00",
+      "23:25"
+     ],
+     "fastest": 65,
+     "slowest": 80,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Basel SBB (Meret Oppenheim-Street)",
+     "to": "Bus Station Zürich (Carparkplatz Sihlquai)"
+    }
+   }
   },
   "Paris Gare de Lyon|Paris|Paris > Lyon Part-Dieu|Lyon|Lyon": {
    "from": {
-    "id": "ch-opentransportdataswiss26_Parent8768600",
-    "name": "PARIS GARE DE LYON",
-    "lat": 48.84484,
-    "lon": 2.37407
+    "id": "fr-reseau-urbain-et-interurbain-dile-de-france-mobilites_IDFM:73626",
+    "name": "Gare de Lyon",
+    "lat": 48.84457,
+    "lon": 2.37515
    },
    "to": {
     "id": "es-RENFE-Larga-Distancia-y-AVE_87303",
@@ -547,8 +1568,8 @@
     "lat": 45.76028,
     "lon": 4.8598
    },
-   "found": 26,
-   "fastest": 113,
+   "found": 24,
+   "fastest": 116,
    "slowest": 152,
    "transfers": 0,
    "fastest_transfers": 0,
@@ -556,51 +1577,130 @@
     "FR"
    ],
    "operators": [
-    "La Défense - Saint Cloud",
     "RER",
     "SNCF VOYAGEURS",
-    "TCL",
-    "TRENITALIA",
     "Trenitalia"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:20",
+      "07:00",
+      "07:26",
+      "07:30",
+      "07:50",
+      "09:00",
+      "09:30",
+      "10:00",
+      "11:00",
+      "11:54",
+      "12:49",
+      "13:48",
+      "14:14",
+      "14:26",
+      "15:00",
+      "15:26",
+      "15:50",
+      "17:00",
+      "17:26",
+      "17:30",
+      "17:54",
+      "18:26",
+      "18:30",
+      "19:00",
+      "20:00",
+      "20:10",
+      "21:00"
+     ],
+     "fastest": 113,
+     "slowest": 130,
+     "operators": [
+      "SNCF VOYAGEURS",
+      "Trenitalia"
+     ],
+     "from": "Paris Gare de Lyon Hall 1 - 2",
+     "to": "Lyon Part Dieu"
+    }
+   }
   },
   "Paris Gare de Lyon|Paris|Paris > Marseille Saint-Charles|Marseille|Marseille": {
    "from": {
-    "id": "ch-opentransportdataswiss26_Parent8768600",
-    "name": "PARIS GARE DE LYON",
-    "lat": 48.84484,
-    "lon": 2.37407
+    "id": "fr-reseau-urbain-et-interurbain-dile-de-france-mobilites_IDFM:73626",
+    "name": "Gare de Lyon",
+    "lat": 48.84457,
+    "lon": 2.37515
    },
    "to": {
-    "id": "ch-opentransportdataswiss27_Parent8775100",
-    "name": "Marseille Saint-Charles",
-    "lat": 43.30381,
-    "lon": 5.38195
+    "id": "fr-horaires-sncf_FR::LMU:8d630b30-cb0a-11e8-8bfa-f784c1c7c611:",
+    "name": "Marseille (Saint-Charles)",
+    "lat": 43.30267,
+    "lon": 5.38041
    },
-   "found": 25,
-   "fastest": 195,
-   "slowest": 257,
+   "found": 18,
+   "fastest": 187,
+   "slowest": 243,
    "transfers": 0,
-   "fastest_transfers": 1,
+   "fastest_transfers": 0,
    "lines": [
-    "TGV INOUI 6175",
-    "82S"
+    "TGV INOUI 6155"
    ],
    "operators": [
-    "Marseille",
-    "Métropole lecar",
-    "RENFE OPERADORA",
+    "Rive Droite",
     "SNCF VOYAGEURS",
-    "TRENITALIA",
     "Trenitalia"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:04",
+      "06:08",
+      "06:37",
+      "07:38",
+      "09:10",
+      "09:38",
+      "10:10",
+      "11:08",
+      "11:38",
+      "12:38",
+      "14:10",
+      "14:38",
+      "15:38",
+      "16:38",
+      "17:38",
+      "18:10",
+      "18:38",
+      "19:04",
+      "19:38"
+     ],
+     "fastest": 184,
+     "slowest": 219,
+     "operators": [
+      "SNCF VOYAGEURS",
+      "Trenitalia"
+     ],
+     "from": "Paris Gare de Lyon Hall 1 - 2",
+     "to": "Marseille Saint-Charles"
+    },
+    "coach": {
+     "times": [
+      "01:10"
+     ],
+     "fastest": 620,
+     "slowest": 620,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Paris (Bercy Seine)",
+     "to": "Marseille (Saint-Charles)"
+    }
+   }
   },
   "Paris Gare du Nord|Paris|Paris > Bruxelles-Midi|Brussels|Brüssel": {
    "from": {
-    "id": "fr-horaires-sncf_FR::LMU:ab071640-cb0a-11e8-8bfa-f784c1c7c611:",
-    "name": "Paris Gare du Nord",
-    "lat": 48.88014,
-    "lon": 2.35485
+    "id": "fr-reseau-urbain-et-interurbain-dile-de-france-mobilites_IDFM:71410",
+    "name": "Gare du Nord",
+    "lat": 48.88096,
+    "lon": 2.35569
    },
    "to": {
     "id": "be-sncb_S8814001",
@@ -608,9 +1708,9 @@
     "lat": 50.83571,
     "lon": 4.33653
    },
-   "found": 20,
+   "found": 18,
    "fastest": 82,
-   "slowest": 131,
+   "slowest": 136,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -620,7 +1720,41 @@
     "Eurostar",
     "NS International",
     "SNCF VOYAGEURS"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:22",
+      "06:47",
+      "07:23",
+      "07:45",
+      "08:25",
+      "09:24",
+      "09:48",
+      "10:55",
+      "11:51",
+      "12:25",
+      "12:52",
+      "14:25",
+      "15:51",
+      "16:24",
+      "17:15",
+      "17:45",
+      "18:24",
+      "19:23",
+      "20:47",
+      "21:21"
+     ],
+     "fastest": 82,
+     "slowest": 92,
+     "operators": [
+      "Eurostar",
+      "NS International"
+     ],
+     "from": "Paris-Nord",
+     "to": "Brussel-Zuid"
+    }
+   }
   },
   "Strasbourg|Strasbourg|Straßburg > Paris Est|Paris|Paris": {
    "from": {
@@ -635,24 +1769,55 @@
     "lat": 48.87698,
     "lon": 2.35912
    },
-   "found": 14,
+   "found": 16,
    "fastest": 104,
-   "slowest": 121,
+   "slowest": 172,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
     "ICE 9588"
    ],
    "operators": [
+    "RATP",
+    "RER",
     "SNCF VOYAGEURS"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:31",
+      "07:19",
+      "07:49",
+      "08:22",
+      "08:53",
+      "10:22",
+      "10:46",
+      "12:22",
+      "12:54",
+      "15:30",
+      "16:21",
+      "17:19",
+      "18:22",
+      "18:57",
+      "19:19",
+      "20:26"
+     ],
+     "fastest": 104,
+     "slowest": 121,
+     "operators": [
+      "SNCF VOYAGEURS"
+     ],
+     "from": "Strasbourg",
+     "to": "Paris Est"
+    }
+   }
   },
   "Roma Termini|Rome|Rom > Firenze Santa Maria Novella|Florence|Florenz": {
    "from": {
-    "id": "it-Lazio-Rome_AD12",
-    "name": "Termini",
-    "lat": 41.90097,
-    "lon": 12.49987
+    "id": "it-trenitalia_08409:station",
+    "name": "ROMA TERMINI",
+    "lat": 41.9005,
+    "lon": 12.50203
    },
    "to": {
     "id": "it-Toscana-AT_139578",
@@ -660,24 +1825,83 @@
     "lat": 43.77343,
     "lon": 11.2485
    },
-   "found": 70,
-   "fastest": 108,
-   "slowest": 130,
+   "found": 64,
+   "fastest": 105,
+   "slowest": 115,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "FR 9588"
+    "FR 9584"
    ],
    "operators": [
-    "Atac",
     "TRENITALIA",
     "at - Firenze urbano"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:06",
+      "05:30",
+      "05:58",
+      "06:30",
+      "06:41",
+      "07:04",
+      "07:21",
+      "07:30",
+      "08:05",
+      "08:30",
+      "08:50",
+      "09:08",
+      "09:15",
+      "09:30",
+      "09:45",
+      "10:05",
+      "10:20",
+      "10:30",
+      "10:45",
+      "11:05",
+      "11:32",
+      "12:06",
+      "12:25",
+      "13:10",
+      "13:35",
+      "14:05",
+      "14:30",
+      "14:45",
+      "15:05",
+      "15:20",
+      "15:30",
+      "16:05",
+      "16:30",
+      "16:45",
+      "17:05",
+      "17:25",
+      "17:47",
+      "18:05",
+      "18:20",
+      "18:50",
+      "19:06",
+      "19:20",
+      "19:30",
+      "19:47",
+      "20:06",
+      "21:05",
+      "21:40"
+     ],
+     "fastest": 96,
+     "slowest": 113,
+     "operators": [
+      "TRENITALIA"
+     ],
+     "from": "ROMA TERMINI",
+     "to": "FIRENZE S.MARIA NOVELLA"
+    }
+   }
   },
   "Milano Centrale|Milan|Mailand > Venezia Santa Lucia|Venice|Venedig": {
    "from": {
     "id": "it-trenitalia_01700:station",
-    "name": "Milano Centrale",
+    "name": "MILANO CENTRALE",
     "lat": 45.48634,
     "lon": 9.20454
    },
@@ -687,7 +1911,7 @@
     "lat": 45.44241,
     "lon": 12.31973
    },
-   "found": 27,
+   "found": 25,
    "fastest": 151,
    "slowest": 208,
    "transfers": 0,
@@ -696,37 +1920,120 @@
     "FR 9705"
    ],
    "operators": [
-    "ACTVs.p.a",
-    "ATM",
-    "Schweizerische Bundesbahnen SBB",
-    "TRENITALIA"
-   ]
+    "TRENITALIA",
+    "Trenord"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:14",
+      "08:14",
+      "08:44",
+      "09:44",
+      "10:04",
+      "11:44",
+      "12:04",
+      "12:44",
+      "13:44",
+      "14:14",
+      "14:44",
+      "15:44",
+      "16:44",
+      "19:14",
+      "20:44"
+     ],
+     "fastest": 148,
+     "slowest": 158,
+     "operators": [
+      "TRENITALIA"
+     ],
+     "from": "MILANO CENTRALE",
+     "to": "VENEZIA S.LUCIA"
+    }
+   }
   },
   "Roma Termini|Rome|Rom > Napoli Centrale|Naples|Neapel": {
    "from": {
-    "id": "it-Lazio-Rome_AD12",
-    "name": "Termini",
-    "lat": 41.90097,
-    "lon": 12.49987
+    "id": "it-trenitalia_08409:station",
+    "name": "ROMA TERMINI",
+    "lat": 41.9005,
+    "lon": 12.50203
    },
    "to": {
     "id": "it-trenitalia_09218:station",
-    "name": "Napoli Centrale",
+    "name": "NAPOLI CENTRALE",
     "lat": 40.85223,
     "lon": 14.27291
    },
-   "found": 32,
-   "fastest": 72,
-   "slowest": 87,
+   "found": 38,
+   "fastest": 68,
+   "slowest": 96,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
     "FR 9604"
    ],
    "operators": [
-    "Eav srl - Divisione Ferrovia",
     "TRENITALIA"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:01",
+      "08:05",
+      "08:53",
+      "09:20",
+      "09:26",
+      "09:53",
+      "10:20",
+      "10:25",
+      "10:35",
+      "10:55",
+      "10:59",
+      "11:22",
+      "11:37",
+      "11:56",
+      "12:00",
+      "12:50",
+      "12:55",
+      "13:00",
+      "13:25",
+      "13:53",
+      "14:00",
+      "14:40",
+      "15:00",
+      "15:09",
+      "15:25",
+      "16:05",
+      "16:25",
+      "16:55",
+      "17:11",
+      "17:25",
+      "17:39",
+      "18:00",
+      "18:37",
+      "18:57",
+      "19:40",
+      "20:01",
+      "20:25",
+      "20:40",
+      "20:53",
+      "21:00",
+      "21:30",
+      "21:53",
+      "22:25",
+      "22:30",
+      "22:40"
+     ],
+     "fastest": 68,
+     "slowest": 78,
+     "operators": [
+      "TRENITALIA"
+     ],
+     "from": "ROMA TERMINI",
+     "to": "NAPOLI CENTRALE"
+    }
+   }
   },
   "Verona Porta Nuova|Verona|Verona > Innsbruck Hauptbahnhof|Innsbruck|Innsbruck": {
    "from": {
@@ -737,13 +2044,13 @@
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:47:1187",
-    "name": "Innsbruck Hbf",
+    "name": "Innsbruck Hauptbahnhof",
     "lat": 47.26354,
     "lon": 11.40028
    },
-   "found": 12,
+   "found": 17,
    "fastest": 211,
-   "slowest": 326,
+   "slowest": 282,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -752,16 +2059,45 @@
    "operators": [
     "DB Fernverkehr AG",
     "FlixBus-eu",
-    "IVB und Stubaitalbahn GmbH",
     "OEBB Personenverkehr AG Kundenservice",
-    "TRENITALIA",
-    "altoadigemobilità"
-   ]
+    "TRENITALIA"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "09:01",
+      "11:01",
+      "13:01",
+      "14:58",
+      "17:01"
+     ],
+     "fastest": 211,
+     "slowest": 214,
+     "operators": [
+      "DB Fernverkehr AG"
+     ],
+     "from": "Verona Porta Nuova",
+     "to": "Innsbruck Hbf"
+    },
+    "coach": {
+     "times": [
+      "00:05",
+      "11:40"
+     ],
+     "fastest": 225,
+     "slowest": 260,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Verona (Porta Nuova)",
+     "to": "Innsbruck Südbahnstraße"
+    }
+   }
   },
   "Innsbruck Hauptbahnhof|Innsbruck|Innsbruck > Bolzano/Bozen|Bolzano|Bozen": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:47:1187",
-    "name": "Innsbruck Hbf",
+    "name": "Innsbruck Hauptbahnhof",
     "lat": 47.26354,
     "lon": 11.40028
    },
@@ -771,25 +2107,43 @@
     "lat": 46.49638,
     "lon": 11.35879
    },
-   "found": 23,
+   "found": 25,
    "fastest": 119,
-   "slowest": 247,
+   "slowest": 162,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "89"
+    "RJ 81"
    ],
    "operators": [
     "FlixBus-eu",
     "OEBB Personenverkehr AG Kundenservice",
-    "altoadigemobilità",
-    "Österreichische Bundesbahnen"
-   ]
+    "TRENITALIA",
+    "altoadigemobilità"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "09:28",
+      "11:28",
+      "13:28",
+      "15:28",
+      "17:28"
+     ],
+     "fastest": 119,
+     "slowest": 119,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Innsbruck Hauptbahnhof",
+     "to": "Bolzano, Stazione di Bolzano"
+    }
+   }
   },
   "Barcelona Sants|Barcelona|Barcelona > Madrid-Puerta de Atocha|Madrid|Madrid": {
    "from": {
     "id": "es-Ouigo_007171801",
-    "name": "Barcelona Sants",
+    "name": "Barcelona (Sants)",
     "lat": 41.37944,
     "lon": 2.14055
    },
@@ -799,7 +2153,7 @@
     "lat": 40.40639,
     "lon": -3.69083
    },
-   "found": 16,
+   "found": 20,
    "fastest": 182,
    "slowest": 229,
    "transfers": 0,
@@ -808,8 +2162,47 @@
     "AVE 03070"
    ],
    "operators": [
+    "OUIGO Espana",
     "RENFE OPERADORA"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:50",
+      "06:25",
+      "06:35",
+      "07:00",
+      "07:27",
+      "08:25",
+      "09:00",
+      "09:56",
+      "10:36",
+      "11:00",
+      "12:00",
+      "12:50",
+      "13:24",
+      "14:00",
+      "15:00",
+      "15:18",
+      "15:47",
+      "16:00",
+      "16:58",
+      "17:25",
+      "18:00",
+      "18:55",
+      "19:30",
+      "20:00"
+     ],
+     "fastest": 182,
+     "slowest": 230,
+     "operators": [
+      "OUIGO Espana",
+      "RENFE OPERADORA"
+     ],
+     "from": "Barcelona-Sants",
+     "to": "Madrid-Puerta de Atocha-Almudena Grandes"
+    }
+   }
   },
   "Madrid-Puerta de Atocha|Madrid|Madrid > Sevilla Santa Justa|Seville|Sevilla": {
    "from": {
@@ -824,43 +2217,45 @@
     "lat": 37.39194,
     "lon": -5.97528
    },
-   "found": 21,
+   "found": 18,
    "fastest": 158,
-   "slowest": 205,
+   "slowest": 223,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
     "AVE 02160"
    ],
    "operators": [
+    "OUIGO Espana",
     "RENFE OPERADORA"
-   ]
-  },
-  "Madrid-Puerta de Atocha|Madrid|Madrid > València Joaquín Sorolla|Valencia|Valencia": {
-   "from": {
-    "id": "es-Ouigo_007160000",
-    "name": "MADRID-PUERTA DE ATOCHA",
-    "lat": 40.40639,
-    "lon": -3.69083
-   },
-   "to": {
-    "id": "es-Ouigo_007103216",
-    "name": "València-Joaquín Sorolla",
-    "lat": 39.45917,
-    "lon": -0.38306
-   },
-   "found": 12,
-   "fastest": 120,
-   "slowest": 146,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "AVE 05990"
    ],
-   "operators": [
-    "RENFE OPERADORA",
-    "Renfe Cercanias"
-   ]
+   "direct": {
+    "rail": {
+     "times": [
+      "07:05",
+      "08:00",
+      "09:25",
+      "10:00",
+      "11:00",
+      "12:05",
+      "13:30",
+      "14:00",
+      "16:00",
+      "18:00",
+      "19:00",
+      "19:55",
+      "20:05"
+     ],
+     "fastest": 158,
+     "slowest": 189,
+     "operators": [
+      "OUIGO Espana",
+      "RENFE OPERADORA"
+     ],
+     "from": "Madrid-Puerta de Atocha-Almudena Grandes",
+     "to": "Sevilla-Santa Justa"
+    }
+   }
   },
   "Lisboa Santa Apolónia|Lisbon|Lissabon > Porto Campanhã|Porto|Porto": {
    "from": {
@@ -875,7 +2270,7 @@
     "lat": 41.14872,
     "lon": -8.58483
    },
-   "found": 25,
+   "found": 23,
    "fastest": 179,
    "slowest": 235,
    "transfers": 0,
@@ -886,9 +2281,37 @@
    "operators": [
     "CP - Comboios de Portugal",
     "Carris",
-    "FlixBus-eu",
-    "Metropolitano de Lisboa, E.P.E."
-   ]
+    "FlixBus-eu"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:30",
+      "07:00",
+      "08:00",
+      "09:00",
+      "09:30",
+      "11:30",
+      "12:00",
+      "14:00",
+      "15:30",
+      "16:00",
+      "17:00",
+      "17:30",
+      "18:00",
+      "19:30",
+      "20:00",
+      "22:30"
+     ],
+     "fastest": 179,
+     "slowest": 205,
+     "operators": [
+      "CP - Comboios de Portugal"
+     ],
+     "from": "Lisboa Santa Apolonia",
+     "to": "Porto Campanha"
+    }
+   }
   },
   "Lisboa Oriente|Lisbon|Lissabon > Faro|Faro|Faro": {
    "from": {
@@ -898,30 +2321,63 @@
     "lon": -9.10127
    },
    "to": {
-    "id": "es-Autobuses-Xunta-de-Galicia_SP27936",
+    "id": "pt-Comboios-de-Portugal(CP)_94_73007",
     "name": "Faro",
-    "lat": 43.70359,
-    "lon": -7.57967
+    "lat": 37.02021,
+    "lon": -7.9412
    },
-   "found": 13,
-   "fastest": 845,
-   "slowest": 1498,
-   "transfers": 3,
-   "fastest_transfers": 5,
+   "found": 17,
+   "fastest": 187,
+   "slowest": 259,
+   "transfers": 0,
+   "fastest_transfers": 0,
    "lines": [
-    "FlixBus 1044",
-    "FlixBus N785",
-    "Regional 09072",
-    "XG871007",
-    "XG635001",
-    "XG618015"
+    "AP"
    ],
    "operators": [
-    "ALSA",
-    "FlixBus-eu",
-    "RENFE OPERADORA",
-    "Transporte Público de Galicia"
-   ]
+    "CP - Comboios de Portugal",
+    "Carris Metropolitana",
+    "FlixBus-eu"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "08:23",
+      "10:02",
+      "14:02",
+      "17:23",
+      "18:32"
+     ],
+     "fastest": 180,
+     "slowest": 217,
+     "operators": [
+      "CP - Comboios de Portugal"
+     ],
+     "from": "Lisboa Oriente",
+     "to": "Faro"
+    },
+    "coach": {
+     "times": [
+      "02:45",
+      "04:20",
+      "07:10",
+      "07:20",
+      "10:40",
+      "14:50",
+      "15:45",
+      "17:25",
+      "18:00",
+      "20:10"
+     ],
+     "fastest": 195,
+     "slowest": 350,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Lisbon (Oriente)",
+     "to": "Faro (Alfândega)"
+    }
+   }
   },
   "Amsterdam Centraal|Amsterdam|Amsterdam > Rotterdam Centraal|Rotterdam|Rotterdam": {
    "from": {
@@ -936,9 +2392,9 @@
     "lat": 51.92368,
     "lon": 4.4705
    },
-   "found": 107,
+   "found": 104,
    "fastest": 43,
-   "slowest": 87,
+   "slowest": 86,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -946,10 +2402,79 @@
    ],
    "operators": [
     "Eurostar",
-    "GoVolta",
     "NS",
     "NS International"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:06",
+      "00:36",
+      "01:46",
+      "02:46",
+      "03:46",
+      "04:46",
+      "05:06",
+      "05:36",
+      "06:10",
+      "06:36",
+      "07:06",
+      "07:36",
+      "08:06",
+      "08:36",
+      "09:06",
+      "09:36",
+      "10:06",
+      "10:36",
+      "11:06",
+      "11:36",
+      "12:06",
+      "12:36",
+      "13:06",
+      "13:36",
+      "14:06",
+      "14:40",
+      "15:10",
+      "15:36",
+      "16:10",
+      "16:36",
+      "17:06",
+      "17:36",
+      "18:06",
+      "18:36",
+      "19:06",
+      "19:36",
+      "20:06",
+      "20:36",
+      "21:06",
+      "21:36",
+      "22:06",
+      "22:36",
+      "23:06",
+      "23:36"
+     ],
+     "fastest": 41,
+     "slowest": 73,
+     "operators": [
+      "Eurostar",
+      "NS"
+     ],
+     "from": "Amsterdam Centraal",
+     "to": "Rotterdam Centraal"
+    },
+    "coach": {
+     "times": [
+      "03:15"
+     ],
+     "fastest": 90,
+     "slowest": 90,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Amsterdam Central Station (Bus stop H)",
+     "to": "Rotterdam Central Station"
+    }
+   }
   },
   "Amsterdam Centraal|Amsterdam|Amsterdam > Utrecht Centraal|Utrecht|Utrecht": {
    "from": {
@@ -964,7 +2489,7 @@
     "lat": 52.0894,
     "lon": 5.10986
    },
-   "found": 79,
+   "found": 78,
    "fastest": 23,
    "slowest": 30,
    "transfers": 0,
@@ -975,7 +2500,128 @@
    "operators": [
     "NS",
     "Nederlandse Spoorwegen"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:23",
+      "01:20",
+      "02:19",
+      "03:19",
+      "04:19",
+      "05:19",
+      "05:39",
+      "05:54",
+      "06:10",
+      "06:38",
+      "06:54",
+      "07:04",
+      "07:14",
+      "07:24",
+      "07:34",
+      "07:44",
+      "07:54",
+      "08:04",
+      "08:14",
+      "08:24",
+      "08:31",
+      "08:34",
+      "08:44",
+      "08:54",
+      "09:04",
+      "09:14",
+      "09:24",
+      "09:34",
+      "09:44",
+      "09:54",
+      "10:04",
+      "10:14",
+      "10:24",
+      "10:31",
+      "10:44",
+      "10:54",
+      "11:04",
+      "11:14",
+      "11:24",
+      "11:34",
+      "11:44",
+      "11:54",
+      "12:04",
+      "12:14",
+      "12:24",
+      "12:34",
+      "12:38",
+      "12:44",
+      "12:54",
+      "13:04",
+      "13:14",
+      "13:24",
+      "13:34",
+      "13:44",
+      "13:54",
+      "14:04",
+      "14:14",
+      "14:24",
+      "14:34",
+      "14:38",
+      "14:45",
+      "14:54",
+      "15:04",
+      "15:14",
+      "15:24",
+      "15:34",
+      "15:44",
+      "15:54",
+      "16:04",
+      "16:14",
+      "16:24",
+      "16:34",
+      "16:38",
+      "16:45",
+      "16:54",
+      "17:04",
+      "17:14",
+      "17:24",
+      "17:34",
+      "17:44",
+      "17:54",
+      "18:04",
+      "18:14",
+      "18:24",
+      "18:34",
+      "18:38",
+      "18:45",
+      "18:54",
+      "19:09",
+      "19:24",
+      "19:39",
+      "19:54",
+      "20:09",
+      "20:24",
+      "20:39",
+      "20:54",
+      "21:09",
+      "21:24",
+      "21:39",
+      "21:54",
+      "22:09",
+      "22:24",
+      "22:39",
+      "22:54",
+      "23:09",
+      "23:23",
+      "23:53"
+     ],
+     "fastest": 23,
+     "slowest": 33,
+     "operators": [
+      "NS",
+      "Nederlandse Spoorwegen"
+     ],
+     "from": "Amsterdam Centraal",
+     "to": "Utrecht Centraal"
+    }
+   }
   },
   "Amsterdam Centraal|Amsterdam|Amsterdam > Bruxelles-Midi|Brussels|Brüssel": {
    "from": {
@@ -990,7 +2636,7 @@
     "lat": 50.83571,
     "lon": 4.33653
    },
-   "found": 16,
+   "found": 15,
    "fastest": 116,
    "slowest": 190,
    "transfers": 0,
@@ -1004,7 +2650,34 @@
     "NMBS/SNCB",
     "NS",
     "NS International"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:10",
+      "07:10",
+      "08:10",
+      "09:10",
+      "11:10",
+      "13:10",
+      "14:40",
+      "15:10",
+      "16:10",
+      "17:10",
+      "18:10",
+      "19:10",
+      "21:10"
+     ],
+     "fastest": 116,
+     "slowest": 118,
+     "operators": [
+      "Eurostar",
+      "NS International"
+     ],
+     "from": "Amsterdam-Centraal",
+     "to": "Bruxelles-Midi"
+    }
+   }
   },
   "Amsterdam Centraal|Amsterdam|Amsterdam > Köln Hauptbahnhof|Cologne|Köln": {
    "from": {
@@ -1019,9 +2692,9 @@
     "lat": 50.94313,
     "lon": 6.95809
    },
-   "found": 32,
+   "found": 19,
    "fastest": 153,
-   "slowest": 245,
+   "slowest": 243,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -1031,10 +2704,34 @@
     "Arriva",
     "DB Fernverkehr AG",
     "DB Regio AG NRW",
-    "Eurostar",
     "FlixBus-eu",
-    "FlixTrain-eu"
-   ]
+    "NS",
+    "National Express"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:38",
+      "08:31",
+      "10:31",
+      "12:38",
+      "14:38",
+      "16:38",
+      "18:38",
+      "19:00",
+      "21:01"
+     ],
+     "fastest": 153,
+     "slowest": 177,
+     "operators": [
+      "Nederlandse Spoorwegen",
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Amsterdam Centraal",
+     "to": "Köln Hbf"
+    }
+   },
+   "date": "2027-02-16"
   },
   "Bruxelles-Midi|Brussels|Brüssel > Antwerpen-Centraal|Antwerp|Antwerpen": {
    "from": {
@@ -1050,18 +2747,119 @@
     "lon": 4.4211
    },
    "found": 48,
-   "fastest": 37,
+   "fastest": 35,
    "slowest": 59,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "ECD 9527"
+    "EST 9126"
    ],
    "operators": [
     "European Sleeper",
+    "Eurostar",
     "NMBS/SNCB",
     "NS International"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:50",
+      "05:20",
+      "05:53",
+      "05:56",
+      "06:20",
+      "06:48",
+      "06:50",
+      "06:59",
+      "07:20",
+      "07:49",
+      "07:53",
+      "07:56",
+      "08:20",
+      "08:49",
+      "08:53",
+      "08:56",
+      "09:22",
+      "09:49",
+      "09:53",
+      "09:56",
+      "10:20",
+      "10:49",
+      "10:53",
+      "10:56",
+      "11:22",
+      "11:49",
+      "11:50",
+      "11:56",
+      "12:22",
+      "12:49",
+      "12:50",
+      "12:56",
+      "13:20",
+      "13:49",
+      "13:53",
+      "13:56",
+      "14:22",
+      "14:49",
+      "14:50",
+      "14:56",
+      "15:20",
+      "15:49",
+      "15:53",
+      "15:56",
+      "16:20",
+      "16:49",
+      "16:56",
+      "17:22",
+      "17:49",
+      "17:53",
+      "17:56",
+      "18:22",
+      "18:49",
+      "18:50",
+      "18:56",
+      "19:20",
+      "19:49",
+      "19:53",
+      "19:56",
+      "20:20",
+      "20:49",
+      "20:53",
+      "20:56",
+      "21:22",
+      "21:49",
+      "21:50",
+      "21:56",
+      "22:20",
+      "22:50",
+      "22:56",
+      "23:26",
+      "23:43"
+     ],
+     "fastest": 34,
+     "slowest": 78,
+     "operators": [
+      "European Sleeper",
+      "Eurostar",
+      "NMBS/SNCB",
+      "NS International"
+     ],
+     "from": "Bruxelles-Midi",
+     "to": "Anvers-Central"
+    },
+    "coach": {
+     "times": [
+      "01:55"
+     ],
+     "fastest": 80,
+     "slowest": 80,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Brussels South (Gare du Midi)",
+     "to": "Antwerp Rooseveltplaats (B5)"
+    }
+   }
   },
   "Bruxelles-Midi|Brussels|Brüssel > Brugge|Bruges|Brügge": {
    "from": {
@@ -1086,7 +2884,90 @@
    ],
    "operators": [
     "NMBS/SNCB"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:40",
+      "05:29",
+      "05:51",
+      "06:07",
+      "06:30",
+      "06:51",
+      "07:07",
+      "07:29",
+      "07:51",
+      "08:08",
+      "08:29",
+      "08:51",
+      "09:08",
+      "09:29",
+      "09:51",
+      "10:07",
+      "10:29",
+      "10:51",
+      "11:07",
+      "11:29",
+      "11:51",
+      "12:07",
+      "12:29",
+      "12:51",
+      "13:07",
+      "13:29",
+      "13:51",
+      "14:07",
+      "14:29",
+      "14:51",
+      "15:07",
+      "15:29",
+      "15:51",
+      "16:05",
+      "16:29",
+      "16:42",
+      "16:51",
+      "17:07",
+      "17:28",
+      "17:43",
+      "17:51",
+      "18:07",
+      "18:29",
+      "18:51",
+      "19:07",
+      "19:29",
+      "19:51",
+      "20:07",
+      "20:29",
+      "20:51",
+      "21:07",
+      "21:29",
+      "21:51",
+      "22:07",
+      "22:29",
+      "22:51",
+      "23:07",
+      "23:51"
+     ],
+     "fastest": 53,
+     "slowest": 62,
+     "operators": [
+      "NMBS/SNCB"
+     ],
+     "from": "Bruxelles-Midi",
+     "to": "Bruges"
+    },
+    "coach": {
+     "times": [
+      "07:30"
+     ],
+     "fastest": 105,
+     "slowest": 105,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Brussels South (Gare du Midi)",
+     "to": "Bruges (Station Brugge)"
+    }
+   }
   },
   "Bruxelles-Midi|Brussels|Brüssel > Köln Hauptbahnhof|Cologne|Köln": {
    "from": {
@@ -1112,14 +2993,42 @@
    "operators": [
     "DB Fernverkehr AG",
     "Eurostar"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:23",
+      "08:25",
+      "09:25",
+      "10:25",
+      "11:25",
+      "12:25",
+      "13:25",
+      "14:25",
+      "16:22",
+      "17:25",
+      "18:25",
+      "19:25",
+      "20:25"
+     ],
+     "fastest": 110,
+     "slowest": 113,
+     "operators": [
+      "DB Fernverkehr AG",
+      "Eurostar"
+     ],
+     "from": "Bruxelles Midi",
+     "to": "Köln Hbf"
+    }
+   },
+   "date": "2027-02-16"
   },
   "Luxembourg, Gare Centrale|Luxembourg|Luxemburg > Trier Hauptbahnhof|Trier|Trier": {
    "from": {
-    "id": "fr-horaires-sncf_FR::LMU:c24c10e0-fa0b-11e9-b755-b1228bd14244:",
-    "name": "Luxembourg Gare Centrale",
-    "lat": 49.59972,
-    "lon": 6.13472
+    "id": "lu-administration-des-transports-publics_000200405060",
+    "name": "Luxembourg, Gare Centrale",
+    "lat": 49.59997,
+    "lon": 6.13424
    },
    "to": {
     "id": "de-DELFI_de:07211:1318",
@@ -1142,14 +3051,58 @@
     "Luxtram",
     "Müller-Kylltal",
     "Régime Général des Transports Routiers"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:10",
+      "07:33",
+      "08:33",
+      "09:33",
+      "10:33",
+      "11:33",
+      "12:33",
+      "13:33",
+      "14:33",
+      "15:33",
+      "16:33",
+      "17:33",
+      "17:50",
+      "18:33",
+      "19:33",
+      "20:33",
+      "21:33",
+      "22:33",
+      "23:33"
+     ],
+     "fastest": 50,
+     "slowest": 62,
+     "operators": [
+      "Chemins de Fer Luxembourgeois"
+     ],
+     "from": "Luxembourg, Gare Centrale",
+     "to": "Trier, Hauptbahnhof"
+    },
+    "coach": {
+     "times": [
+      "05:15"
+     ],
+     "fastest": 50,
+     "slowest": 50,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Luxembourg Gare Centrale",
+     "to": "Trier central train station (Kürenzer St.)"
+    }
+   }
   },
   "Luxembourg, Gare Centrale|Luxembourg|Luxemburg > Bruxelles-Midi|Brussels|Brüssel": {
    "from": {
-    "id": "fr-horaires-sncf_FR::LMU:c24c10e0-fa0b-11e9-b755-b1228bd14244:",
-    "name": "Luxembourg Gare Centrale",
-    "lat": 49.59972,
-    "lon": 6.13472
+    "id": "lu-administration-des-transports-publics_000200405060",
+    "name": "Luxembourg, Gare Centrale",
+    "lat": 49.59997,
+    "lon": 6.13424
    },
    "to": {
     "id": "be-sncb_S8814001",
@@ -1157,36 +3110,60 @@
     "lat": 50.83571,
     "lon": 4.33653
    },
-   "found": 74,
-   "fastest": 195,
-   "slowest": 230,
+   "found": 39,
+   "fastest": 192,
+   "slowest": 227,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
     "P 7630"
    ],
    "operators": [
-    "Chemins de Fer Luxembourgeois",
-    "FlixBus-eu",
     "NMBS/SNCB",
-    "STIB",
-    "Ville de Luxembourg - Service Autobus"
-   ]
+    "STIB"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:11",
+      "07:41",
+      "08:11",
+      "09:11",
+      "10:11",
+      "11:11",
+      "13:11",
+      "14:11",
+      "15:11",
+      "16:11",
+      "17:11",
+      "18:11",
+      "19:11",
+      "20:11"
+     ],
+     "fastest": 192,
+     "slowest": 197,
+     "operators": [
+      "NMBS/SNCB"
+     ],
+     "from": "Luxembourg (LU)",
+     "to": "Bruxelles-Midi"
+    }
+   }
   },
   "London King's Cross|London|London > Edinburgh Waverley|Edinburgh|Edinburgh": {
    "from": {
-    "id": "gb-dft-bods_490001171G",
-    "name": "King's Cross Stn / York Way",
-    "lat": 51.53128,
-    "lon": -0.12268
+    "id": "gb-national-rail_910GKNGX",
+    "name": "London Kings Cross",
+    "lat": 51.53088,
+    "lon": -0.12293
    },
    "to": {
-    "id": "gb-dft-bods_6200206350",
+    "id": "gb-dft-bods-scotland_6200206350",
     "name": "Waverley Bridge",
     "lat": 55.95241,
     "lon": -3.19222
    },
-   "found": 41,
+   "found": 44,
    "fastest": 252,
    "slowest": 287,
    "transfers": 0,
@@ -1196,10 +3173,60 @@
    ],
    "operators": [
     "CrossCountry",
+    "Eastern Scottish",
+    "HcL",
     "LNER",
-    "Lothian Country Buses",
-    "Lumo (East Coast)"
-   ]
+    "Lothian Buses",
+    "Lothian Country Buses"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:45",
+      "05:48",
+      "06:30",
+      "07:03",
+      "07:30",
+      "08:03",
+      "08:30",
+      "09:03",
+      "09:30",
+      "10:03",
+      "10:15",
+      "10:30",
+      "11:03",
+      "11:30",
+      "12:03",
+      "12:14",
+      "12:30",
+      "13:03",
+      "13:30",
+      "14:03",
+      "14:15",
+      "14:30",
+      "15:03",
+      "15:30",
+      "16:00",
+      "16:30",
+      "17:03",
+      "17:30",
+      "18:00",
+      "18:30",
+      "19:00",
+      "19:30",
+      "20:03",
+      "20:30"
+     ],
+     "fastest": 246,
+     "slowest": 280,
+     "operators": [
+      "LNER",
+      "Lumo (East Coast)"
+     ],
+     "from": "London Kings Cross",
+     "to": "Edinburgh"
+    }
+   }
   },
   "London Euston|London|London > Manchester Piccadilly|Manchester|Manchester": {
    "from": {
@@ -1225,7 +3252,67 @@
    "operators": [
     "Avanti West Coast",
     "CrossCountry"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:08",
+      "06:29",
+      "06:46",
+      "07:13",
+      "07:33",
+      "07:53",
+      "08:13",
+      "08:33",
+      "08:53",
+      "09:13",
+      "09:32",
+      "09:53",
+      "10:13",
+      "10:33",
+      "10:53",
+      "11:13",
+      "11:33",
+      "11:53",
+      "12:13",
+      "12:33",
+      "12:53",
+      "13:13",
+      "13:33",
+      "13:53",
+      "14:13",
+      "14:33",
+      "14:53",
+      "15:13",
+      "15:32",
+      "15:53",
+      "16:13",
+      "16:32",
+      "16:53",
+      "17:13",
+      "17:32",
+      "17:53",
+      "18:13",
+      "18:33",
+      "18:53",
+      "19:13",
+      "19:33",
+      "19:53",
+      "20:13",
+      "20:33",
+      "20:53",
+      "21:39",
+      "22:03"
+     ],
+     "fastest": 126,
+     "slowest": 156,
+     "operators": [
+      "Avanti West Coast"
+     ],
+     "from": "London Euston",
+     "to": "Manchester Piccadilly"
+    }
+   }
   },
   "London Paddington|London|London > Bristol Temple Meads|Bristol|Bristol": {
    "from": {
@@ -1251,7 +3338,55 @@
    "operators": [
     "CrossCountry",
     "GWR"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:23",
+      "06:00",
+      "06:28",
+      "07:00",
+      "07:29",
+      "07:57",
+      "08:30",
+      "09:00",
+      "09:30",
+      "10:00",
+      "10:30",
+      "11:00",
+      "11:30",
+      "12:00",
+      "12:30",
+      "13:00",
+      "13:30",
+      "14:00",
+      "14:30",
+      "15:00",
+      "15:30",
+      "16:00",
+      "16:30",
+      "17:00",
+      "17:30",
+      "18:01",
+      "18:30",
+      "19:00",
+      "19:30",
+      "20:00",
+      "20:30",
+      "21:02",
+      "22:03",
+      "22:28",
+      "23:33"
+     ],
+     "fastest": 88,
+     "slowest": 102,
+     "operators": [
+      "GWR"
+     ],
+     "from": "London Paddington",
+     "to": "Bristol Temple Meads"
+    }
+   }
   },
   "Dublin Heuston|Dublin|Dublin > Cork Kent|Cork|Cork": {
    "from": {
@@ -1276,7 +3411,50 @@
    ],
    "operators": [
     "Iarnród Éireann / Irish Rail"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:00",
+      "07:00",
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "21:00"
+     ],
+     "fastest": 148,
+     "slowest": 168,
+     "operators": [
+      "Iarnród Éireann / Irish Rail"
+     ],
+     "from": "Dublin Heuston",
+     "to": "Cork (Kent)"
+    },
+    "coach": {
+     "times": [
+      "08:15",
+      "12:15",
+      "14:15",
+      "18:15"
+     ],
+     "fastest": 220,
+     "slowest": 228,
+     "operators": [
+      "Bus Éireann"
+     ],
+     "from": "Heuston Station",
+     "to": "Cork Bus Stn"
+    }
+   }
   },
   "Dublin Heuston|Dublin|Dublin > Galway Ceannt|Galway|Galway": {
    "from": {
@@ -1303,7 +3481,50 @@
     "Bus Átha Cliath – Dublin Bus",
     "Citylink",
     "Iarnród Éireann / Irish Rail"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:40",
+      "07:35",
+      "09:25",
+      "11:30",
+      "13:30",
+      "15:35",
+      "16:30",
+      "17:30",
+      "18:30",
+      "19:35",
+      "20:30"
+     ],
+     "fastest": 140,
+     "slowest": 176,
+     "operators": [
+      "Iarnród Éireann / Irish Rail"
+     ],
+     "from": "Dublin Heuston",
+     "to": "Galway (Ceannt)"
+    },
+    "coach": {
+     "times": [
+      "07:05",
+      "09:05",
+      "12:05",
+      "14:05",
+      "16:05",
+      "18:05",
+      "20:05",
+      "22:05"
+     ],
+     "fastest": 200,
+     "slowest": 200,
+     "operators": [
+      "Citylink"
+     ],
+     "from": "Heuston Station",
+     "to": "Galway Coach Stn"
+    }
+   }
   },
   "København H|Copenhagen|Kopenhagen > Aarhus H|Aarhus|Aarhus": {
    "from": {
@@ -1329,7 +3550,53 @@
    "operators": [
     "DSB",
     "Dänische Staatsbahnen"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:52",
+      "06:52",
+      "07:52",
+      "08:52",
+      "09:52",
+      "10:52",
+      "11:52",
+      "12:52",
+      "13:52",
+      "14:52",
+      "15:52",
+      "16:52",
+      "17:52",
+      "18:52",
+      "19:52"
+     ],
+     "fastest": 166,
+     "slowest": 169,
+     "operators": [
+      "DSB"
+     ],
+     "from": "København H",
+     "to": "Aarhus H"
+    },
+    "coach": {
+     "times": [
+      "07:00",
+      "09:30",
+      "11:30",
+      "13:30",
+      "14:00",
+      "15:15",
+      "16:00"
+     ],
+     "fastest": 215,
+     "slowest": 220,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Copenhagen Busterminal",
+     "to": "Aarhus C FlixBus stop"
+    }
+   }
   },
   "København H|Copenhagen|Kopenhagen > Odense St.|Odense|Odense": {
    "from": {
@@ -1340,7 +3607,7 @@
    },
    "to": {
     "id": "de-DELFI_000008601770",
-    "name": "Odense St.",
+    "name": "Odense st",
     "lat": 55.40178,
     "lon": 10.38601
    },
@@ -1357,7 +3624,68 @@
     "Dänische Staatsbahnen",
     "Metroselskabet",
     "Snälltåget"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:34",
+      "02:30",
+      "03:35",
+      "04:35",
+      "05:32",
+      "05:52",
+      "06:13",
+      "06:32",
+      "06:52",
+      "07:32",
+      "07:52",
+      "08:13",
+      "08:32",
+      "08:52",
+      "09:32",
+      "09:52",
+      "10:13",
+      "10:32",
+      "10:52",
+      "11:32",
+      "11:52",
+      "12:13",
+      "12:32",
+      "12:52",
+      "13:32",
+      "13:52",
+      "14:13",
+      "14:32",
+      "14:52",
+      "15:22",
+      "15:32",
+      "15:52",
+      "16:13",
+      "16:32",
+      "16:52",
+      "17:32",
+      "17:52",
+      "18:32",
+      "18:52",
+      "19:32",
+      "19:52",
+      "20:32",
+      "20:52",
+      "21:32",
+      "21:49",
+      "22:45",
+      "23:46"
+     ],
+     "fastest": 67,
+     "slowest": 123,
+     "operators": [
+      "DSB",
+      "Dänische Staatsbahnen"
+     ],
+     "from": "København H",
+     "to": "Odense St."
+    }
+   }
   },
   "København H|Copenhagen|Kopenhagen > Malmö Centralstation|Malmö|Malmö": {
    "from": {
@@ -1385,7 +3713,123 @@
     "Skånetrafiken",
     "Snälltåget",
     "Öresundståg"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:08",
+      "00:26",
+      "00:44",
+      "01:44",
+      "02:44",
+      "03:43",
+      "04:44",
+      "05:14",
+      "05:29",
+      "05:44",
+      "06:14",
+      "06:29",
+      "06:44",
+      "06:59",
+      "07:14",
+      "07:22",
+      "07:30",
+      "07:44",
+      "07:52",
+      "07:59",
+      "08:14",
+      "08:22",
+      "08:30",
+      "08:44",
+      "08:59",
+      "09:14",
+      "09:29",
+      "09:44",
+      "09:59",
+      "10:14",
+      "10:29",
+      "10:44",
+      "10:59",
+      "11:14",
+      "11:29",
+      "11:44",
+      "11:59",
+      "12:14",
+      "12:29",
+      "12:44",
+      "12:59",
+      "13:14",
+      "13:29",
+      "13:44",
+      "13:59",
+      "14:14",
+      "14:29",
+      "14:44",
+      "14:59",
+      "15:11",
+      "15:30",
+      "15:44",
+      "15:59",
+      "16:14",
+      "16:22",
+      "16:30",
+      "16:44",
+      "16:52",
+      "16:59",
+      "17:14",
+      "17:22",
+      "17:29",
+      "17:44",
+      "17:52",
+      "17:59",
+      "18:14",
+      "18:29",
+      "18:44",
+      "18:59",
+      "19:14",
+      "19:29",
+      "19:44",
+      "20:14",
+      "20:29",
+      "20:44",
+      "21:14",
+      "21:29",
+      "21:44",
+      "22:14",
+      "22:26",
+      "22:42",
+      "23:14",
+      "23:26",
+      "23:44"
+     ],
+     "fastest": 39,
+     "slowest": 47,
+     "operators": [
+      "Skånetrafiken",
+      "Öresundståg"
+     ],
+     "from": "Köpenhamn H",
+     "to": "Malmö Centralstation"
+    },
+    "coach": {
+     "times": [
+      "07:25",
+      "08:50",
+      "09:50",
+      "13:15",
+      "21:45",
+      "23:55"
+     ],
+     "fastest": 60,
+     "slowest": 95,
+     "operators": [
+      "FlixBus-eu",
+      "Vy bus4you"
+     ],
+     "from": "Copenhagen Busterminal",
+     "to": "Malmö central train station FlixBus stop"
+    }
+   }
   },
   "København H|Copenhagen|Kopenhagen > Hamburg Hauptbahnhof|Hamburg|Hamburg": {
    "from": {
@@ -1396,13 +3840,13 @@
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_de:02000:10950:3:254905",
-    "name": "Hamburg Hbf",
+    "name": "Hamburg Hauptbahnhof",
     "lat": 53.55238,
     "lon": 10.00749
    },
    "found": 14,
    "fastest": 288,
-   "slowest": 422,
+   "slowest": 434,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -1414,8 +3858,41 @@
     "DSB S-tog",
     "Dänische Staatsbahnen",
     "FlixBus-eu",
-    "Metroselskabet"
-   ]
+    "Hochbahn Bus"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:13",
+      "08:13",
+      "10:13",
+      "12:13",
+      "14:13",
+      "16:13"
+     ],
+     "fastest": 288,
+     "slowest": 315,
+     "operators": [
+      "DSB",
+      "Dänische Staatsbahnen"
+     ],
+     "from": "Koebenhavn H",
+     "to": "Hamburg Hbf"
+    },
+    "coach": {
+     "times": [
+      "07:35",
+      "09:35"
+     ],
+     "fastest": 310,
+     "slowest": 340,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Copenhagen Busterminal",
+     "to": "Hamburg central bus station"
+    }
+   }
   },
   "Stockholm Centralstation|Stockholm|Stockholm > Göteborg Centralstation|Gothenburg|Göteborg": {
    "from": {
@@ -1430,9 +3907,9 @@
     "lat": 57.7089,
     "lon": 11.97348
    },
-   "found": 14,
+   "found": 17,
    "fastest": 209,
-   "slowest": 227,
+   "slowest": 255,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -1441,7 +3918,59 @@
    "operators": [
     "SJ",
     "VR Snabbtåg"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:10",
+      "06:13",
+      "06:51",
+      "07:20",
+      "08:18",
+      "09:17",
+      "09:51",
+      "10:18",
+      "11:17",
+      "11:44",
+      "13:17",
+      "13:51",
+      "14:13",
+      "15:18",
+      "15:48",
+      "16:08",
+      "17:17",
+      "17:49",
+      "18:16",
+      "19:17",
+      "19:46",
+      "20:18",
+      "21:22"
+     ],
+     "fastest": 205,
+     "slowest": 255,
+     "operators": [
+      "SJ",
+      "VR Snabbtåg"
+     ],
+     "from": "Stockholm Centralstation",
+     "to": "Göteborg Centralstation"
+    },
+    "coach": {
+     "times": [
+      "09:55",
+      "11:25",
+      "13:40"
+     ],
+     "fastest": 395,
+     "slowest": 410,
+     "operators": [
+      "VY Bus4You",
+      "Vy bus4you"
+     ],
+     "from": "Stockholm Cityterminalen",
+     "to": "Göteborg Nils Ericsonterminal"
+    }
+   }
   },
   "Stockholm Centralstation|Stockholm|Stockholm > Malmö Centralstation|Malmö|Malmö": {
    "from": {
@@ -1467,7 +3996,49 @@
    "operators": [
     "SJ",
     "Snälltåget"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:21",
+      "06:21",
+      "08:22",
+      "09:21",
+      "10:26",
+      "10:45",
+      "11:21",
+      "12:22",
+      "13:26",
+      "15:22",
+      "16:17",
+      "16:25",
+      "17:20",
+      "18:22",
+      "19:21",
+      "23:16"
+     ],
+     "fastest": 267,
+     "slowest": 463,
+     "operators": [
+      "SJ",
+      "Snälltåget"
+     ],
+     "from": "Stockholm Centralstation",
+     "to": "Malmö Centralstation"
+    },
+    "coach": {
+     "times": [
+      "12:20"
+     ],
+     "fastest": 490,
+     "slowest": 490,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Stockholm (Cityterminalen)",
+     "to": "Malmö central train station FlixBus stop"
+    }
+   }
   },
   "Stockholm Centralstation|Stockholm|Stockholm > Oslo S|Oslo|Oslo": {
    "from": {
@@ -1482,9 +4053,9 @@
     "lat": 59.91093,
     "lon": 10.75328
    },
-   "found": 14,
-   "fastest": 339,
-   "slowest": 529,
+   "found": 12,
+   "fastest": 346,
+   "slowest": 816,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -1492,12 +4063,43 @@
    ],
    "operators": [
     "FlixBus-eu",
-    "Innlandstrafikk",
     "SJ",
-    "Vy",
+    "VR Snabbtåg",
     "Vy Norge",
-    "Vy bus4you"
-   ]
+    "Vy bus4you",
+    "Västtrafik"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:33",
+      "10:29",
+      "15:29",
+      "18:19"
+     ],
+     "fastest": 346,
+     "slowest": 358,
+     "operators": [
+      "SJ"
+     ],
+     "from": "Stockholm Centralstation",
+     "to": "Oslo S"
+    },
+    "coach": {
+     "times": [
+      "08:00",
+      "11:15"
+     ],
+     "fastest": 440,
+     "slowest": 460,
+     "operators": [
+      "FlixBus-eu",
+      "Vy bus4you"
+     ],
+     "from": "Stockholm (Cityterminalen)",
+     "to": "Oslo (Busterminalen Galleriet)"
+    }
+   }
   },
   "Oslo S|Oslo|Oslo > Bergen stasjon|Bergen|Bergen": {
    "from": {
@@ -1513,7 +4115,7 @@
     "lon": 5.33328
    },
    "found": 5,
-   "fastest": 395,
+   "fastest": 397,
    "slowest": 554,
    "transfers": 0,
    "fastest_transfers": 0,
@@ -1523,7 +4125,40 @@
    "operators": [
     "Vy",
     "Vy Buss"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:23",
+      "08:23",
+      "12:03",
+      "14:23",
+      "16:21",
+      "23:01"
+     ],
+     "fastest": 397,
+     "slowest": 442,
+     "operators": [
+      "Vy"
+     ],
+     "from": "Oslo S",
+     "to": "Bergen stasjon"
+    },
+    "coach": {
+     "times": [
+      "07:15",
+      "08:00"
+     ],
+     "fastest": 800,
+     "slowest": 805,
+     "operators": [
+      "FlixBus-eu",
+      "Vy Buss"
+     ],
+     "from": "Oslo (Busterminalen Galleriet)",
+     "to": "Bergen Busstasjon"
+    }
+   }
   },
   "Oslo S|Oslo|Oslo > Trondheim S|Trondheim|Trondheim": {
    "from": {
@@ -1539,8 +4174,8 @@
     "lon": 10.40108
    },
    "found": 7,
-   "fastest": 398,
-   "slowest": 472,
+   "fastest": 415,
+   "slowest": 482,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -1549,71 +4184,198 @@
    "operators": [
     "SJ Nord",
     "Vy"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:45",
+      "09:45",
+      "13:45",
+      "15:45",
+      "17:45",
+      "22:44"
+     ],
+     "fastest": 415,
+     "slowest": 477,
+     "operators": [
+      "SJ Nord"
+     ],
+     "from": "Oslo S",
+     "to": "Trondheim S"
+    }
+   }
   },
-  "Helsinki asema|Helsinki|Helsinki > Tampere asema|Tampere|Tampere": {
+  "Helsinki|Helsinki|Helsinki > Tampere|Tampere|Tampere": {
    "from": {
-    "id": "fi-hsl_1000212",
-    "name": "Malmin asema",
-    "lat": 60.25095,
-    "lon": 25.01076
+    "id": "fi-digitraffic_HKI",
+    "name": "Helsinki",
+    "lat": 60.17136,
+    "lon": 24.94144
    },
    "to": {
-    "id": "fi-fintraffic_FSR:Quay:19465",
-    "name": "Asematie",
-    "lat": 61.64785,
-    "lon": 24.35788
+    "id": "fi-digitraffic_TPE",
+    "name": "Tampere",
+    "lat": 61.49824,
+    "lon": 23.77346
    },
-   "found": 24,
-   "fastest": 137,
-   "slowest": 216,
-   "transfers": 1,
-   "fastest_transfers": 2,
+   "found": 46,
+   "fastest": 98,
+   "slowest": 135,
+   "transfers": 0,
+   "fastest_transfers": 0,
    "lines": [
-    "K",
-    "S 43",
-    "IC 93"
+    "IC 23"
    ],
    "operators": [
-    "Bussi-Manninen Oy",
-    "Luopioisten Linja Oy",
-    "Nysse",
-    "Nysse/Valkeakosken liikenne Oy",
-    "OnniBus",
     "VR"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:03",
+      "05:10",
+      "06:20",
+      "07:00",
+      "07:20",
+      "08:00",
+      "08:20",
+      "09:00",
+      "09:20",
+      "10:00",
+      "10:20",
+      "11:00",
+      "11:10",
+      "12:20",
+      "13:00",
+      "13:20",
+      "14:00",
+      "14:20",
+      "14:54",
+      "15:00",
+      "15:20",
+      "15:59",
+      "16:20",
+      "16:39",
+      "17:00",
+      "17:20",
+      "18:00",
+      "18:20",
+      "19:00",
+      "19:10",
+      "20:00",
+      "20:20",
+      "20:24",
+      "21:10",
+      "22:00",
+      "22:40",
+      "23:04"
+     ],
+     "fastest": 98,
+     "slowest": 171,
+     "operators": [
+      "VR"
+     ],
+     "from": "Helsinki",
+     "to": "Tampere"
+    },
+    "coach": {
+     "times": [
+      "11:00",
+      "14:15",
+      "17:15",
+      "23:45"
+     ],
+     "fastest": 145,
+     "slowest": 160,
+     "operators": [
+      "OnniBus"
+     ],
+     "from": "Kamppi kaukoliikenneterminaali",
+     "to": "Tampere, linja-autoasema"
+    }
+   }
   },
-  "Helsinki asema|Helsinki|Helsinki > Turku asema|Turku|Turku": {
+  "Helsinki|Helsinki|Helsinki > Turku|Turku|Turku": {
    "from": {
-    "id": "fi-hsl_1000212",
-    "name": "Malmin asema",
-    "lat": 60.25095,
-    "lon": 25.01076
+    "id": "fi-digitraffic_HKI",
+    "name": "Helsinki",
+    "lat": 60.17136,
+    "lon": 24.94144
    },
    "to": {
-    "id": "fi-fintraffic_FSR:Quay:80657",
-    "name": "Tavara-asema",
-    "lat": 60.45511,
-    "lon": 22.24123
+    "id": "fi-digitraffic_TKU",
+    "name": "Turku",
+    "lat": 60.45649,
+    "lon": 22.26087
    },
-   "found": 37,
-   "fastest": 139,
-   "slowest": 194,
-   "transfers": 2,
-   "fastest_transfers": 2,
+   "found": 55,
+   "fastest": 124,
+   "slowest": 173,
+   "transfers": 0,
+   "fastest_transfers": 0,
    "lines": [
-    "P",
-    "S 959",
-    "118"
+    "IC 945"
    ],
    "operators": [
     "FlixBus Finland Oy",
+    "FÖLI / Seutu+ (Waltti)",
     "FÖLI Turun seudun joukkoliikenne",
     "Helsingin seudun liikenne",
     "J. Vainion Liikenne Oy",
-    "LS-Liikennelinjat Oy",
-    "OnniBus"
-   ]
+    "LS-Liikennelinjat Oy"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:26",
+      "06:26",
+      "07:35",
+      "08:35",
+      "09:35",
+      "11:35",
+      "12:35",
+      "13:35",
+      "14:35",
+      "15:35",
+      "16:35",
+      "17:35",
+      "18:35",
+      "21:05"
+     ],
+     "fastest": 123,
+     "slowest": 128,
+     "operators": [
+      "VR"
+     ],
+     "from": "Helsinki",
+     "to": "Turku"
+    },
+    "coach": {
+     "times": [
+      "00:30",
+      "05:35",
+      "07:00",
+      "09:00",
+      "10:25",
+      "11:25",
+      "13:25",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:10",
+      "21:10",
+      "22:25"
+     ],
+     "fastest": 115,
+     "slowest": 180,
+     "operators": [
+      "FlixBus Finland Oy"
+     ],
+     "from": "Helsinki, linja-autoasema, Kamppi",
+     "to": "Turun linja-autoasema"
+    }
+   }
   },
   "Warszawa Centralna|Warsaw|Warschau > Kraków Główny|Kraków|Krakau": {
    "from": {
@@ -1641,7 +4403,44 @@
     "Leo Express",
     "PKP Intercity",
     "Łódzka Kolej Aglomeracyjna"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:20",
+      "06:44",
+      "06:49",
+      "07:44",
+      "08:44",
+      "09:44",
+      "10:24",
+      "10:44",
+      "11:44",
+      "13:44",
+      "14:44",
+      "15:08",
+      "15:44",
+      "16:44",
+      "17:44",
+      "18:28",
+      "18:44",
+      "19:44",
+      "20:44",
+      "21:24",
+      "21:52",
+      "22:16",
+      "23:16"
+     ],
+     "fastest": 134,
+     "slowest": 274,
+     "operators": [
+      "Leo Express",
+      "PKP Intercity"
+     ],
+     "from": "Warszawa Centralna",
+     "to": "Kraków Główny"
+    }
+   }
   },
   "Warszawa Centralna|Warsaw|Warschau > Gdańsk Główny|Gdańsk|Danzig": {
    "from": {
@@ -1666,7 +4465,40 @@
    ],
    "operators": [
     "PKP Intercity"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:21",
+      "06:21",
+      "07:21",
+      "07:46",
+      "08:21",
+      "09:21",
+      "10:21",
+      "11:21",
+      "11:46",
+      "12:21",
+      "13:21",
+      "14:21",
+      "14:54",
+      "15:46",
+      "16:21",
+      "17:21",
+      "18:21",
+      "19:21",
+      "19:46",
+      "20:54"
+     ],
+     "fastest": 147,
+     "slowest": 185,
+     "operators": [
+      "PKP Intercity"
+     ],
+     "from": "Warszawa Centralna",
+     "to": "Gdańsk Główny"
+    }
+   }
   },
   "Warszawa Centralna|Warsaw|Warschau > Berlin Hauptbahnhof|Berlin|Berlin": {
    "from": {
@@ -1690,13 +4522,33 @@
     "EIC 48 Berlin-Warszawa-Express (Ex01)"
    ],
    "operators": [
-    "Berliner Verkehrsbetriebe",
-    "DB Regio AG",
+    "DB Regio AG Nordost",
     "FlixBus-eu",
     "ODEG Ostdeutsche Eisenbahn GmbH",
     "PKP Intercity",
-    "S-Bahn Berlin GmbH"
-   ]
+    "SKM Warszawa",
+    "UAB Kautra"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:58",
+      "06:58",
+      "08:58",
+      "10:58",
+      "12:58",
+      "14:58",
+      "16:58"
+     ],
+     "fastest": 309,
+     "slowest": 309,
+     "operators": [
+      "PKP Intercity"
+     ],
+     "from": "Warszawa Centralna",
+     "to": "Berlin Hauptbahnhof"
+    }
+   }
   },
   "Praha hl.n.|Prague|Prag > Brno hl.n.|Brno|Brünn": {
    "from": {
@@ -1711,9 +4563,9 @@
     "lat": 49.19037,
     "lon": 16.61234
    },
-   "found": 47,
+   "found": 33,
    "fastest": 157,
-   "slowest": 211,
+   "slowest": 216,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -1723,10 +4575,104 @@
     "Ceske Drahy",
     "FlixBus-eu",
     "IDS JMK (Data from: KORDIS JMK, DPMB)",
-    "Integrovaná doprava Zlínského kraje",
-    "MÁV Személyszállítási Zrt.",
-    "Pražská integrovaná doprava"
-   ]
+    "RegioJet a.s.",
+    "RegioJet,a.s.",
+    "STUDENT AGENCY k.s."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:01",
+      "00:38",
+      "04:35",
+      "05:36",
+      "06:05",
+      "06:36",
+      "07:05",
+      "07:36",
+      "07:58",
+      "08:36",
+      "09:05",
+      "09:36",
+      "09:58",
+      "11:05",
+      "11:36",
+      "11:58",
+      "12:36",
+      "13:05",
+      "13:36",
+      "13:58",
+      "14:36",
+      "15:05",
+      "16:05",
+      "16:36",
+      "17:05",
+      "17:36",
+      "18:05",
+      "18:36",
+      "19:02",
+      "20:05",
+      "20:58",
+      "21:58"
+     ],
+     "fastest": 154,
+     "slowest": 211,
+     "operators": [
+      "Ceske Drahy",
+      "OEBB Personenverkehr AG Kundenservice",
+      "RegioJet a.s.",
+      "RegioJet,a.s.",
+      "České dráhy, a.s.",
+      "Železničná spoločnosť Slovensko, a.s."
+     ],
+     "from": "Praha hlavní nádraží",
+     "to": "Brno hlavní nádraží"
+    },
+    "coach": {
+     "times": [
+      "01:45",
+      "03:20",
+      "05:35",
+      "06:15",
+      "06:30",
+      "07:55",
+      "08:00",
+      "08:05",
+      "08:35",
+      "09:05",
+      "09:35",
+      "10:00",
+      "10:35",
+      "11:05",
+      "11:35",
+      "12:05",
+      "12:45",
+      "13:00",
+      "13:35",
+      "14:00",
+      "14:35",
+      "15:25",
+      "15:55",
+      "16:50",
+      "17:05",
+      "18:30",
+      "19:00",
+      "19:35",
+      "20:00",
+      "20:35",
+      "22:25",
+      "23:00"
+     ],
+     "fastest": 130,
+     "slowest": 175,
+     "operators": [
+      "FlixBus-eu",
+      "STUDENT AGENCY k.s."
+     ],
+     "from": "Prague (Main Railway Station)",
+     "to": "Brno (bus station Hotel Grand)"
+    }
+   }
   },
   "Praha hl.n.|Prague|Prag > Wien Hauptbahnhof|Vienna|Wien": {
    "from": {
@@ -1737,13 +4683,13 @@
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
-   "found": 31,
+   "found": 28,
    "fastest": 253,
-   "slowest": 302,
+   "slowest": 312,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -1753,10 +4699,46 @@
     "Ceske Drahy",
     "FlixBus-eu",
     "OEBB Personenverkehr AG Kundenservice",
-    "Pražská integrovaná doprava",
+    "PREMIANT CITY TOUR s.r.o.",
     "RegioJet a.s.",
     "Wiener Linien GmbH & Co KG"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:38",
+      "04:35",
+      "06:36",
+      "08:36",
+      "12:36",
+      "14:36",
+      "16:36",
+      "18:36"
+     ],
+     "fastest": 253,
+     "slowest": 411,
+     "operators": [
+      "Ceske Drahy",
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Praha hl.n.",
+     "to": "Wien Hauptbahnhof"
+    },
+    "coach": {
+     "times": [
+      "04:25",
+      "14:20",
+      "17:45"
+     ],
+     "fastest": 245,
+     "slowest": 260,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Prague (Main Railway Station)",
+     "to": "Vienna Central Station"
+    }
+   }
   },
   "Praha hl.n.|Prague|Prag > Ostrava hl.n.|Ostrava|Ostrava": {
    "from": {
@@ -1766,29 +4748,77 @@
     "lon": 14.43588
    },
    "to": {
-    "id": "de-DELFI_000005400026",
+    "id": "sk-zsr_5434364",
     "name": "Ostrava hl.n.",
-    "lat": 49.85208,
-    "lon": 18.26726
+    "lat": 49.85091,
+    "lon": 18.26403
    },
-   "found": 23,
-   "fastest": 194,
-   "slowest": 216,
+   "found": 21,
+   "fastest": 198,
+   "slowest": 219,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
     "SC 503"
    ],
    "operators": [
-    "Leo Express s.r.o.",
+    "Leo Express",
+    "PKP Intercity",
+    "RegioJet",
     "RegioJet a.s.",
+    "RegioJet,a.s.",
     "České dráhy, a.s."
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:40",
+      "06:31",
+      "07:40",
+      "08:08",
+      "09:31",
+      "09:40",
+      "10:08",
+      "11:31",
+      "11:40",
+      "12:08",
+      "12:23",
+      "13:31",
+      "13:40",
+      "14:08",
+      "14:40",
+      "15:31",
+      "16:08",
+      "16:40",
+      "17:31",
+      "17:40",
+      "18:08",
+      "19:31",
+      "19:40",
+      "21:49",
+      "21:55",
+      "22:16"
+     ],
+     "fastest": 192,
+     "slowest": 230,
+     "operators": [
+      "Leo Express",
+      "PKP Intercity",
+      "RegioJet",
+      "RegioJet a.s.",
+      "RegioJet,a.s.",
+      "České dráhy, a.s.",
+      "Železničná spoločnosť Slovensko, a.s."
+     ],
+     "from": "Praha hlavní nádraží",
+     "to": "Ostrava uhelné nádraží"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Brno hl.n.|Brno|Brünn": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
@@ -1798,7 +4828,7 @@
     "lat": 49.19037,
     "lon": 16.61234
    },
-   "found": 18,
+   "found": 15,
    "fastest": 91,
    "slowest": 130,
    "transfers": 0,
@@ -1812,8 +4842,45 @@
     "IDS JMK (Data from: KORDIS JMK, DPMB)",
     "OEBB Personenverkehr AG Kundenservice",
     "Wiener Linien GmbH & Co KG",
-    "České dráhy, a.s."
-   ]
+    "Železničná spoločnosť Slovensko, a.s."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:10",
+      "07:10",
+      "09:10",
+      "11:10",
+      "13:10",
+      "15:10",
+      "19:10",
+      "21:10",
+      "22:10"
+     ],
+     "fastest": 91,
+     "slowest": 137,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "PKP Intercity"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Brno hl.n."
+    },
+    "coach": {
+     "times": [
+      "06:15",
+      "20:45",
+      "22:00"
+     ],
+     "fastest": 105,
+     "slowest": 130,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Vienna Central Station",
+     "to": "Brno (bus station Hotel Grand)"
+    }
+   }
   },
   "Brno hl.n.|Brno|Brünn > Bratislava hl.st.|Bratislava|Bratislava": {
    "from": {
@@ -1823,13 +4890,13 @@
     "lon": 16.61234
    },
    "to": {
-    "id": "hu-mav_1:005613206",
-    "name": "Bratislava hl st",
-    "lat": 48.15805,
-    "lon": 17.10556
+    "id": "at-Railway-Current-Reference-Data-2026_Psk:56:1",
+    "name": "Bratislava hl.st.",
+    "lat": 48.15876,
+    "lon": 17.10595
    },
-   "found": 26,
-   "fastest": 106,
+   "found": 20,
+   "fastest": 104,
    "slowest": 154,
    "transfers": 0,
    "fastest_transfers": 0,
@@ -1841,44 +4908,95 @@
     "Dopravný podnik Bratislava, a.s.",
     "FlixBus-eu",
     "IDS JMK (Data from: KORDIS JMK, DPMB)",
-    "MÁV Személyszállítási Zrt.",
-    "OEBB Personenverkehr AG Kundenservice"
-   ]
+    "OEBB Personenverkehr AG Kundenservice",
+    "PKP Intercity"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "03:21",
+      "06:18",
+      "08:18",
+      "09:48",
+      "10:18",
+      "12:18",
+      "13:48",
+      "14:18",
+      "16:18",
+      "17:43",
+      "18:18",
+      "19:48",
+      "20:18"
+     ],
+     "fastest": 103,
+     "slowest": 161,
+     "operators": [
+      "Ceske Drahy",
+      "MÁV Személyszállítási Zrt.",
+      "RegioJet,a.s.",
+      "Železničná spoločnosť Slovensko, a.s."
+     ],
+     "from": "Brno hl. n.",
+     "to": "Bratislava hl. st."
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Ostrava hl.n.|Ostrava|Ostrava": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
    "to": {
-    "id": "de-DELFI_000005400026",
+    "id": "sk-zsr_5434364",
     "name": "Ostrava hl.n.",
-    "lat": 49.85208,
-    "lon": 18.26726
+    "lat": 49.85091,
+    "lon": 18.26403
    },
-   "found": 15,
-   "fastest": 188,
-   "slowest": 268,
+   "found": 16,
+   "fastest": 186,
+   "slowest": 296,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "IC 306 Porta Moravica (P56)"
+    "IC 206 Porta Moravica (P56)"
    ],
    "operators": [
-    "ARRIVA autobusy a.s.",
     "Ceske Drahy",
-    "FlixBus-eu",
     "OEBB Personenverkehr AG Kundenservice",
     "PKP Intercity",
-    "RegioJet a.s."
-   ]
+    "RegioJet a.s.",
+    "České dráhy, a.s.",
+    "Železničná spoločnosť Slovensko, a.s."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:10",
+      "08:10",
+      "12:10",
+      "14:10",
+      "16:10",
+      "18:10",
+      "23:19",
+      "23:19"
+     ],
+     "fastest": 181,
+     "slowest": 203,
+     "operators": [
+      "PKP Intercity",
+      "Österreichische Bundesbahnen"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Ostrava hlavní nádraží"
+    }
+   }
   },
   "Linz Hauptbahnhof|Linz|Linz > České Budějovice|České Budějovice|Budweis": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:44:41164",
-    "name": "Linz Hbf",
+    "name": "Linz Hauptbahnhof",
     "lat": 48.29068,
     "lon": 14.29117
    },
@@ -1888,7 +5006,7 @@
     "lat": 48.97442,
     "lon": 14.48839
    },
-   "found": 15,
+   "found": 13,
    "fastest": 118,
    "slowest": 244,
    "transfers": 0,
@@ -1903,7 +5021,39 @@
     "OEBB Personenverkehr AG Kundenservice",
     "Wilhelm Welser Verkehrsbetriebe GmbH",
     "Österreichische Postbus AG"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:54",
+      "09:35",
+      "11:54",
+      "13:35",
+      "15:54",
+      "17:35",
+      "19:54"
+     ],
+     "fastest": 118,
+     "slowest": 144,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Linz/Donau Hauptbahnhof",
+     "to": "České Budějovice"
+    },
+    "coach": {
+     "times": [
+      "08:00"
+     ],
+     "fastest": 120,
+     "slowest": 120,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Linz central train station (Wissensturm)",
+     "to": "České Budějovice (bus station)"
+    }
+   }
   },
   "Praha hl.n.|Prague|Prag > Olomouc hl.n.|Olomouc|Olmütz": {
    "from": {
@@ -1918,82 +5068,228 @@
     "lat": 49.59353,
     "lon": 17.27849
    },
-   "found": 44,
-   "fastest": 141,
-   "slowest": 157,
+   "found": 46,
+   "fastest": 138,
+   "slowest": 163,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "LEO 1257"
+    "RJ 1003"
    ],
    "operators": [
     "Dopravní podnik města Olomouce, a.s.",
-    "Integrovaná doprava Zlínského kraje",
     "Leo Express",
     "PKP Intercity",
+    "RegioJet",
     "RegioJet a.s.",
-    "České dráhy, a.s."
-   ]
+    "RegioJet,a.s."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:58",
+      "05:08",
+      "05:40",
+      "06:08",
+      "06:31",
+      "06:58",
+      "07:08",
+      "07:40",
+      "08:08",
+      "08:58",
+      "09:08",
+      "09:31",
+      "09:40",
+      "10:08",
+      "10:58",
+      "11:08",
+      "11:31",
+      "11:40",
+      "12:08",
+      "12:23",
+      "12:58",
+      "13:08",
+      "13:31",
+      "13:40",
+      "14:08",
+      "14:40",
+      "14:58",
+      "15:08",
+      "15:31",
+      "15:40",
+      "16:08",
+      "16:40",
+      "16:58",
+      "17:08",
+      "17:31",
+      "17:40",
+      "18:08",
+      "18:58",
+      "19:08",
+      "19:31",
+      "19:40",
+      "21:49",
+      "21:55",
+      "22:16"
+     ],
+     "fastest": 130,
+     "slowest": 164,
+     "operators": [
+      "Leo Express",
+      "PKP Intercity",
+      "RegioJet",
+      "RegioJet a.s.",
+      "RegioJet,a.s.",
+      "České dráhy, a.s.",
+      "Železničná spoločnosť Slovensko, a.s."
+     ],
+     "from": "Praha hlavní nádraží",
+     "to": "Olomouc hlavní nádraží"
+    },
+    "coach": {
+     "times": [
+      "03:20",
+      "07:55",
+      "09:05",
+      "18:30",
+      "22:25"
+     ],
+     "fastest": 215,
+     "slowest": 240,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Prague (Main Railway Station)",
+     "to": "Olomouc (bus station)"
+    }
+   }
+  },
+  "Bratislava hl.st.|Bratislava|Bratislava > Košice|Košice|Košice": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Psk:56:1",
+    "name": "Bratislava hl.st.",
+    "lat": 48.15876,
+    "lon": 17.10595
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2027_sk:56000:5613600:0:1",
+    "name": "Košice",
+    "lat": 48.72287,
+    "lon": 21.26881
+   },
+   "found": 13,
+   "fastest": 292,
+   "slowest": 449,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "Ex 525"
+   ],
+   "operators": [
+    "BKK",
+    "Ceske Drahy",
+    "FlixBus-eu",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Železničná spoločnosť Slovensko, a.s."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:42",
+      "05:42",
+      "06:42",
+      "07:42",
+      "08:42",
+      "09:42",
+      "10:42",
+      "11:42",
+      "12:42",
+      "13:42",
+      "14:42",
+      "15:42",
+      "16:42",
+      "17:42",
+      "18:42",
+      "22:50"
+     ],
+     "fastest": 284,
+     "slowest": 410,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "Železničná spoločnosť Slovensko, a.s."
+     ],
+     "from": "Bratislava hl.st.",
+     "to": "Košice"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Bratislava hl.st.|Bratislava|Bratislava": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
    "to": {
-    "id": "hu-mav_1:005613206",
-    "name": "Bratislava hl st",
-    "lat": 48.15805,
-    "lon": 17.10556
+    "id": "at-Railway-Current-Reference-Data-2026_Psk:56:1",
+    "name": "Bratislava hl.st.",
+    "lat": 48.15876,
+    "lon": 17.10595
    },
-   "found": 31,
+   "found": 36,
    "fastest": 47,
-   "slowest": 85,
+   "slowest": 88,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "EC 45"
+    "EC 47"
    ],
    "operators": [
     "Dopravný podnik Bratislava",
     "Dopravný podnik Bratislava, a.s.",
     "FlixBus-eu",
     "OEBB Personenverkehr AG Kundenservice",
-    "Raaberbahn AG GYSEV Zrt."
-   ]
-  },
-  "Bratislava hl.st.|Bratislava|Bratislava > Budapest-Keleti|Budapest|Budapest": {
-   "from": {
-    "id": "hu-mav_1:005613206",
-    "name": "Bratislava hl st",
-    "lat": 48.15805,
-    "lon": 17.10556
-   },
-   "to": {
-    "id": "at-Railway-Current-Reference-Data-2026_hu:14216:27001535:27001419",
-    "name": "Budapest-Keleti",
-    "lat": 47.50042,
-    "lon": 19.08462
-   },
-   "found": 36,
-   "fastest": 163,
-   "slowest": 215,
-   "transfers": 1,
-   "fastest_transfers": 1,
-   "lines": [
-    "railjet 271",
-    "76"
+    "Raaberbahn AG GYSEV Zrt.",
+    "Slovak Lines"
    ],
-   "operators": [
-    "BKK",
-    "Dopravný podnik Bratislava",
-    "Dopravný podnik Bratislava, a.s.",
-    "FlixBus-eu",
-    "MÁV Személyszállítási Zrt.",
-    "OEBB Personenverkehr AG Kundenservice"
-   ]
+   "direct": {
+    "rail": {
+     "times": [
+      "00:44",
+      "05:14",
+      "06:14",
+      "07:14",
+      "08:14",
+      "09:14",
+      "10:14",
+      "11:14",
+      "12:14",
+      "13:14",
+      "13:42",
+      "13:42",
+      "14:14",
+      "15:14",
+      "16:14",
+      "17:14",
+      "17:42",
+      "18:14",
+      "19:14",
+      "20:14",
+      "20:42",
+      "21:14",
+      "22:14",
+      "23:14"
+     ],
+     "fastest": 47,
+     "slowest": 61,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "Železničná spoločnosť Slovensko, a.s."
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Bratislava hl.st."
+    }
+   }
   },
   "Budapest-Keleti|Budapest|Budapest > Győr|Győr|Győr": {
    "from": {
@@ -2021,7 +5317,36 @@
     "GYSEV Zrt.",
     "MÁV Személyszállítási Zrt.",
     "OEBB Personenverkehr AG Kundenservice"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:30",
+      "06:30",
+      "07:30",
+      "08:30",
+      "09:30",
+      "10:30",
+      "11:30",
+      "12:30",
+      "13:30",
+      "15:30",
+      "16:30",
+      "17:30",
+      "18:30",
+      "19:30",
+      "20:30"
+     ],
+     "fastest": 90,
+     "slowest": 90,
+     "operators": [
+      "Magyar Allamvasutak",
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Budapest-Keleti",
+     "to": "Győr"
+    }
+   }
   },
   "Budapest-Nyugati|Budapest|Budapest > Szeged|Szeged|Szeged": {
    "from": {
@@ -2038,23 +5363,53 @@
    },
    "found": 14,
    "fastest": 145,
-   "slowest": 173,
+   "slowest": 181,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "InterCity 718"
+    "gyorsvonat 718"
    ],
    "operators": [
     "BKK",
     "FlixBus-eu",
-    "MÁV Személyszállítási Zrt.",
-    "Volánbusz Zrt."
-   ]
+    "MÁV Személyszállítási Zrt."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:30",
+      "05:50",
+      "06:50",
+      "07:50",
+      "08:50",
+      "09:50",
+      "10:50",
+      "11:50",
+      "12:50",
+      "13:50",
+      "14:50",
+      "15:50",
+      "16:50",
+      "17:50",
+      "18:50",
+      "19:50",
+      "20:50",
+      "22:00"
+     ],
+     "fastest": 145,
+     "slowest": 173,
+     "operators": [
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Budapest-Nyugati",
+     "to": "Szeged"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Budapest-Keleti|Budapest|Budapest": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
@@ -2077,13 +5432,42 @@
     "FlixBus-eu",
     "MÁV Személyszállítási Zrt.",
     "OEBB Personenverkehr AG Kundenservice",
-    "Schweizerische Bundesbahnen SBB"
-   ]
+    "ÖBB-Personenverkehr AG"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:40",
+      "07:40",
+      "08:40",
+      "09:40",
+      "11:40",
+      "12:42",
+      "13:40",
+      "14:42",
+      "15:40",
+      "16:42",
+      "17:40",
+      "18:42",
+      "19:42",
+      "20:42",
+      "21:42"
+     ],
+     "fastest": 167,
+     "slowest": 175,
+     "operators": [
+      "MÁV Személyszállítási Zrt.",
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Budapest-Keleti"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Győr|Győr|Győr": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
@@ -2093,9 +5477,9 @@
     "lat": 47.68218,
     "lon": 17.63556
    },
-   "found": 18,
+   "found": 19,
    "fastest": 72,
-   "slowest": 111,
+   "slowest": 97,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -2106,7 +5490,56 @@
     "MÁV Személyszállítási Zrt.",
     "OEBB Personenverkehr AG Kundenservice",
     "Wiener Linien GmbH & Co KG"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:40",
+      "07:40",
+      "08:40",
+      "09:40",
+      "10:42",
+      "11:40",
+      "12:42",
+      "13:40",
+      "14:09",
+      "14:42",
+      "15:40",
+      "16:42",
+      "17:09",
+      "17:40",
+      "18:09",
+      "18:42",
+      "19:08",
+      "19:42",
+      "20:42",
+      "21:42"
+     ],
+     "fastest": 72,
+     "slowest": 96,
+     "operators": [
+      "MÁV Személyszállítási Zrt.",
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Győr"
+    },
+    "coach": {
+     "times": [
+      "05:40",
+      "11:15",
+      "13:15",
+      "16:15"
+     ],
+     "fastest": 85,
+     "slowest": 110,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Vienna Central Station",
+     "to": "Győr bus station"
+    }
+   }
   },
   "Budapest-Nyugati|Budapest|Budapest > Debrecen|Debrecen|Debrecen": {
    "from": {
@@ -2127,51 +5560,140 @@
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
-    "34"
+    "InterCity 34"
    ],
    "operators": [
-    "MAV",
     "MÁV Személyszállítási Zrt."
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "02:35",
+      "03:50",
+      "03:55",
+      "05:20",
+      "06:20",
+      "06:25",
+      "07:20",
+      "07:25",
+      "08:20",
+      "08:25",
+      "09:20",
+      "09:25",
+      "10:20",
+      "10:25",
+      "11:20",
+      "11:25",
+      "12:20",
+      "12:25",
+      "13:20",
+      "13:25",
+      "14:20",
+      "14:25",
+      "15:20",
+      "15:25",
+      "16:20",
+      "16:25",
+      "17:20",
+      "17:25",
+      "18:20",
+      "18:25",
+      "19:20",
+      "19:25",
+      "20:20",
+      "20:25",
+      "21:25",
+      "22:25"
+     ],
+     "fastest": 156,
+     "slowest": 208,
+     "operators": [
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Budapest-Nyugati",
+     "to": "Debrecen"
+    }
+   }
   },
   "Ljubljana|Ljubljana|Ljubljana > Maribor|Maribor|Maribor": {
    "from": {
-    "id": "ua-vdexpress_33633",
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
     "name": "Ljubljana",
-    "lat": 46.02792,
-    "lon": 14.51462
+    "lat": 46.05829,
+    "lon": 14.51152
    },
    "to": {
-    "id": "ua-vdexpress_33632",
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:106:0:1",
     "name": "Maribor",
-    "lat": 46.52243,
-    "lon": 15.66029
+    "lat": 46.56215,
+    "lon": 15.65798
    },
-   "found": 23,
-   "fastest": 170,
-   "slowest": 444,
-   "transfers": 2,
-   "fastest_transfers": 2,
+   "found": 26,
+   "fastest": 110,
+   "slowest": 165,
+   "transfers": 0,
+   "fastest_transfers": 0,
    "lines": [
-    "19B",
-    "M2123",
-    "P17"
+    "M2123"
    ],
    "operators": [
     "AP Murska Sobota, d.d.",
     "Arriva d.o.o.",
+    "DB Fernverkehr AG",
     "FlixBus-eu",
     "Ljubljanski Potniški Promet",
-    "Ljubljanski potniški promet, d.o.o.",
-    "Marprom"
-   ]
+    "MÁV"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:00",
+      "10:10",
+      "10:50",
+      "13:09",
+      "13:50",
+      "15:15",
+      "15:50",
+      "21:10",
+      "22:50"
+     ],
+     "fastest": 124,
+     "slowest": 162,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Ljubljana",
+     "to": "Maribor"
+    },
+    "coach": {
+     "times": [
+      "08:00",
+      "10:25",
+      "10:30",
+      "11:20",
+      "14:20",
+      "15:30",
+      "16:20",
+      "18:20"
+     ],
+     "fastest": 99,
+     "slowest": 110,
+     "operators": [
+      "AP Murska Sobota, d.d.",
+      "Arriva d.o.o."
+     ],
+     "from": "Ljubljana AP",
+     "to": "Maribor AP"
+    }
+   }
   },
   "Ljubljana|Ljubljana|Ljubljana > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
    "from": {
-    "id": "ua-vdexpress_33633",
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
     "name": "Ljubljana",
-    "lat": 46.02792,
-    "lon": 14.51462
+    "lat": 46.05829,
+    "lon": 14.51152
    },
    "to": {
     "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
@@ -2179,55 +5701,120 @@
     "lat": 45.8044,
     "lon": 15.97906
    },
-   "found": 13,
-   "fastest": 177,
-   "slowest": 268,
-   "transfers": 1,
-   "fastest_transfers": 1,
+   "found": 12,
+   "fastest": 140,
+   "slowest": 265,
+   "transfers": 0,
+   "fastest_transfers": 0,
    "lines": [
-    "27",
     "EN 40237"
    ],
    "operators": [
     "DB Fernverkehr AG",
     "FlixBus-eu",
-    "Ljubljanski Potniški Promet",
-    "Ljubljanski potniški promet, d.o.o.",
-    "Nomago d.o.o.",
-    "OEBB Personenverkehr AG Kundenservice"
-   ]
+    "OEBB Personenverkehr AG Kundenservice",
+    "SŽ - Potniški promet, d.o.o.",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:45",
+      "08:10",
+      "14:45",
+      "16:55",
+      "17:05",
+      "20:45"
+     ],
+     "fastest": 140,
+     "slowest": 181,
+     "operators": [
+      "DB Fernverkehr AG",
+      "OEBB Personenverkehr AG Kundenservice",
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Ljubljana",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "01:20",
+      "04:55",
+      "05:50",
+      "08:25",
+      "10:30",
+      "11:00",
+      "14:15",
+      "17:25",
+      "18:45",
+      "19:50",
+      "21:55"
+     ],
+     "fastest": 120,
+     "slowest": 180,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Ljubljana bus station",
+     "to": "Zagreb (Bus Station)"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Ljubljana|Ljubljana|Ljubljana": {
    "from": {
     "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
-    "name": "Wien Hauptbahnhof",
+    "name": "Wien Hbf",
     "lat": 48.18519,
     "lon": 16.37641
    },
    "to": {
-    "id": "ua-vdexpress_33633",
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
     "name": "Ljubljana",
-    "lat": 46.02792,
-    "lon": 14.51462
+    "lat": 46.05829,
+    "lon": 14.51152
    },
-   "found": 21,
-   "fastest": 345,
-   "slowest": 631,
-   "transfers": 1,
-   "fastest_transfers": 2,
+   "found": 16,
+   "fastest": 321,
+   "slowest": 559,
+   "transfers": 0,
+   "fastest_transfers": 0,
    "lines": [
-    "RJX 133",
-    "RG 315",
-    "19I"
+    "FlixBus 907"
    ],
    "operators": [
+    "Ceske Drahy",
     "DB Fernverkehr AG",
     "FlixBus-eu",
-    "Ljubljanski Potniški Promet",
-    "Ljubljanski potniški promet, d.o.o.",
-    "Nomago d.o.o.",
-    "OEBB Personenverkehr AG Kundenservice"
-   ]
+    "MÁV Személyszállítási Zrt.",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Schweizerische Bundesbahnen"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:53"
+     ],
+     "fastest": 361,
+     "slowest": 361,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Ljubljana"
+    },
+    "coach": {
+     "times": [
+      "09:25"
+     ],
+     "fastest": 309,
+     "slowest": 309,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Vienna Central Station",
+     "to": "Ljubljana bus station"
+    }
+   }
   },
   "Graz Hauptbahnhof|Graz|Graz > Ljubljana|Ljubljana|Ljubljana": {
    "from": {
@@ -2237,29 +5824,46 @@
     "lon": 15.41751
    },
    "to": {
-    "id": "ua-vdexpress_33633",
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
     "name": "Ljubljana",
-    "lat": 46.02792,
-    "lon": 14.51462
+    "lat": 46.05829,
+    "lon": 14.51152
    },
-   "found": 23,
-   "fastest": 196,
-   "slowest": 242,
-   "transfers": 1,
-   "fastest_transfers": 2,
+   "found": 20,
+   "fastest": 168,
+   "slowest": 211,
+   "transfers": 0,
+   "fastest_transfers": 1,
    "lines": [
-    "RJX 133",
-    "RG 315",
-    "19I"
+    "RJX 135",
+    "IR 317"
    ],
    "operators": [
     "AP Murska Sobota, d.d.",
+    "Arriva d.o.o.",
     "DB Fernverkehr AG",
     "FlixBus-eu",
     "Graz Linien",
-    "Graz-Köflacher Bahn und Busbetrieb GmbH",
-    "Ljubljanski Potniški Promet"
-   ]
+    "OEBB Personenverkehr AG Kundenservice"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "10:28",
+      "14:27",
+      "16:27",
+      "21:32"
+     ],
+     "fastest": 199,
+     "slowest": 206,
+     "operators": [
+      "MÁV Személyszállítási Zrt.",
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Graz Hauptbahnhof",
+     "to": "Ljubljana"
+    }
+   }
   },
   "Graz Hauptbahnhof|Graz|Graz > Maribor|Maribor|Maribor": {
    "from": {
@@ -2269,28 +5873,193 @@
     "lon": 15.41751
    },
    "to": {
-    "id": "ua-vdexpress_33632",
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:106:0:1",
     "name": "Maribor",
-    "lat": 46.52243,
-    "lon": 15.66029
+    "lat": 46.56215,
+    "lon": 15.65798
    },
    "found": 16,
-   "fastest": 96,
-   "slowest": 126,
-   "transfers": 1,
-   "fastest_transfers": 1,
+   "fastest": 58,
+   "slowest": 94,
+   "transfers": 0,
+   "fastest_transfers": 0,
    "lines": [
-    "EC 71",
-    "P17"
+    "IR 575"
    ],
    "operators": [
     "Arriva d.o.o.",
     "FlixBus-eu",
     "Graz Linien",
-    "Marprom",
     "OEBB Personenverkehr AG Kundenservice",
     "ÖBB"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "00:05",
+      "06:27",
+      "07:27",
+      "08:27",
+      "10:28",
+      "11:27",
+      "12:27",
+      "14:27",
+      "15:27",
+      "16:27",
+      "18:28",
+      "19:27",
+      "20:27",
+      "21:32",
+      "22:27",
+      "23:27"
+     ],
+     "fastest": 58,
+     "slowest": 69,
+     "operators": [
+      "MÁV Személyszállítási Zrt.",
+      "ÖBB"
+     ],
+     "from": "Graz Hbf",
+     "to": "Maribor"
+    }
+   }
+  },
+  "Ljubljana|Ljubljana|Ljubljana > Koper|Koper|Koper": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152
+   },
+   "to": {
+    "id": "si-nap_1123012",
+    "name": "Koper",
+    "lat": 45.53897,
+    "lon": 13.73853
+   },
+   "found": 19,
+   "fastest": 87,
+   "slowest": 133,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "A8425"
+   ],
+   "operators": [
+    "Arriva d.o.o.",
+    "Ljubljanski Potniški Promet"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "09:27",
+      "17:52"
+     ],
+     "fastest": 161,
+     "slowest": 164,
+     "operators": [
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Ljubljana",
+     "to": "Koper"
+    },
+    "coach": {
+     "times": [
+      "05:10",
+      "06:10",
+      "07:10",
+      "08:10",
+      "08:30",
+      "09:10",
+      "10:10",
+      "11:10",
+      "12:00",
+      "12:10",
+      "13:10",
+      "13:15",
+      "14:30",
+      "15:00",
+      "15:30",
+      "16:00",
+      "16:30",
+      "17:30",
+      "18:10",
+      "19:10",
+      "20:10"
+     ],
+     "fastest": 82,
+     "slowest": 128,
+     "operators": [
+      "Arriva d.o.o."
+     ],
+     "from": "Ljubljana AP",
+     "to": "Koper"
+    }
+   }
+  },
+  "München Hauptbahnhof|Munich|München > Ljubljana|Ljubljana|Ljubljana": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+    "name": "München Hauptbahnhof",
+    "lat": 48.13988,
+    "lon": 11.55749
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152
+   },
+   "found": 21,
+   "fastest": 359,
+   "slowest": 395,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus 127"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "DB Regio AG S-Bahn München",
+    "Deutsche Bahn AG",
+    "FlixBus-eu",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Schweizerische Bundesbahnen"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "10:16"
+     ],
+     "fastest": 378,
+     "slowest": 378,
+     "operators": [
+      "DB Fernverkehr AG"
+     ],
+     "from": "München Hbf",
+     "to": "Ljubljana"
+    },
+    "coach": {
+     "times": [
+      "03:05",
+      "04:05",
+      "08:00",
+      "11:00",
+      "13:45",
+      "15:55",
+      "19:00",
+      "23:00",
+      "23:40"
+     ],
+     "fastest": 316,
+     "slowest": 381,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Munich central bus station",
+     "to": "Ljubljana bus station"
+    }
+   }
   },
   "Zagreb Glavni kolodvor|Zagreb|Zagreb > Split|Split|Split": {
    "from": {
@@ -2307,8 +6076,8 @@
    },
    "found": 12,
    "fastest": 322,
-   "slowest": 363,
-   "transfers": 1,
+   "slowest": 449,
+   "transfers": 0,
    "fastest_transfers": 1,
    "lines": [
     "2",
@@ -2316,8 +6085,49 @@
    ],
    "operators": [
     "FlixBus-eu",
+    "HŽ Putnicki prijevoz",
     "Zagrebački Električni Tramvaj"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:51",
+      "15:32"
+     ],
+     "fastest": 447,
+     "slowest": 449,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Split"
+    },
+    "coach": {
+     "times": [
+      "02:00",
+      "06:00",
+      "07:00",
+      "07:45",
+      "09:00",
+      "10:15",
+      "13:25",
+      "14:15",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:30",
+      "21:00",
+      "23:55"
+     ],
+     "fastest": 300,
+     "slowest": 365,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Split bus station"
+    }
+   }
   },
   "Zagreb Glavni kolodvor|Zagreb|Zagreb > Rijeka|Rijeka|Rijeka": {
    "from": {
@@ -2327,15 +6137,15 @@
     "lon": 15.97906
    },
    "to": {
-    "id": "at-Railway-Current-Reference-Data-2027_hr:62:56:1",
+    "id": "hr-hz_i-o860",
     "name": "Rijeka",
-    "lat": 45.32996,
-    "lon": 14.43034
+    "lat": 45.33009,
+    "lon": 14.43026
    },
-   "found": 22,
+   "found": 24,
    "fastest": 155,
-   "slowest": 205,
-   "transfers": 1,
+   "slowest": 301,
+   "transfers": 0,
    "fastest_transfers": 1,
    "lines": [
     "6",
@@ -2344,356 +6154,53 @@
    "operators": [
     "Autotrolej Rijeka",
     "FlixBus-eu",
+    "HŽ Putnicki prijevoz",
     "Zagrebački Električni Tramvaj"
-   ]
-  },
-  "București Nord|Bucharest|Bukarest > Brașov|Brașov|Brașov": {
-   "from": {
-    "id": "hu-mav_1:005310017",
-    "name": "Bucureşti Nord",
-    "lat": 44.44639,
-    "lon": 26.07417
-   },
-   "to": {
-    "id": "hu-mav_1:005330691",
-    "name": "Brașov",
-    "lat": 45.66195,
-    "lon": 25.61361
-   },
-   "found": 30,
-   "fastest": 130,
-   "slowest": 164,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "IC 531"
    ],
-   "operators": [
-    "Astra Trans Carpatic",
-    "CFR Călători",
-    "Ferotrafic-TFI",
-    "InterRegional Călători",
-    "MÁV Személyszállítási Zrt.",
-    "Regio Călători"
-   ]
-  },
-  "București Nord|Bucharest|Bukarest > Cluj-Napoca|Cluj-Napoca|Cluj-Napoca": {
-   "from": {
-    "id": "hu-mav_1:005310017",
-    "name": "Bucureşti Nord",
-    "lat": 44.44639,
-    "lon": 26.07417
-   },
-   "to": {
-    "id": "hu-mav_1:005332015",
-    "name": "Cluj Napoca",
-    "lat": 46.785,
-    "lon": 23.58722
-   },
-   "found": 23,
-   "fastest": 473,
-   "slowest": 677,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "IC 531"
-   ],
-   "operators": [
-    "Astra Trans Carpatic",
-    "CFR Călători",
-    "CTP Cluj",
-    "FlixBus-eu",
-    "InterRegional Călători",
-    "METROREX SA"
-   ]
-  },
-  "Sofia Central Station|Sofia|Sofia > Plovdiv|Plovdiv|Plowdiw": {
-   "from": {
-    "id": "al-ShowMeBus_station-181",
-    "name": "Sofia Central Bus Station",
-    "lat": 42.71034,
-    "lon": 23.32323
-   },
-   "to": {
-    "id": "bg-bdz_180000",
-    "name": "Plovdiv",
-    "lat": 42.13436,
-    "lon": 24.7414
-   },
-   "found": 12,
-   "fastest": 139,
-   "slowest": 187,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "FlixBus N1999"
-   ],
-   "operators": [
-    "FlixBus-eu",
-    "FlixBus-tr",
-    "TCDD Taşımacılık A.Ş.",
-    "БДЖ – Пътнически превози",
-    "Център за градска мобилност"
-   ]
-  },
-  "Athens|Athens|Athen > Thessaloniki|Thessaloniki|Thessaloniki": {
-   "from": {
-    "id": "gr-Hellenic-Train_6928c3c150ab5bc72b39d076",
-    "name": "Athens",
-    "lat": 37.99267,
-    "lon": 23.71999
-   },
-   "to": {
-    "id": "gr-Hellenic-Train_6928c3c150ab5bc72b39ce7b",
-    "name": "Thessaloniki",
-    "lat": 40.64511,
-    "lon": 22.92919
-   },
-   "found": 12,
-   "fastest": 312,
-   "slowest": 312,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "IC56"
-   ],
-   "operators": [
-    "Hellenic Train"
-   ]
-  },
-  "Beograd Centar|Belgrade|Belgrad > Novi Sad|Novi Sad|Novi Sad": {
-   "from": {
-    "id": "me-zpcg_31",
-    "name": "Beograd Centar",
-    "lat": 44.79363,
-    "lon": 20.45313
-   },
-   "to": {
-    "id": "eu-flixbus_5aa75596-732f-4993-a6d9-d06c8f211b6f",
-    "name": "Novi Sad MAS",
-    "lat": 45.26454,
-    "lon": 19.82842
-   },
-   "found": 15,
-   "fastest": 101,
-   "slowest": 137,
-   "transfers": 1,
-   "fastest_transfers": 2,
-   "lines": [
-    "80",
-    "493",
-    "FlixBus N1920"
-   ],
-   "operators": [
-    "Autoprevoz Čačak",
-    "Beograd Plus - Sekretarijat za javni prevoz Gradska uprava Grada Beograda",
-    "FlixBus-eu",
-    "FlixBus-tr"
-   ]
-  },
-  "Vilnius|Vilnius|Vilnius > Kaunas|Kaunas|Kaunas": {
-   "from": {
-    "id": "lt-LTG-Link_Vilnius",
-    "name": "Vilnius",
-    "lat": 54.66988,
-    "lon": 25.28476
-   },
-   "to": {
-    "id": "lt-LTG-Link_Kaunas",
-    "name": "Kaunas",
-    "lat": 54.88623,
-    "lon": 23.93174
-   },
-   "found": 42,
-   "fastest": 59,
-   "slowest": 115,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "701"
-   ],
-   "operators": [
-    "FlixBus-eu",
-    "Kauno m. sav.",
-    "Kauno miesto savivaldybės administracija",
-    "LTG Link",
-    "Lietuvos transporto saugos administracija",
-    "UAB Kautra"
-   ]
-  },
-  "Vilnius|Vilnius|Vilnius > Klaipėda|Klaipėda|Klaipėda": {
-   "from": {
-    "id": "lt-LTG-Link_Vilnius",
-    "name": "Vilnius",
-    "lat": 54.66988,
-    "lon": 25.28476
-   },
-   "to": {
-    "id": "lt-kautra_2814",
-    "name": "Klaipėda",
-    "lat": 55.71935,
-    "lon": 21.13807
-   },
-   "found": 21,
-   "fastest": 230,
-   "slowest": 295,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "M-919"
-   ],
-   "operators": [
-    "Klaipėdos keleivinis transportas",
-    "LTG Link",
-    "Lietuvos transporto saugos administracija",
-    "Palangos m. sav.",
-    "UAB Kautra"
-   ]
-  },
-  "Rīga|Riga|Riga > Daugavpils|Daugavpils|Daugavpils": {
-   "from": {
-    "id": "lt-kautra_19703",
-    "name": "Riga",
-    "lat": 56.94482,
-    "lon": 24.11374
-   },
-   "to": {
-    "id": "lt-LTG-Link_Daugpilis/Daugavpils",
-    "name": "Daugavpils",
-    "lat": 55.87469,
-    "lon": 26.52836
-   },
-   "found": 12,
-   "fastest": 178,
-   "slowest": 599,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "894/893"
-   ],
-   "operators": [
-    "AS Rēzeknes autobusu parks",
-    "Daugavpils satiksme",
-    "LTG Link",
-    "Lietuvos transporto saugos administracija",
-    "Lux Express Latvia SIA",
-    "SIA Daugavpils autobusu parks"
-   ]
-  },
-  "Tallinn|Tallinn|Tallinn > Tartu|Tartu|Tartu": {
-   "from": {
-    "id": "ee-elron_10137",
-    "name": "Tallinn",
-    "lat": 59.4405,
-    "lon": 24.73695
-   },
-   "to": {
-    "id": "ee-laane-virumaa_25989",
-    "name": "Tartu",
-    "lat": 59.33806,
-    "lon": 26.3604
-   },
-   "found": 24,
-   "fastest": 100,
-   "slowest": 480,
-   "transfers": 1,
-   "fastest_transfers": 2,
-   "lines": [
-    "E33",
-    "16",
-    "49"
-   ],
-   "operators": [
-    "AS Lux Express Estonia",
-    "Aktsiaselts MK Autobuss",
-    "Aktsiaselts Tallinna Linnatransport",
-    "ELRON",
-    "GoBus AS",
-    "HANSABUSS AS"
-   ]
-  },
-  "Bratislava hl.st.|Bratislava|Bratislava > Košice|Košice|Košice": {
-   "from": {
-    "id": "at-Railway-Current-Reference-Data-2026_Psk:56:1",
-    "name": "Bratislava hl.st.",
-    "lat": 48.15876,
-    "lon": 17.10595
-   },
-   "to": {
-    "id": "at-Railway-Current-Reference-Data-2027_sk:56000:5613600:0:1",
-    "name": "Košice",
-    "lat": 48.72287,
-    "lon": 21.26881
-   },
-   "found": 13,
-   "fastest": 318,
-   "slowest": 438,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "Ex 525"
-   ],
-   "operators": [
-    "Dopravný podnik Bratislava, a.s.",
-    "FlixBus-eu",
-    "Železničná spoločnosť Slovensko, a.s."
-   ],
-   "date": "2026-12-02"
-  },
-  "Ljubljana|Ljubljana|Ljubljana > Koper|Koper|Koper": {
-   "from": {
-    "id": "de-DELFI_000007900003",
-    "name": "Ljubljana",
-    "lat": 46.05869,
-    "lon": 14.51294
-   },
-   "to": {
-    "id": "si-nap_1123012",
-    "name": "Koper",
-    "lat": 45.53897,
-    "lon": 13.73853
-   },
-   "found": 18,
-   "fastest": 86,
-   "slowest": 132,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "A8425"
-   ],
-   "operators": [
-    "Arriva d.o.o."
-   ]
-  },
-  "München Hauptbahnhof|Munich|München > Ljubljana|Ljubljana|Ljubljana": {
-   "from": {
-    "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
-    "name": "München Hbf",
-    "lat": 48.13988,
-    "lon": 11.55749
-   },
-   "to": {
-    "id": "de-DELFI_000007900003",
-    "name": "Ljubljana",
-    "lat": 46.05869,
-    "lon": 14.51294
-   },
-   "found": 22,
-   "fastest": 358,
-   "slowest": 552,
-   "transfers": 0,
-   "fastest_transfers": 0,
-   "lines": [
-    "FlixBus 127"
-   ],
-   "operators": [
-    "DB Fernverkehr AG",
-    "DB Regio AG S-Bahn München",
-    "Deutsche Bahn AG",
-    "FlixBus-eu",
-    "OEBB Personenverkehr AG Kundenservice",
-    "Straßenbahn München"
-   ]
+   "direct": {
+    "rail": {
+     "times": [
+      "08:58",
+      "16:21"
+     ],
+     "fastest": 263,
+     "slowest": 301,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Rijeka"
+    },
+    "coach": {
+     "times": [
+      "02:00",
+      "06:00",
+      "07:00",
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "13:00",
+      "14:05",
+      "15:00",
+      "16:00",
+      "16:45",
+      "17:45",
+      "18:30",
+      "19:15",
+      "19:45",
+      "20:30",
+      "21:00"
+     ],
+     "fastest": 135,
+     "slowest": 180,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Rijeka bus station"
+    }
+   }
   },
   "Zagreb Glavni kolodvor|Zagreb|Zagreb > Osijek|Osijek|Osijek": {
    "from": {
@@ -2708,10 +6215,10 @@
     "lat": 45.55274,
     "lon": 18.68341
    },
-   "found": 17,
+   "found": 22,
    "fastest": 243,
-   "slowest": 631,
-   "transfers": 1,
+   "slowest": 465,
+   "transfers": 0,
    "fastest_transfers": 1,
    "lines": [
     "6",
@@ -2720,8 +6227,47 @@
    "operators": [
     "FlixBus-eu",
     "Gradski prijevoz putnika d.o.o. Osijek",
+    "HŽ Putnicki prijevoz",
     "Zagrebački Električni Tramvaj"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:41",
+      "07:27",
+      "13:18",
+      "16:41"
+     ],
+     "fastest": 330,
+     "slowest": 368,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Osijek"
+    },
+    "coach": {
+     "times": [
+      "02:00",
+      "04:15",
+      "07:00",
+      "11:00",
+      "12:00",
+      "15:00",
+      "16:00",
+      "16:30",
+      "17:30",
+      "18:45"
+     ],
+     "fastest": 225,
+     "slowest": 275,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Osijek bus station"
+    }
+   }
   },
   "Split|Split|Split > Dubrovnik|Dubrovnik|Dubrovnik": {
    "from": {
@@ -2747,7 +6293,27 @@
    "operators": [
     "FlixBus-eu",
     "Libertas Dubrovnik"
-   ]
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "02:35",
+      "05:20",
+      "08:30",
+      "10:30",
+      "12:30",
+      "15:45",
+      "19:00"
+     ],
+     "fastest": 225,
+     "slowest": 250,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Split bus station",
+     "to": "Dubrovnik bus station"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
    "from": {
@@ -2772,13 +6338,41 @@
     "6"
    ],
    "operators": [
+    "Ceske Drahy",
     "DB Fernverkehr AG",
     "FlixBus-eu",
     "Graz Linien",
     "MÁV Személyszállítási Zrt.",
-    "OEBB Personenverkehr AG Kundenservice",
-    "SŽ - Potniški promet, d.o.o."
-   ]
+    "OEBB Personenverkehr AG Kundenservice"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "15:53"
+     ],
+     "fastest": 398,
+     "slowest": 398,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Wien Hauptbahnhof",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "07:50",
+      "10:20",
+      "18:20"
+     ],
+     "fastest": 310,
+     "slowest": 315,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Vienna Central Station",
+     "to": "Zagreb (Bus Station)"
+    }
+   }
   },
   "Budapest-Keleti|Budapest|Budapest > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
    "from": {
@@ -2793,7 +6387,7 @@
     "lat": 45.8044,
     "lon": 15.97906
    },
-   "found": 15,
+   "found": 22,
    "fastest": 266,
    "slowest": 840,
    "transfers": 1,
@@ -2805,12 +6399,157 @@
    ],
    "operators": [
     "BKK",
+    "DB Fernverkehr AG",
     "FlixBus-eu",
+    "HŽ Putnički prijevoz",
+    "MÁV",
+    "MÁV Személyszállítási Zrt."
+   ],
+   "direct": {}
+  },
+  "București Nord|Bucharest|Bukarest > Brașov|Brașov|Brașov": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "BUCURESTI NORD",
+    "lat": 44.44639,
+    "lon": 26.07417
+   },
+   "to": {
+    "id": "hu-mav_1:005330691",
+    "name": "Brașov",
+    "lat": 45.66195,
+    "lon": 25.61361
+   },
+   "found": 30,
+   "fastest": 130,
+   "slowest": 164,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IC 531"
+   ],
+   "operators": [
+    "Astra Trans Carpatic",
+    "CFR Călători",
+    "Ferotrafic-TFI",
+    "InterRegional Călători",
     "MÁV Személyszállítási Zrt.",
-    "MÁV Személyszállítási Zrt. - Helyközi busz",
-    "MÁV Személyszállítási Zrt. - Nagykanizsa",
-    "OEBB Personenverkehr AG Kundenservice"
-   ]
+    "Regio Călători"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:20",
+      "05:22",
+      "05:45",
+      "06:07",
+      "06:34",
+      "06:48",
+      "07:18",
+      "07:25",
+      "07:47",
+      "08:00",
+      "08:08",
+      "08:22",
+      "08:55",
+      "09:30",
+      "09:46",
+      "10:30",
+      "11:20",
+      "11:50",
+      "12:30",
+      "12:59",
+      "13:14",
+      "13:28",
+      "14:00",
+      "14:20",
+      "15:08",
+      "15:30",
+      "15:38",
+      "16:00",
+      "16:37",
+      "16:50",
+      "17:30",
+      "17:44",
+      "18:15",
+      "18:30",
+      "19:00",
+      "19:30",
+      "19:52",
+      "19:58",
+      "20:41",
+      "21:20",
+      "22:10",
+      "22:27"
+     ],
+     "fastest": 130,
+     "slowest": 171,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "Ferotrafic-TFI",
+      "InterRegional Călători",
+      "MÁV Személyszállítási Zrt.",
+      "Regio Călători",
+      "Softrans",
+      "Transferoviar Calatori"
+     ],
+     "from": "București Nord Gr.A",
+     "to": "Brașov"
+    }
+   }
+  },
+  "București Nord|Bucharest|Bukarest > Cluj-Napoca|Cluj-Napoca|Cluj-Napoca": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "BUCURESTI NORD",
+    "lat": 44.44639,
+    "lon": 26.07417
+   },
+   "to": {
+    "id": "hu-mav_1:005332015",
+    "name": "Cluj Napoca",
+    "lat": 46.785,
+    "lon": 23.58722
+   },
+   "found": 14,
+   "fastest": 473,
+   "slowest": 677,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IC 531"
+   ],
+   "operators": [
+    "Astra Trans Carpatic",
+    "CFR Călători",
+    "CTP Cluj",
+    "FlixBus-eu",
+    "InterRegional Călători",
+    "MÁV Személyszállítási Zrt."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:22",
+      "06:07",
+      "08:55",
+      "12:59",
+      "13:14",
+      "15:30",
+      "17:44",
+      "22:10"
+     ],
+     "fastest": 473,
+     "slowest": 677,
+     "operators": [
+      "CFR Călători",
+      "InterRegional Călători"
+     ],
+     "from": "București Nord Gr.A",
+     "to": "Cluj Napoca"
+    }
+   }
   },
   "București Nord|Bucharest|Bukarest > Constanța|Constanța|Constanța": {
    "from": {
@@ -2837,7 +6576,41 @@
     "CFR Călători",
     "Ferotrafic-TFI",
     "Regio Călători"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:30",
+      "05:43",
+      "06:25",
+      "07:27",
+      "08:03",
+      "08:20",
+      "09:37",
+      "10:18",
+      "10:40",
+      "11:00",
+      "11:30",
+      "12:31",
+      "14:25",
+      "15:50",
+      "16:30",
+      "17:30",
+      "18:32",
+      "19:30",
+      "20:30"
+     ],
+     "fastest": 117,
+     "slowest": 144,
+     "operators": [
+      "CFR Călători",
+      "Ferotrafic-TFI",
+      "Regio Călători"
+     ],
+     "from": "București Nord Gr.A",
+     "to": "Constanța"
+    }
+   }
   },
   "București Nord|Bucharest|Bukarest > Iași|Iași|Iași": {
    "from": {
@@ -2861,13 +6634,34 @@
     "IC 11763"
    ],
    "operators": [
+    "Astra Trans Carpatic",
     "CFR Călători",
     "Ferotrafic-TFI",
-    "FlixBus-eu",
     "InterRegional Călători",
-    "RATBV S.A.",
-    "Regio Călători"
-   ]
+    "Regio Călători",
+    "S.C. „Transport Călători Express” S.A Ploiești"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:56",
+      "11:10",
+      "13:06",
+      "15:45",
+      "16:30",
+      "21:00",
+      "22:55"
+     ],
+     "fastest": 345,
+     "slowest": 421,
+     "operators": [
+      "CFR Călători",
+      "Ferotrafic-TFI"
+     ],
+     "from": "București Nord Gr.A",
+     "to": "Iași"
+    }
+   }
   },
   "Budapest-Keleti|Budapest|Budapest > Timișoara Nord|Timișoara|Timișoara": {
    "from": {
@@ -2882,9 +6676,9 @@
     "lat": 45.75056,
     "lon": 21.2075
    },
-   "found": 12,
+   "found": 13,
    "fastest": 313,
-   "slowest": 545,
+   "slowest": 473,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -2897,7 +6691,23 @@
     "InterRegional Călători",
     "MÁV Személyszállítási Zrt.",
     "Regio Călători"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:10",
+      "13:10",
+      "15:10"
+     ],
+     "fastest": 313,
+     "slowest": 316,
+     "operators": [
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Budapest-Keleti",
+     "to": "Timişoara Nord"
+    }
+   }
   },
   "Budapest-Keleti|Budapest|Budapest > Cluj Napoca|Cluj-Napoca|Cluj-Napoca": {
    "from": {
@@ -2912,7 +6722,7 @@
     "lat": 46.785,
     "lon": 23.58722
    },
-   "found": 21,
+   "found": 19,
    "fastest": 487,
    "slowest": 650,
    "transfers": 0,
@@ -2930,7 +6740,21 @@
     "FlixBus-eu",
     "InterRegional Călători",
     "MÁV Személyszállítási Zrt."
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "09:10"
+     ],
+     "fastest": 541,
+     "slowest": 541,
+     "operators": [
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Budapest-Keleti",
+     "to": "Cluj Napoca"
+    }
+   }
   },
   "Wien Hauptbahnhof|Vienna|Wien > București Nord|Bucharest|Bukarest": {
    "from": {
@@ -2945,9 +6769,9 @@
     "lat": 44.44639,
     "lon": 26.07417
    },
-   "found": 14,
+   "found": 13,
    "fastest": 1003,
-   "slowest": 1239,
+   "slowest": 1438,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
@@ -2957,10 +6781,85 @@
     "Astra Trans Carpatic",
     "BKK",
     "CFR Călători",
+    "CTP Cluj",
     "FlixBus-eu",
-    "InterRegional Călători",
-    "MÁV Személyszállítási Zrt."
-   ]
+    "InterRegional Călători"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "19:08"
+     ],
+     "fastest": 1003,
+     "slowest": 1003,
+     "operators": [
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Wien Hbf",
+     "to": "Bucureşti Nord"
+    }
+   }
+  },
+  "Sofia Central Station|Sofia|Sofia > Plovdiv|Plovdiv|Plowdiw": {
+   "from": {
+    "id": "bg-sofia_M206St",
+    "name": "Central Railway Station",
+    "lat": 42.71017,
+    "lon": 23.32223
+   },
+   "to": {
+    "id": "bg-bdz_180000",
+    "name": "Plovdiv",
+    "lat": 42.13436,
+    "lon": 24.7414
+   },
+   "found": 12,
+   "fastest": 136,
+   "slowest": 247,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus N1999"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "FlixBus-tr",
+    "БДЖ – Пътнически превози",
+    "Център за градска мобилност"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:35",
+      "15:50",
+      "18:45",
+      "20:45",
+      "22:50"
+     ],
+     "fastest": 157,
+     "slowest": 185,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "София",
+     "to": "Пловдив"
+    },
+    "coach": {
+     "times": [
+      "09:50",
+      "11:00",
+      "23:00"
+     ],
+     "fastest": 130,
+     "slowest": 150,
+     "operators": [
+      "FlixBus-eu",
+      "FlixBus-tr"
+     ],
+     "from": "Sofia (Serdika bus station)",
+     "to": "Plovdiv Train station"
+    }
+   }
   },
   "Sofia Central Station|Sofia|Sofia > Varna|Varna|Warna": {
    "from": {
@@ -2977,16 +6876,34 @@
    },
    "found": 12,
    "fastest": 405,
-   "slowest": 522,
+   "slowest": 610,
    "transfers": 0,
-   "fastest_transfers": 0,
+   "fastest_transfers": 1,
    "lines": [
+    "КПВ 20283",
     "ЕВ 203"
    ],
    "operators": [
+    "FlixBus-eu",
     "БДЖ – Пътнически превози",
     "Център за градска мобилност"
-   ]
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:35",
+      "20:45",
+      "23:15"
+     ],
+     "fastest": 445,
+     "slowest": 530,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "София",
+     "to": "Варна"
+    }
+   }
   },
   "Sofia Central Station|Sofia|Sofia > Burgas|Burgas|Burgas": {
    "from": {
@@ -3002,16 +6919,35 @@
     "lon": 27.47264
    },
    "found": 12,
-   "fastest": 325,
-   "slowest": 444,
+   "fastest": 335,
+   "slowest": 739,
    "transfers": 0,
    "fastest_transfers": 0,
    "lines": [
     "ЕВ 301"
    ],
    "operators": [
-    "БДЖ – Пътнически превози"
-   ]
+    "FlixBus-eu",
+    "FlixBus-tr",
+    "БДЖ – Пътнически превози",
+    "Център за градска мобилност"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "09:50",
+      "15:50",
+      "22:50"
+     ],
+     "fastest": 328,
+     "slowest": 442,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "София",
+     "to": "Бургас"
+    }
+   }
   },
   "Sofia Central Station|Sofia|Sofia > Thessaloniki|Thessaloniki|Thessaloniki": {
    "from": {
@@ -3040,7 +6976,8 @@
     "Kaleia",
     "Metro Euro",
     "OSETH"
-   ]
+   ],
+   "direct": {}
   },
   "Sofia Central Station|Sofia|Sofia > București Nord|Bucharest|Bukarest": {
    "from": {
@@ -3072,7 +7009,516 @@
     "STB SA",
     "TCDD Taşımacılık A.Ş.",
     "БДЖ – Пътнически превози"
-   ]
+   ],
+   "date": "2026-12-15"
+  },
+  "Athens|Athens|Athen > Thessaloniki|Thessaloniki|Thessaloniki": {
+   "from": {
+    "id": "gr-Hellenic-Train_6928c3c150ab5bc72b39d076",
+    "name": "Athens",
+    "lat": 37.99267,
+    "lon": 23.71999
+   },
+   "to": {
+    "id": "gr-Hellenic-Train_6928c3c150ab5bc72b39ce7b",
+    "name": "Thessaloniki",
+    "lat": 40.64511,
+    "lon": 22.92919
+   },
+   "found": 12,
+   "fastest": 312,
+   "slowest": 312,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IC56"
+   ],
+   "operators": [
+    "Hellenic Train"
+   ],
+   "date": "2026-12-15"
+  },
+  "Beograd Centar|Belgrade|Belgrad > Novi Sad|Novi Sad|Novi Sad": {
+   "from": {
+    "id": "me-zpcg_31",
+    "name": "Beograd Centar",
+    "lat": 44.79363,
+    "lon": 20.45313
+   },
+   "to": {
+    "id": "eu-flixbus_5aa75596-732f-4993-a6d9-d06c8f211b6f",
+    "name": "Novi Sad MAS",
+    "lat": 45.26454,
+    "lon": 19.82842
+   },
+   "found": 13,
+   "fastest": 101,
+   "slowest": 137,
+   "transfers": 1,
+   "fastest_transfers": 2,
+   "lines": [
+    "80",
+    "493",
+    "FlixBus N1920"
+   ],
+   "operators": [
+    "Autoprevoz Čačak",
+    "Beograd Plus - Sekretarijat za javni prevoz Gradska uprava Grada Beograda",
+    "FlixBus-eu",
+    "FlixBus-tr"
+   ],
+   "direct": {}
+  },
+  "Vilnius|Vilnius|Vilnius > Kaunas|Kaunas|Kaunas": {
+   "from": {
+    "id": "lt-LTG-Link_Vilnius",
+    "name": "Vilnius",
+    "lat": 54.66988,
+    "lon": 25.28476
+   },
+   "to": {
+    "id": "lt-kautra_371",
+    "name": "Kaunas",
+    "lat": 54.89011,
+    "lon": 23.92774
+   },
+   "found": 49,
+   "fastest": 70,
+   "slowest": 105,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "701"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Kauno m. sav.",
+    "Kauno miesto savivaldybės administracija",
+    "LTG Link",
+    "Lietuvos transporto saugos administracija",
+    "PKP Intercity"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:35",
+      "12:35",
+      "18:22"
+     ],
+     "fastest": 62,
+     "slowest": 68,
+     "operators": [
+      "PKP Intercity"
+     ],
+     "from": "Vilnius",
+     "to": "Kaunas"
+    },
+    "coach": {
+     "times": [
+      "03:20",
+      "05:45",
+      "05:45",
+      "06:40",
+      "06:40",
+      "07:00",
+      "07:00",
+      "07:10",
+      "07:45",
+      "07:55",
+      "08:10",
+      "08:10",
+      "08:30",
+      "08:30",
+      "09:05",
+      "09:05",
+      "09:25",
+      "09:25",
+      "09:30",
+      "09:30",
+      "09:55",
+      "09:55",
+      "10:15",
+      "10:15",
+      "10:45",
+      "10:45",
+      "11:00",
+      "11:00",
+      "11:30",
+      "11:30",
+      "12:00",
+      "12:00",
+      "12:15",
+      "12:20",
+      "12:20",
+      "13:05",
+      "13:05",
+      "13:50",
+      "14:00",
+      "14:00",
+      "14:45",
+      "14:45",
+      "15:15",
+      "15:25",
+      "15:25",
+      "15:50",
+      "15:50",
+      "16:20",
+      "16:30",
+      "16:30",
+      "16:50",
+      "16:50",
+      "17:15",
+      "17:15",
+      "17:30",
+      "17:30",
+      "17:45",
+      "17:45",
+      "18:00",
+      "18:00",
+      "18:40",
+      "18:40",
+      "19:00",
+      "19:20",
+      "19:20",
+      "20:15",
+      "20:15",
+      "21:10",
+      "21:10",
+      "22:00",
+      "23:00",
+      "23:00",
+      "23:35",
+      "23:35"
+     ],
+     "fastest": 80,
+     "slowest": 160,
+     "operators": [
+      "FlixBus-eu",
+      "Lietuvos transporto saugos administracija",
+      "UAB Kautra"
+     ],
+     "from": "Vilnius",
+     "to": "Kaunas"
+    }
+   }
+  },
+  "Vilnius|Vilnius|Vilnius > Klaipėda|Klaipėda|Klaipėda": {
+   "from": {
+    "id": "lt-LTG-Link_Vilnius",
+    "name": "Vilnius",
+    "lat": 54.66988,
+    "lon": 25.28476
+   },
+   "to": {
+    "id": "lt-kautra_2814",
+    "name": "Klaipėda",
+    "lat": 55.71935,
+    "lon": 21.13807
+   },
+   "found": 24,
+   "fastest": 230,
+   "slowest": 295,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "M-919"
+   ],
+   "operators": [
+    "Kauno m. sav.",
+    "Kauno miesto savivaldybės administracija",
+    "Klaipėdos keleivinis transportas",
+    "LTG Link",
+    "Lietuvos transporto saugos administracija",
+    "Palangos m. sav."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:45",
+      "10:12",
+      "13:23",
+      "17:41",
+      "19:09"
+     ],
+     "fastest": 256,
+     "slowest": 278,
+     "operators": [
+      "LTG Link"
+     ],
+     "from": "Vilnius",
+     "to": "Klaipėda"
+    },
+    "coach": {
+     "times": [
+      "06:00",
+      "06:00",
+      "07:00",
+      "07:00",
+      "07:50",
+      "07:50",
+      "08:50",
+      "08:50",
+      "10:35",
+      "10:35",
+      "11:35",
+      "11:35",
+      "12:40",
+      "12:40",
+      "13:05",
+      "13:05",
+      "13:20",
+      "14:00",
+      "14:00",
+      "14:50",
+      "14:50",
+      "16:00",
+      "16:00",
+      "16:45",
+      "16:45",
+      "17:30",
+      "17:30",
+      "18:30",
+      "18:30",
+      "19:30",
+      "19:30",
+      "23:00",
+      "23:00"
+     ],
+     "fastest": 225,
+     "slowest": 291,
+     "operators": [
+      "Lietuvos transporto saugos administracija",
+      "Palangos m. sav.",
+      "UAB Kautra"
+     ],
+     "from": "Vilniaus autobusų stotis",
+     "to": "Klaipėdos autobusų stotis"
+    }
+   }
+  },
+  "Rīga|Riga|Riga > Daugavpils|Daugavpils|Daugavpils": {
+   "from": {
+    "id": "lv-pieturas_mgd-648",
+    "name": "Rīga",
+    "lat": 56.94664,
+    "lon": 24.12189
+   },
+   "to": {
+    "id": "lt-LTG-Link_Daugpilis/Daugavpils",
+    "name": "Daugavpils",
+    "lat": 55.87469,
+    "lon": 26.52836
+   },
+   "found": 12,
+   "fastest": 164,
+   "slowest": 608,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "706"
+   ],
+   "operators": [
+    "AS Rēzeknes autobusu parks",
+    "LTG Link",
+    "Lux Express Latvia SIA",
+    "Rīgas satiksme",
+    "Vivi"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:01",
+      "10:01",
+      "12:31",
+      "16:31",
+      "18:01",
+      "21:01"
+     ],
+     "fastest": 164,
+     "slowest": 199,
+     "operators": [
+      "LTG Link",
+      "Vivi"
+     ],
+     "from": "Rīgas Centrālā stacija",
+     "to": "Daugavpils"
+    },
+    "coach": {
+     "times": [
+      "13:40"
+     ],
+     "fastest": 225,
+     "slowest": 225,
+     "operators": [
+      "Lux Express Latvia SIA"
+     ],
+     "from": "Rīgas SAO",
+     "to": "Daugavpils AO"
+    }
+   }
+  },
+  "Tallinn|Tallinn|Tallinn > Tartu|Tartu|Tartu": {
+   "from": {
+    "id": "ee-elron_10137",
+    "name": "Tallinn",
+    "lat": 59.4405,
+    "lon": 24.73695
+   },
+   "to": {
+    "id": "ee-elron_34112",
+    "name": "Tartu",
+    "lat": 58.37393,
+    "lon": 26.70618
+   },
+   "found": 29,
+   "fastest": 133,
+   "slowest": 185,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "RE37"
+   ],
+   "operators": [
+    "AS Lux Express Estonia",
+    "Aktsiaselts MK Autobuss",
+    "Aktsiaselts Tallinna Linnatransport",
+    "ELRON",
+    "GoBus AS",
+    "SEBE Aktsiaselts"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:30",
+      "07:09",
+      "08:22",
+      "10:32",
+      "11:23",
+      "12:57",
+      "14:43",
+      "17:08",
+      "18:24",
+      "20:23"
+     ],
+     "fastest": 133,
+     "slowest": 196,
+     "operators": [
+      "ELRON"
+     ],
+     "from": "Tallinn",
+     "to": "Tartu"
+    }
+   }
+  },
+  "Madrid-Chamartín-Clara Campoamor|Madrid|Madrid > València Joaquín Sorolla|Valencia|Valencia": {
+   "from": {
+    "id": "es-RENFE-Larga-Distancia-y-AVE_17000",
+    "name": "Madrid-Chamartín-Clara Campoamor",
+    "lat": 40.47118,
+    "lon": -3.68295
+   },
+   "to": {
+    "id": "es-Ouigo_007103216",
+    "name": "València-Joaquín Sorolla",
+    "lat": 39.45917,
+    "lon": -0.38306
+   },
+   "found": 15,
+   "fastest": 114,
+   "slowest": 138,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "AVE 05080"
+   ],
+   "operators": [
+    "OUIGO Espana",
+    "RENFE OPERADORA",
+    "Renfe Cercanias"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:30",
+      "07:15",
+      "07:30",
+      "08:30",
+      "10:30",
+      "12:15",
+      "12:30",
+      "14:30",
+      "15:30",
+      "16:30",
+      "17:30",
+      "17:45",
+      "18:30",
+      "21:00",
+      "21:15"
+     ],
+     "fastest": 114,
+     "slowest": 125,
+     "operators": [
+      "OUIGO Espana",
+      "RENFE OPERADORA"
+     ],
+     "from": "Madrid-Chamartín-Clara Campoamor",
+     "to": "València-Joaquín Sorolla"
+    }
+   }
+  },
+  "Bratislava hl.st.|Bratislava|Bratislava > Budapest-Nyugati|Budapest|Budapest": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Psk:56:1",
+    "name": "Bratislava hl.st.",
+    "lat": 48.15876,
+    "lon": 17.10595
+   },
+   "to": {
+    "id": "de-DELFI_000005500728",
+    "name": "Budapest-Nyugati",
+    "lat": 47.51071,
+    "lon": 19.05747
+   },
+   "found": 25,
+   "fastest": 143,
+   "slowest": 219,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "RJ 175"
+   ],
+   "operators": [
+    "BKK",
+    "Ceske Drahy",
+    "Dopravný podnik Bratislava",
+    "Dopravný podnik Bratislava, a.s.",
+    "FlixBus-eu",
+    "MÁV Személyszállítási Zrt."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:05",
+      "08:05",
+      "10:05",
+      "12:05",
+      "14:05",
+      "16:05",
+      "17:17",
+      "18:05",
+      "20:05"
+     ],
+     "fastest": 143,
+     "slowest": 152,
+     "operators": [
+      "Ceske Drahy",
+      "MÁV Személyszállítási Zrt.",
+      "Železničná spoločnosť Slovensko, a.s."
+     ],
+     "from": "Bratislava hl. st.",
+     "to": "Budapest-Nyugati"
+    }
+   }
   }
  }
 }

@@ -35,12 +35,7 @@ STYLE = """<style>
 .ln-stops{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:2px}
 .ln-stops li{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}
 .ln-stops b{min-width:4.2em;font-variant-numeric:tabular-nums;color:var(--soft)}
-.ln-tt{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums;font-size:14.5px}
-.ln-tt th,.ln-tt td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line,rgba(127,127,127,.2));vertical-align:top}
-.ln-tt th:first-child,.ln-tt td:first-child{width:3em;font-weight:600}
-.ln-tt td{word-spacing:4px}
 .ln-dir{margin-top:28px}
-.ln-wrap{overflow-x:auto}
 </style>"""
 
 
@@ -58,8 +53,8 @@ def headway(times, lo=7 * 60, hi=19 * 60):
 
 def every(n, lang):
     if lang == "en":
-        return f"about every {n} min" if n < 60 else "about every hour" if n < 90 else f"about every {round(n / 60)} hours"
-    return f"etwa alle {n} Min." if n < 60 else "etwa stündlich" if n < 90 else f"etwa alle {round(n / 60)} Stunden"
+        return f"about every {n} minutes" if n < 60 else "about every hour" if n < 90 else f"about every {round(n / 60)} hours"
+    return f"etwa alle {n} Minuten" if n < 60 else "etwa stündlich" if n < 90 else f"etwa alle {round(n / 60)} Stunden"
 
 
 def mode_word(line, d, lang):
@@ -69,6 +64,21 @@ def mode_word(line, d, lang):
     if mode in ("TRAM", "SUBWAY", "METRO"):
         return "train" if lang == "en" else "Bahn"
     return "bus" if lang == "en" else "Bus"
+
+
+def clock_times(times):
+    """The timetable data counts trips after midnight as 24:15, 29:15 …: clock times, in the order of a day that starts at 03:00."""
+    return sorted({f"{int(t[:2]) % 24:02d}{t[2:]}" for t in times}, key=lambda t: (mins(t) - 180) % 1440)
+
+
+def all_night(times):
+    """No long break at any hour: first and last departure would say nothing about such a line."""
+    ts = sorted(mins(t) for t in times)
+    return len(ts) > 12 and max(b - a for a, b in zip(ts, ts[1:] + [ts[0] + 1440])) <= 75
+
+
+def span(times):
+    return "" if all_night(times) else f" ({times[0]}–{times[-1]})"
 
 
 def load():
@@ -85,6 +95,8 @@ def load():
         d0 = s["directions"][0]
         if d0["from"] == d0["to"] or not d0["times"].get("weekday"):
             continue  # a loop or a line that does not run on weekdays makes a confusing page
+        for d in s["directions"]:
+            d["times"] = {k: clock_times(v) if v is not None else None for k, v in d["times"].items()}
         c = countries.get(line["iso"])
         names = (c["en"], c["de"]) if c else NAMES.get(line["iso"], (line["iso"].upper(),) * 2)
         city = None
@@ -102,18 +114,8 @@ def path(line, lang):
 
 
 def timetable(d, lang):
-    """Rows by hour, columns weekday / Saturday / Sunday, minutes in each cell."""
-    kinds = [k for k in KINDS if d["times"].get(k) is not None]
-    hours = sorted({t[:2] for k in kinds for t in d["times"][k]}, key=lambda h: (int(h) < 3, int(h)))
-    if not hours:
-        return ""
-    head = "".join(f"<th>{KINDS[k][0 if lang == 'en' else 1]}</th>" for k in kinds)
-    rows = []
-    for h in hours:
-        cells = "".join("<td>" + (" ".join(t[3:] for t in d["times"][k] if t[:2] == h) or "–") + "</td>" for k in kinds)
-        rows.append(f"<tr><td>{h}</td>{cells}</tr>")
-    return (f'    <div class="ln-wrap"><table class="ln-tt"><thead><tr><th>{"Hour" if lang == "en" else "Std."}</th>{head}</tr></thead>'
-            f'<tbody>{"".join(rows)}</tbody></table></div>')
+    """Columns weekday / Saturday / Sunday."""
+    return places.hour_table([(KINDS[k][0 if lang == "en" else 1], d["times"][k]) for k in KINDS if d["times"].get(k) is not None], lang)
 
 
 def stops_list(d, lang):
@@ -121,16 +123,53 @@ def stops_list(d, lang):
     return f'    <ol class="ln-stops">{items}</ol>'
 
 
+def to_airport(line):
+    """(city end, airport end, minutes there, minutes back or None) of the ride people look for. A line that runs on beyond
+    the airport (Amsterdam 397, "airport_stop" in lines.json) ends there for this purpose."""
+    d0, *rest = line["snap"]["directions"]
+    back = next((d for d in rest if d["to"] == d0["from"] or d["from"] == d0["to"]), None)
+    at = lambda d: next((x["min"] for x in d["stops"] if x["name"] == line.get("airport_stop")), None) if d else None
+    if at(d0):
+        return d0["from"], line["airport_stop"], at(d0), back["minutes"] - at(back) if at(back) else None
+    return d0["from"], d0["to"], d0["minutes"], back["minutes"] if back else None
+
+
+def neighbours(line, all_lines, n=6):
+    """Other lines to link: same city, same country, then the next ones in the list. Taking the next ones (not always
+    the first six) gives every line page links from several others."""
+    i = all_lines.index(line)
+    rest = all_lines[i + 1:] + all_lines[:i]
+    same = [o for o in rest if o["city_en"] == line["city_en"]][:n - 2]  # Vienna has seven lines: leave room for others
+    return same + sorted((o for o in rest if o["city_en"] != line["city_en"]), key=lambda o: o["iso"] != line["iso"])[:n - len(same)]
+
+
+def tickets(line, op, lang):
+    """Which ticket is valid: the checked rule from lines.json, otherwise only where to look it up."""
+    if line.get("fare"):
+        return line["fare"][lang]
+    return (f"{op} decides which tickets and passes are valid; check there before you travel." if lang == "en" else
+            f"Welche Tickets und Zeitkarten gelten, legt {op} fest; schau vor der Fahrt dort nach.")
+
+
+def official(line, lang):
+    """Links to the operator's own pages, with the day we read the ticket rules."""
+    en, out = lang == "en", []
+    if line.get("fare"):
+        t = "Ticket rules on the operator's or airport's page" if en else "Ticketregeln auf der Seite von Betrieb oder Flughafen"
+        out.append(f'<a href="{esc(line["fare"]["url"])}" rel="noopener">{t}</a> ({"read on" if en else "gelesen am"} {day(line["fare"]["checked"], lang)})')
+    if line.get("timetable"):
+        out.append(f'<a href="{esc(line["timetable"])}" rel="noopener">{"Timetable of the operator" if en else "Fahrplan des Betriebs"}</a>')
+    return f'\n    <p class="rp-note">{" · ".join(out)}</p>' if out else ""
+
+
 def line_page(line, lang, snap_date, days, versions, all_lines):
     en = lang == "en"
     s = line["snap"]
-    # the timetable data counts trips after midnight as 24:15, 27:37 …: show clock times (00:15, 03:37), in the same order
-    for d in s["directions"]:
-        d["times"] = {k: [f"{int(t[:2]) % 24:02d}{t[2:]}" for t in v] if v is not None else None for k, v in d["times"].items()}
     d0 = s["directions"][0]
     back = next((d for d in s["directions"][1:] if d["to"] == d0["from"] or d["from"] == d0["to"]), None)
     label, place_name, city = line["label_" + lang], line["place_" + lang], line["city_" + lang]
-    a, b = d0["from"], d0["to"]
+    a, b, ride, ride_back = to_airport(line)
+    beyond = d0["to"] if b != d0["to"] else None
     week = d0["times"].get("weekday") or []
     hw = headway(week)
     sat, sun = d0["times"].get("saturday") or [], d0["times"].get("sunday") or []
@@ -138,53 +177,58 @@ def line_page(line, lang, snap_date, days, versions, all_lines):
     kind = mode_word(line, d0, lang)
     p, alt = path(line, lang), path(line, "de" if en else "en")
     when = day(snap_date, lang)
-    first_last = (f"{week[0]}–{week[-1]}" if week else None)
+    ticket, notes, night = tickets(line, op, lang), " ".join(n[lang] for n in line.get("notes", [])), all_night(week)
+    fix = " ".join(n[lang] for n in line.get("notes", []) if n.get("times"))  # the operator's first and last trip differ from the data
     if en:
         # short enough to show whole in the search result; the stops are in the description and the heading
-        title = f"{label} timetable, stops and travel time | Publit"
-        desc = (f"{label} from {a} to {b} in {d0['minutes']} min" + (f", {every(hw, lang)} on weekdays" if hw else "") +
-                (f", first {week[0]}, last {week[-1]}" if week else "") + ". All stops, the timetable by hour and live times in the free route planner.")
+        title = f"{label}: timetable, stops, {'tickets' if line.get('fare') else 'travel time'} | Publit"
+        desc = (f"{label} from {a} to {b} in {ride} min" + (f", {every(hw, lang)} on weekdays" if hw else "") +
+                (", around the clock" if night else f", first {week[0]}, last {week[-1]}") + ". Timetable by hour and all stops" + (", and which ticket is valid." if line.get("fare") else ", with live times in the free route planner."))
         h1 = f"{label}: {a} ↔ {b}."
-        sub = (f"The {kind} to {place_name}" if line["kind"] == "airport" else f"The {kind} to the {place_name}") + \
-              f" takes {d0['minutes']} min from {a} to {b}" + (f" and runs {every(hw, lang)} during the day on weekdays" if hw else "") + \
-              f". Operator: {op}. Timetable checked for the week of {when}; the planner below shows the next departures with live times where the operator sends them."
-        facts = [("Travel time", f"{d0['minutes']} min from {a} to {b}" + (f", {back['minutes']} min the other way" if back else "") + "."),
-                 ("Weekdays", (f"First departure from {a} at {week[0]}, last at {week[-1]}" + (f", {every(hw, lang)} during the day." if hw else ".")) if week else "No trips on the weekday we checked."),
-                 ("Weekends", (f"Saturday {len(sat)} trips ({sat[0]}–{sat[-1]})" if sat else "No trips on Saturday") + ", " +
-                  (f"Sunday {len(sun)} trips ({sun[0]}–{sun[-1]})." if sun else "no trips on Sunday.")),
-                 ("Tickets", f"Buy the ticket from {op} or the local transport authority. Publit shows the connection; ticket sales in Publit are planned.")]
-        faq = [(f"How long does the {label} take from {a} to {b}?", f"{d0['minutes']} minutes according to the timetable for {when}."),
+        sub = (f"{label} is a {kind} line to {'the ' if line['kind'] != 'airport' else ''}{place_name}, run by {op}. It connects {a} with {b} in {ride} min"
+               + (f" and runs {every(hw, lang)} during the day on weekdays" if hw else "") + (f"; the line goes on to {beyond}" if beyond else "") +
+               f". Timetable checked for the week of {when}; the planner below shows the next departures with live times where the operator sends them.")
+        facts = [("Travel time", f"{ride} min from {a} to {b}" + (f", {ride_back} min the other way" if ride_back else "") + "."),
+                 ("Weekdays", (f"Runs around the clock, {every(hw, lang)} during the day." if night and hw else f"First departure from {a} at {week[0]}, last at {week[-1]}" + (f", {every(hw, lang)} during the day." if hw else "."))),
+                 ("Weekends", (f"Saturday {len(sat)} trips{span(sat)}" if sat else "No trips on Saturday") + ", " +
+                  (f"Sunday {len(sun)} trips{span(sun)}." if sun else "no trips on Sunday.")),
+                 ("Tickets", ticket)] + ([("Good to know", notes)] if notes else [])
+        faq = [(f"How long does the {label} take from {a} to {b}?", f"{ride} minutes according to the timetable for {when}."),
                (f"How often does the {label} run?", (f"On weekdays {every(hw, lang)} during the day, {len(week)} trips from {a} in total." if hw else f"On weekdays {len(week)} trips from {a}.") +
                 (f" On Saturday {len(sat)}, on Sunday {len(sun)} trips." if sat or sun else " No trips at the weekend.")),
-               (f"When does the first and last {label} leave?", f"From {a} on weekdays at {week[0]} and {week[-1]}." + (f" From {back['from']} at {back['times']['weekday'][0]} and {back['times']['weekday'][-1]}." if back and back["times"].get("weekday") else "") if week else "See the timetable below."),
+               (f"Does the {label} run at night?", f"Yes, the timetable has trips from {a} at every hour of the night on weekdays. The timetable by hour is on this page.") if night else
+               (f"When does the first and last {label} leave?", f"From {a} on weekdays at {week[0]} and {week[-1]}." +
+                (f" From {back['from']} at {back['times']['weekday'][0]} and {back['times']['weekday'][-1]}." if back and back["times"].get("weekday") else "") + (" " + fix if fix else "")),
                (f"Where does the {label} stop at {place_name}?", f"At {s['anchor']['name']}. All stops are listed on this page."),
                ("Does Publit show delays?", "Yes, where the operator publishes real-time data. Otherwise the planner and the app show the planned times. The Publit app for iPhone, Apple Watch and Android is free, with no account and no ads."),
-               ("Can I buy the ticket in Publit?", f"Not yet. For now you buy it from {op} or the local transport authority.")]
+               (f"Which ticket do I need for the {label}?", f"{ticket} You cannot buy it in Publit yet.")]
         h_stops, h_tt, h_more, h_facts = "Stops", "Timetable by hour", "More", "The line at a glance"
         note = (f"Departure times at the first stop from the open timetable data (via Transitous) for {', '.join(day(days[k], lang) for k in KINDS)}. "
                 "Holidays and timetable changes can differ; check the live search above before you travel.")
         crumbs = [("Publit", ""), ("Airport buses and shuttles", LINES["en"] + "/"), (label, None)]
         dir_h = lambda d: f"From {d['from']} to {d['to']}"
     else:
-        title = f"{label}: Fahrplan, Haltestellen und Fahrzeit | Publit"
-        desc = (f"{label} von {a} nach {b} in {d0['minutes']} Min." + (f", werktags {every(hw, lang)}" if hw else "") +
-                (f", erste Fahrt {week[0]}, letzte {week[-1]}" if week else "") + ". Alle Haltestellen, Fahrplan nach Stunde und Live-Zeiten im kostenlosen Routenplaner.")
+        title = f"{label}: Fahrplan, Haltestellen, {'Tickets' if line.get('fare') else 'Fahrzeit'} | Publit"
+        desc = (f"{label} von {a} nach {b} in {ride} Min." + (f", werktags {every(hw, lang)}" if hw else "") +
+                (", rund um die Uhr" if night else f", erste Fahrt {week[0]}, letzte {week[-1]}") + ". Fahrplan nach Stunde, alle Haltestellen" + (" und welches Ticket gilt." if line.get("fare") else " und Live-Zeiten im kostenlosen Routenplaner."))
         h1 = f"{label}: {a} ↔ {b}."
-        sub = (f"Der {kind} zum {place_name}" if kind == "Bus" or kind == "Zug" else f"Die {kind} zum {place_name}") + \
-              f" braucht {d0['minutes']} Min. von {a} nach {b}" + (f" und fährt werktags tagsüber {every(hw, lang)}" if hw else "") + \
-              f". Betrieb: {op}. Fahrplan geprüft für die Woche vom {when}; der Routenplaner unten zeigt die nächsten Abfahrten mit Live-Zeiten, wo der Betrieb sie liefert."
-        facts = [("Fahrzeit", f"{d0['minutes']} Min. von {a} nach {b}" + (f", {back['minutes']} Min. in die Gegenrichtung" if back else "") + "."),
-                 ("Werktags", (f"Erste Abfahrt ab {a} um {week[0]}, letzte um {week[-1]}" + (f", tagsüber {every(hw, lang)}." if hw else ".")) if week else "Am geprüften Werktag keine Fahrten."),
-                 ("Wochenende", (f"Samstag {len(sat)} Fahrten ({sat[0]}–{sat[-1]})" if sat else "Samstag keine Fahrten") + ", " +
-                  (f"Sonntag {len(sun)} Fahrten ({sun[0]}–{sun[-1]})." if sun else "Sonntag keine Fahrten.")),
-                 ("Tickets", f"Das Ticket kaufst du bei {op} oder beim Verkehrsverbund. Publit zeigt die Verbindung, der Ticketkauf in Publit ist geplant.")]
-        faq = [(f"Wie lange braucht der {label} von {a} nach {b}?", f"{d0['minutes']} Minuten laut Fahrplan für den {when}."),
+        sub = (f"{label} ist eine {kind}linie zum {place_name}, Betrieb: {op}. Sie verbindet {a} mit {b} in {ride} Min."
+               + (f" und fährt werktags tagsüber {every(hw, lang)}" if hw else "") + (f"; sie fährt weiter bis {beyond}" if beyond else "") +
+               f". Fahrplan geprüft für die Woche vom {when}; der Routenplaner unten zeigt die nächsten Abfahrten mit Live-Zeiten, wo der Betrieb sie liefert.")
+        facts = [("Fahrzeit", f"{ride} Min. von {a} nach {b}" + (f", {ride_back} Min. in die Gegenrichtung" if ride_back else "") + "."),
+                 ("Werktags", (f"Fährt rund um die Uhr, tagsüber {every(hw, lang)}." if night and hw else f"Erste Abfahrt ab {a} um {week[0]}, letzte um {week[-1]}" + (f", tagsüber {every(hw, lang)}." if hw else "."))),
+                 ("Wochenende", (f"Samstag {len(sat)} Fahrten{span(sat)}" if sat else "Samstag keine Fahrten") + ", " +
+                  (f"Sonntag {len(sun)} Fahrten{span(sun)}." if sun else "Sonntag keine Fahrten.")),
+                 ("Tickets", ticket)] + ([("Gut zu wissen", notes)] if notes else [])
+        faq = [(f"Wie lange braucht der {label} von {a} nach {b}?", f"{ride} Minuten laut Fahrplan für den {when}."),
                (f"Wie oft fährt der {label}?", (f"Werktags tagsüber {every(hw, lang)}, insgesamt {len(week)} Fahrten ab {a}." if hw else f"Werktags {len(week)} Fahrten ab {a}.") +
                 (f" Samstags {len(sat)}, sonntags {len(sun)} Fahrten." if sat or sun else " Am Wochenende keine Fahrten.")),
-               (f"Wann fährt der erste und der letzte {label}?", f"Ab {a} werktags um {week[0]} und {week[-1]}." + (f" Ab {back['from']} um {back['times']['weekday'][0]} und {back['times']['weekday'][-1]}." if back and back["times"].get("weekday") else "") if week else "Siehe Fahrplan unten."),
+               (f"Fährt der {label} auch nachts?", f"Ja, laut Fahrplan gibt es werktags in jeder Nachtstunde Fahrten ab {a}. Der Fahrplan nach Stunde steht auf dieser Seite.") if night else
+               (f"Wann fährt der erste und der letzte {label}?", f"Ab {a} werktags um {week[0]} und {week[-1]}." +
+                (f" Ab {back['from']} um {back['times']['weekday'][0]} und {back['times']['weekday'][-1]}." if back and back["times"].get("weekday") else "") + (" " + fix if fix else "")),
                (f"Wo hält der {label} beim {place_name}?", f"An der Haltestelle {s['anchor']['name']}. Alle Haltestellen stehen auf dieser Seite."),
                ("Zeigt Publit Verspätungen?", "Ja, wo der Betrieb Echtzeitdaten veröffentlicht. Sonst zeigen Routenplaner und App die geplanten Zeiten. Die Publit-App für iPhone, Apple Watch und Android ist kostenlos, ohne Konto und ohne Werbung."),
-               ("Kann ich das Ticket in Publit kaufen?", f"Noch nicht. Vorerst kaufst du es bei {op} oder beim Verkehrsverbund.")]
+               (f"Welches Ticket brauche ich für {label}?", f"{ticket} In Publit kannst du es noch nicht kaufen.")]
         h_stops, h_tt, h_more, h_facts = "Haltestellen", "Fahrplan nach Stunde", "Mehr", "Die Linie im Überblick"
         note = (f"Abfahrtszeiten an der ersten Haltestelle aus den offenen Fahrplandaten (über Transitous) für {', '.join(day(days[k], lang) for k in KINDS)}. "
                 "An Feiertagen und nach Fahrplanwechseln kann es anders sein; prüf vor der Fahrt die Live-Suche oben.")
@@ -192,8 +236,8 @@ def line_page(line, lang, snap_date, days, versions, all_lines):
         dir_h = lambda d: f"Von {d['from']} nach {d['to']}"
     if line["kind"] != "airport":
         faq = [f for f in faq if not f[0].startswith(("Where does", "Wo hält"))]
-    body = [STYLE, f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang),
-            f'  <div class="rp-info">\n    <h2>{esc(h_facts)}</h2>\n{places.cards(facts)}\n  </div>']
+    body = [STYLE + places.HOURS_STYLE, f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang),
+            f'  <div class="rp-info">\n    <h2>{esc(h_facts)}</h2>\n{places.cards(facts)}{official(line, lang)}\n  </div>']
     stops_html = []
     for d in [d0] + ([back] if back else []):
         stops_html.append(f'    <h3 class="ln-dir">{esc(dir_h(d))} ({d["minutes"]} {"min" if en else "Min."})</h3>\n{stops_list(d, lang)}')
@@ -206,8 +250,7 @@ def line_page(line, lang, snap_date, days, versions, all_lines):
                      f'    <p class="rp-sub">Einzelne Fahrten beginnen woanders ({esc(", ".join(d["other_origins"][:3]))}); sie stehen nicht in dieser Tabelle.</p>\n')
         tts.append(f'    <h3 class="ln-dir">{esc(dir_h(d))}</h3>\n{extra}{timetable(d, lang)}')
     body.append(f'  <div class="rp-info">\n    <h2>{h_tt}</h2>\n' + "\n".join(tts) + f'\n    <p class="rp-sub">{esc(note)}</p>\n  </div>')
-    # more: same city first, then same country, then the overview
-    others = sorted((o for o in all_lines if o is not line), key=lambda o: (o["city_" + lang] != line["city_" + lang], o["iso"] != line["iso"]))[:6]
+    others = neighbours(line, all_lines)
     links = "\n".join(f'      <a class="rp-route" href="../../{path(o, lang)}"><b>{esc(o["label_" + lang])}</b><span>{esc(o["place_" + lang])}</span></a>' for o in others)
     body.append(f'  <div class="rp-info">\n    <h2>{"More airport buses and shuttles" if en else "Weitere Flughafenbusse und Shuttles"}</h2>\n    <div class="rp-routes">\n{links}\n    </div>\n  </div>')
     body.append(faq_block(lang, faq))
@@ -259,7 +302,7 @@ def hub_page(lang, lines, snap_date, versions):
     rows = []
     for cname in sorted(by_country):
         rows += [f'      <a class="rp-route" href="{l["slug_" + lang]}/"><b>{esc(l["label_" + lang])}</b>'
-                          f'<span>{esc(cname)}, {esc(l["place_" + lang])} · {l["snap"]["directions"][0]["minutes"]} min</span></a>' for l in by_country[cname]]
+                          f'<span>{esc(cname)}, {esc(l["place_" + lang])} · {to_airport(l)[2]} min</span></a>' for l in by_country[cname]]
     body.append(f'  <div class="rp-info">\n    <h2>{"All lines, by country" if en else "Alle Linien nach Land"}</h2>\n{places.link_rows(lang, rows)}\n  </div>')
     items = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": l["label_" + lang], "url": BASE + path(l, lang)}
                                                        for i, l in enumerate(lines)]}
@@ -305,8 +348,8 @@ def main():
                    "\n".join(f"  <url><loc>{BASE}{p}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>" for p, d, pr in urls))
     ll = ROOT / "llms.txt"
     rows = [f"- [Airport buses and shuttles in Europe]({BASE}{LINES['en']}/): {len(lines)} lines with stops, timetable by hour and travel time; German versions under {BASE}{LINES['de']}/."]
-    rows += [f"- [{l['label_en']}: {l['snap']['directions'][0]['from']} – {l['snap']['directions'][0]['to']}]({BASE}{path(l, 'en')}): "
-             f"{l['snap']['directions'][0]['minutes']} min, {len(l['snap']['directions'][0]['times'].get('weekday') or [])} trips on a weekday (timetable of {l['snap'].get('days', days)['weekday']})."
+    rows += [f"- [{l['label_en']}: {' – '.join(to_airport(l)[:2])}]({BASE}{path(l, 'en')}): "
+             f"{to_airport(l)[2]} min, {len(l['snap']['directions'][0]['times'].get('weekday') or [])} trips on a weekday (timetable of {l['snap'].get('days', days)['weekday']})."
              for l in lines]
     new_ll = block(ll.read_text(), "## Airport buses and shuttle lines", "## Facts", "\n".join(rows) + "\n")
     for f, t in ((sm, new_sm), (ll, new_ll)):
