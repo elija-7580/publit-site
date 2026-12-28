@@ -13,7 +13,8 @@
 <meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=62e4f69">
+<link rel="stylesheet" href="../site.css?v=3ebec0e">
+<link rel="preconnect" href="https://api.transitous.org" crossorigin>
 <meta name="description" content="Безплатно приложение за обществен транспорт в България и в цяла Европа: автобус, трамвай, метро и влак в едно търсене, с данни в реално време, където превозвачите ги публикуват. Без регистрация, без реклами.">
 <link rel="canonical" href="https://publit.eu/bg/">
 <link rel="alternate" hreflang="en" href="https://publit.eu/public-transport/bulgaria/">
@@ -68,14 +69,41 @@
   </nav>
 </header>
 <main id="main">
-<section class="rp rp-place" lang="bg">
+<section class="rp rp-place" data-lang="bg" data-alt="../public-transport/bulgaria/" data-base="../">
 <div class="signhead">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Publit</a> › <span>България</span></nav>
   <h1>Обществен транспорт в България и в цяла Европа, в едно приложение.</h1>
   <p class="rp-sub">Publit планира пътуването от врата до врата: градски транспорт, влак и междуградски автобус в едно търсене, и през границата. Безплатно, с отворен код, без регистрация, без реклами и без проследяване.</p>
 </div>
+  <div class="rp-grid">
+    <form class="rp-form" id="rp-form" autocomplete="off">
+      <div class="rp-places">
+        <div class="rp-field">
+          <label for="rp-from" data-l="from">От</label>
+          <input id="rp-from" name="from" type="text" inputmode="search" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rp-from-sugg" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Спирка, място или адрес" data-l-ph="fromPh">
+          <button class="rp-here" type="button" aria-label="Моето местоположение" data-l-aria="here"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22"/></svg></button>
+          <ul class="rp-sugg" id="rp-from-sugg" role="listbox" hidden></ul>
+        </div>
+        <button class="rp-swap" type="button" aria-label="Размени начало и край" data-l-aria="swap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v15M8 19l-3.500-3.500M8 19l3.500-3.500M16 20V5M16 5l-3.500 3.500M16 5l3.500 3.500"/></svg></button>
+        <div class="rp-field">
+          <label for="rp-to" data-l="to">До</label>
+          <input id="rp-to" name="to" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rp-to-sugg" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Спирка, място или адрес" data-l-ph="toPh">
+          <ul class="rp-sugg" id="rp-to-sugg" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <div class="rp-when">
+        <select id="rp-mode" aria-label="Тръгване или пристигане"><option value="now" data-l="now">Сега</option><option value="dep" data-l="dep">Тръгване</option><option value="arr" data-l="arr">Пристигане</option></select>
+        <input id="rp-date" type="date" aria-label="Дата">
+        <input id="rp-time" type="time" aria-label="Час">
+      </div>
+      <button class="key key-ink" type="submit" data-l="go">Търси връзка</button>
+      <p class="rp-note" data-l-html="note">Търсенето отива направо от браузъра ви към <a href="https://transitous.org/" rel="noopener">Transitous</a>. Publit не го съхранява. <a href="https://transitous.org/sources/" rel="noopener">Източници на данни</a> · <a href="../privacy/">Поверителност (на английски)</a></p>
+    </form>
+    <div class="rp-mapwrap" id="rp-mapwrap"><div id="rp-map" role="img" aria-label="Карта с избраната връзка" data-l-aria="mapA"></div></div>
+    <div class="rp-out" id="rp-out" aria-live="polite"><noscript><div class="rp-msg"><b>Нужен е JavaScript.</b>Планерът изисква JavaScript. Приложението работи и без браузър.</div></noscript></div>
+  </div>
   <div class="rp-info">
-    <div class="cta"><a class="key" href="https://apps.apple.com/app/id6824481988">Изтегли за iPhone</a><a class="key" href="../android/">Android</a><a class="key" href="../public-transport/bulgaria/">Планер в браузъра (на английски)</a></div>
+    <div class="cta"><a class="key" href="https://apps.apple.com/app/id6824481988">Изтегли за iPhone</a><a class="key" href="../android/">Android</a></div>
   </div>
   <div class="rp-info">
     <h2>Градове</h2>
@@ -83,6 +111,7 @@
       <a class="rp-route" href="sofia/"><b>София</b><span>Метро, трамвай и автобус. Данни в реално време.</span></a>
       <a class="rp-route" href="plovdiv/"><b>Пловдив</b><span>Автобус, регионален влак и влак за дълги разстояния. Засега разписание, без данни в реално време.</span></a>
       <a class="rp-route" href="varna/"><b>Варна</b><span>Автобус, регионален влак и влак за дълги разстояния. Засега разписание, без данни в реално време.</span></a>
+      <a class="rp-route" href="stara-zagora/"><b>Стара Загора</b><span>Автобус, регионален влак и влак за дълги разстояния. Засега разписание, без данни в реално време.</span></a>
     </div>
   </div>
   <div class="rp-info">
@@ -97,11 +126,19 @@
   <div class="rp-info">
     <h2>Междуградски връзки</h2>
     <div class="rp-routes">
-      <a class="rp-route" href="../routes/sofia-plovdiv/" hreflang="en"><b>София → Пловдив</b><span>2 ч 37 мин · директно</span></a>
-      <a class="rp-route" href="../routes/sofia-varna/" hreflang="en"><b>София → Варна</b><span>7 ч 25 мин · директно</span></a>
-      <a class="rp-route" href="../routes/sofia-burgas/" hreflang="en"><b>София → Бургас</b><span>5 ч 28 мин · директно</span></a>
-      <a class="rp-route" href="../routes/sofia-thessaloniki/" hreflang="en"><b>София → Солун</b><span>4 ч 55 мин · директно</span></a>
-      <a class="rp-route" href="../routes/sofia-bucharest/" hreflang="en"><b>София → Букурещ</b><span>7 ч 03 мин · прекачвания: 2</span></a>
+      <a class="rp-route" href="../bg/sofia-plovdiv/"><b>София → Пловдив</b><span>2 ч 37 мин · директно</span></a>
+      <a class="rp-route" href="../bg/sofia-varna/"><b>София → Варна</b><span>7 ч 25 мин · директно</span></a>
+      <a class="rp-route" href="../bg/sofia-burgas/"><b>София → Бургас</b><span>5 ч 28 мин · директно</span></a>
+      <a class="rp-route" href="../bg/sofia-thessaloniki/"><b>София → Солун</b><span>4 ч 55 мин · директно</span></a>
+      <a class="rp-route" href="../bg/sofia-bucharest/"><b>София → Букурещ</b><span>7 ч 03 мин · прекачвания: 2</span></a>
+      <a class="rp-route" href="../bg/sofia-stara-zagora/"><b>София → Стара Загора</b><span>4 ч 16 мин · директно</span></a>
+      <a class="rp-route" href="../bg/sofia-pleven/"><b>София → Плевен</b><span>2 ч 36 мин · директно</span></a>
+      <a class="rp-route" href="../bg/sofia-blagoevgrad/"><b>София → Благоевград</b><span>2 ч 04 мин · директно</span></a>
+      <a class="rp-route" href="../bg/sofia-ruse/"><b>София → Русе</b><span>6 ч 01 мин · директно</span></a>
+      <a class="rp-route" href="../bg/plovdiv-burgas/"><b>Пловдив → Бургас</b><span>3 ч 25 мин · директно</span></a>
+      <a class="rp-route" href="../bg/plovdiv-varna/"><b>Пловдив → Варна</b><span>5 ч 15 мин · директно</span></a>
+      <a class="rp-route" href="../bg/plovdiv-stara-zagora/"><b>Пловдив → Стара Загора</b><span>1 ч 31 мин · директно</span></a>
+      <a class="rp-route" href="../bg/sofia-skopje/"><b>София → Скопие</b><span>4 ч 00 мин · директно</span></a>
     </div>
   </div>
   <div class="rp-info">
@@ -122,7 +159,7 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=62e4f69" defer></script>
+  <script src="/account.js?v=3ebec0e" defer></script>
   <script src="/line.js?v=6b921a1" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href="../" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
@@ -171,11 +208,23 @@
       <a href="../impressum/" data-t="footImprint">Imprint</a>
     </nav>
   </div>
+  <div class="foot-langs">
+    <a href="../hr/" hreflang="hr" lang="hr">Hrvatski</a>
+    <a href="../sl/" hreflang="sl" lang="sl">Slovenščina</a>
+    <a href="../bs/" hreflang="bs" lang="bs">Bosanski</a>
+    <a href="../sr/" hreflang="sr" lang="sr">Srpski</a>
+    <a href="../bg/" hreflang="bg" lang="bg">Български</a>
+    <a href="../ro/" hreflang="ro" lang="ro">Română</a>
+  </div>
   <div class="foot-base">
     <span class="foot-dev">© 2026 Publit · <span data-t-html="footDev">built by <a href="https://friedrich-ulrich.com/" rel="author">Elija Friedrich-Ulrich</a></span></span>
     <span data-t="footData">Timetable data: Transitous and open data sources</span>
   </div>
 </footer>
+<script>window.PUBLIT_NAV_EN = {};</script>
+<script>window.PUBLIT_EXAMPLES = [["София", "Стара Загора", "42.71034,23.32323", "42.4162,25.62944"], ["София", "Плевен", "42.71034,23.32323", "43.42085,24.61447"], ["София", "Благоевград", "42.71034,23.32323", "42.01359,23.08511"], ["София", "Русе", "42.71034,23.32323", "43.83314,25.95583"]];</script>
+<script src="../routenplaner/lang/bg.js?v=b068243" defer></script>
+<script src="../routenplaner/planner.js?v=2cf70dc" defer></script>
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>

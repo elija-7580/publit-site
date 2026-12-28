@@ -1750,6 +1750,13 @@
             "href": "../nachtzug-ab-wien/"
           },
           {
+            "t": "Kroatien ohne Auto",
+            "x": "Mit Bus und Bahn nach Zagreb und an die Küste: direkte Fahrten, Fahrzeiten und Tipps für die Inseln.",
+            "t_en": "Croatia without a car",
+            "x_en": "By bus and train to Zagreb and the coast: direct departures, travel times and tips for the islands.",
+            "href": "../kroatien-ohne-auto/"
+          },
+          {
             "t": "Ab Wien über die Grenze",
             "x": "Bratislava, Budapest, Prag und München in einer Route, von Tür zu Tür.",
             "t_en": "Across borders from Vienna",
@@ -1792,9 +1799,9 @@
           },
           {
             "t": "Alle Länder und Städte",
-            "x": "Routenplaner für 29 Länder Europas.",
+            "x": "Routenplaner für 32 Länder Europas.",
             "t_en": "All countries and cities",
-            "x_en": "Route planner for 29 European countries.",
+            "x_en": "Route planner for 32 European countries.",
             "href": "../oeffis/"
           }
         ]
@@ -2497,6 +2504,316 @@
         "href": "../routenplaner/",
         "t": "Routenplaner →",
         "t_en": "Route planner →"
+      }
+    ]
+  },
+  {
+    "slug": "kroatien-ohne-auto",
+    "en_slug": "croatia-without-a-car",
+    "crumb": "Kroatien ohne Auto",
+    "crumb_en": "Croatia without a car",
+    "title": "Kroatien ohne Auto: mit Bahn und Bus nach Split, Rijeka, Zadar | Publit",
+    "title_en": "Croatia without a car: train and bus to Split, Rijeka, Zadar | Publit",
+    "description": "Nach Kroatien mit Bus und Bahn: Fahrzeiten ab Wien, Graz und München nach Zagreb, Split und Rijeka, direkte Busse und Züge im Land und der Weg auf die Inseln.",
+    "description_en": "Croatia by train and bus: travel times from Vienna, Graz and Munich to Zagreb, Split and Rijeka, direct buses and trains within the country, and how to reach the islands.",
+    "kicker": "Ratgeber",
+    "kicker_en": "Guides",
+    "h1": "Kroatien ohne Auto.",
+    "h1_en": "Croatia without a car.",
+    "lead": "Nach Zagreb kommst du aus Wien, Graz und München ohne Umstieg, an die Küste meist mit dem Bus. Hier stehen die direkten Fahrten laut Fahrplan für Dienstag, 12. Jänner 2027. Im Sommer fahren oft mehr; für deinen Tag rechnet der Routenplaner live.",
+    "lead_en": "Zagreb is a direct trip from Vienna, Graz and Munich; the coast is mostly a bus ride. Here are the direct departures in the timetable for Tuesday, 12 January 2027. There are often more in summer; for your own day, the route planner works it out live.",
+    "sections": [
+      {
+        "h": "Anreise nach Kroatien",
+        "h_en": "Getting to Croatia",
+        "cards": [
+          {
+            "t": "Wien – Zagreb",
+            "x": "3 direkte Busse am Tag, der schnellste braucht 5 Std. 10 Min. Dazu ein direkter Zug um 15:53 Uhr, 6 Std. 38 Min.",
+            "t_en": "Vienna – Zagreb",
+            "x_en": "3 direct buses a day, the fastest takes 5 h 10 min. Plus one direct train at 15:53, 6 h 38 min.",
+            "href": "../verbindungen/wien-zagreb/"
+          },
+          {
+            "t": "Graz – Zagreb",
+            "x": "Ein direkter Zug um 18:28 Uhr, 4 Std. 03 Min. Mit Umstieg geht es öfter.",
+            "t_en": "Graz – Zagreb",
+            "x_en": "One direct train at 18:28, 4 h 03 min. There are more options with a change.",
+            "href": "../verbindungen/graz-zagreb/"
+          },
+          {
+            "t": "München – Zagreb",
+            "x": "8 direkte Busse, ab 7 Std. 20 Min., und ein direkter Zug um 10:16 Uhr, 9 Std. 09 Min.",
+            "t_en": "Munich – Zagreb",
+            "x_en": "8 direct buses, from 7 h 20 min, and one direct train at 10:16, 9 h 09 min.",
+            "href": "../verbindungen/muenchen-zagreb/"
+          },
+          {
+            "t": "München – Rijeka",
+            "x": "2 direkte Busse über Nacht, um 23:40 und 03:05 Uhr, ab 8 Std. 05 Min.",
+            "t_en": "Munich – Rijeka",
+            "x_en": "2 direct buses, at 23:40 and 03:05, from 8 h 05 min.",
+            "href": "../verbindungen/muenchen-rijeka/"
+          },
+          {
+            "t": "Wien – Split",
+            "x": "An diesem Tag nur mit Umstieg. Die beste Verbindung braucht 10 Std. 47 Min.",
+            "t_en": "Vienna – Split",
+            "x_en": "Only with a change on this day. The best connection takes 10 h 47 min.",
+            "href": "../verbindungen/wien-split/"
+          },
+          {
+            "t": "Triest – Rijeka",
+            "x": "4 direkte Busse am Tag, ab 1 Std. 10 Min. Praktisch, wenn du über Venedig oder Udine kommst.",
+            "t_en": "Trieste – Rijeka",
+            "x_en": "4 direct buses a day, from 1 h 10 min. Handy if you come via Venice or Udine.",
+            "href": "../verbindungen/triest-rijeka/"
+          }
+        ],
+        "note": "Quelle: offene Fahrplandaten über Transitous. Die Busse in den Daten sind die von FlixBus; andere Busbetriebe fehlen dort noch, es kann also mehr Fahrten geben.",
+        "note_en": "Source: open timetable data via Transitous. The buses in the data are FlixBus services; other coach companies are still missing there, so there may be more departures."
+      },
+      {
+        "h": "Unterwegs im Land",
+        "h_en": "Getting around Croatia",
+        "table": {
+          "caption": "Direkte Fahrten an einem Winter-Dienstag, je Richtung",
+          "caption_en": "Direct departures on a winter Tuesday, one way",
+          "cols": [
+            "Strecke",
+            "Bus",
+            "Zug"
+          ],
+          "cols_en": [
+            "Route",
+            "Bus",
+            "Train"
+          ],
+          "rows": [
+            [
+              {
+                "t": "Zagreb – Split",
+                "t_en": "Zagreb – Split"
+              },
+              {
+                "t": "14 am Tag, ab 5 Std.",
+                "t_en": "14 a day, from 5 h"
+              },
+              {
+                "t": "2 am Tag, ab 7 Std. 27 Min.",
+                "t_en": "2 a day, from 7 h 27 min"
+              }
+            ],
+            [
+              {
+                "t": "Zagreb – Rijeka",
+                "t_en": "Zagreb – Rijeka"
+              },
+              {
+                "t": "18 am Tag, ab 2 Std. 15 Min.",
+                "t_en": "18 a day, from 2 h 15 min"
+              },
+              {
+                "t": "2 am Tag, ab 4 Std. 23 Min.",
+                "t_en": "2 a day, from 4 h 23 min"
+              }
+            ],
+            [
+              {
+                "t": "Zagreb – Zadar",
+                "t_en": "Zagreb – Zadar"
+              },
+              {
+                "t": "10 am Tag, ab 3 Std. 30 Min.",
+                "t_en": "10 a day, from 3 h 30 min"
+              },
+              {
+                "t": "kein direkter Zug",
+                "t_en": "no direct train"
+              }
+            ],
+            [
+              {
+                "t": "Zagreb – Pula",
+                "t_en": "Zagreb – Pula"
+              },
+              {
+                "t": "6 am Tag, ab 3 Std. 45 Min.",
+                "t_en": "6 a day, from 3 h 45 min"
+              },
+              {
+                "t": "kein direkter Zug",
+                "t_en": "no direct train"
+              }
+            ],
+            [
+              {
+                "t": "Zagreb – Dubrovnik",
+                "t_en": "Zagreb – Dubrovnik"
+              },
+              {
+                "t": "5 am Tag, ab 9 Std. 15 Min.",
+                "t_en": "5 a day, from 9 h 15 min"
+              },
+              {
+                "t": "kein Bahnhof in Dubrovnik",
+                "t_en": "no railway in Dubrovnik"
+              }
+            ],
+            [
+              {
+                "t": "Split – Dubrovnik",
+                "t_en": "Split – Dubrovnik"
+              },
+              {
+                "t": "7 am Tag, ab 3 Std. 45 Min.",
+                "t_en": "7 a day, from 3 h 45 min"
+              },
+              {
+                "t": "kein Bahnhof in Dubrovnik",
+                "t_en": "no railway in Dubrovnik"
+              }
+            ],
+            [
+              {
+                "t": "Split – Zadar",
+                "t_en": "Split – Zadar"
+              },
+              {
+                "t": "5 am Tag, ab 2 Std. 35 Min.",
+                "t_en": "5 a day, from 2 h 35 min"
+              },
+              {
+                "t": "kein direkter Zug",
+                "t_en": "no direct train"
+              }
+            ],
+            [
+              {
+                "t": "Rijeka – Pula",
+                "t_en": "Rijeka – Pula"
+              },
+              {
+                "t": "6 am Tag, ab 1 Std. 25 Min.",
+                "t_en": "6 a day, from 1 h 25 min"
+              },
+              {
+                "t": "kein direkter Zug",
+                "t_en": "no direct train"
+              }
+            ],
+            [
+              {
+                "t": "Zagreb – Osijek",
+                "t_en": "Zagreb – Osijek"
+              },
+              {
+                "t": "10 am Tag, ab 3 Std. 45 Min.",
+                "t_en": "10 a day, from 3 h 45 min"
+              },
+              {
+                "t": "4 am Tag, ab 5 Std. 30 Min.",
+                "t_en": "4 a day, from 5 h 30 min"
+              }
+            ]
+          ]
+        },
+        "note": "Gelesen am 28.12.2026 für Dienstag, 12.01.2027. Bus: nur FlixBus, weitere Betriebe fahren zusätzlich.",
+        "note_en": "Read on 28 Dec 2026 for Tuesday, 12 Jan 2027. Bus: FlixBus only, other companies run more services."
+      },
+      {
+        "h": "Auf die Inseln und durch die Städte",
+        "h_en": "To the islands and around the cities",
+        "cards": [
+          {
+            "t": "Fähren ab Split",
+            "x": "Jadrolinija fährt ab Split unter anderem nach Brač, Hvar, Šolta, Vis, Korčula und Lastovo. Zu Fuß brauchst du kein Auto auf der Fähre.",
+            "t_en": "Ferries from Split",
+            "x_en": "Jadrolinija sails from Split to Brač, Hvar, Šolta, Vis, Korčula and Lastovo, among others. You can board on foot."
+          },
+          {
+            "t": "Fährzeiten für 2027",
+            "x": "In den offenen Daten stehen die Fahrten der Jadrolinija erst bis 31. Dezember 2026. Prüf die Abfahrt deshalb vorher auf jadrolinija.hr.",
+            "t_en": "Ferry times for 2027",
+            "x_en": "The open data has Jadrolinija sailings only up to 31 December 2026 so far. Check your departure on jadrolinija.hr before you go."
+          },
+          {
+            "t": "Zagreb",
+            "x": "Straßenbahn und Bus der ZET, Bahn der HŽ: Publit zeigt Abfahrten und Wege von Tür zu Tür.",
+            "t_en": "Zagreb",
+            "x_en": "ZET trams and buses, HŽ trains: Publit shows departures and door-to-door routes.",
+            "href": "../oeffis/kroatien/zagreb/"
+          },
+          {
+            "t": "Split",
+            "x": "Stadtbusse der Promet Split, vom Busbahnhof am Hafen bis in die Vororte.",
+            "t_en": "Split",
+            "x_en": "Promet Split city buses, from the bus station by the harbour out to the suburbs.",
+            "href": "../oeffis/kroatien/split/"
+          }
+        ]
+      },
+      {
+        "h": "Tipps für die Reise",
+        "h_en": "Tips for the trip",
+        "cards": [
+          {
+            "t": "Bahn oder Bus?",
+            "x": "Bis Zagreb ist beides möglich. Weiter an die Küste ist der Bus fast immer schneller: Zagreb – Split dauert im Bus ab 5 Stunden, im Zug ab 7 Stunden 27 Minuten.",
+            "t_en": "Train or bus?",
+            "x_en": "Both work as far as Zagreb. From there to the coast the bus is nearly always faster: Zagreb – Split takes from 5 hours by bus, from 7 hours 27 minutes by train."
+          },
+          {
+            "t": "Im Sommer noch einmal schauen",
+            "x": "Der Winterfahrplan ist dünner. Saisonzüge und zusätzliche Busse stehen oft erst im Frühjahr in den Daten.",
+            "t_en": "Check again for summer",
+            "x_en": "The winter timetable is thinner. Seasonal trains and extra buses often appear in the data only in spring."
+          },
+          {
+            "t": "Von Tür zu Tür planen",
+            "x": "Gib deine Adresse und die Unterkunft ein. Publit rechnet Öffis zu Hause, Fernbus oder Zug und den Stadtbus am Ziel in einer Route zusammen.",
+            "t_en": "Plan door to door",
+            "x_en": "Enter your address and where you are staying. Publit combines local transport at home, the coach or train and the city bus at the other end in one route.",
+            "href": "../routenplaner/"
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kommt man ohne Auto von Wien nach Kroatien?",
+        "a": "Ja. Laut Fahrplan für den 12.01.2027 fahren 3 Busse und ein Zug am Tag direkt von Wien nach Zagreb. Nach Split, Zadar, Rijeka und Pula steigst du an diesem Tag einmal oder öfter um.",
+        "q_en": "Can you get from Vienna to Croatia without a car?",
+        "a_en": "Yes. In the timetable for 12 Jan 2027, 3 buses and one train a day run directly from Vienna to Zagreb. For Split, Zadar, Rijeka and Pula you change once or more on that day."
+      },
+      {
+        "q": "Fährt ein Zug nach Dubrovnik?",
+        "a": "Nein, Dubrovnik hat keinen Bahnhof. Ab Split fahren an einem Winter-Dienstag 7 direkte Busse von FlixBus, die Fahrt dauert ab 3 Stunden 45 Minuten.",
+        "q_en": "Is there a train to Dubrovnik?",
+        "a_en": "No, Dubrovnik has no railway station. From Split, 7 direct FlixBus services run on a winter Tuesday, taking from 3 hours 45 minutes."
+      },
+      {
+        "q": "Kann ich in Publit Tickets für Kroatien kaufen?",
+        "a": "Noch nicht. Publit plant die Fahrt und zeigt, womit du fährst; Tickets kaufst du beim Betrieb.",
+        "q_en": "Can I buy tickets for Croatia in Publit?",
+        "a_en": "Not yet. Publit plans the trip and shows what you will travel on; you buy tickets from the operator."
+      }
+    ],
+    "links": [
+      {
+        "href": "../oeffis/kroatien/",
+        "t": "Öffis in Kroatien →",
+        "t_en": "Public transport in Croatia →"
+      },
+      {
+        "href": "../oeffis/slowenien/",
+        "t": "Öffis in Slowenien →",
+        "t_en": "Public transport in Slovenia →"
+      },
+      {
+        "href": "../ratgeber/",
+        "t": "Alle Ratgeber →",
+        "t_en": "All guides →"
       }
     ]
   }

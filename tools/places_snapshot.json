@@ -5686,6 +5686,49 @@
      "from": "Ljubljana AP",
      "to": "Maribor AP"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "03:33",
+      "04:23",
+      "04:45",
+      "05:50",
+      "11:35",
+      "15:35",
+      "17:40",
+      "22:38",
+      "22:40"
+     ],
+     "fastest": 123,
+     "slowest": 163,
+     "operators": [
+      "MÁV Személyszállítási Zrt.",
+      "OEBB Personenverkehr AG Kundenservice",
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Maribor",
+     "to": "Ljubljana"
+    },
+    "coach": {
+     "times": [
+      "04:40",
+      "05:50",
+      "07:00",
+      "10:20",
+      "11:00",
+      "15:00",
+      "18:15"
+     ],
+     "fastest": 99,
+     "slowest": 115,
+     "operators": [
+      "AP Murska Sobota, d.d.",
+      "Arriva d.o.o."
+     ],
+     "from": "Maribor AP",
+     "to": "Ljubljana AP"
+    }
    }
   },
   "Ljubljana|Ljubljana|Ljubljana > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
@@ -5758,6 +5801,46 @@
      "from": "Ljubljana bus station",
      "to": "Zagreb (Bus Station)"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "04:53",
+      "08:16",
+      "10:29",
+      "12:50",
+      "19:22",
+      "20:16"
+     ],
+     "fastest": 164,
+     "slowest": 183,
+     "operators": [
+      "HŽ Putnički prijevoz",
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Ljubljana"
+    },
+    "coach": {
+     "times": [
+      "07:15",
+      "07:30",
+      "12:15",
+      "16:40",
+      "17:10",
+      "18:00",
+      "18:30",
+      "21:55",
+      "22:30"
+     ],
+     "fastest": 130,
+     "slowest": 170,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Ljubljana bus station"
+    }
    }
   },
   "Wien Hauptbahnhof|Vienna|Wien > Ljubljana|Ljubljana|Ljubljana": {
@@ -5814,6 +5897,33 @@
      "from": "Vienna Central Station",
      "to": "Ljubljana bus station"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "15:50"
+     ],
+     "fastest": 377,
+     "slowest": 377,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Ljubljana",
+     "to": "Wien Hauptbahnhof"
+    },
+    "coach": {
+     "times": [
+      "02:05",
+      "15:25"
+     ],
+     "fastest": 300,
+     "slowest": 305,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Ljubljana bus station",
+     "to": "Vienna Central Station"
+    }
    }
   },
   "Graz Hauptbahnhof|Graz|Graz > Ljubljana|Ljubljana|Ljubljana": {
@@ -5862,6 +5972,34 @@
      ],
      "from": "Graz Hauptbahnhof",
      "to": "Ljubljana"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "05:00",
+      "10:10",
+      "15:50"
+     ],
+     "fastest": 203,
+     "slowest": 222,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Ljubljana",
+     "to": "Graz Hauptbahnhof"
+    },
+    "coach": {
+     "times": [
+      "09:05"
+     ],
+     "fastest": 165,
+     "slowest": 165,
+     "operators": [
+      "UAB Kautra"
+     ],
+     "from": "Ljubljana",
+     "to": "Graz, Hbf. ZOB"
     }
    }
   },
@@ -5921,6 +6059,36 @@
      ],
      "from": "Graz Hbf",
      "to": "Maribor"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "04:32",
+      "05:32",
+      "06:32",
+      "07:25",
+      "08:32",
+      "09:32",
+      "10:24",
+      "12:32",
+      "13:32",
+      "14:32",
+      "16:32",
+      "17:32",
+      "18:30",
+      "20:32",
+      "21:33",
+      "22:25"
+     ],
+     "fastest": 60,
+     "slowest": 90,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice",
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Maribor",
+     "to": "Graz Hbf"
     }
    }
   },
@@ -5995,6 +6163,54 @@
      "from": "Ljubljana AP",
      "to": "Koper"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "05:22",
+      "15:05"
+     ],
+     "fastest": 156,
+     "slowest": 174,
+     "operators": [
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Koper",
+     "to": "Ljubljana"
+    },
+    "coach": {
+     "times": [
+      "01:30",
+      "05:00",
+      "05:45",
+      "05:55",
+      "07:00",
+      "08:00",
+      "09:00",
+      "10:00",
+      "11:00",
+      "11:25",
+      "12:00",
+      "13:20",
+      "14:00",
+      "14:20",
+      "15:20",
+      "16:20",
+      "17:20",
+      "18:00",
+      "18:25",
+      "19:00",
+      "19:45"
+     ],
+     "fastest": 89,
+     "slowest": 143,
+     "operators": [
+      "Arriva d.o.o.",
+      "FlixBus-eu"
+     ],
+     "from": "Koper Banka",
+     "to": "Ljubljana bus station"
+    }
    }
   },
   "München Hauptbahnhof|Munich|München > Ljubljana|Ljubljana|Ljubljana": {
@@ -6058,6 +6274,37 @@
      ],
      "from": "Munich central bus station",
      "to": "Ljubljana bus station"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "11:10"
+     ],
+     "fastest": 390,
+     "slowest": 390,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Ljubljana",
+     "to": "München Hauptbahnhof"
+    },
+    "coach": {
+     "times": [
+      "01:00",
+      "01:15",
+      "09:41",
+      "14:50",
+      "19:10",
+      "21:20"
+     ],
+     "fastest": 330,
+     "slowest": 380,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Ljubljana bus station",
+     "to": "Munich central bus station"
     }
    }
   },
@@ -6126,6 +6373,45 @@
      ],
      "from": "Zagreb (Bus Station)",
      "to": "Split bus station"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "10:23",
+      "13:53"
+     ],
+     "fastest": 448,
+     "slowest": 462,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Split",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "01:20",
+      "05:00",
+      "08:00",
+      "10:00",
+      "12:00",
+      "12:35",
+      "15:00",
+      "15:45",
+      "16:55",
+      "17:20",
+      "19:00",
+      "22:45",
+      "23:59"
+     ],
+     "fastest": 301,
+     "slowest": 405,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Split bus station",
+     "to": "Zagreb (Bus Station)"
     }
    }
   },
@@ -6200,6 +6486,52 @@
      "from": "Zagreb (Bus Station)",
      "to": "Rijeka bus station"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "05:20",
+      "12:40"
+     ],
+     "fastest": 282,
+     "slowest": 344,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Rijeka",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "05:15",
+      "06:15",
+      "07:00",
+      "07:30",
+      "08:00",
+      "09:15",
+      "10:15",
+      "11:15",
+      "12:00",
+      "13:00",
+      "13:30",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:30",
+      "18:30",
+      "19:15",
+      "20:15",
+      "21:10",
+      "23:15"
+     ],
+     "fastest": 135,
+     "slowest": 180,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Rijeka bus station",
+     "to": "Zagreb (Bus Station)"
+    }
    }
   },
   "Zagreb Glavni kolodvor|Zagreb|Zagreb > Osijek|Osijek|Osijek": {
@@ -6267,6 +6599,45 @@
      "from": "Zagreb (Bus Station)",
      "to": "Osijek bus station"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "01:32",
+      "05:14",
+      "16:23"
+     ],
+     "fastest": 328,
+     "slowest": 345,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Osijek",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "05:30",
+      "07:30",
+      "08:00",
+      "09:30",
+      "11:00",
+      "12:00",
+      "13:00",
+      "15:30",
+      "16:00",
+      "17:30",
+      "19:00",
+      "22:00"
+     ],
+     "fastest": 225,
+     "slowest": 280,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Osijek bus station",
+     "to": "Zagreb (Bus Station)"
+    }
    }
   },
   "Split|Split|Split > Dubrovnik|Dubrovnik|Dubrovnik": {
@@ -6312,6 +6683,27 @@
      ],
      "from": "Split bus station",
      "to": "Dubrovnik bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "03:30",
+      "08:30",
+      "11:00",
+      "12:30",
+      "14:45",
+      "16:00",
+      "18:00",
+      "21:00"
+     ],
+     "fastest": 235,
+     "slowest": 280,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Dubrovnik bus station",
+     "to": "Split bus station"
     }
    }
   },
@@ -6371,6 +6763,34 @@
      ],
      "from": "Vienna Central Station",
      "to": "Zagreb (Bus Station)"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "07:09"
+     ],
+     "fastest": 418,
+     "slowest": 418,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Wien Hauptbahnhof"
+    },
+    "coach": {
+     "times": [
+      "10:30",
+      "16:30",
+      "18:30"
+     ],
+     "fastest": 305,
+     "slowest": 310,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Vienna Central Station"
     }
    }
   },
@@ -6497,6 +6917,71 @@
      "from": "București Nord Gr.A",
      "to": "Brașov"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "03:25",
+      "03:48",
+      "04:15",
+      "04:43",
+      "04:55",
+      "05:04",
+      "05:34",
+      "05:59",
+      "07:06",
+      "07:21",
+      "07:30",
+      "07:40",
+      "08:00",
+      "08:10",
+      "08:40",
+      "09:10",
+      "09:54",
+      "10:05",
+      "10:14",
+      "10:45",
+      "11:00",
+      "11:10",
+      "11:37",
+      "11:48",
+      "12:42",
+      "13:11",
+      "13:40",
+      "13:52",
+      "14:05",
+      "14:28",
+      "14:59",
+      "15:49",
+      "16:31",
+      "16:38",
+      "16:48",
+      "17:00",
+      "17:07",
+      "17:18",
+      "17:34",
+      "17:55",
+      "18:31",
+      "18:43",
+      "19:10",
+      "20:05",
+      "20:30",
+      "21:25"
+     ],
+     "fastest": 130,
+     "slowest": 170,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "Ferotrafic-TFI",
+      "InterRegional Călători",
+      "Regio Călători",
+      "Softrans",
+      "Transferoviar Calatori"
+     ],
+     "from": "Brașov",
+     "to": "București Nord Gr.A"
+    }
    }
   },
   "București Nord|Bucharest|Bukarest > Cluj-Napoca|Cluj-Napoca|Cluj-Napoca": {
@@ -6548,6 +7033,26 @@
      ],
      "from": "București Nord Gr.A",
      "to": "Cluj Napoca"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "05:13",
+      "08:48",
+      "09:42",
+      "10:23",
+      "14:23",
+      "21:08"
+     ],
+     "fastest": 479,
+     "slowest": 611,
+     "operators": [
+      "CFR Călători",
+      "InterRegional Călători"
+     ],
+     "from": "Cluj Napoca",
+     "to": "București Nord Gr.A"
     }
    }
   },
@@ -6610,6 +7115,40 @@
      "from": "București Nord Gr.A",
      "to": "Constanța"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "05:30",
+      "07:30",
+      "08:08",
+      "08:31",
+      "09:30",
+      "11:30",
+      "12:30",
+      "12:41",
+      "13:20",
+      "13:55",
+      "14:30",
+      "15:20",
+      "16:30",
+      "17:30",
+      "17:57",
+      "18:20",
+      "18:35",
+      "20:30",
+      "21:20"
+     ],
+     "fastest": 117,
+     "slowest": 154,
+     "operators": [
+      "CFR Călători",
+      "Ferotrafic-TFI",
+      "Regio Călători"
+     ],
+     "from": "Constanța",
+     "to": "București Nord Gr.A"
+    }
    }
   },
   "București Nord|Bucharest|Bukarest > Iași|Iași|Iași": {
@@ -6661,6 +7200,27 @@
      "from": "București Nord Gr.A",
      "to": "Iași"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "00:03",
+      "06:00",
+      "06:05",
+      "11:32",
+      "14:15",
+      "15:23",
+      "22:45"
+     ],
+     "fastest": 338,
+     "slowest": 406,
+     "operators": [
+      "CFR Călători",
+      "Ferotrafic-TFI"
+     ],
+     "from": "Iași",
+     "to": "București Nord Gr.A"
+    }
    }
   },
   "Budapest-Keleti|Budapest|Budapest > Timișoara Nord|Timișoara|Timișoara": {
@@ -6706,6 +7266,22 @@
      ],
      "from": "Budapest-Keleti",
      "to": "Timişoara Nord"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "06:37",
+      "08:26",
+      "16:30"
+     ],
+     "fastest": 313,
+     "slowest": 324,
+     "operators": [
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Timişoara Nord",
+     "to": "Budapest-Keleti"
     }
    }
   },
@@ -6754,6 +7330,20 @@
      "from": "Budapest-Keleti",
      "to": "Cluj Napoca"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "10:30"
+     ],
+     "fastest": 560,
+     "slowest": 560,
+     "operators": [
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Cluj Napoca",
+     "to": "Budapest-Keleti"
+    }
    }
   },
   "Wien Hauptbahnhof|Vienna|Wien > București Nord|Bucharest|Bukarest": {
@@ -6797,6 +7387,20 @@
      ],
      "from": "Wien Hbf",
      "to": "Bucureşti Nord"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "16:00"
+     ],
+     "fastest": 1104,
+     "slowest": 1104,
+     "operators": [
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Bucureşti Nord",
+     "to": "Wien Hbf"
     }
    }
   },
@@ -6859,6 +7463,38 @@
      "from": "Sofia (Serdika bus station)",
      "to": "Plovdiv Train station"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "03:12",
+      "07:05",
+      "08:08",
+      "11:42",
+      "18:28",
+      "20:01"
+     ],
+     "fastest": 161,
+     "slowest": 217,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Пловдив",
+     "to": "София"
+    },
+    "coach": {
+     "times": [
+      "05:05",
+      "17:05"
+     ],
+     "fastest": 100,
+     "slowest": 100,
+     "operators": [
+      "FlixBus-tr"
+     ],
+     "from": "Plovdiv Bus Station South",
+     "to": "Sofia (Serdika bus station)"
+    }
    }
   },
   "Sofia Central Station|Sofia|Sofia > Varna|Varna|Warna": {
@@ -6903,6 +7539,21 @@
      "from": "София",
      "to": "Варна"
     }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "15:30",
+      "22:05"
+     ],
+     "fastest": 400,
+     "slowest": 461,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Варна",
+     "to": "София"
+    }
    }
   },
   "Sofia Central Station|Sofia|Sofia > Burgas|Burgas|Burgas": {
@@ -6946,6 +7597,22 @@
      ],
      "from": "София",
      "to": "Бургас"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "08:20",
+      "10:40",
+      "22:55"
+     ],
+     "fastest": 327,
+     "slowest": 474,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Бургас",
+     "to": "София"
     }
    }
   },
@@ -7517,6 +8184,4019 @@
      ],
      "from": "Bratislava hl. st.",
      "to": "Budapest-Nyugati"
+    }
+   }
+  },
+  "Brașov@45.6605,25.6130|Brașov|Brașov > Sibiu@45.8000,24.1610|Sibiu|Sibiu": {
+   "from": {
+    "id": "hu-mav_1:005330691",
+    "name": "Brașov",
+    "lat": 45.66195,
+    "lon": 25.61361,
+    "at": true
+   },
+   "to": {
+    "id": "hu-mav_1:005320658",
+    "name": "Sibiu",
+    "lat": 45.79972,
+    "lon": 24.16111,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 169,
+   "slowest": 367,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "InterCity 472"
+   ],
+   "operators": [
+    "CFR Călători",
+    "FlixBus-eu",
+    "InterRegional Călători",
+    "MÁV Személyszállítási Zrt.",
+    "RATBV S.A.",
+    "Regio Călători"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:50",
+      "08:20",
+      "12:37",
+      "14:32",
+      "19:59",
+      "22:10"
+     ],
+     "fastest": 167,
+     "slowest": 241,
+     "operators": [
+      "CFR Călători",
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Brașov",
+     "to": "Sibiu"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "03:43",
+      "04:50",
+      "12:02",
+      "14:34",
+      "16:40",
+      "19:00"
+     ],
+     "fastest": 175,
+     "slowest": 240,
+     "operators": [
+      "CFR Călători",
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Sibiu",
+     "to": "Brașov"
+    }
+   }
+  },
+  "București Nord@44.4460,26.0745|Bucharest|Bukarest > Craiova@44.3280,23.8170|Craiova|Craiova": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "Bucureşti Nord",
+    "lat": 44.44639,
+    "lon": 26.07417,
+    "at": true
+   },
+   "to": {
+    "id": "hu-mav_1:005310770",
+    "name": "Craiova",
+    "lat": 44.32778,
+    "lon": 23.81722,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 177,
+   "slowest": 278,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IC 511"
+   ],
+   "operators": [
+    "Astra Trans Carpatic",
+    "CFR Călători",
+    "Softrans",
+    "Transferoviar Calatori"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:10",
+      "06:59",
+      "08:00",
+      "08:30",
+      "09:00",
+      "10:28",
+      "14:38",
+      "16:30",
+      "16:53",
+      "18:00",
+      "18:15",
+      "19:30",
+      "19:45",
+      "21:36",
+      "23:01"
+     ],
+     "fastest": 172,
+     "slowest": 207,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "MÁV Személyszállítási Zrt.",
+      "Softrans"
+     ],
+     "from": "București Nord Gr.A",
+     "to": "Craiova"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "02:40",
+      "02:59",
+      "03:30",
+      "03:55",
+      "04:45",
+      "05:38",
+      "07:06",
+      "07:35",
+      "11:33",
+      "13:02",
+      "14:10",
+      "14:30",
+      "16:31",
+      "17:49",
+      "18:06"
+     ],
+     "fastest": 179,
+     "slowest": 217,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "MÁV Személyszállítási Zrt.",
+      "Softrans"
+     ],
+     "from": "Craiova",
+     "to": "București Nord Gr.A"
+    }
+   }
+  },
+  "București Nord@44.4460,26.0745|Bucharest|Bukarest > Galați@45.4450,28.0610|Galați|Galați": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "Bucureşti Nord",
+    "lat": 44.44639,
+    "lon": 26.07417,
+    "at": true
+   },
+   "to": {
+    "id": "ro-railway_71059",
+    "name": "Galați",
+    "lat": 45.44487,
+    "lon": 28.06104,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 230,
+   "slowest": 372,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IR 16077"
+   ],
+   "operators": [
+    "CFR Călători",
+    "Ferotrafic-TFI",
+    "FlixBus-eu",
+    "Transferoviar Calatori"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:00",
+      "08:45",
+      "13:44",
+      "15:20",
+      "19:14"
+     ],
+     "fastest": 228,
+     "slowest": 237,
+     "operators": [
+      "CFR Călători",
+      "Transferoviar Calatori"
+     ],
+     "from": "București Nord Gr.A",
+     "to": "Galați"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "04:40",
+      "09:12",
+      "11:11",
+      "14:01",
+      "18:10"
+     ],
+     "fastest": 222,
+     "slowest": 227,
+     "operators": [
+      "CFR Călători",
+      "Transferoviar Calatori"
+     ],
+     "from": "Galați",
+     "to": "București Nord Gr.A"
+    }
+   }
+  },
+  "București Nord@44.4460,26.0745|Bucharest|Bukarest > Ploiești Sud@44.9250,26.0300|Ploiești|Ploiești": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "Bucureşti Nord",
+    "lat": 44.44639,
+    "lon": 26.07417,
+    "at": true
+   },
+   "to": {
+    "id": "ro-railway_50017",
+    "name": "Ploiești Sud",
+    "lat": 44.92498,
+    "lon": 26.0299,
+    "at": true
+   },
+   "found": 38,
+   "fastest": 39,
+   "slowest": 76,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IR 16073"
+   ],
+   "operators": [
+    "Astra Trans Carpatic",
+    "CFR Călători",
+    "Ferotrafic-TFI",
+    "InterRegional Călători",
+    "MÁV Személyszállítási Zrt.",
+    "Regio Călători"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:00",
+      "05:07",
+      "06:00",
+      "07:10",
+      "07:38",
+      "08:45",
+      "09:01",
+      "09:13",
+      "09:23",
+      "10:15",
+      "10:22",
+      "11:00",
+      "11:10",
+      "11:58",
+      "12:10",
+      "12:37",
+      "13:06",
+      "13:44",
+      "14:12",
+      "15:00",
+      "15:20",
+      "16:30",
+      "16:57",
+      "17:15",
+      "17:22",
+      "17:54",
+      "18:38",
+      "19:14",
+      "20:16",
+      "20:32",
+      "21:00",
+      "21:55",
+      "22:20",
+      "22:55"
+     ],
+     "fastest": 37,
+     "slowest": 70,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "Ferotrafic-TFI",
+      "InterRegional Călători",
+      "Regio Călători",
+      "Transferoviar Calatori"
+     ],
+     "from": "București Nord Gr.A",
+     "to": "Ploiești Sud"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "04:41",
+      "04:49",
+      "04:57",
+      "05:15",
+      "06:04",
+      "06:35",
+      "07:11",
+      "07:17",
+      "07:46",
+      "08:10",
+      "08:15",
+      "09:59",
+      "10:14",
+      "10:45",
+      "11:55",
+      "12:21",
+      "12:30",
+      "13:44",
+      "14:17",
+      "14:50",
+      "14:53",
+      "15:21",
+      "16:18",
+      "16:47",
+      "17:05",
+      "17:24",
+      "17:51",
+      "18:21",
+      "18:25",
+      "19:30",
+      "20:11",
+      "20:18",
+      "20:57",
+      "21:19",
+      "21:54",
+      "23:34"
+     ],
+     "fastest": 37,
+     "slowest": 78,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "Ferotrafic-TFI",
+      "InterRegional Călători",
+      "Regio Călători",
+      "Transferoviar Calatori"
+     ],
+     "from": "Ploiești Sud",
+     "to": "București Nord Gr.A"
+    }
+   }
+  },
+  "București Nord@44.4460,26.0745|Bucharest|Bukarest > Sibiu@45.8000,24.1610|Sibiu|Sibiu": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "Bucureşti Nord",
+    "lat": 44.44639,
+    "lon": 26.07417,
+    "at": true
+   },
+   "to": {
+    "id": "hu-mav_1:005320658",
+    "name": "Sibiu",
+    "lat": 45.79972,
+    "lon": 24.16111,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 307,
+   "slowest": 685,
+   "transfers": 0,
+   "fastest_transfers": 1,
+   "lines": [
+    "IC 536",
+    "InterCity 472"
+   ],
+   "operators": [
+    "CFR Călători",
+    "FlixBus-eu",
+    "InterRegional Călători",
+    "MÁV Személyszállítási Zrt.",
+    "Regio Călători",
+    "Transferoviar Calatori"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "09:46",
+      "19:30"
+     ],
+     "fastest": 327,
+     "slowest": 342,
+     "operators": [
+      "CFR Călători",
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "București Nord Gr.A",
+     "to": "Sibiu"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "04:50",
+      "16:40"
+     ],
+     "fastest": 340,
+     "slowest": 363,
+     "operators": [
+      "CFR Călători",
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Sibiu",
+     "to": "Bucureşti Nord"
+    }
+   }
+  },
+  "București Nord@44.4460,26.0745|Bucharest|Bukarest > Suceava@47.6700,26.2660|Suceava|Suceava": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "Bucureşti Nord",
+    "lat": 44.44639,
+    "lon": 26.07417,
+    "at": true
+   },
+   "to": {
+    "id": "ro-railway_51607",
+    "name": "Suceava",
+    "lat": 47.67036,
+    "lon": 26.26607,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 341,
+   "slowest": 540,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IC 553"
+   ],
+   "operators": [
+    "CFR Călători",
+    "Ferotrafic-TFI",
+    "InterRegional Călători",
+    "Regio Călători"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:00",
+      "06:25",
+      "07:10",
+      "11:00",
+      "14:12",
+      "14:51",
+      "17:15",
+      "22:20"
+     ],
+     "fastest": 339,
+     "slowest": 380,
+     "operators": [
+      "CFR Călători",
+      "Ferotrafic-TFI"
+     ],
+     "from": "București Nord Gr.A",
+     "to": "Suceava"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "05:15",
+      "05:47",
+      "09:17",
+      "13:00",
+      "14:45",
+      "16:20",
+      "18:00",
+      "22:59"
+     ],
+     "fastest": 335,
+     "slowest": 382,
+     "operators": [
+      "CFR Călători",
+      "Ferotrafic-TFI"
+     ],
+     "from": "Suceava",
+     "to": "București Nord Gr.A"
+    }
+   }
+  },
+  "București Nord@44.4460,26.0745|Bucharest|Bukarest > Timișoara Nord@45.7500,21.2070|Timișoara|Timișoara": {
+   "from": {
+    "id": "hu-mav_1:005310017",
+    "name": "Bucureşti Nord",
+    "lat": 44.44639,
+    "lon": 26.07417,
+    "at": true
+   },
+   "to": {
+    "id": "hu-mav_1:005311906",
+    "name": "Timişoara Nord",
+    "lat": 45.75056,
+    "lon": 21.2075,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 557,
+   "slowest": 706,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "InterCity 78"
+   ],
+   "operators": [
+    "Astra Trans Carpatic",
+    "CFR Călători",
+    "FlixBus-eu",
+    "MÁV Személyszállítási Zrt.",
+    "Regio Călători",
+    "Societatea de Transport Public Timisoara"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:59",
+      "10:28",
+      "11:20",
+      "19:45",
+      "23:01"
+     ],
+     "fastest": 555,
+     "slowest": 670,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Bucureşti Nord",
+     "to": "Timişoara Nord"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "06:34",
+      "11:28",
+      "20:37",
+      "21:31"
+     ],
+     "fastest": 584,
+     "slowest": 601,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "MÁV Személyszállítási Zrt."
+     ],
+     "from": "Timișoara Nord",
+     "to": "București Nord Gr.A"
+    }
+   }
+  },
+  "Graz Hauptbahnhof|Graz|Graz > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:46:3040",
+    "name": "Graz Hauptbahnhof",
+    "lat": 47.07248,
+    "lon": 15.41751
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "found": 18,
+   "fastest": 174,
+   "slowest": 421,
+   "transfers": 0,
+   "fastest_transfers": 3,
+   "lines": [
+    "S1",
+    "32",
+    "FlixBus N881",
+    "6"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "FlixBus-eu",
+    "Graz Linien",
+    "OEBB Personenverkehr AG Kundenservice",
+    "SŽ - Potniški promet, d.o.o.",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "18:28"
+     ],
+     "fastest": 243,
+     "slowest": 243,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Graz Hauptbahnhof",
+     "to": "Zagreb Glavni kolodvor"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "07:09"
+     ],
+     "fastest": 263,
+     "slowest": 263,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Graz Hauptbahnhof"
+    }
+   }
+  },
+  "Ljubljana@46.0580,14.5105|Ljubljana|Ljubljana > Bled@46.3710,14.1070|Bled|Bled": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152,
+    "at": true
+   },
+   "to": {
+    "id": "si-nap_1123395",
+    "name": "Bled",
+    "lat": 46.37127,
+    "lon": 14.10696,
+    "at": true
+   },
+   "found": 39,
+   "fastest": 67,
+   "slowest": 92,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "A6370"
+   ],
+   "operators": [
+    "Arriva d.o.o.",
+    "SŽ - Potniški promet, d.o.o."
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "05:40",
+      "05:55",
+      "06:55",
+      "07:55",
+      "08:30",
+      "08:55",
+      "09:30",
+      "09:45",
+      "09:55",
+      "10:30",
+      "10:45",
+      "10:55",
+      "11:30",
+      "11:55",
+      "12:30",
+      "12:55",
+      "13:20",
+      "13:30",
+      "13:55",
+      "14:20",
+      "14:30",
+      "14:55",
+      "15:20",
+      "15:30",
+      "15:55",
+      "16:30",
+      "16:55",
+      "17:30",
+      "17:55",
+      "18:35",
+      "18:55",
+      "19:30",
+      "19:55",
+      "20:55",
+      "21:55"
+     ],
+     "fastest": 61,
+     "slowest": 84,
+     "operators": [
+      "Arriva d.o.o."
+     ],
+     "from": "Ljubljana AP",
+     "to": "Bled"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "04:35",
+      "05:45",
+      "06:30",
+      "06:55",
+      "07:30",
+      "08:37",
+      "09:00",
+      "09:30",
+      "10:00",
+      "10:30",
+      "11:00",
+      "11:30",
+      "11:55",
+      "12:00",
+      "12:30",
+      "13:00",
+      "13:32",
+      "14:00",
+      "14:30",
+      "14:40",
+      "15:00",
+      "15:30",
+      "16:00",
+      "16:30",
+      "17:00",
+      "17:30",
+      "18:00",
+      "18:30",
+      "19:00",
+      "19:30",
+      "20:00",
+      "20:30",
+      "21:30",
+      "22:30"
+     ],
+     "fastest": 58,
+     "slowest": 77,
+     "operators": [
+      "Arriva d.o.o.",
+      "FlixBus-eu"
+     ],
+     "from": "Bled",
+     "to": "Ljubljana AP"
+    }
+   }
+  },
+  "Ljubljana@46.0580,14.5105|Ljubljana|Ljubljana > Celje@46.2290,15.2680|Celje|Celje": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152,
+    "at": true
+   },
+   "to": {
+    "id": "de-DELFI_000007900005",
+    "name": "Celje",
+    "lat": 46.22856,
+    "lon": 15.26798,
+    "at": true
+   },
+   "found": 32,
+   "fastest": 75,
+   "slowest": 128,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "BUS 14006"
+   ],
+   "operators": [
+    "CELEBUS/Nomago",
+    "DB Fernverkehr AG",
+    "MÁV",
+    "Nomago d.o.o.",
+    "SŽ - Potniški promet, d.o.o."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:00",
+      "05:10",
+      "09:10",
+      "09:15",
+      "10:10",
+      "10:50",
+      "13:09",
+      "13:50",
+      "15:15",
+      "15:50",
+      "17:45",
+      "21:10",
+      "22:50"
+     ],
+     "fastest": 77,
+     "slowest": 98,
+     "operators": [
+      "MÁV",
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Ljubljana",
+     "to": "Celje"
+    },
+    "coach": {
+     "times": [
+      "05:35",
+      "06:55",
+      "07:00",
+      "07:10",
+      "08:05",
+      "09:00",
+      "11:00",
+      "12:20",
+      "13:05",
+      "13:45",
+      "14:00",
+      "15:20",
+      "16:15",
+      "17:20",
+      "19:50",
+      "20:10",
+      "21:10"
+     ],
+     "fastest": 68,
+     "slowest": 116,
+     "operators": [
+      "Nomago d.o.o.",
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Ljubljana",
+     "to": "Celje"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "04:25",
+      "05:27",
+      "05:36",
+      "06:35",
+      "07:55",
+      "12:28",
+      "15:26",
+      "16:24",
+      "18:29",
+      "23:31"
+     ],
+     "fastest": 78,
+     "slowest": 99,
+     "operators": [
+      "MÁV Személyszállítási Zrt.",
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Celje",
+     "to": "Ljubljana"
+    },
+    "coach": {
+     "times": [
+      "04:30",
+      "05:20",
+      "05:50",
+      "08:46",
+      "09:10",
+      "10:15",
+      "11:35",
+      "12:10",
+      "12:50",
+      "13:50",
+      "15:15",
+      "16:15",
+      "17:41",
+      "18:15",
+      "21:07"
+     ],
+     "fastest": 67,
+     "slowest": 120,
+     "operators": [
+      "Nomago d.o.o.",
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Celje AP",
+     "to": "Ljubljana AP"
+    }
+   }
+  },
+  "Ljubljana@46.0580,14.5105|Ljubljana|Ljubljana > Nova Gorica AP@45.9560,13.6420|Nova Gorica|Nova Gorica": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152,
+    "at": true
+   },
+   "to": {
+    "id": "si-nap_1127863",
+    "name": "Nova Gorica AP",
+    "lat": 45.95522,
+    "lon": 13.6471,
+    "at": true
+   },
+   "found": 16,
+   "fastest": 111,
+   "slowest": 222,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "N6158"
+   ],
+   "operators": [
+    "Mestni potniški promet Nova Gorica",
+    "Nomago d.o.o.",
+    "SŽ - Potniški promet, d.o.o."
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "05:30",
+      "07:30",
+      "08:30",
+      "09:30",
+      "10:30",
+      "11:30",
+      "12:00",
+      "13:30",
+      "14:30",
+      "15:30",
+      "16:30",
+      "17:30",
+      "18:30",
+      "20:30",
+      "22:15"
+     ],
+     "fastest": 105,
+     "slowest": 148,
+     "operators": [
+      "Nomago d.o.o."
+     ],
+     "from": "Ljubljana AP",
+     "to": "Nova Gorica AP"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "05:00",
+      "06:00",
+      "06:50",
+      "08:30",
+      "09:30",
+      "10:30",
+      "11:30",
+      "13:00",
+      "13:30",
+      "14:30",
+      "15:30",
+      "16:35",
+      "17:30",
+      "19:30"
+     ],
+     "fastest": 106,
+     "slowest": 139,
+     "operators": [
+      "Nomago d.o.o."
+     ],
+     "from": "Nova Gorica AP",
+     "to": "Ljubljana AP"
+    }
+   }
+  },
+  "Ljubljana@46.0580,14.5105|Ljubljana|Ljubljana > Novo mesto@45.8040,15.1610|Novo mesto|Novo mesto": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152,
+    "at": true
+   },
+   "to": {
+    "id": "si-nap_1122849",
+    "name": "Novo mesto",
+    "lat": 45.81084,
+    "lon": 15.15573,
+    "at": true
+   },
+   "found": 22,
+   "fastest": 72,
+   "slowest": 120,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "N0480"
+   ],
+   "operators": [
+    "Nomago d.o.o.",
+    "SŽ - Potniški promet, d.o.o."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:30",
+      "06:45",
+      "09:26",
+      "11:04",
+      "11:45",
+      "12:27",
+      "13:24",
+      "14:10",
+      "14:28",
+      "15:20",
+      "15:47",
+      "16:31",
+      "17:24",
+      "18:58",
+      "20:48"
+     ],
+     "fastest": 84,
+     "slowest": 123,
+     "operators": [
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Ljubljana",
+     "to": "Novo mesto"
+    },
+    "coach": {
+     "times": [
+      "05:55",
+      "07:15",
+      "08:00",
+      "09:00",
+      "10:00",
+      "10:50",
+      "12:00",
+      "12:45",
+      "14:20",
+      "14:40",
+      "15:05",
+      "16:05",
+      "16:10",
+      "17:10",
+      "17:15",
+      "18:10",
+      "18:45",
+      "20:00",
+      "20:40"
+     ],
+     "fastest": 63,
+     "slowest": 99,
+     "operators": [
+      "Nomago d.o.o."
+     ],
+     "from": "Ljubljana AP",
+     "to": "Novo mesto Bršljin"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "03:45",
+      "04:25",
+      "05:03",
+      "05:52",
+      "06:39",
+      "07:08",
+      "08:00",
+      "09:28",
+      "11:08",
+      "13:28",
+      "14:31",
+      "16:03",
+      "18:22",
+      "21:38"
+     ],
+     "fastest": 90,
+     "slowest": 115,
+     "operators": [
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Novo mesto",
+     "to": "Ljubljana"
+    },
+    "coach": {
+     "times": [
+      "04:49",
+      "05:34",
+      "06:04",
+      "06:19",
+      "06:39",
+      "07:34",
+      "08:14",
+      "09:34",
+      "11:34",
+      "13:34",
+      "14:44",
+      "15:44",
+      "16:34",
+      "17:49",
+      "19:34"
+     ],
+     "fastest": 64,
+     "slowest": 65,
+     "operators": [
+      "Nomago d.o.o."
+     ],
+     "from": "Novo mesto Bršljin",
+     "to": "Ljubljana AP"
+    }
+   }
+  },
+  "Ljubljana@46.0580,14.5105|Ljubljana|Ljubljana > Piran@45.5250,13.5670|Piran|Piran": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152,
+    "at": true
+   },
+   "to": {
+    "id": "si-nap_1122645",
+    "name": "Piran",
+    "lat": 45.52483,
+    "lon": 13.56722,
+    "at": true
+   },
+   "found": 18,
+   "fastest": 131,
+   "slowest": 231,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "A8425"
+   ],
+   "operators": [
+    "Arriva d.o.o."
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "06:10",
+      "07:10",
+      "10:10",
+      "13:15",
+      "16:30",
+      "18:10",
+      "19:10"
+     ],
+     "fastest": 125,
+     "slowest": 225,
+     "operators": [
+      "Arriva d.o.o."
+     ],
+     "from": "Ljubljana AP",
+     "to": "Piran"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "04:25",
+      "06:25",
+      "08:25",
+      "10:25",
+      "12:45",
+      "17:25",
+      "18:25"
+     ],
+     "fastest": 124,
+     "slowest": 124,
+     "operators": [
+      "Arriva d.o.o."
+     ],
+     "from": "Piran",
+     "to": "Ljubljana AP"
+    }
+   }
+  },
+  "Ljubljana@46.0580,14.5105|Ljubljana|Ljubljana > Split bus station@43.5040,16.4430|Split|Split": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-82",
+    "name": "Split bus station",
+    "lat": 43.50395,
+    "lon": 16.44304,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 460,
+   "slowest": 615,
+   "transfers": 0,
+   "fastest_transfers": 1,
+   "lines": [
+    "FlixBus N953",
+    "FlixBus 942a"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "OEBB Personenverkehr AG Kundenservice",
+    "SŽ - Potniški promet, d.o.o.",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "05:05",
+      "09:40"
+     ],
+     "fastest": 575,
+     "slowest": 595,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Ljubljana bus station",
+     "to": "Split bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "16:00"
+     ],
+     "fastest": 551,
+     "slowest": 551,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Split bus station",
+     "to": "Ljubljana bus station"
+    }
+   }
+  },
+  "Ljubljana@46.0580,14.5105|Ljubljana|Ljubljana > Trieste Autostazione@45.6580,13.7710|Trieste|Triest": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152,
+    "at": true
+   },
+   "to": {
+    "id": "eu-flixbus_dcbda963-9603-11e6-9066-549f350fcb0c",
+    "name": "Trieste (Autostazione)",
+    "lat": 45.65719,
+    "lon": 13.77083,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 90,
+   "slowest": 567,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus N482"
+   ],
+   "operators": [
+    "Arriva d.o.o.",
+    "FlixBus-eu",
+    "OEBB Personenverkehr AG Kundenservice",
+    "SŽ - Potniški promet, d.o.o.",
+    "TRENITALIA"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "04:10",
+      "09:15",
+      "09:45",
+      "14:35",
+      "16:00",
+      "19:30",
+      "20:40"
+     ],
+     "fastest": 85,
+     "slowest": 105,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Ljubljana bus station",
+     "to": "Trieste (Autostazione)"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "00:40",
+      "02:05",
+      "06:30",
+      "07:35",
+      "08:35",
+      "09:00",
+      "09:35",
+      "11:30",
+      "13:50",
+      "17:05"
+     ],
+     "fastest": 84,
+     "slowest": 99,
+     "operators": [
+      "FlixBus-eu",
+      "UAB Kautra"
+     ],
+     "from": "Trieste (Autostazione)",
+     "to": "Ljubljana bus station"
+    }
+   }
+  },
+  "München Hauptbahnhof@48.1420,11.5520|Munich|München > Rijeka bus station@45.3285,14.4350|Rijeka|Rijeka": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+    "name": "München Hauptbahnhof",
+    "lat": 48.13988,
+    "lon": 11.55749,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-79",
+    "name": "Rijeka Bus Station",
+    "lat": 45.3279,
+    "lon": 14.43698,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 501,
+   "slowest": 766,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus N948"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "DB Regio AG S-Bahn München",
+    "FlixBus-eu",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Straßenbahn München",
+    "SŽ - Potniški promet, d.o.o."
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "03:05",
+      "23:40"
+     ],
+     "fastest": 485,
+     "slowest": 530,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Munich central bus station",
+     "to": "Rijeka bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "22:55"
+     ],
+     "fastest": 490,
+     "slowest": 490,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Rijeka bus station",
+     "to": "Munich central bus station"
+    }
+   }
+  },
+  "München Hauptbahnhof@48.1420,11.5520|Munich|München > Split bus station@43.5040,16.4430|Split|Split": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+    "name": "München Hauptbahnhof",
+    "lat": 48.13988,
+    "lon": 11.55749,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-82",
+    "name": "Split bus station",
+    "lat": 43.50395,
+    "lon": 16.44304,
+    "at": true
+   },
+   "found": 14,
+   "fastest": 835,
+   "slowest": 1001,
+   "transfers": 1,
+   "fastest_transfers": 3,
+   "lines": [
+    "IC 61",
+    "17",
+    "FlixBus N881",
+    "FlixBus 949"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "DB Regio AG S-Bahn München",
+    "FlixBus-eu",
+    "Linz Linien GmbH",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Straßenbahn München"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "03:05",
+      "23:40"
+     ],
+     "fastest": 920,
+     "slowest": 970,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Munich central bus station",
+     "to": "Split bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "16:00"
+     ],
+     "fastest": 905,
+     "slowest": 905,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Split bus station",
+     "to": "Munich central bus station"
+    }
+   }
+  },
+  "München Hauptbahnhof@48.1420,11.5520|Munich|München > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_de:09162:100:11:11",
+    "name": "München Hauptbahnhof",
+    "lat": 48.13988,
+    "lon": 11.55749,
+    "at": true
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "found": 20,
+   "fastest": 511,
+   "slowest": 686,
+   "transfers": 0,
+   "fastest_transfers": 1,
+   "lines": [
+    "FlixBus 900",
+    "2"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "DB Regio AG S-Bahn München",
+    "FlixBus-eu",
+    "HŽ Putnicki prijevoz",
+    "Linz Linien GmbH",
+    "OEBB Personenverkehr AG Kundenservice"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "10:16"
+     ],
+     "fastest": 549,
+     "slowest": 549,
+     "operators": [
+      "DB Fernverkehr AG"
+     ],
+     "from": "München Hbf",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "03:05",
+      "04:05",
+      "08:00",
+      "11:00",
+      "12:35",
+      "15:55",
+      "19:00",
+      "23:00"
+     ],
+     "fastest": 440,
+     "slowest": 545,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Munich central bus station",
+     "to": "Zagreb (Bus Station)"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "08:16"
+     ],
+     "fastest": 564,
+     "slowest": 564,
+     "operators": [
+      "OEBB Personenverkehr AG Kundenservice"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "München Hauptbahnhof"
+    },
+    "coach": {
+     "times": [
+      "07:15",
+      "09:15",
+      "12:15",
+      "16:40",
+      "18:30",
+      "22:30"
+     ],
+     "fastest": 500,
+     "slowest": 530,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Munich central bus station"
+    }
+   }
+  },
+  "Podgorica@42.4320,19.2685|Podgorica|Podgorica > Bar@42.0870,19.1050|Bar|Bar": {
+   "from": {
+    "id": "me-zpcg_8",
+    "name": "Podgorica",
+    "lat": 42.43201,
+    "lon": 19.26941,
+    "at": true
+   },
+   "to": {
+    "id": "me-zpcg_1",
+    "name": "Bar",
+    "lat": 42.08726,
+    "lon": 19.10549,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 62,
+   "slowest": 80,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "6153"
+   ],
+   "operators": [
+    "Ms Tours",
+    "Zejdin Tours",
+    "Željeznički prevoz Crne Gore"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:12",
+      "06:17",
+      "07:55",
+      "09:12",
+      "11:35",
+      "12:55",
+      "15:30",
+      "16:28",
+      "19:36",
+      "22:54"
+     ],
+     "fastest": 59,
+     "slowest": 69,
+     "operators": [
+      "Željeznički prevoz Crne Gore"
+     ],
+     "from": "Podgorica",
+     "to": "Bar"
+    },
+    "coach": {
+     "times": [
+      "09:50",
+      "10:56",
+      "15:15",
+      "17:28",
+      "19:50"
+     ],
+     "fastest": 65,
+     "slowest": 72,
+     "operators": [
+      "Ms Tours",
+      "Zejdin Tours"
+     ],
+     "from": "Podgorica Main Bus Station",
+     "to": "Bar Bus Station"
+    }
+   }
+  },
+  "Rijeka bus station@45.3285,14.4350|Rijeka|Rijeka > Pula bus station@44.8770,13.8545|Pula|Pula": {
+   "from": {
+    "id": "al-ShowMeBus_station-79",
+    "name": "Rijeka Bus Station",
+    "lat": 45.3279,
+    "lon": 14.43698,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-78",
+    "name": "Pula bus station",
+    "lat": 44.87665,
+    "lon": 13.85426,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 93,
+   "slowest": 383,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus 971C"
+   ],
+   "operators": [
+    "FlixBus-eu"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "05:10",
+      "12:30",
+      "15:15",
+      "17:30",
+      "22:20",
+      "23:00"
+     ],
+     "fastest": 85,
+     "slowest": 90,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Rijeka bus station",
+     "to": "Pula bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "04:45",
+      "06:30",
+      "13:00",
+      "15:45",
+      "17:30",
+      "21:30"
+     ],
+     "fastest": 85,
+     "slowest": 145,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Pula bus station",
+     "to": "Rijeka bus station"
+    }
+   }
+  },
+  "Rijeka bus station@45.3285,14.4350|Rijeka|Rijeka > Zadar bus station@44.1055,15.2420|Zadar|Zadar": {
+   "from": {
+    "id": "al-ShowMeBus_station-79",
+    "name": "Rijeka Bus Station",
+    "lat": 45.3279,
+    "lon": 14.43698,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-84",
+    "name": "Zadar bus station",
+    "lat": 44.10582,
+    "lon": 15.24159,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 214,
+   "slowest": 409,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus N947"
+   ],
+   "operators": [
+    "FlixBus-eu"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "08:15",
+      "12:00",
+      "14:30"
+     ],
+     "fastest": 210,
+     "slowest": 260,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Rijeka bus station",
+     "to": "Zadar bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "07:30",
+      "19:00"
+     ],
+     "fastest": 230,
+     "slowest": 255,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zadar bus station",
+     "to": "Rijeka bus station"
+    }
+   }
+  },
+  "Sarajevo@43.8595,18.3980|Sarajevo|Sarajevo > Mostar@43.3480,17.8130|Mostar|Mostar": {
+   "from": {
+    "id": "ba-ZFBiH_SARA",
+    "name": "Sarajevo",
+    "lat": 43.86046,
+    "lon": 18.39895,
+    "at": true
+   },
+   "to": {
+    "id": "ba-ZFBiH_MOST",
+    "name": "Mostar",
+    "lat": 43.349,
+    "lon": 17.81389,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 120,
+   "slowest": 1118,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "B 723"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Mostar Bus",
+    "Turistička agencija Li-Bus d.o.o.",
+    "Željeznice FBiH d.o.o."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:15",
+      "16:46"
+     ],
+     "fastest": 118,
+     "slowest": 122,
+     "operators": [
+      "Željeznice FBiH d.o.o."
+     ],
+     "from": "Sarajevo",
+     "to": "Mostar"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "06:33",
+      "17:09"
+     ],
+     "fastest": 118,
+     "slowest": 122,
+     "operators": [
+      "Željeznice FBiH d.o.o."
+     ],
+     "from": "Mostar",
+     "to": "Sarajevo"
+    }
+   }
+  },
+  "Sofia Central Bus Station@42.7120,23.3210|Sofia|Sofia > Skopje Central Bus Station@41.9905,21.4460|Skopje|Skopje": {
+   "from": {
+    "id": "al-ShowMeBus_station-181",
+    "name": "Sofia Central Bus Station",
+    "lat": 42.71034,
+    "lon": 23.32323,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-228",
+    "name": "Skopje Central Bus Station",
+    "lat": 41.99084,
+    "lon": 21.4455,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 242,
+   "slowest": 242,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "Sofia to Skopje"
+   ],
+   "operators": [
+    "Kaleia"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "07:00",
+      "17:30"
+     ],
+     "fastest": 240,
+     "slowest": 240,
+     "operators": [
+      "Kaleia"
+     ],
+     "from": "Sofia Central Bus Station",
+     "to": "Skopje Central Bus Station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "07:00",
+      "17:30"
+     ],
+     "fastest": 360,
+     "slowest": 360,
+     "operators": [
+      "Kaleia"
+     ],
+     "from": "Skopje Central Bus Station",
+     "to": "Sofia Central Bus Station"
+    }
+   }
+  },
+  "Sofia Central Bus Station@42.7120,23.3210|Sofia|Sofia > Благоевград@42.0135,23.0860|Blagoevgrad|Blagoewgrad": {
+   "from": {
+    "id": "al-ShowMeBus_station-181",
+    "name": "Sofia Central Bus Station",
+    "lat": 42.71034,
+    "lon": 23.32323,
+    "at": true
+   },
+   "to": {
+    "id": "bg-bdz_560409",
+    "name": "Благоевград",
+    "lat": 42.01359,
+    "lon": 23.08511,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 132,
+   "slowest": 189,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "ЕВ 503"
+   ],
+   "operators": [
+    "БДЖ – Пътнически превози"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:24",
+      "07:35",
+      "10:20",
+      "12:35",
+      "15:35",
+      "16:36",
+      "18:20",
+      "19:33"
+     ],
+     "fastest": 124,
+     "slowest": 181,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "София",
+     "to": "Благоевград"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "05:05",
+      "07:59",
+      "09:35",
+      "10:46",
+      "12:42",
+      "14:20",
+      "15:32",
+      "19:34"
+     ],
+     "fastest": 122,
+     "slowest": 180,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Благоевград",
+     "to": "София"
+    }
+   }
+  },
+  "Sofia Central Bus Station@42.7120,23.3210|Sofia|Sofia > Плевен@43.4210,24.6140|Pleven|Plewen": {
+   "from": {
+    "id": "al-ShowMeBus_station-181",
+    "name": "Sofia Central Bus Station",
+    "lat": 42.71034,
+    "lon": 23.32323,
+    "at": true
+   },
+   "to": {
+    "id": "bg-bdz_270306",
+    "name": "Плевен",
+    "lat": 43.42085,
+    "lon": 24.61447,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 164,
+   "slowest": 561,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "БВ 2631"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "БДЖ – Пътнически превози",
+    "Център за градска мобилност"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "09:00",
+      "20:20",
+      "23:15"
+     ],
+     "fastest": 156,
+     "slowest": 178,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "София",
+     "to": "Плевен"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "02:56",
+      "14:10",
+      "17:52",
+      "19:42"
+     ],
+     "fastest": 148,
+     "slowest": 170,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Плевен",
+     "to": "София"
+    }
+   }
+  },
+  "Sofia Central Bus Station@42.7120,23.3210|Sofia|Sofia > Русе@43.8330,25.9560|Ruse|Russe": {
+   "from": {
+    "id": "al-ShowMeBus_station-181",
+    "name": "Sofia Central Bus Station",
+    "lat": 42.71034,
+    "lon": 23.32323,
+    "at": true
+   },
+   "to": {
+    "id": "bg-bdz_490003",
+    "name": "Русе",
+    "lat": 43.83314,
+    "lon": 25.95583,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 317,
+   "slowest": 502,
+   "transfers": 0,
+   "fastest_transfers": 1,
+   "lines": [
+    "FlixBus N980",
+    "ПВ 40131"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "БДЖ – Пътнически превози",
+    "Център за градска мобилност"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "20:20"
+     ],
+     "fastest": 361,
+     "slowest": 361,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "София",
+     "to": "Русе"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "14:30"
+     ],
+     "fastest": 367,
+     "slowest": 367,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Русе",
+     "to": "София"
+    }
+   }
+  },
+  "Sofia Central Bus Station@42.7120,23.3210|Sofia|Sofia > Стара Загора@42.4160,25.6290|Stara Zagora|Stara Sagora": {
+   "from": {
+    "id": "al-ShowMeBus_station-181",
+    "name": "Sofia Central Bus Station",
+    "lat": 42.71034,
+    "lon": 23.32323,
+    "at": true
+   },
+   "to": {
+    "id": "bg-bdz_480103",
+    "name": "Стара Загора",
+    "lat": 42.4162,
+    "lon": 25.62944,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 266,
+   "slowest": 365,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "ЕВ 803"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "FlixBus-tr",
+    "БДЖ – Пътнически превози",
+    "Център за градска мобилност"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:35",
+      "15:50",
+      "20:45",
+      "22:50"
+     ],
+     "fastest": 256,
+     "slowest": 320,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "София",
+     "to": "Стара Загора"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "01:21",
+      "10:05",
+      "18:13"
+     ],
+     "fastest": 258,
+     "slowest": 328,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Стара Загора",
+     "to": "София"
+    }
+   }
+  },
+  "Split bus station@43.5040,16.4430|Split|Split > Zadar bus station@44.1055,15.2420|Zadar|Zadar": {
+   "from": {
+    "id": "al-ShowMeBus_station-82",
+    "name": "Split bus station",
+    "lat": 43.50395,
+    "lon": 16.44304,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-84",
+    "name": "Zadar bus station",
+    "lat": 44.10582,
+    "lon": 15.24159,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 159,
+   "slowest": 766,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus N896"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "HŽ Putnicki prijevoz"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "06:00",
+      "09:30",
+      "14:00",
+      "16:00",
+      "19:00"
+     ],
+     "fastest": 155,
+     "slowest": 220,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Split bus station",
+     "to": "Zadar bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "05:30",
+      "09:00",
+      "12:15",
+      "15:35"
+     ],
+     "fastest": 155,
+     "slowest": 220,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zadar bus station",
+     "to": "Split bus station"
+    }
+   }
+  },
+  "Timișoara Nord@45.7500,21.2070|Timișoara|Timișoara > Arad@46.1900,21.3250|Arad|Arad": {
+   "from": {
+    "id": "hu-mav_1:005311906",
+    "name": "Timişoara Nord",
+    "lat": 45.75056,
+    "lon": 21.2075,
+    "at": true
+   },
+   "to": {
+    "id": "hu-mav_1:005321834",
+    "name": "Arad",
+    "lat": 46.18889,
+    "lon": 21.32417,
+    "at": true
+   },
+   "found": 16,
+   "fastest": 79,
+   "slowest": 154,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "InterCity 78"
+   ],
+   "operators": [
+    "CFR Călători",
+    "InterRegional Călători",
+    "MÁV Személyszállítási Zrt.",
+    "Regio Călători"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:05",
+      "05:26",
+      "06:31",
+      "06:37",
+      "06:42",
+      "08:26",
+      "08:31",
+      "09:20",
+      "10:39",
+      "12:46",
+      "13:30",
+      "14:06",
+      "14:58",
+      "15:04",
+      "15:43",
+      "16:30",
+      "16:35",
+      "17:22",
+      "18:25",
+      "20:01",
+      "20:38",
+      "23:25"
+     ],
+     "fastest": 77,
+     "slowest": 148,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "InterRegional Călători",
+      "MÁV Személyszállítási Zrt.",
+      "Regio Călători"
+     ],
+     "from": "Timișoara Nord",
+     "to": "Arad"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "02:09",
+      "04:37",
+      "05:05",
+      "05:22",
+      "05:47",
+      "06:50",
+      "07:25",
+      "09:01",
+      "10:10",
+      "11:28",
+      "12:35",
+      "13:48",
+      "14:32",
+      "14:45",
+      "15:30",
+      "16:25",
+      "18:04",
+      "19:10",
+      "20:04",
+      "20:09",
+      "21:13",
+      "23:06"
+     ],
+     "fastest": 73,
+     "slowest": 155,
+     "operators": [
+      "Astra Trans Carpatic",
+      "CFR Călători",
+      "InterRegional Călători",
+      "MÁV Személyszállítási Zrt.",
+      "Regio Călători"
+     ],
+     "from": "Arad",
+     "to": "Timișoara Nord"
+    }
+   }
+  },
+  "Trieste Autostazione@45.6580,13.7710|Trieste|Triest > Rijeka bus station@45.3285,14.4350|Rijeka|Rijeka": {
+   "from": {
+    "id": "eu-flixbus_dcbda963-9603-11e6-9066-549f350fcb0c",
+    "name": "Trieste (Autostazione)",
+    "lat": 45.65719,
+    "lon": 13.77083,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-79",
+    "name": "Rijeka Bus Station",
+    "lat": 45.3279,
+    "lon": 14.43698,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 72,
+   "slowest": 532,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus N544"
+   ],
+   "operators": [
+    "Arriva d.o.o.",
+    "FlixBus-eu",
+    "Nomago d.o.o.",
+    "SŽ - Potniški promet, d.o.o.",
+    "UAB Kautra"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "07:10",
+      "12:20",
+      "16:20",
+      "19:15"
+     ],
+     "fastest": 70,
+     "slowest": 120,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Trieste (Autostazione)",
+     "to": "Rijeka bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "07:25",
+      "16:30",
+      "21:00"
+     ],
+     "fastest": 100,
+     "slowest": 110,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Rijeka bus station",
+     "to": "Trieste (Autostazione)"
+    }
+   }
+  },
+  "Trieste Autostazione@45.6580,13.7710|Trieste|Triest > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
+   "from": {
+    "id": "eu-flixbus_dcbda963-9603-11e6-9066-549f350fcb0c",
+    "name": "Trieste (Autostazione)",
+    "lat": 45.65719,
+    "lon": 13.77083,
+    "at": true
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "found": 12,
+   "fastest": 220,
+   "slowest": 888,
+   "transfers": 1,
+   "fastest_transfers": 1,
+   "lines": [
+    "FlixBus N544",
+    "6"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "FlixBus-eu",
+    "HŽ Putnicki prijevoz",
+    "OEBB Personenverkehr AG Kundenservice",
+    "TRENITALIA",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "06:30",
+      "09:00",
+      "12:20",
+      "17:05"
+     ],
+     "fastest": 210,
+     "slowest": 235,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Trieste (Autostazione)",
+     "to": "Zagreb (Bus Station)"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "07:30",
+      "14:05",
+      "18:00"
+     ],
+     "fastest": 240,
+     "slowest": 245,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Trieste (Autostazione)"
+    }
+   }
+  },
+  "Venezia Mestre@45.4820,12.2320|Venice|Venedig > Ljubljana@46.0580,14.5105|Ljubljana|Ljubljana": {
+   "from": {
+    "id": "de-DELFI_000008300093",
+    "name": "Venezia Mestre",
+    "lat": 45.48191,
+    "lon": 12.2319,
+    "at": true
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 221,
+   "slowest": 572,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus 907"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Schweizerische Bundesbahnen",
+    "SŽ - Potniški promet, d.o.o.",
+    "TRENITALIA",
+    "Trenitalia"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "06:40",
+      "07:35",
+      "09:30",
+      "11:50",
+      "14:15"
+     ],
+     "fastest": 210,
+     "slowest": 265,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Venice Mestre (Stazione FS)",
+     "to": "Ljubljana bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "04:10",
+      "09:45",
+      "14:35",
+      "16:00",
+      "20:40"
+     ],
+     "fastest": 195,
+     "slowest": 280,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Ljubljana bus station",
+     "to": "Venice Mestre (Stazione FS)"
+    }
+   }
+  },
+  "Venezia Mestre@45.4820,12.2320|Venice|Venedig > Zagreb Glavni kolodvor|Zagreb|Zagreb": {
+   "from": {
+    "id": "de-DELFI_000008300093",
+    "name": "Venezia Mestre",
+    "lat": 45.48191,
+    "lon": 12.2319,
+    "at": true
+   },
+   "to": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "found": 15,
+   "fastest": 351,
+   "slowest": 1044,
+   "transfers": 1,
+   "fastest_transfers": 2,
+   "lines": [
+    "FR 9707",
+    "FlixBus N544",
+    "6"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "FlixBus-eu",
+    "HŽ Putnicki prijevoz",
+    "OEBB Personenverkehr AG Kundenservice",
+    "SŽ - Potniški promet, d.o.o.",
+    "TRENITALIA"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "06:40",
+      "09:15",
+      "14:15"
+     ],
+     "fastest": 370,
+     "slowest": 405,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Venice Mestre (Stazione FS)",
+     "to": "Zagreb (Bus Station)"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "07:30",
+      "14:05",
+      "18:00"
+     ],
+     "fastest": 405,
+     "slowest": 420,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Venice Mestre (Stazione FS)"
+    }
+   }
+  },
+  "Wien Hauptbahnhof@48.1855,16.3790|Vienna|Wien > Pula bus station@44.8770,13.8545|Pula|Pula": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hauptbahnhof",
+    "lat": 48.18519,
+    "lon": 16.37641,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-78",
+    "name": "Pula bus station",
+    "lat": 44.87665,
+    "lon": 13.85426,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 567,
+   "slowest": 1098,
+   "transfers": 1,
+   "fastest_transfers": 3,
+   "lines": [
+    "S80",
+    "U3",
+    "FlixBus 903",
+    "FlixBus 971A"
+   ],
+   "operators": [
+    "Arriva d.o.o.",
+    "FlixBus-eu",
+    "MÁV Személyszállítási Zrt.",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Schweizerische Bundesbahnen",
+    "Wiener Linien GmbH & Co KG"
+   ],
+   "direct": {}
+  },
+  "Wien Hauptbahnhof@48.1855,16.3790|Vienna|Wien > Rijeka bus station@45.3285,14.4350|Rijeka|Rijeka": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hauptbahnhof",
+    "lat": 48.18519,
+    "lon": 16.37641,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-79",
+    "name": "Rijeka Bus Station",
+    "lat": 45.3279,
+    "lon": 14.43698,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 466,
+   "slowest": 799,
+   "transfers": 1,
+   "fastest_transfers": 3,
+   "lines": [
+    "S80",
+    "U3",
+    "FlixBus 903",
+    "FlixBus 971A"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Graz Linien",
+    "MÁV Személyszállítási Zrt.",
+    "OEBB Personenverkehr AG Kundenservice",
+    "Salzburg AG (OBus)",
+    "SŽ - Potniški promet, d.o.o."
+   ],
+   "direct": {}
+  },
+  "Wien Hauptbahnhof@48.1855,16.3790|Vienna|Wien > Split bus station@43.5040,16.4430|Split|Split": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hauptbahnhof",
+    "lat": 48.18519,
+    "lon": 16.37641,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-82",
+    "name": "Split bus station",
+    "lat": 43.50395,
+    "lon": 16.44304,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 647,
+   "slowest": 1234,
+   "transfers": 1,
+   "fastest_transfers": 1,
+   "lines": [
+    "FlixBus 885",
+    "FlixBus N973"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Graz Linien",
+    "MÁV Személyszállítási Zrt.",
+    "OEBB Personenverkehr AG Kundenservice",
+    "SŽ - Potniški promet, d.o.o.",
+    "Wiener Linien GmbH & Co KG"
+   ],
+   "direct": {}
+  },
+  "Wien Hauptbahnhof@48.1855,16.3790|Vienna|Wien > Zadar bus station@44.1055,15.2420|Zadar|Zadar": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_Pat:49:1349",
+    "name": "Wien Hauptbahnhof",
+    "lat": 48.18519,
+    "lon": 16.37641,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-84",
+    "name": "Zadar bus station",
+    "lat": 44.10582,
+    "lon": 15.24159,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 559,
+   "slowest": 1056,
+   "transfers": 1,
+   "fastest_transfers": 1,
+   "lines": [
+    "FlixBus 885",
+    "FlixBus 928"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Graz Linien",
+    "MÁV Személyszállítási Zrt.",
+    "OEBB Personenverkehr AG Kundenservice",
+    "SŽ - Potniški promet, d.o.o.",
+    "Wiener Linien GmbH & Co KG"
+   ],
+   "direct": {}
+  },
+  "Zagreb Glavni kolodvor|Zagreb|Zagreb > Dubrovnik bus station@42.6630,18.0830|Dubrovnik|Dubrovnik": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-205",
+    "name": "Dubrovnik Bus Station",
+    "lat": 42.66283,
+    "lon": 18.08337,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 569,
+   "slowest": 677,
+   "transfers": 1,
+   "fastest_transfers": 1,
+   "lines": [
+    "6",
+    "FlixBus 942a"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "07:00",
+      "10:15",
+      "13:25",
+      "21:00",
+      "23:55"
+     ],
+     "fastest": 555,
+     "slowest": 585,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Dubrovnik bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "03:30",
+      "08:30",
+      "12:30",
+      "18:00",
+      "21:00"
+     ],
+     "fastest": 560,
+     "slowest": 615,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Dubrovnik bus station",
+     "to": "Zagreb (Bus Station)"
+    }
+   }
+  },
+  "Zagreb Glavni kolodvor|Zagreb|Zagreb > Karlovac@45.4950,15.5480|Karlovac|Karlovac": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "to": {
+    "id": "hr-hz_i-o793",
+    "name": "Karlovac",
+    "lat": 45.50012,
+    "lon": 15.54491,
+    "at": true
+   },
+   "found": 18,
+   "fastest": 67,
+   "slowest": 95,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "523"
+   ],
+   "operators": [
+    "Autotransport Karlovac",
+    "FlixBus-eu",
+    "HŽ Putnicki prijevoz",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:49",
+      "06:51",
+      "07:22",
+      "08:58",
+      "09:35",
+      "11:14",
+      "13:10",
+      "14:40",
+      "15:32",
+      "15:42",
+      "16:21",
+      "16:52",
+      "17:36",
+      "18:29",
+      "19:59",
+      "20:38",
+      "21:25",
+      "22:46"
+     ],
+     "fastest": 66,
+     "slowest": 92,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Karlovac"
+    },
+    "coach": {
+     "times": [
+      "07:00",
+      "08:00",
+      "11:00",
+      "12:30",
+      "14:30",
+      "21:00"
+     ],
+     "fastest": 40,
+     "slowest": 55,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Karlovac (Bus Station)"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "04:00",
+      "05:00",
+      "05:33",
+      "05:58",
+      "06:49",
+      "07:23",
+      "08:50",
+      "09:43",
+      "11:20",
+      "13:17",
+      "15:26",
+      "16:59",
+      "17:05",
+      "19:17",
+      "20:15",
+      "21:27"
+     ],
+     "fastest": 66,
+     "slowest": 83,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Karlovac",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "05:50",
+      "08:45",
+      "14:05",
+      "17:05",
+      "18:25"
+     ],
+     "fastest": 40,
+     "slowest": 70,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Karlovac (Bus Station)",
+     "to": "Zagreb (Bus Station)"
+    }
+   }
+  },
+  "Zagreb Glavni kolodvor|Zagreb|Zagreb > Pula bus station@44.8770,13.8545|Pula|Pula": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-78",
+    "name": "Pula bus station",
+    "lat": 44.87665,
+    "lon": 13.85426,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 241,
+   "slowest": 353,
+   "transfers": 1,
+   "fastest_transfers": 1,
+   "lines": [
+    "2",
+    "FlixBus 971"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "02:00",
+      "10:00",
+      "13:00",
+      "15:00",
+      "19:45",
+      "20:30"
+     ],
+     "fastest": 225,
+     "slowest": 310,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Pula bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "04:45",
+      "06:30",
+      "13:00",
+      "15:45",
+      "17:30",
+      "20:30"
+     ],
+     "fastest": 240,
+     "slowest": 330,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Pula bus station",
+     "to": "Zagreb (Bus Station)"
+    }
+   }
+  },
+  "Zagreb Glavni kolodvor|Zagreb|Zagreb > Slavonski Brod@45.1635,18.0105|Slavonski Brod|Slavonski Brod": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "to": {
+    "id": "hr-hz_i-o564",
+    "name": "Slavonski Brod",
+    "lat": 45.16362,
+    "lon": 18.01118,
+    "at": true
+   },
+   "found": 22,
+   "fastest": 149,
+   "slowest": 250,
+   "transfers": 0,
+   "fastest_transfers": 1,
+   "lines": [
+    "2",
+    "FlixBus 883"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "HŽ Putnicki prijevoz",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "04:38",
+      "06:15",
+      "07:36",
+      "10:02",
+      "13:07",
+      "14:39",
+      "15:28",
+      "15:50",
+      "18:05",
+      "18:17",
+      "19:13",
+      "21:36"
+     ],
+     "fastest": 202,
+     "slowest": 249,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Slavonski Brod"
+    },
+    "coach": {
+     "times": [
+      "02:00",
+      "04:15",
+      "07:00",
+      "10:30",
+      "11:00",
+      "12:00",
+      "14:30",
+      "15:00",
+      "15:30",
+      "16:00",
+      "16:30",
+      "17:30",
+      "18:45",
+      "19:00"
+     ],
+     "fastest": 135,
+     "slowest": 160,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Slavonski Brod bus station"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "03:08",
+      "04:11",
+      "06:19",
+      "07:22",
+      "09:05",
+      "09:14",
+      "10:06",
+      "12:29",
+      "12:33",
+      "13:51",
+      "15:20",
+      "16:40",
+      "18:05"
+     ],
+     "fastest": 203,
+     "slowest": 281,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Slavonski Brod",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "05:00",
+      "06:50",
+      "07:45",
+      "09:15",
+      "10:00",
+      "11:15",
+      "12:45",
+      "13:55",
+      "14:30",
+      "15:00",
+      "15:30",
+      "17:00",
+      "17:55",
+      "19:30",
+      "20:30",
+      "23:30"
+     ],
+     "fastest": 135,
+     "slowest": 185,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Slavonski Brod bus station",
+     "to": "Zagreb (Bus Station)"
+    }
+   }
+  },
+  "Zagreb Glavni kolodvor|Zagreb|Zagreb > Vinkovci@45.3000,18.8030|Vinkovci|Vinkovci": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "to": {
+    "id": "hr-hz_i-o412",
+    "name": "Vinkovci",
+    "lat": 45.3004,
+    "lon": 18.80281,
+    "at": true
+   },
+   "found": 19,
+   "fastest": 209,
+   "slowest": 320,
+   "transfers": 0,
+   "fastest_transfers": 2,
+   "lines": [
+    "6",
+    "FlixBus 1875",
+    "745"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "HŽ Putnicki prijevoz",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "06:15",
+      "07:36",
+      "10:02",
+      "13:07",
+      "15:28",
+      "15:50",
+      "18:05",
+      "19:13",
+      "21:36"
+     ],
+     "fastest": 253,
+     "slowest": 305,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Vinkovci"
+    },
+    "coach": {
+     "times": [
+      "02:00",
+      "04:15",
+      "10:30",
+      "14:30",
+      "16:30",
+      "19:00"
+     ],
+     "fastest": 245,
+     "slowest": 300,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Vinkovci bus station"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "02:12",
+      "03:14",
+      "05:27",
+      "06:21",
+      "08:17",
+      "09:05",
+      "11:40",
+      "11:45",
+      "14:14",
+      "15:44",
+      "17:08"
+     ],
+     "fastest": 251,
+     "slowest": 389,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Vinkovci",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "04:30",
+      "06:00",
+      "08:00",
+      "10:05",
+      "13:00",
+      "14:00",
+      "21:25"
+     ],
+     "fastest": 250,
+     "slowest": 355,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Vinkovci bus station",
+     "to": "Zagreb (Bus Station)"
+    }
+   }
+  },
+  "Zagreb Glavni kolodvor|Zagreb|Zagreb > Zadar bus station@44.1055,15.2420|Zadar|Zadar": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-84",
+    "name": "Zadar bus station",
+    "lat": 44.10582,
+    "lon": 15.24159,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 222,
+   "slowest": 254,
+   "transfers": 1,
+   "fastest_transfers": 1,
+   "lines": [
+    "6",
+    "FlixBus 952"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "02:00",
+      "07:00",
+      "08:30",
+      "10:00",
+      "12:00",
+      "13:00",
+      "14:30",
+      "16:00",
+      "18:00",
+      "19:00"
+     ],
+     "fastest": 210,
+     "slowest": 220,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Zadar bus station"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "07:00",
+      "08:30",
+      "09:30",
+      "09:45",
+      "11:30",
+      "12:30",
+      "14:30",
+      "16:25",
+      "18:00",
+      "22:00"
+     ],
+     "fastest": 210,
+     "slowest": 225,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zadar bus station",
+     "to": "Zagreb (Bus Station)"
+    }
+   }
+  },
+  "Zagreb Glavni kolodvor|Zagreb|Zagreb > Šibenik@43.7310,15.8970|Šibenik|Šibenik": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "to": {
+    "id": "hr-hz_i-o972",
+    "name": "Šibenik",
+    "lat": 43.73,
+    "lon": 15.89794,
+    "at": true
+   },
+   "found": 13,
+   "fastest": 274,
+   "slowest": 555,
+   "transfers": 1,
+   "fastest_transfers": 1,
+   "lines": [
+    "6",
+    "FlixBus 923"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "07:00",
+      "08:30",
+      "09:30",
+      "12:30",
+      "14:00",
+      "16:00",
+      "18:30"
+     ],
+     "fastest": 255,
+     "slowest": 300,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Šibenik (Bus Station)"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "06:00",
+      "07:30",
+      "08:00",
+      "09:00",
+      "13:15",
+      "15:00",
+      "16:00",
+      "18:45"
+     ],
+     "fastest": 255,
+     "slowest": 315,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Šibenik (Bus Station)",
+     "to": "Zagreb (Bus Station)"
+    }
+   }
+  },
+  "Пловдив@42.1340,24.7410|Plovdiv|Plowdiw > Бургас@42.4910,27.4720|Burgas|Burgas": {
+   "from": {
+    "id": "bg-bdz_180000",
+    "name": "Пловдив",
+    "lat": 42.13436,
+    "lon": 24.7414,
+    "at": true
+   },
+   "to": {
+    "id": "bg-bdz_830208",
+    "name": "Бургас",
+    "lat": 42.49091,
+    "lon": 27.47264,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 207,
+   "slowest": 422,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "ЕВ 803"
+   ],
+   "operators": [
+    "БДЖ – Пътнически превози"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "02:02",
+      "09:22",
+      "16:08",
+      "18:30"
+     ],
+     "fastest": 205,
+     "slowest": 250,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Пловдив",
+     "to": "Бургас"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "06:50",
+      "08:20",
+      "15:50",
+      "22:55"
+     ],
+     "fastest": 197,
+     "slowest": 252,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Бургас",
+     "to": "Пловдив"
+    }
+   }
+  },
+  "Пловдив@42.1340,24.7410|Plovdiv|Plowdiw > Варна@43.1980,27.9120|Varna|Warna": {
+   "from": {
+    "id": "bg-bdz_180000",
+    "name": "Пловдив",
+    "lat": 42.13436,
+    "lon": 24.7414,
+    "at": true
+   },
+   "to": {
+    "id": "bg-bdz_290304",
+    "name": "Варна",
+    "lat": 43.19834,
+    "lon": 27.91199,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 317,
+   "slowest": 542,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "БВ 8631"
+   ],
+   "operators": [
+    "БДЖ – Пътнически превози"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "07:15",
+      "08:20",
+      "13:08",
+      "23:55"
+     ],
+     "fastest": 315,
+     "slowest": 342,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Пловдив",
+     "to": "Варна"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "08:45",
+      "14:05",
+      "16:20",
+      "23:40"
+     ],
+     "fastest": 330,
+     "slowest": 368,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Варна",
+     "to": "Пловдив"
+    }
+   }
+  },
+  "Пловдив@42.1340,24.7410|Plovdiv|Plowdiw > Стара Загора@42.4160,25.6290|Stara Zagora|Stara Sagora": {
+   "from": {
+    "id": "bg-bdz_180000",
+    "name": "Пловдив",
+    "lat": 42.13436,
+    "lon": 24.7414,
+    "at": true
+   },
+   "to": {
+    "id": "bg-bdz_480103",
+    "name": "Стара Загора",
+    "lat": 42.4162,
+    "lon": 25.62944,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 93,
+   "slowest": 132,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "ЕВ 303"
+   ],
+   "operators": [
+    "БДЖ – Пътнически превози"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "02:02",
+      "05:05",
+      "07:15",
+      "08:20",
+      "09:22",
+      "10:15",
+      "13:08",
+      "14:15",
+      "16:08",
+      "18:30",
+      "19:25",
+      "20:30",
+      "23:55"
+     ],
+     "fastest": 91,
+     "slowest": 130,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Пловдив",
+     "to": "Стара Загора"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "01:21",
+      "03:21",
+      "04:30",
+      "06:33",
+      "08:48",
+      "10:05",
+      "11:01",
+      "12:36",
+      "15:33",
+      "17:38",
+      "18:13",
+      "18:58",
+      "20:14"
+     ],
+     "fastest": 92,
+     "slowest": 147,
+     "operators": [
+      "БДЖ – Пътнически превози"
+     ],
+     "from": "Стара Загора",
+     "to": "Пловдив"
+    }
+   }
+  },
+  "Beograd Centar@44.7950,20.4550|Belgrade|Belgrad > Bar@42.0870,19.1050|Bar|Bar": {
+   "from": {
+    "id": "me-zpcg_31",
+    "name": "Beograd Centar",
+    "lat": 44.79363,
+    "lon": 20.45313,
+    "at": true
+   },
+   "to": {
+    "id": "me-zpcg_1",
+    "name": "Bar",
+    "lat": 42.08726,
+    "lon": 19.10549,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 676,
+   "slowest": 1199,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "433"
+   ],
+   "operators": [
+    "Adio Tours",
+    "Auloni Tours",
+    "Beograd Plus - Sekretarijat za javni prevoz Gradska uprava Grada Beograda",
+    "Erhan Trans",
+    "Jadran Express",
+    "Vetoni Tourist"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "20:09"
+     ],
+     "fastest": 674,
+     "slowest": 674,
+     "operators": [
+      "Željeznički prevoz Crne Gore"
+     ],
+     "from": "Beograd Centar",
+     "to": "Bar"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "20:10"
+     ],
+     "fastest": 667,
+     "slowest": 667,
+     "operators": [
+      "Željeznički prevoz Crne Gore"
+     ],
+     "from": "Bar",
+     "to": "Beograd Centar"
+    }
+   }
+  },
+  "Cluj-Napoca@46.7850,23.5860|Cluj-Napoca|Cluj-Napoca > Brașov@45.6605,25.6130|Brașov|Brașov": {
+   "from": {
+    "id": "hu-mav_1:005332015",
+    "name": "Cluj Napoca",
+    "lat": 46.785,
+    "lon": 23.58722,
+    "at": true
+   },
+   "to": {
+    "id": "hu-mav_1:005330691",
+    "name": "Brașov",
+    "lat": 45.66195,
+    "lon": 25.61361,
+    "at": true
+   },
+   "found": 13,
+   "fastest": 345,
+   "slowest": 489,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IC 532"
+   ],
+   "operators": [
+    "CFR Călători",
+    "CTP Cluj",
+    "FlixBus-eu",
+    "InterRegional Călători",
+    "MÁV Személyszállítási Zrt.",
+    "RATBV S.A."
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "05:13",
+      "05:20",
+      "06:25",
+      "08:48",
+      "09:42",
+      "10:23",
+      "11:45",
+      "14:23",
+      "15:20",
+      "20:36",
+      "21:08"
+     ],
+     "fastest": 336,
+     "slowest": 480,
+     "operators": [
+      "CFR Călători",
+      "InterRegional Călători",
+      "Transferoviar Calatori"
+     ],
+     "from": "Cluj Napoca",
+     "to": "Brașov"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "00:59",
+      "07:01",
+      "08:03",
+      "08:57",
+      "11:41",
+      "13:12",
+      "15:12",
+      "15:21",
+      "16:06",
+      "18:12"
+     ],
+     "fastest": 340,
+     "slowest": 463,
+     "operators": [
+      "CFR Călători",
+      "InterRegional Călători",
+      "Transferoviar Calatori"
+     ],
+     "from": "Brașov",
+     "to": "Cluj Napoca"
+    }
+   }
+  },
+  "Cluj-Napoca@46.7850,23.5860|Cluj-Napoca|Cluj-Napoca > Oradea@47.0700,21.9360|Oradea|Oradea": {
+   "from": {
+    "id": "hu-mav_1:005332015",
+    "name": "Cluj Napoca",
+    "lat": 46.785,
+    "lon": 23.58722,
+    "at": true
+   },
+   "to": {
+    "id": "ro-railway_32663",
+    "name": "Oradea",
+    "lat": 47.07006,
+    "lon": 21.93618,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 233,
+   "slowest": 300,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "IR Auto1539"
+   ],
+   "operators": [
+    "CFR Călători",
+    "CTP Cluj",
+    "FlixBus-eu",
+    "InterRegional Călători",
+    "S.C. OTL S.A.",
+    "Transferoviar Calatori"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "02:00",
+      "05:30",
+      "07:00",
+      "07:30",
+      "09:00",
+      "13:00",
+      "13:30",
+      "15:30",
+      "16:40",
+      "17:00",
+      "17:55"
+     ],
+     "fastest": 230,
+     "slowest": 265,
+     "operators": [
+      "CFR Călători",
+      "InterRegional Călători",
+      "Transferoviar Calatori"
+     ],
+     "from": "Cluj Napoca",
+     "to": "Oradea"
+    }
+   },
+   "back": {
+    "coach": {
+     "times": [
+      "02:00",
+      "04:00",
+      "05:30",
+      "07:30",
+      "12:00",
+      "14:30",
+      "15:00",
+      "15:30",
+      "16:30",
+      "17:30",
+      "18:55"
+     ],
+     "fastest": 230,
+     "slowest": 267,
+     "operators": [
+      "CFR Călători",
+      "InterRegional Călători",
+      "Transferoviar Calatori"
+     ],
+     "from": "Oradea",
+     "to": "Cluj Napoca"
+    }
+   }
+  },
+  "Ljubljana@46.0580,14.5105|Ljubljana|Ljubljana > Rijeka bus station@45.3285,14.4350|Rijeka|Rijeka": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+    "name": "Ljubljana",
+    "lat": 46.05829,
+    "lon": 14.51152,
+    "at": true
+   },
+   "to": {
+    "id": "al-ShowMeBus_station-79",
+    "name": "Rijeka Bus Station",
+    "lat": 45.3279,
+    "lon": 14.43698,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 140,
+   "slowest": 395,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus N947"
+   ],
+   "operators": [
+    "DB Fernverkehr AG",
+    "FlixBus-eu",
+    "SŽ - Potniški promet, d.o.o.",
+    "Zagrebački Električni Tramvaj"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "08:25",
+      "15:49"
+     ],
+     "fastest": 169,
+     "slowest": 176,
+     "operators": [
+      "SŽ - Potniški promet, d.o.o."
+     ],
+     "from": "Ljubljana",
+     "to": "Rijeka"
+    },
+    "coach": {
+     "times": [
+      "05:05",
+      "09:40",
+      "11:20"
+     ],
+     "fastest": 135,
+     "slowest": 160,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Ljubljana bus station",
+     "to": "Rijeka bus station"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "11:38",
+      "18:55"
+     ],
+     "fastest": 170,
+     "slowest": 172,
+     "operators": [
+      "HŽ Putnički prijevoz"
+     ],
+     "from": "Rijeka",
+     "to": "Ljubljana"
+    },
+    "coach": {
+     "times": [
+      "22:55"
+     ],
+     "fastest": 136,
+     "slowest": 136,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Rijeka bus station",
+     "to": "Ljubljana bus station"
+    }
+   }
+  },
+  "Split bus station@43.5040,16.4430|Split|Split > Šibenik@43.7310,15.8970|Šibenik|Šibenik": {
+   "from": {
+    "id": "al-ShowMeBus_station-82",
+    "name": "Split bus station",
+    "lat": 43.50395,
+    "lon": 16.44304,
+    "at": true
+   },
+   "to": {
+    "id": "hr-hz_i-o972",
+    "name": "Šibenik",
+    "lat": 43.73,
+    "lon": 15.89794,
+    "at": true
+   },
+   "found": 12,
+   "fastest": 105,
+   "slowest": 437,
+   "transfers": 0,
+   "fastest_transfers": 0,
+   "lines": [
+    "FlixBus 1905"
+   ],
+   "operators": [
+    "FlixBus-eu",
+    "HŽ Putnicki prijevoz"
+   ],
+   "direct": {
+    "coach": {
+     "times": [
+      "06:00",
+      "09:30",
+      "14:00",
+      "16:00"
+     ],
+     "fastest": 95,
+     "slowest": 95,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Split bus station",
+     "to": "Šibenik (Bus Station)"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "05:24"
+     ],
+     "fastest": 103,
+     "slowest": 103,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Šibenik",
+     "to": "Split"
+    },
+    "coach": {
+     "times": [
+      "10:30",
+      "13:30",
+      "14:00",
+      "17:20"
+     ],
+     "fastest": 90,
+     "slowest": 115,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Šibenik (Bus Station)",
+     "to": "Split bus station"
+    }
+   }
+  },
+  "Zagreb Glavni kolodvor|Zagreb|Zagreb > Varaždin@46.3050,16.3420|Varaždin|Varaždin": {
+   "from": {
+    "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+    "name": "Zagreb Glavni kolodvor",
+    "lat": 45.8044,
+    "lon": 15.97906
+   },
+   "to": {
+    "id": "hr-hz_i-o741",
+    "name": "Varaždin",
+    "lat": 46.3056,
+    "lon": 16.34672,
+    "at": true
+   },
+   "found": 16,
+   "fastest": 134,
+   "slowest": 223,
+   "transfers": 0,
+   "fastest_transfers": 1,
+   "lines": [
+    "771",
+    "794"
+   ],
+   "operators": [
+    "HŽ Putnicki prijevoz"
+   ],
+   "direct": {
+    "rail": {
+     "times": [
+      "11:37",
+      "15:36",
+      "22:41"
+     ],
+     "fastest": 144,
+     "slowest": 159,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Zagreb Glavni kolodvor",
+     "to": "Varaždin"
+    },
+    "coach": {
+     "times": [
+      "08:00",
+      "09:00",
+      "11:00",
+      "12:00",
+      "13:30",
+      "15:00",
+      "16:30",
+      "18:00",
+      "19:00",
+      "19:50",
+      "20:50",
+      "21:40"
+     ],
+     "fastest": 90,
+     "slowest": 106,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Zagreb (Bus Station)",
+     "to": "Varaždin bus station"
+    }
+   },
+   "back": {
+    "rail": {
+     "times": [
+      "02:54",
+      "08:47"
+     ],
+     "fastest": 159,
+     "slowest": 169,
+     "operators": [
+      "HŽ Putnicki prijevoz"
+     ],
+     "from": "Varaždin",
+     "to": "Zagreb Glavni kolodvor"
+    },
+    "coach": {
+     "times": [
+      "04:50",
+      "06:00",
+      "07:00",
+      "08:30",
+      "09:30",
+      "11:00",
+      "12:00",
+      "14:30",
+      "15:15",
+      "16:25",
+      "18:15",
+      "20:30"
+     ],
+     "fastest": 80,
+     "slowest": 125,
+     "operators": [
+      "FlixBus-eu"
+     ],
+     "from": "Varaždin bus station",
+     "to": "Zagreb (Bus Station)"
     }
    }
   }
