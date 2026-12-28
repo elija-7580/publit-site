@@ -78,8 +78,12 @@ const TXT = {
     types: { STOP: 'Stop', ADDRESS: 'Address', PLACE: 'Place' },
   },
 };
+// Pages in other languages (tools/local.py) load routenplaner/lang/<code>.js first; what it leaves out stays English.
+const EXTRA = window.PUBLIT_LANG && window.PUBLIT_LANG.code === FIXED ? window.PUBLIT_LANG : null;
+if (EXTRA) TXT[FIXED] = { ...TXT.en, ...EXTRA.txt };
 let lang = FIXED || qs.get('lang') || localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en');
-if (lang !== 'de') lang = 'en';
+if (!Object.keys(TXT).includes(lang)) lang = 'en';
+const locale = () => EXTRA ? EXTRA.locale : lang === 'de' ? 'de-AT' : 'en-GB';
 let L = TXT[lang];
 const NAV_EN = window.PUBLIT_NAV_EN || {}, NAV_DE = {};
 $$('[data-t]').forEach(e => NAV_DE[e.dataset.t] = e.textContent);
@@ -104,7 +108,7 @@ if (HOME) {
   // site.js switches the language and writes it to <html lang>
   new MutationObserver(() => { const l = document.documentElement.lang === 'de' ? 'de' : 'en'; if (l !== lang) { lang = l; applyLang(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 } else {
-  $('.lang').addEventListener('click', () => {
+  if (!EXTRA) $('.lang').addEventListener('click', () => {
     if (FIXED) { localStorage.setItem('lang', lang === 'de' ? 'en' : 'de'); location.href = RP.dataset.alt; return; }
     lang = lang === 'de' ? 'en' : 'de'; localStorage.setItem('lang', lang); applyLang();
   });
@@ -116,7 +120,7 @@ if (HOME) {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Quotes are added here, so the page source holds no quoted template link that Google would crawl as a URL (404).
 const attr = s => '"' + esc(s) + '"';
-const hm = (iso, tz) => new Intl.DateTimeFormat(lang === 'de' ? 'de-AT' : 'en-GB', { hour: '2-digit', minute: '2-digit', timeZone: tz || undefined }).format(new Date(iso));
+const hm = (iso, tz) => new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', timeZone: tz || undefined }).format(new Date(iso));
 const dayOf = (iso, tz) => new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: tz || undefined }).format(new Date(iso));
 const dur = s => { const m = Math.round(s / 60); return m < 60 ? `${m} ${L.min}` : `${Math.floor(m / 60)} ${L.h} ${String(m % 60).padStart(2, '0')} ${L.min}`; };
 const delayMin = (real, sched) => real && sched ? Math.round((new Date(real) - new Date(sched)) / 60000) : 0;
@@ -134,6 +138,7 @@ const MODE = {
   de: { HIGHSPEED_RAIL: 'Hochgeschwindigkeitszug', LONG_DISTANCE: 'Fernzug', NIGHT_RAIL: 'Nachtzug', REGIONAL_RAIL: 'Regionalzug', REGIONAL_FAST_RAIL: 'Regionalzug', RAIL: 'Zug', SUBURBAN: 'S-Bahn', METRO: 'S-Bahn', SUBWAY: 'U-Bahn', TRAM: 'Straßenbahn', BUS: 'Bus', COACH: 'Fernbus', FLEX: 'Rufbus', FERRY: 'Fähre', AIRPLANE: 'Flug', FUNICULAR: 'Standseilbahn', AERIAL_LIFT: 'Seilbahn', CABLE_CAR: 'Seilbahn', ODM: 'Rufbus' },
   en: { HIGHSPEED_RAIL: 'High-speed train', LONG_DISTANCE: 'Long-distance train', NIGHT_RAIL: 'Night train', REGIONAL_RAIL: 'Regional train', REGIONAL_FAST_RAIL: 'Regional train', RAIL: 'Train', SUBURBAN: 'S-Bahn', METRO: 'S-Bahn', SUBWAY: 'Metro', TRAM: 'Tram', BUS: 'Bus', COACH: 'Coach', FLEX: 'On-demand bus', FERRY: 'Ferry', AIRPLANE: 'Flight', FUNICULAR: 'Funicular', AERIAL_LIFT: 'Cable car', CABLE_CAR: 'Cable car', ODM: 'On-demand' },
 };
+if (EXTRA) MODE[FIXED] = { ...MODE.en, ...EXTRA.modes };
 const modeName = m => MODE[lang][m] || MODE[lang].RAIL;
 // Category codes at the start of a train name ("RJX 161" → Railjet Xpress)
 const CATS = { RJX: 'Railjet Xpress', RJ: 'Railjet', ICE: 'ICE', ECE: 'EuroCity-Express', IC: 'Intercity', EC: 'EuroCity', EN: 'EuroNight', NJ: 'Nightjet', CJX: 'Cityjet Xpress', REX: 'Regionalexpress', RE: 'Regional-Express', RB: 'Regionalbahn', WB: 'Westbahn', FLX: 'Flixtrain', TGV: 'TGV', OUIGO: 'OUIGO', IRE: 'Interregio-Express', IR: 'InterRegio', FR: 'Frecciarossa', FA: 'Frecciargento', FB: 'Frecciabianca', RV: 'Regionale Veloce', AVE: 'AVE', ALVIA: 'Alvia', EST: 'Eurostar', TER: 'TER', INTERCITY: 'Intercity', INOUI: 'TGV INOUI', TL: 'Transilien', SC: 'SuperCity', EX: 'Express', RR: 'Rychlík', OS: 'Osobní vlak' };
@@ -175,7 +180,7 @@ function lineName(l) {
   if (name && (l.mode === 'SUBWAY' || l.mode === 'METRO') && /^\d+B$/.test(name)) name = name.slice(0, -1) + 'bis';
   // an internal code instead of a line ("91N" for a Nightjet in the German feed): the kind of train and its number
   const no = clean(l.tripShortName) && trainNo(clean(l.tripShortName));
-  if (name && RAIL.has(l.mode) && l.mode !== 'SUBURBAN' && /^\d+[A-Z]?$/.test(name) && no) name = `${CATS[code(clean(l.tripShortName))] ? code(clean(l.tripShortName)) : (lang === 'de' ? 'Zug' : 'Train')} ${no}`;
+  if (name && RAIL.has(l.mode) && l.mode !== 'SUBURBAN' && /^\d+[A-Z]?$/.test(name) && no) name = `${CATS[code(clean(l.tripShortName))] ? code(clean(l.tripShortName)) : MODE[lang].RAIL} ${no}`;
   if (name && /^westbahn$/i.test(clean(l.agencyName) || '') && !CATS[code(name)]) name = no ? `WB ${no}` : 'WB';
   return (l._line = name || modeName(l.mode));
 }
@@ -326,7 +331,7 @@ const cache = new Map();
 async function geocode(text, signal) {
   const key = lang + '|' + text.trim().toLowerCase();
   if (cache.has(key)) return cache.get(key);
-  const r = await fetch(`${API}/api/v1/geocode?text=${encodeURIComponent(text.trim())}&language=${lang}`, { signal });
+  const r = await fetch(`${API}/api/v1/geocode?text=${encodeURIComponent(text.trim())}&language=${EXTRA && EXTRA.geo || lang}`, { signal });
   if (!r.ok) throw new Error('geocode ' + r.status);
   const list = (await r.json()).slice(0, 8).map(p => {
     const areas = p.areas || [], city = areas.find(a => a.default) || areas.find(a => a.adminLevel === 8) || areas.find(a => a.adminLevel === 4);
@@ -417,7 +422,7 @@ function showEmpty() {
 }
 out.addEventListener('click', e => {
   const ex = e.target.closest('[data-ex]');
-  if (ex) { const [a, b] = EXAMPLES[+ex.dataset.ex]; place.from = place.to = null; $('#rp-from').value = a; $('#rp-to').value = b; search(); return; }
+  if (ex) { const [a, b] = EXAMPLES[+ex.dataset.ex]; place.from = place.to = null; $('#rp-from').value = a; $('#rp-to').value = b; preset(a, b, EXAMPLES[+ex.dataset.ex].slice(2)); search(); return; }
   const more = e.target.closest('[data-page]'); if (more) { more.disabled = true; more.classList.add('busy'); search(more.dataset.page); return; }
   if (e.target.closest('[data-retry]')) { search(); return; }
   const share = e.target.closest('[data-share]'); if (share) { shareLink(share); return; }
@@ -438,6 +443,12 @@ async function resolve(which) {
   if (!list.length) { message(L.pickT, L.pickX(text)); return null; }
   F[which].set(list[0]);
   return list[0];
+}
+const coord = v => { const p = String(v || '').replace(/\s/g, '').split(',').map(Number); return p.length === 2 && p.every(n => isFinite(n)) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180 ? p : null; };
+// both ends as points that a page of ours brings along; the address bar stays as it is, the page repeats the search by itself
+function preset(a, b, at) {
+  const c = at.map(coord);
+  if (c.length === 2 && c[0] && c[1]) ['from', 'to'].forEach((w, i) => F[w].set({ name: i ? b : a, id: '', lat: c[i][0], lon: c[i][1], type: 'PLACE', preset: true }));
 }
 const ref = p => p.id || `${p.lat},${p.lon}`;
 const key = it => it.startTime + it.endTime + it.legs.map(l => l.tripId || l.mode).join();
@@ -473,7 +484,7 @@ async function search(cursor) {
     const u = new URLSearchParams({ from: from.here ? '' : from.name, to: to.name });
     if (from.here) u.delete('from');
     if (qs.get('lang') && !FIXED) u.set('lang', lang);
-    history.replaceState(null, '', '?' + u);
+    if (!from.preset && !to.preset) history.replaceState(null, '', '?' + u);
     if (!cursor && innerWidth < 1000) (its.length ? mapWrap : out).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   } catch (e) {
     if (e.name === 'AbortError') return;
@@ -489,7 +500,7 @@ function chip(l) {
   const c = colors(l);
   return `<span class="rp-chip" style="background:${c.bg};color:${c.fg}">${esc(lineName(l))}</span>`;
 }
-const fmtDist = m => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', lang === 'de' ? ',' : '.') + ' km';
+const fmtDist = m => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', lang === 'en' ? '.' : ',') + ' km';
 // Platform with a change against the timetable ("Gleis 9, statt 8")
 function plat(p, l) {
   const tr = clean(p.track), was = clean(p.scheduledTrack);
@@ -599,7 +610,7 @@ function render() {
     const first = it.legs[0], lastLeg = it.legs[it.legs.length - 1];
     const tz1 = first.from.tz, tz2 = lastLeg.to.tz;
     const rt = first.realTime, dDep = delayMin(first.startTime, first.scheduledStartTime);
-    const date = dayOf(it.startTime, tz1) !== day0 ? new Intl.DateTimeFormat(lang === 'de' ? 'de-AT' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz1 }).format(new Date(it.startTime)) + ' · ' : '';
+    const date = dayOf(it.startTime, tz1) !== day0 ? new Intl.DateTimeFormat(locale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz1 }).format(new Date(it.startTime)) + ' · ' : '';
     const ops = [...new Set(it.legs.filter(l => !isWalk(l)).map(operator).filter(Boolean))];
     const deep = `${BASE}open/#route?${appQuery(it, from, to)}`;
     const open = last.open === it || (i === 0 && its.length === 1);
@@ -619,7 +630,7 @@ function render() {
   its.forEach(it => { it.seen = true; });
   const keep = last.sel; last.sel = -1; select(keep >= 0 && keep < its.length ? keep : 0, keep >= 0);
 }
-const price = o => new Intl.NumberFormat(lang === 'de' ? 'de-AT' : 'en-GB', { style: 'currency', currency: o.currency || 'EUR' }).format((o.amount || 0) / 100);
+const price = o => new Intl.NumberFormat(locale(), { style: 'currency', currency: o.currency || 'EUR' }).format((o.amount || 0) / 100);
 function buyKey(it) {
   const t = it.tickets;
   if (!t || !t.offers.length) return '';
@@ -748,7 +759,7 @@ const initMap = () => mapReady || (!hasGL() ? (noMap(), mapReady) : mapReady = l
 // local name, the one on the station signs and tickets (Sopron, not Ödenburg).
 function relabel() {
   if (!map || !map.isStyleLoaded()) return;
-  const field = ['coalesce', ['get', 'name:' + lang], ['get', 'name:latin'], ['get', 'name']];
+  const field = ['coalesce', ['get', 'name:' + (EXTRA && EXTRA.geo || lang)], ['get', 'name:latin'], ['get', 'name']];
   map.getStyle().layers.forEach(l => {
     if (l.type !== 'symbol' || !/country|continent|state|capital/.test(l.id)) return;
     const f = map.getLayoutProperty(l.id, 'text-field');
@@ -812,8 +823,11 @@ if (q && !qFrom && !qTo) {
   const m = q.replace(/^(von|from)\s+/i, '').match(/^(.+?)\s+(?:nach|to|bis|→|->|–|-)\s+(.+)$/i);
   if (m) { qFrom = m[1].trim(); qTo = m[2].trim(); } else qTo = q;
 }
-if (!qFrom && !qTo && RP.dataset.from) { qFrom = RP.dataset.from; qTo = RP.dataset.to; }
-const coord = v => { const p = String(v || '').replace(/\s/g, '').split(',').map(Number); return p.length === 2 && p.every(n => isFinite(n)) && Math.abs(p[0]) <= 90 && Math.abs(p[1]) <= 180 ? p : null; };
+if (!qFrom && !qTo && RP.dataset.from) {
+  qFrom = RP.dataset.from; qTo = RP.dataset.to;
+  // data-at="lat,lon lat,lon": both ends as points, for places whose name exists more than once (Bar, Piran, Bled)
+  preset(qFrom, qTo, (RP.dataset.at || '').split(' '));
+}
 function fill(which, v) {
   const c = coord(v);
   if (!c) { $(`#rp-${which}`).value = v; return; }
@@ -821,8 +835,8 @@ function fill(which, v) {
   F[which].set(p);
   nearest(p.lat, p.lon).then(n => { if (n && place[which] === p) { p.name = n; $(`#rp-${which}`).value = n; } }).catch(() => {});
 }
-if (qFrom) fill('from', qFrom);
-if (qTo) fill('to', qTo);
+if (qFrom && !place.from) fill('from', qFrom);
+if (qTo && !place.to) fill('to', qTo);
 if (qFrom && qTo) search();
 else if (linkTo) {
   // Only a destination in the link: from where the person is, as in the app

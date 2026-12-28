@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/publit.svg">
-<link rel="stylesheet" href="../../site.css?v=62e4f69">
+<link rel="stylesheet" href="../../site.css?v=3ebec0e">
 <link rel="preconnect" href="https://api.transitous.org" crossorigin>
 <link rel="search" type="application/opensearchdescription+xml" title="Publit" href="/opensearch.xml">
 <meta name="description" content="Kostenloser Routenplaner für öffentliche Verkehrsmittel in Slowenien: Zug, Straßenbahn, U-Bahn und Bus in einer Suche, rund 11.000 Haltestellen aus 30 offenen Datenquellen. Ohne Anmeldung.">
@@ -118,6 +118,9 @@
     <div class="rp-routes">
       <a class="rp-route" href="ljubljana/"><b>Ljubljana</b><span>Busse, Regionalzüge, Fernzüge</span></a>
       <a class="rp-route" href="maribor/"><b>Maribor</b><span>Busse, Regionalzüge, Fernzüge</span></a>
+      <a class="rp-route" href="celje/"><b>Celje</b><span>Busse, Regionalzüge, Fernzüge</span></a>
+      <a class="rp-route" href="kranj/"><b>Kranj</b><span>Busse</span></a>
+      <a class="rp-route" href="koper/"><b>Koper</b><span>Busse, Fernzüge</span></a>
     </div>
   </div>
   <div class="rp-info">
@@ -130,7 +133,20 @@
       <a class="rp-route" href="../../verbindungen/graz-maribor/"><b>Graz → Maribor</b><span>58 Min. · direkt</span></a>
       <a class="rp-route" href="../../verbindungen/ljubljana-koper/"><b>Ljubljana → Koper</b><span>1 Std. 22 Min. · direkt</span></a>
       <a class="rp-route" href="../../verbindungen/muenchen-ljubljana/"><b>München → Ljubljana</b><span>5 Std. 16 Min. · direkt</span></a>
+      <a class="rp-route" href="../../verbindungen/ljubljana-bled/"><b>Ljubljana → Bled</b><span>1 Std. 01 Min. · direkt</span></a>
+      <a class="rp-route" href="../../verbindungen/ljubljana-celje/"><b>Ljubljana → Celje</b><span>1 Std. 17 Min. · direkt</span></a>
+      <a class="rp-route" href="../../verbindungen/ljubljana-piran/"><b>Ljubljana → Piran</b><span>2 Std. 05 Min. · direkt</span></a>
+      <a class="rp-route" href="../../verbindungen/ljubljana-novo-mesto/"><b>Ljubljana → Novo mesto</b><span>1 Std. 03 Min. · direkt</span></a>
+      <a class="rp-route" href="../../verbindungen/ljubljana-nova-gorica/"><b>Ljubljana → Nova Gorica</b><span>1 Std. 45 Min. · direkt</span></a>
     </div>
+    <details class="fold"><summary>4 weitere Verbindungen</summary>
+    <div class="rp-routes">
+      <a class="rp-route" href="../../verbindungen/ljubljana-triest/"><b>Ljubljana → Triest</b><span>1 Std. 25 Min. · direkt</span></a>
+      <a class="rp-route" href="../../verbindungen/venedig-ljubljana/"><b>Venedig → Ljubljana</b><span>3 Std. 30 Min. · direkt</span></a>
+      <a class="rp-route" href="../../verbindungen/ljubljana-rijeka/"><b>Ljubljana → Rijeka</b><span>2 Std. 49 Min. · direkt</span></a>
+      <a class="rp-route" href="../../verbindungen/ljubljana-split/"><b>Ljubljana → Split</b><span>9 Std. 35 Min. · direkt</span></a>
+    </div>
+    </details>
   </div>
   <div class="rp-info" id="faq">
     <h2>Häufige Fragen</h2>
@@ -143,12 +159,12 @@
     </div>
   </div>
   <div class="rp-info">
-    <div class="cta"><a class="key" href="../karte/#at=46.0587,14.5129,11">Live-Karte</a><a class="key" href="../../abdeckung/?lang=de#si">Abdeckung: Slowenien</a><a class="key" href="../">Alle Länder</a><a class="key" href="../../#laden">App laden</a></div>
+    <div class="cta"><a class="key" href="../../sl/" hreflang="sl" lang="sl">Slovenščina</a><a class="key" href="../karte/#at=46.0583,14.5115,11">Live-Karte</a><a class="key" href="../../abdeckung/?lang=de#si">Abdeckung: Slowenien</a><a class="key" href="../">Alle Länder</a><a class="key" href="../../#laden">App laden</a></div>
   </div>
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=62e4f69" defer></script>
+  <script src="/account.js?v=3ebec0e" defer></script>
   <script src="/line.js?v=6b921a1" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href="../../" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
@@ -197,6 +213,14 @@
       <a href="../../impressum/" data-t="footImprint">Impressum</a>
     </nav>
   </div>
+  <div class="foot-langs">
+    <a href="../../hr/" hreflang="hr" lang="hr">Hrvatski</a>
+    <a href="../../sl/" hreflang="sl" lang="sl">Slovenščina</a>
+    <a href="../../bs/" hreflang="bs" lang="bs">Bosanski</a>
+    <a href="../../sr/" hreflang="sr" lang="sr">Srpski</a>
+    <a href="../../bg/" hreflang="bg" lang="bg">Български</a>
+    <a href="../../ro/" hreflang="ro" lang="ro">Română</a>
+  </div>
   <div class="foot-base">
     <span class="foot-dev">© 2026 Publit · <span data-t-html="footDev">entwickelt von <a href="https://friedrich-ulrich.com/" rel="author">Elija Friedrich-Ulrich</a></span></span>
     <span data-t="footData">Fahrplandaten: Transitous und offene Datenquellen</span>
@@ -204,7 +228,7 @@
 </footer>
 <script>window.PUBLIT_NAV_EN = {};</script>
 <script>window.PUBLIT_EXAMPLES = [["Ljubljana", "Maribor"], ["Ljubljana", "Zagreb Glavni kolodvor"], ["Wien Hbf", "Ljubljana"], ["Graz Hbf", "Ljubljana"]];</script>
-<script src="../../routenplaner/planner.js?v=42fa2aa" defer></script>
+<script src="../../routenplaner/planner.js?v=2cf70dc" defer></script>
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>

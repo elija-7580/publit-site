@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/publit.svg">
-<link rel="stylesheet" href="../../site.css?v=62e4f69">
+<link rel="stylesheet" href="../../site.css?v=3ebec0e">
 <link rel="preconnect" href="https://api.transitous.org" crossorigin>
 <link rel="search" type="application/opensearchdescription+xml" title="Publit" href="/opensearch.xml">
 <meta name="description" content="Free route planner and coverage map for public transport in Romania: train, tram, metro and bus in one search, about 16,000 stops from 45 open data sources. No sign-up, no ads.">
@@ -121,6 +121,9 @@
       <a class="rp-route" href="iasi/"><b>Iași</b><span>Tram, Buses, Regional trains</span></a>
       <a class="rp-route" href="timisoara/"><b>Timișoara</b><span>Tram, Buses, Regional trains, Long-distance trains</span></a>
       <a class="rp-route" href="brasov/"><b>Brașov</b><span>Buses, Regional trains, Long-distance trains</span></a>
+      <a class="rp-route" href="constanta/"><b>Constanța</b><span>Buses, Regional trains, Long-distance trains</span></a>
+      <a class="rp-route" href="sibiu/"><b>Sibiu</b><span>Buses, Regional trains</span></a>
+      <a class="rp-route" href="craiova/"><b>Craiova</b><span>Buses, Regional trains, Long-distance trains</span></a>
     </div>
   </div>
   <div class="rp-info">
@@ -133,7 +136,21 @@
       <a class="rp-route" href="../../routes/budapest-timisoara/"><b>Budapest → Timișoara</b><span>5 h 13 min · direct</span></a>
       <a class="rp-route" href="../../routes/budapest-cluj-napoca/"><b>Budapest → Cluj-Napoca</b><span>9 h 01 min · direct</span></a>
       <a class="rp-route" href="../../routes/vienna-bucharest/"><b>Vienna → Bucharest</b><span>16 h 43 min · direct</span></a>
+      <a class="rp-route" href="../../routes/bucharest-craiova/"><b>Bucharest → Craiova</b><span>2 h 52 min · direct</span></a>
+      <a class="rp-route" href="../../routes/bucharest-sibiu/"><b>Bucharest → Sibiu</b><span>5 h 27 min · direct</span></a>
+      <a class="rp-route" href="../../routes/bucharest-suceava/"><b>Bucharest → Suceava</b><span>5 h 39 min · direct</span></a>
+      <a class="rp-route" href="../../routes/bucharest-galati/"><b>Bucharest → Galați</b><span>3 h 48 min · direct</span></a>
+      <a class="rp-route" href="../../routes/bucharest-ploiesti/"><b>Bucharest → Ploiești</b><span>37 min · direct</span></a>
     </div>
+    <details class="fold"><summary>5 more connections</summary>
+    <div class="rp-routes">
+      <a class="rp-route" href="../../routes/bucharest-timisoara/"><b>Bucharest → Timișoara</b><span>9 h 15 min · direct</span></a>
+      <a class="rp-route" href="../../routes/cluj-napoca-brasov/"><b>Cluj-Napoca → Brașov</b><span>5 h 36 min · direct</span></a>
+      <a class="rp-route" href="../../routes/cluj-napoca-oradea/"><b>Cluj-Napoca → Oradea</b><span>3 h 50 min · direct</span></a>
+      <a class="rp-route" href="../../routes/brasov-sibiu/"><b>Brașov → Sibiu</b><span>2 h 47 min · direct</span></a>
+      <a class="rp-route" href="../../routes/timisoara-arad/"><b>Timișoara → Arad</b><span>1 h 17 min · direct</span></a>
+    </div>
+    </details>
   </div>
   <div class="rp-info" id="faq">
     <h2>Frequently asked questions</h2>
@@ -146,12 +163,12 @@
     </div>
   </div>
   <div class="rp-info">
-    <div class="cta"><a class="key" href="../map/#at=44.4464,26.0742,11">Live map</a><a class="key" href="../../abdeckung/?lang=en#ro">Coverage map of Romania</a><a class="key" href="../">All countries</a><a class="key" href="../../#laden">Get the app</a></div>
+    <div class="cta"><a class="key" href="../../ro/" hreflang="ro" lang="ro">Română</a><a class="key" href="../map/#at=44.4464,26.0742,11">Live map</a><a class="key" href="../../abdeckung/?lang=en#ro">Coverage map of Romania</a><a class="key" href="../">All countries</a><a class="key" href="../../#laden">Get the app</a></div>
   </div>
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=62e4f69" defer></script>
+  <script src="/account.js?v=3ebec0e" defer></script>
   <script src="/line.js?v=6b921a1" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href="../../" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
@@ -200,6 +217,14 @@
       <a href="../../impressum/" data-t="footImprint">Imprint</a>
     </nav>
   </div>
+  <div class="foot-langs">
+    <a href="../../hr/" hreflang="hr" lang="hr">Hrvatski</a>
+    <a href="../../sl/" hreflang="sl" lang="sl">Slovenščina</a>
+    <a href="../../bs/" hreflang="bs" lang="bs">Bosanski</a>
+    <a href="../../sr/" hreflang="sr" lang="sr">Srpski</a>
+    <a href="../../bg/" hreflang="bg" lang="bg">Български</a>
+    <a href="../../ro/" hreflang="ro" lang="ro">Română</a>
+  </div>
   <div class="foot-base">
     <span class="foot-dev">© 2026 Publit · <span data-t-html="footDev">built by <a href="https://friedrich-ulrich.com/" rel="author">Elija Friedrich-Ulrich</a></span></span>
     <span data-t="footData">Timetable data: Transitous and open data sources</span>
@@ -207,7 +232,7 @@
 </footer>
 <script>window.PUBLIT_NAV_EN = {};</script>
 <script>window.PUBLIT_EXAMPLES = [["BUCURESTI NORD", "Brașov"], ["BUCURESTI NORD", "Cluj Napoca"], ["BUCURESTI NORD", "Constanța"], ["BUCURESTI NORD", "Iași"]];</script>
-<script src="../../routenplaner/planner.js?v=42fa2aa" defer></script>
+<script src="../../routenplaner/planner.js?v=2cf70dc" defer></script>
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>

@@ -62,7 +62,10 @@ def english_twin(path):
     page = ROOT / path / "index.html"
     if not page.is_file():
         return None
-    m = re.search(r'<link rel="alternate" hreflang="en" href="https://publit\.eu/([^"]*)">', page.read_text())
+    text = page.read_text()
+    if re.search(r'<html lang="(?!de)', text):  # a page of tools/local.py also names an English twin, but is not German
+        return None
+    m = re.search(r'<link rel="alternate" hreflang="en" href="https://publit\.eu/([^"]*)">', text)
     return m.group(1) if m and m.group(1) != path else None
 
 
@@ -148,8 +151,13 @@ def asset_version():
     return hashlib.sha1((ROOT / "site.css").read_bytes() + (ROOT / "site.js").read_bytes() + (ROOT / "account.js").read_bytes()).hexdigest()[:7]
 
 
+# The country page of every language of tools/local.py, in its own name; from here search engines and readers find them on every page
+LANGS = [("hr", "Hrvatski", "hr/"), ("sl", "Slovenščina", "sl/"), ("bs", "Bosanski", "bs/"), ("sr", "Srpski", "sr/"), ("bg", "Български", "bg/"), ("ro", "Română", "ro/")]
+
+
 def footer(prefix):
     home = prefix or "./"
+    langs = "\n".join(f'    <a href="{prefix}{path}" hreflang="{code}" lang="{code}">{name}</a>' for code, name, path in LANGS)
     return f'''<footer class="foot">
   <script src="/account.js?v={asset_version()}" defer></script>
   <script src="/line.js?v={line_version()}" defer></script>
@@ -199,6 +207,9 @@ def footer(prefix):
       <a href="{prefix}agb/" data-t="footTerms">AGB</a>
       <a href="{prefix}impressum/" data-t="footImprint">Impressum</a>
     </nav>
+  </div>
+  <div class="foot-langs">
+{langs}
   </div>
   <div class="foot-base">
     <span class="foot-dev">© 2026 Publit · <span data-t-html="footDev">entwickelt von <a href="https://friedrich-ulrich.com/" rel="author">Elija Friedrich-Ulrich</a></span></span>
