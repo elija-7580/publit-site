@@ -13,7 +13,8 @@
 <meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=62e4f69">
+<link rel="stylesheet" href="../site.css?v=3ebec0e">
+<link rel="preconnect" href="https://api.transitous.org" crossorigin>
 <meta name="description" content="Aplicație gratuită pentru transportul public în România și în toată Europa: autobuz, tramvai, metrou și tren într-o singură căutare, cu timpi în timp real acolo unde operatorii îi publică. Fără cont, fără reclame.">
 <link rel="canonical" href="https://publit.eu/ro/">
 <link rel="alternate" hreflang="en" href="https://publit.eu/public-transport/romania/">
@@ -68,14 +69,41 @@
   </nav>
 </header>
 <main id="main">
-<section class="rp rp-place" lang="ro">
+<section class="rp rp-place" data-lang="ro" data-alt="../public-transport/romania/" data-base="../">
 <div class="signhead">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Publit</a> › <span>România</span></nav>
   <h1>Transport public în România și în toată Europa, într-o singură aplicație.</h1>
   <p class="rp-sub">Publit planifică drumul de la ușă la ușă: transport urban, tren și autocar într-o singură căutare, și peste graniță. Gratuit, open source, fără cont, fără reclame și fără urmărire.</p>
 </div>
+  <div class="rp-grid">
+    <form class="rp-form" id="rp-form" autocomplete="off">
+      <div class="rp-places">
+        <div class="rp-field">
+          <label for="rp-from" data-l="from">De la</label>
+          <input id="rp-from" name="from" type="text" inputmode="search" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rp-from-sugg" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Stație, loc sau adresă" data-l-ph="fromPh">
+          <button class="rp-here" type="button" aria-label="Locația mea" data-l-aria="here"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22"/></svg></button>
+          <ul class="rp-sugg" id="rp-from-sugg" role="listbox" hidden></ul>
+        </div>
+        <button class="rp-swap" type="button" aria-label="Inversează plecarea și destinația" data-l-aria="swap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v15M8 19l-3.500-3.500M8 19l3.500-3.500M16 20V5M16 5l-3.500 3.500M16 5l3.500 3.500"/></svg></button>
+        <div class="rp-field">
+          <label for="rp-to" data-l="to">La</label>
+          <input id="rp-to" name="to" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rp-to-sugg" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Stație, loc sau adresă" data-l-ph="toPh">
+          <ul class="rp-sugg" id="rp-to-sugg" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <div class="rp-when">
+        <select id="rp-mode" aria-label="Plecare sau sosire"><option value="now" data-l="now">Acum</option><option value="dep" data-l="dep">Plecare</option><option value="arr" data-l="arr">Sosire</option></select>
+        <input id="rp-date" type="date" aria-label="Data">
+        <input id="rp-time" type="time" aria-label="Ora">
+      </div>
+      <button class="key key-ink" type="submit" data-l="go">Caută legătura</button>
+      <p class="rp-note" data-l-html="note">Căutarea merge direct din browserul tău la <a href="https://transitous.org/" rel="noopener">Transitous</a>. Publit nu o salvează. <a href="https://transitous.org/sources/" rel="noopener">Surse de date</a> · <a href="../privacy/">Confidențialitate (în engleză)</a></p>
+    </form>
+    <div class="rp-mapwrap" id="rp-mapwrap"><div id="rp-map" role="img" aria-label="Harta cu legătura aleasă" data-l-aria="mapA"></div></div>
+    <div class="rp-out" id="rp-out" aria-live="polite"><noscript><div class="rp-msg"><b>Este nevoie de JavaScript.</b>Planificatorul are nevoie de JavaScript. Aplicația funcționează fără browser.</div></noscript></div>
+  </div>
   <div class="rp-info">
-    <div class="cta"><a class="key" href="https://apps.apple.com/app/id6824481988">Descarcă pentru iPhone</a><a class="key" href="../android/">Android</a><a class="key" href="../public-transport/romania/">Planificator în browser (în engleză)</a></div>
+    <div class="cta"><a class="key" href="https://apps.apple.com/app/id6824481988">Descarcă pentru iPhone</a><a class="key" href="../android/">Android</a></div>
   </div>
   <div class="rp-info">
     <h2>Orașe</h2>
@@ -85,6 +113,9 @@
       <a class="rp-route" href="iasi/"><b>Iași</b><span>Tramvai, autobuz și tren regional. Timpi în timp real pe o parte din linii.</span></a>
       <a class="rp-route" href="timisoara/"><b>Timișoara</b><span>Tramvai, autobuz, tren regional și tren de lung parcurs. Deocamdată orar, fără date în timp real.</span></a>
       <a class="rp-route" href="brasov/"><b>Brașov</b><span>Autobuz, tren regional și tren de lung parcurs. Deocamdată orar, fără date în timp real.</span></a>
+      <a class="rp-route" href="constanta/"><b>Constanța</b><span>Autobuz, tren regional și tren de lung parcurs. Deocamdată orar, fără date în timp real.</span></a>
+      <a class="rp-route" href="sibiu/"><b>Sibiu</b><span>Autobuz și tren regional. Deocamdată orar, fără date în timp real.</span></a>
+      <a class="rp-route" href="craiova/"><b>Craiova</b><span>Autobuz, tren regional și tren de lung parcurs. Deocamdată orar, fără date în timp real.</span></a>
     </div>
   </div>
   <div class="rp-info">
@@ -100,14 +131,28 @@
   <div class="rp-info">
     <h2>Legături interurbane</h2>
     <div class="rp-routes">
-      <a class="rp-route" href="../routes/bucharest-brasov/" hreflang="en"><b>București → Brașov</b><span>2 h 10 min · direct</span></a>
-      <a class="rp-route" href="../routes/bucharest-cluj-napoca/" hreflang="en"><b>București → Cluj-Napoca</b><span>7 h 53 min · direct</span></a>
-      <a class="rp-route" href="../routes/bucharest-constanta/" hreflang="en"><b>București → Constanța</b><span>1 h 57 min · direct</span></a>
-      <a class="rp-route" href="../routes/bucharest-iasi/" hreflang="en"><b>București → Iași</b><span>5 h 45 min · direct</span></a>
-      <a class="rp-route" href="../routes/budapest-timisoara/" hreflang="en"><b>Budapesta → Timișoara</b><span>5 h 13 min · direct</span></a>
-      <a class="rp-route" href="../routes/budapest-cluj-napoca/" hreflang="en"><b>Budapesta → Cluj-Napoca</b><span>9 h 01 min · direct</span></a>
-      <a class="rp-route" href="../routes/vienna-bucharest/" hreflang="en"><b>Viena → București</b><span>16 h 43 min · direct</span></a>
+      <a class="rp-route" href="../ro/bucuresti-brasov/"><b>București → Brașov</b><span>2 h 10 min · direct</span></a>
+      <a class="rp-route" href="../ro/bucuresti-cluj-napoca/"><b>București → Cluj-Napoca</b><span>7 h 53 min · direct</span></a>
+      <a class="rp-route" href="../ro/bucuresti-constanta/"><b>București → Constanța</b><span>1 h 57 min · direct</span></a>
+      <a class="rp-route" href="../ro/bucuresti-iasi/"><b>București → Iași</b><span>5 h 45 min · direct</span></a>
+      <a class="rp-route" href="../ro/budapesta-timisoara/"><b>Budapesta → Timișoara</b><span>5 h 13 min · direct</span></a>
+      <a class="rp-route" href="../ro/budapesta-cluj-napoca/"><b>Budapesta → Cluj-Napoca</b><span>9 h 01 min · direct</span></a>
+      <a class="rp-route" href="../ro/viena-bucuresti/"><b>Viena → București</b><span>16 h 43 min · direct</span></a>
+      <a class="rp-route" href="../ro/bucuresti-craiova/"><b>București → Craiova</b><span>2 h 52 min · direct</span></a>
+      <a class="rp-route" href="../ro/bucuresti-sibiu/"><b>București → Sibiu</b><span>5 h 27 min · direct</span></a>
+      <a class="rp-route" href="../ro/bucuresti-suceava/"><b>București → Suceava</b><span>5 h 39 min · direct</span></a>
+      <a class="rp-route" href="../ro/bucuresti-galati/"><b>București → Galați</b><span>3 h 48 min · direct</span></a>
+      <a class="rp-route" href="../ro/bucuresti-ploiesti/"><b>București → Ploiești</b><span>37 min · direct</span></a>
     </div>
+    <details class="fold"><summary>Alte legături: 5</summary>
+    <div class="rp-routes">
+      <a class="rp-route" href="../ro/bucuresti-timisoara/"><b>București → Timișoara</b><span>9 h 15 min · direct</span></a>
+      <a class="rp-route" href="../ro/cluj-napoca-brasov/"><b>Cluj-Napoca → Brașov</b><span>5 h 36 min · direct</span></a>
+      <a class="rp-route" href="../ro/cluj-napoca-oradea/"><b>Cluj-Napoca → Oradea</b><span>3 h 50 min · direct</span></a>
+      <a class="rp-route" href="../ro/brasov-sibiu/"><b>Brașov → Sibiu</b><span>2 h 47 min · direct</span></a>
+      <a class="rp-route" href="../ro/timisoara-arad/"><b>Timișoara → Arad</b><span>1 h 17 min · direct</span></a>
+    </div>
+    </details>
   </div>
   <div class="rp-info">
     <h2>Unde Publit nu e încă bun</h2>
@@ -127,7 +172,7 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=62e4f69" defer></script>
+  <script src="/account.js?v=3ebec0e" defer></script>
   <script src="/line.js?v=6b921a1" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href="../" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
@@ -176,11 +221,23 @@
       <a href="../impressum/" data-t="footImprint">Imprint</a>
     </nav>
   </div>
+  <div class="foot-langs">
+    <a href="../hr/" hreflang="hr" lang="hr">Hrvatski</a>
+    <a href="../sl/" hreflang="sl" lang="sl">Slovenščina</a>
+    <a href="../bs/" hreflang="bs" lang="bs">Bosanski</a>
+    <a href="../sr/" hreflang="sr" lang="sr">Srpski</a>
+    <a href="../bg/" hreflang="bg" lang="bg">Български</a>
+    <a href="../ro/" hreflang="ro" lang="ro">Română</a>
+  </div>
   <div class="foot-base">
     <span class="foot-dev">© 2026 Publit · <span data-t-html="footDev">built by <a href="https://friedrich-ulrich.com/" rel="author">Elija Friedrich-Ulrich</a></span></span>
     <span data-t="footData">Timetable data: Transitous and open data sources</span>
   </div>
 </footer>
+<script>window.PUBLIT_NAV_EN = {};</script>
+<script>window.PUBLIT_EXAMPLES = [["București", "Craiova", "44.44639,26.07417", "44.32778,23.81722"], ["București", "Sibiu", "44.44639,26.07417", "45.79972,24.16111"], ["București", "Suceava", "44.44639,26.07417", "47.67036,26.26607"], ["București", "Galați", "44.44639,26.07417", "45.44487,28.06104"]];</script>
+<script src="../routenplaner/lang/ro.js?v=7a54ef9" defer></script>
+<script src="../routenplaner/planner.js?v=2cf70dc" defer></script>
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>

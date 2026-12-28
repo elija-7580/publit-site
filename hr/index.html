@@ -13,7 +13,8 @@
 <meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=62e4f69">
+<link rel="stylesheet" href="../site.css?v=3ebec0e">
+<link rel="preconnect" href="https://api.transitous.org" crossorigin>
 <meta name="description" content="Besplatna aplikacija za javni prijevoz u Hrvatskoj i cijeloj Europi: tramvaj, autobus i vlak u jednoj pretrazi, s vremenima uživo gdje ih prijevoznici objavljuju. Bez računa, bez oglasa.">
 <link rel="canonical" href="https://publit.eu/hr/">
 <link rel="alternate" hreflang="en" href="https://publit.eu/public-transport/croatia/">
@@ -32,7 +33,7 @@
 <meta name="twitter:title" content="Javni prijevoz u Hrvatskoj: aplikacija za polaske i planer putovanja | Publit">
 <meta name="twitter:description" content="Besplatna aplikacija za javni prijevoz u Hrvatskoj i cijeloj Europi: tramvaj, autobus i vlak u jednoj pretrazi, s vremenima uživo gdje ih prijevoznici objavljuju. Bez računa, bez oglasa.">
 <meta name="twitter:image" content="https://publit.eu/assets/publit-social.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://publit.eu/hr/#webpage", "url": "https://publit.eu/hr/", "name": "Javni prijevoz u Hrvatskoj: aplikacija za polaske i planer putovanja | Publit", "description": "Besplatna aplikacija za javni prijevoz u Hrvatskoj i cijeloj Europi: tramvaj, autobus i vlak u jednoj pretrazi, s vremenima uživo gdje ih prijevoznici objavljuju. Bez računa, bez oglasa.", "inLanguage": "hr", "isPartOf": {"@id": "https://publit.eu/#website"}, "breadcrumb": {"@id": "https://publit.eu/hr/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://publit.eu/hr/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Publit", "item": "https://publit.eu/"}, {"@type": "ListItem", "position": 2, "name": "Hrvatska", "item": "https://publit.eu/hr/"}]}, {"@type": "MobileApplication", "@id": "https://publit.eu/#app", "name": "Publit", "operatingSystem": "iOS, watchOS, Android", "applicationCategory": "TravelApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://publit.eu/"}, {"@type": "FAQPage", "@id": "https://publit.eu/hr/#faq", "inLanguage": "hr", "mainEntity": [{"@type": "Question", "name": "Postoji li besplatna aplikacija za javni prijevoz u Hrvatskoj?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Publit je besplatna aplikacija za iPhone, Apple Watch i Android koja planira putovanja u Hrvatskoj i u cijeloj Europi, bez računa i bez oglasa. Podaci dolaze iz otvorenih voznih redova prijevoznika preko projekta Transitous."}}, {"@type": "Question", "name": "Prikazuje li Publit kašnjenja?", "acceptedAnswer": {"@type": "Answer", "text": "Da, gdje prijevoznici šalju podatke uživo: u Zagrebu (ZET) gotovo posvuda, a u Rijeci, Splitu, Zadru i Puli za mali dio vozila. Drugdje Publit pokazuje vozni red."}}, {"@type": "Question", "name": "Mogu li u Publitu kupiti kartu?", "acceptedAnswer": {"@type": "Answer", "text": "Još ne. Publit pokazuje vezu, a kartu za sada kupujete kod prijevoznika. Kupnja karata u Publitu je planirana."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://publit.eu/hr/#webpage", "url": "https://publit.eu/hr/", "name": "Javni prijevoz u Hrvatskoj: aplikacija za polaske i planer putovanja | Publit", "description": "Besplatna aplikacija za javni prijevoz u Hrvatskoj i cijeloj Europi: tramvaj, autobus i vlak u jednoj pretrazi, s vremenima uživo gdje ih prijevoznici objavljuju. Bez računa, bez oglasa.", "inLanguage": "hr", "isPartOf": {"@id": "https://publit.eu/#website"}, "breadcrumb": {"@id": "https://publit.eu/hr/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://publit.eu/hr/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Publit", "item": "https://publit.eu/"}, {"@type": "ListItem", "position": 2, "name": "Hrvatska", "item": "https://publit.eu/hr/"}]}, {"@type": "MobileApplication", "@id": "https://publit.eu/#app", "name": "Publit", "operatingSystem": "iOS, watchOS, Android", "applicationCategory": "TravelApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://publit.eu/"}, {"@type": "FAQPage", "@id": "https://publit.eu/hr/#faq", "inLanguage": "hr", "mainEntity": [{"@type": "Question", "name": "Postoji li besplatna aplikacija za javni prijevoz u Hrvatskoj?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Publit je besplatna aplikacija za iPhone, Apple Watch i Android koja planira putovanja u Hrvatskoj i u cijeloj Europi, bez računa i bez oglasa. Podaci dolaze iz otvorenih voznih redova prijevoznika preko projekta Transitous."}}, {"@type": "Question", "name": "Prikazuje li Publit kašnjenja?", "acceptedAnswer": {"@type": "Answer", "text": "Da, gdje i kada prijevoznici šalju podatke uživo, na primjer u Zagrebu (ZET) i za dio autobusa u Rijeci. Drugdje Publit pokazuje vozni red."}}, {"@type": "Question", "name": "Mogu li u Publitu kupiti kartu?", "acceptedAnswer": {"@type": "Answer", "text": "Još ne. Publit pokazuje vezu, a kartu za sada kupujete kod prijevoznika. Kupnja karata u Publitu je planirana."}}]}]}</script>
 </head>
 <body>
 <header class="top">
@@ -68,21 +69,53 @@
   </nav>
 </header>
 <main id="main">
-<section class="rp rp-place" lang="hr">
+<section class="rp rp-place" data-lang="hr" data-alt="../public-transport/croatia/" data-base="../">
 <div class="signhead">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Publit</a> › <span>Hrvatska</span></nav>
   <h1>Javni prijevoz u Hrvatskoj i cijeloj Europi, u jednoj aplikaciji.</h1>
   <p class="rp-sub">Publit planira putovanja od vrata do vrata: gradski prijevoz, regionalni vlak i međugradski autobus u jednoj pretrazi, i preko granice. Besplatno, otvorenog koda, bez računa, bez oglasa i bez praćenja.</p>
 </div>
+  <div class="rp-grid">
+    <form class="rp-form" id="rp-form" autocomplete="off">
+      <div class="rp-places">
+        <div class="rp-field">
+          <label for="rp-from" data-l="from">Od</label>
+          <input id="rp-from" name="from" type="text" inputmode="search" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rp-from-sugg" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Stanica, mjesto ili adresa" data-l-ph="fromPh">
+          <button class="rp-here" type="button" aria-label="Moja lokacija" data-l-aria="here"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22"/></svg></button>
+          <ul class="rp-sugg" id="rp-from-sugg" role="listbox" hidden></ul>
+        </div>
+        <button class="rp-swap" type="button" aria-label="Zamijeni polazište i odredište" data-l-aria="swap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v15M8 19l-3.500-3.500M8 19l3.500-3.500M16 20V5M16 5l-3.500 3.500M16 5l3.500 3.500"/></svg></button>
+        <div class="rp-field">
+          <label for="rp-to" data-l="to">Do</label>
+          <input id="rp-to" name="to" type="text" inputmode="search" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rp-to-sugg" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Stanica, mjesto ili adresa" data-l-ph="toPh">
+          <ul class="rp-sugg" id="rp-to-sugg" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <div class="rp-when">
+        <select id="rp-mode" aria-label="Polazak ili dolazak"><option value="now" data-l="now">Sada</option><option value="dep" data-l="dep">Polazak</option><option value="arr" data-l="arr">Dolazak</option></select>
+        <input id="rp-date" type="date" aria-label="Datum">
+        <input id="rp-time" type="time" aria-label="Vrijeme">
+      </div>
+      <button class="key key-ink" type="submit" data-l="go">Traži vezu</button>
+      <p class="rp-note" data-l-html="note">Pretraga ide izravno iz vašeg preglednika na <a href="https://transitous.org/" rel="noopener">Transitous</a>. Publit je ne sprema. <a href="https://transitous.org/sources/" rel="noopener">Izvori podataka</a> · <a href="../privacy/">Privatnost (engleski)</a></p>
+    </form>
+    <div class="rp-mapwrap" id="rp-mapwrap"><div id="rp-map" role="img" aria-label="Karta s odabranom vezom" data-l-aria="mapA"></div></div>
+    <div class="rp-out" id="rp-out" aria-live="polite"><noscript><div class="rp-msg"><b>Potreban je JavaScript.</b>Planer putovanja treba JavaScript. Aplikacija radi i bez preglednika.</div></noscript></div>
+  </div>
   <div class="rp-info">
-    <div class="cta"><a class="key" href="https://apps.apple.com/app/id6824481988">Preuzmi za iPhone</a><a class="key" href="../android/">Android</a><a class="key" href="../public-transport/croatia/">Planer u pregledniku (engleski)</a></div>
+    <div class="cta"><a class="key" href="https://apps.apple.com/app/id6824481988">Preuzmi za iPhone</a><a class="key" href="../android/">Android</a></div>
   </div>
   <div class="rp-info">
     <h2>Gradovi</h2>
     <div class="rp-routes">
-      <a class="rp-route" href="zagreb/"><b>Zagreb</b><span>Tramvaj, autobus, regionalni vlak i međugradski vlak. Vremena uživo.</span></a>
+      <a class="rp-route" href="zagreb/"><b>Zagreb</b><span>Tramvaj, autobus, regionalni vlak i međugradski vlak. Vremena uživo na dijelu linija.</span></a>
       <a class="rp-route" href="rijeka/"><b>Rijeka</b><span>Autobus i regionalni vlak. Vremena uživo na dijelu linija.</span></a>
-      <a class="rp-route" href="split/"><b>Split</b><span>Autobus. Vremena uživo na dijelu linija.</span></a>
+      <a class="rp-route" href="split/"><b>Split</b><span>Autobus, regionalni vlak i međugradski vlak. Za sada vozni red, bez podataka uživo.</span></a>
+      <a class="rp-route" href="zadar/"><b>Zadar</b><span>Autobus. Za sada vozni red, bez podataka uživo.</span></a>
+      <a class="rp-route" href="dubrovnik/"><b>Dubrovnik</b><span>Autobus. Za sada vozni red, bez podataka uživo.</span></a>
+      <a class="rp-route" href="osijek/"><b>Osijek</b><span>Tramvaj, regionalni vlak i međugradski vlak. Za sada vozni red, bez podataka uživo.</span></a>
+      <a class="rp-route" href="sibenik/"><b>Šibenik</b><span>Autobus i regionalni vlak. Za sada vozni red, bez podataka uživo.</span></a>
+      <a class="rp-route" href="karlovac/"><b>Karlovac</b><span>Autobus, regionalni vlak i međugradski vlak. Za sada vozni red, bez podataka uživo.</span></a>
     </div>
   </div>
   <div class="rp-info">
@@ -97,18 +130,50 @@
   <div class="rp-info">
     <h2>Međugradske veze</h2>
     <div class="rp-routes">
-      <a class="rp-route" href="../routes/zagreb-split/" hreflang="en"><b>Zagreb → Split</b><span>5 h 00 min · bez presjedanja</span></a>
-      <a class="rp-route" href="../routes/zagreb-rijeka/" hreflang="en"><b>Zagreb → Rijeka</b><span>2 h 15 min · bez presjedanja</span></a>
-      <a class="rp-route" href="../routes/zagreb-osijek/" hreflang="en"><b>Zagreb → Osijek</b><span>3 h 45 min · bez presjedanja</span></a>
-      <a class="rp-route" href="../routes/split-dubrovnik/" hreflang="en"><b>Split → Dubrovnik</b><span>3 h 45 min · bez presjedanja</span></a>
-      <a class="rp-route" href="../routes/vienna-zagreb/" hreflang="en"><b>Beč → Zagreb</b><span>5 h 10 min · bez presjedanja</span></a>
-      <a class="rp-route" href="../routes/budapest-zagreb/" hreflang="en"><b>Budimpešta → Zagreb</b><span>4 h 26 min · presjedanja: 2</span></a>
+      <a class="rp-route" href="../hr/zagreb-split/"><b>Zagreb → Split</b><span>5 h 00 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/zagreb-rijeka/"><b>Zagreb → Rijeka</b><span>2 h 15 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/zagreb-osijek/"><b>Zagreb → Osijek</b><span>3 h 45 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/split-dubrovnik/"><b>Split → Dubrovnik</b><span>3 h 45 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/bec-zagreb/"><b>Beč → Zagreb</b><span>5 h 10 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/budimpesta-zagreb/"><b>Budimpešta → Zagreb</b><span>4 h 26 min · presjedanja: 2</span></a>
+      <a class="rp-route" href="../hr/zagreb-zadar/"><b>Zagreb → Zadar</b><span>3 h 30 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/zagreb-dubrovnik/"><b>Zagreb → Dubrovnik</b><span>9 h 15 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/zagreb-pula/"><b>Zagreb → Pula</b><span>3 h 45 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/zagreb-sibenik/"><b>Zagreb → Šibenik</b><span>4 h 15 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/zagreb-varazdin/"><b>Zagreb → Varaždin</b><span>1 h 30 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/zagreb-slavonski-brod/"><b>Zagreb → Slavonski Brod</b><span>2 h 15 min · bez presjedanja</span></a>
     </div>
+    <details class="fold"><summary>Druge veze: 20</summary>
+    <div class="rp-routes">
+      <a class="rp-route" href="../hr/zagreb-karlovac/"><b>Zagreb → Karlovac</b><span>40 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/zagreb-vinkovci/"><b>Zagreb → Vinkovci</b><span>4 h 13 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/split-zadar/"><b>Split → Zadar</b><span>2 h 35 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/split-sibenik/"><b>Split → Šibenik</b><span>1 h 35 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/rijeka-pula/"><b>Rijeka → Pula</b><span>1 h 25 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/rijeka-zadar/"><b>Rijeka → Zadar</b><span>3 h 30 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/bec-split/"><b>Beč → Split</b><span>10 h 47 min · presjedanja: 1</span></a>
+      <a class="rp-route" href="../hr/bec-rijeka/"><b>Beč → Rijeka</b><span>7 h 46 min · presjedanja: 3</span></a>
+      <a class="rp-route" href="../hr/bec-zadar/"><b>Beč → Zadar</b><span>9 h 19 min · presjedanja: 1</span></a>
+      <a class="rp-route" href="../hr/bec-pula/"><b>Beč → Pula</b><span>9 h 27 min · presjedanja: 3</span></a>
+      <a class="rp-route" href="../hr/graz-zagreb/"><b>Graz → Zagreb</b><span>2 h 54 min · presjedanja: 3</span></a>
+      <a class="rp-route" href="../hr/muenchen-zagreb/"><b>München → Zagreb</b><span>7 h 20 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/muenchen-split/"><b>München → Split</b><span>15 h 20 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/muenchen-rijeka/"><b>München → Rijeka</b><span>8 h 05 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/ljubljana-rijeka/"><b>Ljubljana → Rijeka</b><span>2 h 49 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/ljubljana-split/"><b>Ljubljana → Split</b><span>9 h 35 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/trst-rijeka/"><b>Trst → Rijeka</b><span>1 h 10 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/trst-zagreb/"><b>Trst → Zagreb</b><span>3 h 30 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/venecija-zagreb/"><b>Venecija → Zagreb</b><span>6 h 10 min · bez presjedanja</span></a>
+      <a class="rp-route" href="../hr/ljubljana-zagreb/"><b>Ljubljana → Zagreb</b><span>2 h 20 min · bez presjedanja</span></a>
+    </div>
+    </details>
   </div>
   <div class="rp-info">
     <h2>Gdje Publit još nije dobar</h2>
     <ul>
-      <li>U Rijeci, Splitu, Zadru i Puli prijevoznici šalju podatke uživo samo za mali dio vozila.</li>
+      <li>Podaci uživo ne stižu svugdje: u Rijeci samo za mali dio autobusa, a za Split, Zadar, Dubrovnik, Osijek, Šibenik i Karlovac Publit zasad pokazuje vozni red.</li>
+      <li>Od međugradskih autobusa Publit zasad poznaje samo FlixBus. Autotrans, Čazmatrans, Samoborček i drugi još nedostaju u podacima.</li>
+      <li>Gradski autobusi u Puli trenutačno nedostaju u podacima.</li>
       <li>Trajekti i katamarani Jadrolinije u otvorenim su podacima zasad samo djelomično.</li>
     </ul>
   </div>
@@ -116,14 +181,14 @@
     <h2>Česta pitanja</h2>
     <div class="faq">
       <details><summary>Postoji li besplatna aplikacija za javni prijevoz u Hrvatskoj?</summary><p>Da. Publit je besplatna aplikacija za iPhone, Apple Watch i Android koja planira putovanja u Hrvatskoj i u cijeloj Europi, bez računa i bez oglasa. Podaci dolaze iz otvorenih voznih redova prijevoznika preko projekta Transitous.</p></details>
-      <details><summary>Prikazuje li Publit kašnjenja?</summary><p>Da, gdje prijevoznici šalju podatke uživo: u Zagrebu (ZET) gotovo posvuda, a u Rijeci, Splitu, Zadru i Puli za mali dio vozila. Drugdje Publit pokazuje vozni red.</p></details>
+      <details><summary>Prikazuje li Publit kašnjenja?</summary><p>Da, gdje i kada prijevoznici šalju podatke uživo, na primjer u Zagrebu (ZET) i za dio autobusa u Rijeci. Drugdje Publit pokazuje vozni red.</p></details>
       <details><summary>Mogu li u Publitu kupiti kartu?</summary><p>Još ne. Publit pokazuje vezu, a kartu za sada kupujete kod prijevoznika. Kupnja karata u Publitu je planirana.</p></details>
     </div>
   </div>
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=62e4f69" defer></script>
+  <script src="/account.js?v=3ebec0e" defer></script>
   <script src="/line.js?v=6b921a1" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href="../" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
@@ -172,11 +237,23 @@
       <a href="../impressum/" data-t="footImprint">Imprint</a>
     </nav>
   </div>
+  <div class="foot-langs">
+    <a href="../hr/" hreflang="hr" lang="hr">Hrvatski</a>
+    <a href="../sl/" hreflang="sl" lang="sl">Slovenščina</a>
+    <a href="../bs/" hreflang="bs" lang="bs">Bosanski</a>
+    <a href="../sr/" hreflang="sr" lang="sr">Srpski</a>
+    <a href="../bg/" hreflang="bg" lang="bg">Български</a>
+    <a href="../ro/" hreflang="ro" lang="ro">Română</a>
+  </div>
   <div class="foot-base">
     <span class="foot-dev">© 2026 Publit · <span data-t-html="footDev">built by <a href="https://friedrich-ulrich.com/" rel="author">Elija Friedrich-Ulrich</a></span></span>
     <span data-t="footData">Timetable data: Transitous and open data sources</span>
   </div>
 </footer>
+<script>window.PUBLIT_NAV_EN = {};</script>
+<script>window.PUBLIT_EXAMPLES = [["Zagreb", "Zadar", "45.8044,15.97906", "44.10582,15.24159"], ["Zagreb", "Dubrovnik", "45.8044,15.97906", "42.66283,18.08337"], ["Zagreb", "Pula", "45.8044,15.97906", "44.87665,13.85426"], ["Zagreb", "Šibenik", "45.8044,15.97906", "43.73,15.89794"]];</script>
+<script src="../routenplaner/lang/hr.js?v=8b31ad8" defer></script>
+<script src="../routenplaner/planner.js?v=2cf70dc" defer></script>
 <script src="/analytics-consent.js" defer></script>
 </body>
 </html>

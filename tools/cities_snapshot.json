@@ -3044,12 +3044,12 @@
    },
    "departures": {
     "radius": 250,
-    "from": "2026-12-15T06:01:00Z",
-    "until": "2026-12-15T10:06:00Z",
-    "total": 400,
+    "from": "2027-01-12T06:01:00Z",
+    "until": "2027-01-12T09:48:00Z",
+    "total": 403,
     "groups": {
      "tram": {
-      "count": 271,
+      "count": 253,
       "lines": [
        "6",
        "2",
@@ -3062,7 +3062,7 @@
       ]
      },
      "bus": {
-      "count": 123,
+      "count": 115,
       "lines": [
        "268",
        "221",
@@ -3074,32 +3074,32 @@
        "242",
        "243",
        "219",
-       "241",
        "108",
-       "229",
-       "310"
+       "241",
+       "310",
+       "229"
       ],
       "operators": [
        "Zagrebački Električni Tramvaj"
       ]
      },
      "long": {
-      "count": 3,
+      "count": 8,
       "lines": [
        "EC"
       ],
       "operators": [
+       "HŽ Putnicki prijevoz",
        "OEBB Personenverkehr AG Kundenservice",
+       "HŽ Putnički prijevoz",
        "HZPP"
       ]
      },
      "regional": {
-      "count": 3,
-      "lines": [
-       "EC",
-       "MV"
-      ],
+      "count": 27,
+      "lines": [],
       "operators": [
+       "HŽ Putnicki prijevoz",
        "HŽ Putnički prijevoz"
       ]
      }
@@ -3129,8 +3129,36 @@
      ],
      "found": 27,
      "key": "Trg bana Jelačića"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_hr:62:80:0:1",
+      "name": "Zagreb Glavni kolodvor",
+      "lat": 45.8044,
+      "lon": 15.97906
+     },
+     "to": {
+      "id": "hr-zet_1977",
+      "name": "Zračna luka",
+      "lat": 45.7398,
+      "lon": 16.08232,
+      "at": true
+     },
+     "minutes": 41,
+     "transfers": 1,
+     "lines": [
+      "268",
+      "290"
+     ],
+     "modes": [
+      "bus",
+      "bus"
+     ],
+     "found": 7,
+     "key": "Zračna luka@45.7398,16.0823"
     }
-   ]
+   ],
+   "date": "2027-01-12"
   },
   "zurich": {
    "hub": {
@@ -4479,34 +4507,34 @@
   },
   "ljubljana": {
    "hub": {
-    "id": "de-DELFI_000007900003",
+    "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
     "name": "Ljubljana",
-    "lat": 46.05869,
-    "lon": 14.51294
+    "lat": 46.05829,
+    "lon": 14.51152
    },
    "departures": {
     "radius": 250,
-    "from": "2026-12-15T06:00:00Z",
-    "until": "2026-12-15T10:20:00Z",
-    "total": 404,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T10:30:00Z",
+    "total": 405,
     "groups": {
      "bus": {
-      "count": 357,
+      "count": 356,
       "lines": [
-       "02",
        "09",
+       "02",
        "27",
        "25",
        "12D",
-       "SŽ",
-       "18L",
        "47",
-       "18",
        "3G",
-       "A6210",
-       "A5230",
-       "A5210",
-       "A5120"
+       "18L",
+       "18",
+       "48",
+       "SŽ",
+       "60",
+       "69",
+       "54"
       ],
       "operators": [
        "Ljubljanski Potniški Promet",
@@ -4517,21 +4545,17 @@
       ]
      },
      "regional": {
-      "count": 30,
+      "count": 23,
       "lines": [
        "LP",
        "LPV",
        "RG",
-       "MV",
-       "IR",
-       "EN",
-       "IC"
+       "IR"
       ],
       "operators": [
        "SŽ - Potniški promet, d.o.o.",
        "OEBB Personenverkehr AG Kundenservice",
        "HŽ Putnički prijevoz",
-       "MÁV",
        "ÖBB"
       ]
      },
@@ -4544,14 +4568,18 @@
       ]
      },
      "long": {
-      "count": 4,
+      "count": 13,
       "lines": [
        "EN",
-       "EC"
+       "MV",
+       "EC",
+       "IC"
       ],
       "operators": [
+       "SŽ - Potniški promet, d.o.o.",
        "OEBB Personenverkehr AG Kundenservice",
-       "Österreichische Bundesbahnen"
+       "Österreichische Bundesbahnen",
+       "MÁV"
       ]
      }
     }
@@ -4559,10 +4587,10 @@
    "trips": [
     {
      "from": {
-      "id": "de-DELFI_000007900003",
+      "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
       "name": "Ljubljana",
-      "lat": 46.05869,
-      "lon": 14.51294
+      "lat": 46.05829,
+      "lon": 14.51152
      },
      "to": {
       "id": "si-lpp_295616c0-387b-4f60-a337-7743cd6be04e",
@@ -4570,23 +4598,23 @@
       "lat": 46.05621,
       "lon": 14.50541
      },
-     "minutes": 7,
+     "minutes": 6,
      "transfers": 0,
      "lines": [
-      "02"
+      "SŽ"
      ],
      "modes": [
       "bus"
      ],
-     "found": 37,
+     "found": 30,
      "key": "Bavarski dvor"
     },
     {
      "from": {
-      "id": "de-DELFI_000007900003",
+      "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
       "name": "Ljubljana",
-      "lat": 46.05869,
-      "lon": 14.51294
+      "lat": 46.05829,
+      "lon": 14.51152
      },
      "to": {
       "id": "si-lpp_2ec182e2-769f-427f-b9b5-c4118890cb96",
@@ -4594,18 +4622,44 @@
       "lat": 46.08596,
       "lon": 14.51384
      },
-     "minutes": 18,
+     "minutes": 21,
      "transfers": 0,
      "lines": [
-      "06"
+      "11"
      ],
      "modes": [
       "bus"
      ],
-     "found": 38,
+     "found": 43,
      "key": "Ljubljana Stožice"
+    },
+    {
+     "from": {
+      "id": "at-Railway-Current-Reference-Data-2026_si:63:311:0:3",
+      "name": "Ljubljana",
+      "lat": 46.05829,
+      "lon": 14.51152
+     },
+     "to": {
+      "id": "46.2310,14.4550",
+      "name": "Letališče Brnik",
+      "lat": 46.231,
+      "lon": 14.455,
+      "at": true
+     },
+     "minutes": 38,
+     "transfers": 0,
+     "lines": [
+      "A6475"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 6,
+     "key": "Letališče Brnik@46.2310,14.4550"
     }
-   ]
+   ],
+   "date": "2027-01-12"
   },
   "maribor": {
    "hub": {
@@ -4831,29 +4885,41 @@
    },
    "departures": {
     "radius": 250,
-    "from": "2026-12-15T06:17:00Z",
-    "until": "2026-12-18T13:00:00Z",
-    "total": 400,
+    "from": "2026-12-30T06:10:00Z",
+    "until": "2026-12-30T18:00:00Z",
+    "total": 98,
     "groups": {
+     "regional": {
+      "count": 15,
+      "lines": [],
+      "operators": [
+       "HŽ Putnicki prijevoz"
+      ]
+     },
      "bus": {
-      "count": 298,
+      "count": 61,
       "lines": [
        "9",
        "15",
        "21",
-       "2A",
-       "Livno-Bus"
+       "2A"
       ],
       "operators": [
-       "Promet d.o.o.",
-       "Turistička agencija Li-Bus d.o.o."
+       "Promet d.o.o."
       ]
      },
      "coach": {
-      "count": 102,
+      "count": 20,
       "lines": [],
       "operators": [
        "FlixBus-eu"
+      ]
+     },
+     "long": {
+      "count": 2,
+      "lines": [],
+      "operators": [
+       "HŽ Putnicki prijevoz"
       ]
      }
     }
@@ -4880,7 +4946,7 @@
      "modes": [
       "bus"
      ],
-     "found": 9,
+     "found": 8,
      "key": "Zračna luka Split"
     },
     {
@@ -4891,25 +4957,24 @@
       "lon": 16.44296
      },
      "to": {
-      "id": "43.5164142,16.2497163",
+      "id": "eu-flixbus_dcc29c9d-9603-11e6-9066-549f350fcb0c",
       "name": "Trogir",
-      "lat": 43.51641,
-      "lon": 16.24972
+      "lat": 43.51844,
+      "lon": 16.25151
      },
-     "minutes": 70,
-     "transfers": 1,
+     "minutes": 30,
+     "transfers": 0,
      "lines": [
-      "2",
-      "37"
+      "FlixBus 1905"
      ],
      "modes": [
-      "bus",
-      "bus"
+      "coach"
      ],
-     "found": 9,
+     "found": 6,
      "key": "Trogir"
     }
-   ]
+   ],
+   "date": "2026-12-30"
   },
   "bucharest": {
    "hub": {
@@ -5850,6 +5915,1929 @@
      "key": "Varna Sea Garden"
     }
    ]
+  },
+  "zadar": {
+   "hub": {
+    "id": "hr-zadar_1051",
+    "name": "Autobusni kolodvor - Zadar",
+    "lat": 44.10512,
+    "lon": 15.24225,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-30T06:00:00Z",
+    "until": "2026-12-30T18:00:00Z",
+    "total": 286,
+    "groups": {
+     "coach": {
+      "count": 16,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     },
+     "bus": {
+      "count": 270,
+      "lines": [
+       "1",
+       "8",
+       "2",
+       "7",
+       "5",
+       "9",
+       "131",
+       "11",
+       "3",
+       "6",
+       "10",
+       "103",
+       "101",
+       "4"
+      ],
+      "operators": [
+       "Liburnija Zadar"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "hr-zadar_1051",
+      "name": "Autobusni kolodvor - Zadar",
+      "lat": 44.10512,
+      "lon": 15.24225,
+      "at": true
+     },
+     "to": {
+      "id": "hr-zadar_957",
+      "name": "Zračna luka Zadar",
+      "lat": 44.097,
+      "lon": 15.353,
+      "at": true
+     },
+     "minutes": 17,
+     "transfers": 0,
+     "lines": [
+      "131"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 6,
+     "key": "Zračna luka Zadar@44.0970,15.3530"
+    },
+    {
+     "from": {
+      "id": "hr-zadar_1051",
+      "name": "Autobusni kolodvor - Zadar",
+      "lat": 44.10512,
+      "lon": 15.24225,
+      "at": true
+     },
+     "to": {
+      "id": "hr-zadar_1026",
+      "name": "Žmirići Borik",
+      "lat": 44.13861,
+      "lon": 15.22436,
+      "at": true
+     },
+     "minutes": 17,
+     "transfers": 0,
+     "lines": [
+      "103"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 7,
+     "key": "Borik@44.1320,15.2150"
+    },
+    {
+     "from": {
+      "id": "hr-zadar_1051",
+      "name": "Autobusni kolodvor - Zadar",
+      "lat": 44.10512,
+      "lon": 15.24225,
+      "at": true
+     },
+     "to": {
+      "id": "eu-flixbus_741a1ff8-2e91-44f7-b904-9874396ff95d",
+      "name": "Nin",
+      "lat": 44.23933,
+      "lon": 15.1814,
+      "at": true
+     },
+     "minutes": 24,
+     "transfers": 0,
+     "lines": [
+      "103"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 6,
+     "key": "Nin@44.2430,15.1840"
+    }
+   ],
+   "date": "2026-12-30"
+  },
+  "stara-zagora": {
+   "hub": {
+    "id": "bg-bdz_480103",
+    "name": "Стара Загора",
+    "lat": 42.4162,
+    "lon": 25.62944,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2026-12-30T06:00:00Z",
+    "until": "2026-12-30T17:59:00Z",
+    "total": 120,
+    "groups": {
+     "bus": {
+      "count": 98,
+      "lines": [
+       "3",
+       "8"
+      ],
+      "operators": [
+       "Тролейбусни и Автобусни Превози ЕООД"
+      ]
+     },
+     "long": {
+      "count": 8,
+      "lines": [],
+      "operators": [
+       "БДЖ – Пътнически превози",
+       "TCDD Taşımacılık A.Ş."
+      ]
+     },
+     "regional": {
+      "count": 14,
+      "lines": [],
+      "operators": [
+       "БДЖ – Пътнически превози"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "bg-bdz_480103",
+      "name": "Стара Загора",
+      "lat": 42.4162,
+      "lon": 25.62944,
+      "at": true
+     },
+     "to": {
+      "id": "bg-stara-zagora_1244",
+      "name": "с. Старозагорски бани - поща",
+      "lat": 42.45162,
+      "lon": 25.49432,
+      "at": true
+     },
+     "minutes": 40,
+     "transfers": 0,
+     "lines": [
+      "96"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 6,
+     "key": "Старозагорски бани@42.4520,25.4940"
+    }
+   ],
+   "date": "2026-12-30"
+  },
+  "novi-sad": {
+   "hub": {
+    "id": "rs-Novisad_6825",
+    "name": "Železnička Stanica 73",
+    "lat": 45.26474,
+    "lon": 19.82949,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-05T06:00:00Z",
+    "until": "2027-01-05T11:55:00Z",
+    "total": 402,
+    "groups": {
+     "bus": {
+      "count": 399,
+      "lines": [
+       "4",
+       "7B",
+       "7A",
+       "14",
+       "11A",
+       "11B",
+       "14S",
+       "55",
+       "52",
+       "76",
+       "64",
+       "10",
+       "56",
+       "62"
+      ],
+      "operators": [
+       "JGSP Novi Sad",
+       "Kavim Jedinstvo Vranje"
+      ]
+     },
+     "coach": {
+      "count": 3,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "rs-Novisad_6825",
+      "name": "Železnička Stanica 73",
+      "lat": 45.26474,
+      "lon": 19.82949,
+      "at": true
+     },
+     "to": {
+      "id": "rs-Kavim-Jedinstvo-Vranje_2662",
+      "name": "Petrovaradin",
+      "lat": 45.25418,
+      "lon": 19.87576,
+      "at": true
+     },
+     "minutes": 24,
+     "transfers": 0,
+     "lines": [
+      "62"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 25,
+     "key": "Petrovaradin@45.2520,19.8690"
+    }
+   ],
+   "date": "2027-01-05"
+  },
+  "celje": {
+   "hub": {
+    "id": "de-DELFI_000007900005",
+    "name": "Celje",
+    "lat": 46.22856,
+    "lon": 15.26798,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:01:00Z",
+    "until": "2027-01-12T17:28:00Z",
+    "total": 400,
+    "groups": {
+     "bus": {
+      "count": 338,
+      "lines": [
+       "3",
+       "1A",
+       "2A",
+       "7",
+       "4",
+       "1B",
+       "10",
+       "9",
+       "5",
+       "8",
+       "BUS 31006",
+       "BUS 17006",
+       "BUS 61706"
+      ],
+      "operators": [
+       "CELEBUS/Nomago",
+       "Nomago d.o.o.",
+       "SŽ - Potniški promet, d.o.o."
+      ]
+     },
+     "regional": {
+      "count": 49,
+      "lines": [
+       "LPV",
+       "LP",
+       "RG",
+       "LRG",
+       "MV"
+      ],
+      "operators": [
+       "SŽ - Potniški promet, d.o.o."
+      ]
+     },
+     "long": {
+      "count": 13,
+      "lines": [
+       "MV",
+       "ICS",
+       "EC",
+       "IC"
+      ],
+      "operators": [
+       "SŽ - Potniški promet, d.o.o.",
+       "MÁV"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "de-DELFI_000007900005",
+      "name": "Celje",
+      "lat": 46.22856,
+      "lon": 15.26798,
+      "at": true
+     },
+     "to": {
+      "id": "si-nap_1122987",
+      "name": "Velenje",
+      "lat": 46.36349,
+      "lon": 15.10424,
+      "at": true
+     },
+     "minutes": 51,
+     "transfers": 0,
+     "lines": [
+      "LP 3506"
+     ],
+     "modes": [
+      "regional"
+     ],
+     "found": 6,
+     "key": "Velenje@46.3590,15.1190"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "kranj": {
+   "hub": {
+    "id": "si-kranj_1114",
+    "name": "Kranj AP",
+    "lat": 46.24597,
+    "lon": 14.35471,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T17:55:00Z",
+    "total": 263,
+    "groups": {
+     "bus": {
+      "count": 263,
+      "lines": [],
+      "operators": [
+       "Arriva d.o.o."
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "si-kranj_1114",
+      "name": "Kranj AP",
+      "lat": 46.24597,
+      "lon": 14.35471,
+      "at": true
+     },
+     "to": {
+      "id": "46.2310,14.4550",
+      "name": "Letališče Brnik",
+      "lat": 46.231,
+      "lon": 14.455,
+      "at": true
+     },
+     "minutes": 20,
+     "transfers": 0,
+     "lines": [
+      "A6470"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 6,
+     "key": "Letališče Brnik@46.2310,14.4550"
+    },
+    {
+     "from": {
+      "id": "si-kranj_1114",
+      "name": "Kranj AP",
+      "lat": 46.24597,
+      "lon": 14.35471,
+      "at": true
+     },
+     "to": {
+      "id": "si-nap_1123395",
+      "name": "Bled",
+      "lat": 46.37127,
+      "lon": 14.10696,
+      "at": true
+     },
+     "minutes": 38,
+     "transfers": 0,
+     "lines": [
+      "A6394"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 6,
+     "key": "Bled@46.3710,14.1070"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "koper": {
+   "hub": {
+    "id": "si-nap_1123012",
+    "name": "Koper",
+    "lat": 45.53897,
+    "lon": 13.73853,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T18:00:00Z",
+    "total": 286,
+    "groups": {
+     "bus": {
+      "count": 285,
+      "lines": [
+       "1",
+       "9",
+       "2",
+       "2A",
+       "BUS 27511",
+       "BUS 44211",
+       "BUS 44212",
+       "BUS 44213"
+      ],
+      "operators": [
+       "Arriva d.o.o.",
+       "Mestni potniški promet Koper",
+       "Nomago d.o.o.",
+       "SŽ - Potniški promet, d.o.o."
+      ]
+     },
+     "long": {
+      "count": 1,
+      "lines": [
+       "IC"
+      ],
+      "operators": [
+       "SŽ - Potniški promet, d.o.o."
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "si-nap_1123012",
+      "name": "Koper",
+      "lat": 45.53897,
+      "lon": 13.73853,
+      "at": true
+     },
+     "to": {
+      "id": "si-nap_1125769",
+      "name": "Izola",
+      "lat": 45.53674,
+      "lon": 13.66075,
+      "at": true
+     },
+     "minutes": 16,
+     "transfers": 0,
+     "lines": [
+      "A8305"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 9,
+     "key": "Izola@45.5370,13.6610"
+    },
+    {
+     "from": {
+      "id": "si-nap_1123012",
+      "name": "Koper",
+      "lat": 45.53897,
+      "lon": 13.73853,
+      "at": true
+     },
+     "to": {
+      "id": "eu-flixbus_dcc40a9a-9603-11e6-9066-549f350fcb0c",
+      "name": "Portorož",
+      "lat": 45.51361,
+      "lon": 13.59545,
+      "at": true
+     },
+     "minutes": 37,
+     "transfers": 0,
+     "lines": [
+      "A8425"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 10,
+     "key": "Portorož@45.5140,13.5910"
+    },
+    {
+     "from": {
+      "id": "si-nap_1123012",
+      "name": "Koper",
+      "lat": 45.53897,
+      "lon": 13.73853,
+      "at": true
+     },
+     "to": {
+      "id": "si-nap_1122645",
+      "name": "Piran",
+      "lat": 45.52483,
+      "lon": 13.56722,
+      "at": true
+     },
+     "minutes": 43,
+     "transfers": 0,
+     "lines": [
+      "A8425"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 8,
+     "key": "Piran@45.5250,13.5670"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "dubrovnik": {
+   "hub": {
+    "id": "hr-dubrovnik-libertas_156",
+    "name": "Autobusni kolodvor 1",
+    "lat": 42.66325,
+    "lon": 18.08316,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T18:00:00Z",
+    "total": 291,
+    "groups": {
+     "bus": {
+      "count": 285,
+      "lines": [
+       "1A",
+       "1B",
+       "3",
+       "8",
+       "10",
+       "7",
+       "3A",
+       "16",
+       "16A",
+       "35",
+       "12",
+       "3B",
+       "25",
+       "11"
+      ],
+      "operators": [
+       "Libertas Dubrovnik"
+      ]
+     },
+     "coach": {
+      "count": 6,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "hr-dubrovnik-libertas_156",
+      "name": "Autobusni kolodvor 1",
+      "lat": 42.66325,
+      "lon": 18.08316,
+      "at": true
+     },
+     "to": {
+      "id": "hr-dubrovnik-libertas_252",
+      "name": "Pile 2",
+      "lat": 42.64199,
+      "lon": 18.10568,
+      "at": true
+     },
+     "minutes": 6,
+     "transfers": 0,
+     "lines": [
+      "1A"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 21,
+     "key": "Pile@42.6417,18.1066"
+    },
+    {
+     "from": {
+      "id": "hr-dubrovnik-libertas_156",
+      "name": "Autobusni kolodvor 1",
+      "lat": 42.66325,
+      "lon": 18.08316,
+      "at": true
+     },
+     "to": {
+      "id": "hr-dubrovnik-libertas_401",
+      "name": "Zračna luka",
+      "lat": 42.55994,
+      "lon": 18.26233,
+      "at": true
+     },
+     "minutes": 46,
+     "transfers": 0,
+     "lines": [
+      "11"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 6,
+     "key": "Zračna luka@42.5599,18.2623"
+    },
+    {
+     "from": {
+      "id": "hr-dubrovnik-libertas_156",
+      "name": "Autobusni kolodvor 1",
+      "lat": 42.66325,
+      "lon": 18.08316,
+      "at": true
+     },
+     "to": {
+      "id": "hr-dubrovnik-libertas_292",
+      "name": "Babin kuk",
+      "lat": 42.66089,
+      "lon": 18.05939,
+      "at": true
+     },
+     "minutes": 14,
+     "transfers": 0,
+     "lines": [
+      "7"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 10,
+     "key": "Babin kuk@42.6610,18.0590"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "osijek": {
+   "hub": {
+    "id": "hr-hz_i-o485",
+    "name": "Osijek",
+    "lat": 45.55274,
+    "lon": 18.68341,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T18:00:00Z",
+    "total": 225,
+    "groups": {
+     "tram": {
+      "count": 199,
+      "lines": [],
+      "operators": [
+       "Gradski prijevoz putnika d.o.o. Osijek"
+      ]
+     },
+     "regional": {
+      "count": 25,
+      "lines": [],
+      "operators": [
+       "HŽ Putnicki prijevoz"
+      ]
+     },
+     "long": {
+      "count": 1,
+      "lines": [],
+      "operators": [
+       "HŽ Putnicki prijevoz"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "hr-hz_i-o485",
+      "name": "Osijek",
+      "lat": 45.55274,
+      "lon": 18.68341,
+      "at": true
+     },
+     "to": {
+      "id": "hr-osijekgpp_HR:GPP:StopPlace_general:21:",
+      "name": "TVRĐA",
+      "lat": 45.55893,
+      "lon": 18.69394,
+      "at": true
+     },
+     "minutes": 17,
+     "transfers": 0,
+     "lines": [
+      "Tram"
+     ],
+     "modes": [
+      "tram"
+     ],
+     "found": 40,
+     "key": "Tvrđa@45.5590,18.6940"
+    },
+    {
+     "from": {
+      "id": "hr-hz_i-o485",
+      "name": "Osijek",
+      "lat": 45.55274,
+      "lon": 18.68341,
+      "at": true
+     },
+     "to": {
+      "id": "hr-osijekgpp_HR:GPP:StopPlace_monomodal:344:",
+      "name": "TRG ANTE STARČEVIĆA",
+      "lat": 45.56155,
+      "lon": 18.67733,
+      "at": true
+     },
+     "minutes": 5,
+     "transfers": 0,
+     "lines": [
+      "Tram"
+     ],
+     "modes": [
+      "tram"
+     ],
+     "found": 17,
+     "key": "Trg Ante Starčevića@45.5610,18.6770"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "sibenik": {
+   "hub": {
+    "id": "43.7317,15.8967",
+    "name": "Autobusni kolodvor Šibenik",
+    "lat": 43.7317,
+    "lon": 15.8967,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:09:00Z",
+    "until": "2027-01-12T17:58:00Z",
+    "total": 116,
+    "groups": {
+     "bus": {
+      "count": 112,
+      "lines": [
+       "3",
+       "2",
+       "1",
+       "4",
+       "201",
+       "501"
+      ],
+      "operators": [
+       "Gradski parking d.o.o."
+      ]
+     },
+     "regional": {
+      "count": 4,
+      "lines": [],
+      "operators": [
+       "HŽ Putnicki prijevoz"
+      ]
+     }
+    }
+   },
+   "trips": [],
+   "date": "2027-01-12"
+  },
+  "karlovac": {
+   "hub": {
+    "id": "hr-hz_i-o793",
+    "name": "Karlovac",
+    "lat": 45.50012,
+    "lon": 15.54491,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:22:00Z",
+    "until": "2027-01-12T17:55:00Z",
+    "total": 39,
+    "groups": {
+     "regional": {
+      "count": 17,
+      "lines": [],
+      "operators": [
+       "HŽ Putnicki prijevoz"
+      ]
+     },
+     "bus": {
+      "count": 18,
+      "lines": [
+       "100"
+      ],
+      "operators": [
+       "Autotransport Karlovac",
+       "HŽ Putnicki prijevoz"
+      ]
+     },
+     "long": {
+      "count": 4,
+      "lines": [],
+      "operators": [
+       "HŽ Putnicki prijevoz"
+      ]
+     }
+    }
+   },
+   "trips": [],
+   "date": "2027-01-12"
+  },
+  "constanta": {
+   "hub": {
+    "id": "ro-railway_80892",
+    "name": "Constanța",
+    "lat": 44.16874,
+    "lon": 28.63157,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T14:30:00Z",
+    "total": 403,
+    "groups": {
+     "bus": {
+      "count": 384,
+      "lines": [
+       "5-40",
+       "101",
+       "100",
+       "101V",
+       "43V",
+       "100C",
+       "43C",
+       "220",
+       "5b",
+       "221",
+       "2-43"
+      ],
+      "operators": [
+       "CT BUS SA"
+      ]
+     },
+     "regional": {
+      "count": 15,
+      "lines": [
+       "IR",
+       "R"
+      ],
+      "operators": [
+       "CFR Călători",
+       "Regio Călători"
+      ]
+     },
+     "coach": {
+      "count": 1,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     },
+     "long": {
+      "count": 3,
+      "lines": [
+       "IC"
+      ],
+      "operators": [
+       "Ferotrafic-TFI",
+       "CFR Călători"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "ro-railway_80892",
+      "name": "Constanța",
+      "lat": 44.16874,
+      "lon": 28.63157,
+      "at": true
+     },
+     "to": {
+      "id": "ro-Constanta_958",
+      "name": "Mamaia",
+      "lat": 44.2643,
+      "lon": 28.61821,
+      "at": true
+     },
+     "minutes": 53,
+     "transfers": 2,
+     "lines": [
+      "100C",
+      "13",
+      "223"
+     ],
+     "modes": [
+      "bus",
+      "bus",
+      "bus"
+     ],
+     "found": 8,
+     "key": "Mamaia@44.2640,28.6180"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "sibiu": {
+   "hub": {
+    "id": "hu-mav_1:005320658",
+    "name": "Sibiu",
+    "lat": 45.79972,
+    "lon": 24.16111,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T16:11:00Z",
+    "total": 400,
+    "groups": {
+     "bus": {
+      "count": 384,
+      "lines": [
+       "2",
+       "3",
+       "18",
+       "5",
+       "13",
+       "19",
+       "15",
+       "21",
+       "115",
+       "22",
+       "E4",
+       "215"
+      ],
+      "operators": [
+       "Tursib"
+      ]
+     },
+     "regional": {
+      "count": 16,
+      "lines": [
+       "R",
+       "IR"
+      ],
+      "operators": [
+       "CFR Călători",
+       "InterRegional Călători"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "hu-mav_1:005320658",
+      "name": "Sibiu",
+      "lat": 45.79972,
+      "lon": 24.16111,
+      "at": true
+     },
+     "to": {
+      "id": "ro-Tursib_4110",
+      "name": "Aeroport 2",
+      "lat": 45.79013,
+      "lon": 24.09292,
+      "at": true
+     },
+     "minutes": 19,
+     "transfers": 0,
+     "lines": [
+      "21"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 9,
+     "key": "Aeroport Sibiu@45.7890,24.0940"
+    },
+    {
+     "from": {
+      "id": "hu-mav_1:005320658",
+      "name": "Sibiu",
+      "lat": 45.79972,
+      "lon": 24.16111,
+      "at": true
+     },
+     "to": {
+      "id": "ro-Tursib_5011",
+      "name": "Muzeul Astra",
+      "lat": 45.7538,
+      "lon": 24.11598,
+      "at": true
+     },
+     "minutes": 18,
+     "transfers": 0,
+     "lines": [
+      "13"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 7,
+     "key": "Muzeul Astra@45.7540,24.1160"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "craiova": {
+   "hub": {
+    "id": "hu-mav_1:005310770",
+    "name": "Craiova",
+    "lat": 44.32778,
+    "lon": 23.81722,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T18:00:00Z",
+    "total": 332,
+    "groups": {
+     "bus": {
+      "count": 295,
+      "lines": [
+       "E1R",
+       "25",
+       "1",
+       "17",
+       "7",
+       "8",
+       "13",
+       "E1T",
+       "20"
+      ],
+      "operators": [
+       "RAT Craiova"
+      ]
+     },
+     "regional": {
+      "count": 32,
+      "lines": [
+       "R",
+       "IR"
+      ],
+      "operators": [
+       "CFR Călători",
+       "Softrans"
+      ]
+     },
+     "coach": {
+      "count": 3,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     },
+     "long": {
+      "count": 2,
+      "lines": [
+       "InterCity"
+      ],
+      "operators": [
+       "MÁV Személyszállítási Zrt."
+      ]
+     }
+    }
+   },
+   "trips": [],
+   "date": "2027-01-12"
+  },
+  "athens": {
+   "hub": {
+    "id": "gr-Athens-Rail_Navitia:233",
+    "name": "ΣΥΝΤΑΓΜΑ",
+    "lat": 37.9751,
+    "lon": 23.73574,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T09:58:00Z",
+    "total": 402,
+    "groups": {
+     "tram": {
+      "count": 32,
+      "lines": [
+       "T6"
+      ],
+      "operators": [
+       "Urban Rail Transport S.A."
+      ]
+     },
+     "metro": {
+      "count": 370,
+      "lines": [
+       "M2",
+       "M3"
+      ],
+      "operators": [
+       "Urban Rail Transport S.A."
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "gr-Athens-Rail_Navitia:233",
+      "name": "ΣΥΝΤΑΓΜΑ",
+      "lat": 37.9751,
+      "lon": 23.73574,
+      "at": true
+     },
+     "to": {
+      "id": "gr-Hellenic-Train_7302001",
+      "name": "Αεροδρόμιο",
+      "lat": 37.93698,
+      "lon": 23.94481,
+      "at": true
+     },
+     "minutes": 40,
+     "transfers": 0,
+     "lines": [
+      "M3"
+     ],
+     "modes": [
+      "metro"
+     ],
+     "found": 6,
+     "key": "Αεροδρόμιο@37.9370,23.9450"
+    },
+    {
+     "from": {
+      "id": "gr-Athens-Rail_Navitia:233",
+      "name": "ΣΥΝΤΑΓΜΑ",
+      "lat": 37.9751,
+      "lon": 23.73574,
+      "at": true
+     },
+     "to": {
+      "id": "gr-Hellenic-Train_6928c3c150ab5bc72b39cee6",
+      "name": "Πειραιάς",
+      "lat": 37.94913,
+      "lon": 23.64372,
+      "at": true
+     },
+     "minutes": 24,
+     "transfers": 0,
+     "lines": [
+      "M3"
+     ],
+     "modes": [
+      "metro"
+     ],
+     "found": 44,
+     "key": "Πειραιάς@37.9490,23.6440"
+    },
+    {
+     "from": {
+      "id": "gr-Athens-Rail_Navitia:233",
+      "name": "ΣΥΝΤΑΓΜΑ",
+      "lat": 37.9751,
+      "lon": 23.73574,
+      "at": true
+     },
+     "to": {
+      "id": "gr-Athens-Rail_Navitia:24",
+      "name": "ΑΚΡΟΠΟΛΗ",
+      "lat": 37.96877,
+      "lon": 23.72962,
+      "at": true
+     },
+     "minutes": 1,
+     "transfers": 0,
+     "lines": [
+      "M2"
+     ],
+     "modes": [
+      "metro"
+     ],
+     "found": 55,
+     "key": "ΑΚΡΟΠΟΛΗ@37.9690,23.7300"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "thessaloniki": {
+   "hub": {
+    "id": "gr-Thessaloniki-Metro_sa:979",
+    "name": "ΝΕΟΣ ΣΙΔΗΡΟΔΡΟΜΙΚΟΣ ΣΤΑΘΜΟΣ",
+    "lat": 40.64396,
+    "lon": 22.92875,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T07:51:00Z",
+    "total": 391,
+    "groups": {
+     "bus": {
+      "count": 352,
+      "lines": [
+       "03K",
+       "02K",
+       "10",
+       "23",
+       "35",
+       "14A",
+       "12",
+       "56",
+       "40",
+       "51",
+       "19",
+       "37",
+       "01X",
+       "14"
+      ],
+      "operators": [
+       "OSETH"
+      ]
+     },
+     "metro": {
+      "count": 38,
+      "lines": [
+       "M1"
+      ],
+      "operators": [
+       "Thessaloniki Metro"
+      ]
+     },
+     "coach": {
+      "count": 1,
+      "lines": [],
+      "operators": [
+       "FlixBus-eu"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "gr-Thessaloniki-Metro_sa:979",
+      "name": "ΝΕΟΣ ΣΙΔΗΡΟΔΡΟΜΙΚΟΣ ΣΤΑΘΜΟΣ",
+      "lat": 40.64396,
+      "lon": 22.92875,
+      "at": true
+     },
+     "to": {
+      "id": "gr-Thessaloniki-OSETH_36002",
+      "name": "ΑΕΡΟΔΡΟΜΙΟ",
+      "lat": 40.53234,
+      "lon": 22.99412,
+      "at": true
+     },
+     "minutes": 57,
+     "transfers": 0,
+     "lines": [
+      "01X"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 25,
+     "key": "ΑΕΡΟΔΡΟΜΙΟ@40.5320,22.9940"
+    },
+    {
+     "from": {
+      "id": "gr-Thessaloniki-Metro_sa:979",
+      "name": "ΝΕΟΣ ΣΙΔΗΡΟΔΡΟΜΙΚΟΣ ΣΤΑΘΜΟΣ",
+      "lat": 40.64396,
+      "lon": 22.92875,
+      "at": true
+     },
+     "to": {
+      "id": "gr-Thessaloniki-OSETH_1043",
+      "name": "ΠΛΑΤΕΙΑ ΑΡΙΣΤΟΤΕΛΟΥΣ",
+      "lat": 40.63624,
+      "lon": 22.9432,
+      "at": true
+     },
+     "minutes": 5,
+     "transfers": 0,
+     "lines": [
+      "M1"
+     ],
+     "modes": [
+      "metro"
+     ],
+     "found": 50,
+     "key": "ΠΛΑΤΕΙΑ ΑΡΙΣΤΟΤΕΛΟΥΣ@40.6360,22.9430"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "belgrade": {
+   "hub": {
+    "id": "me-zpcg_31",
+    "name": "Beograd Centar",
+    "lat": 44.79363,
+    "lon": 20.45313,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:02:00Z",
+    "until": "2027-01-12T12:11:00Z",
+    "total": 403,
+    "groups": {
+     "bus": {
+      "count": 403,
+      "lines": [
+       "41A",
+       "40",
+       "36",
+       "34",
+       "80",
+       "38L",
+       "600"
+      ],
+      "operators": [
+       "Beograd Plus - Sekretarijat za javni prevoz Gradska uprava Grada Beograda"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "me-zpcg_31",
+      "name": "Beograd Centar",
+      "lat": 44.79363,
+      "lon": 20.45313,
+      "at": true
+     },
+     "to": {
+      "id": "rs-Beograd_20193",
+      "name": "Trg republike",
+      "lat": 44.81702,
+      "lon": 20.45983,
+      "at": true
+     },
+     "minutes": 23,
+     "transfers": 0,
+     "lines": [
+      "44"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 53,
+     "key": "Trg republike@44.8170,20.4600"
+    },
+    {
+     "from": {
+      "id": "me-zpcg_31",
+      "name": "Beograd Centar",
+      "lat": 44.79363,
+      "lon": 20.45313,
+      "at": true
+     },
+     "to": {
+      "id": "rs-Beograd_22303",
+      "name": "Aerodrom Nikola Tesla /dolasci/",
+      "lat": 44.8204,
+      "lon": 20.29031,
+      "at": true
+     },
+     "minutes": 41,
+     "transfers": 1,
+     "lines": [
+      "80",
+      "A1"
+     ],
+     "modes": [
+      "bus",
+      "bus"
+     ],
+     "found": 17,
+     "key": "Aerodrom Nikola Tesla@44.8200,20.2900"
+    },
+    {
+     "from": {
+      "id": "me-zpcg_31",
+      "name": "Beograd Centar",
+      "lat": 44.79363,
+      "lon": 20.45313,
+      "at": true
+     },
+     "to": {
+      "id": "rs-Beograd_20313",
+      "name": "KBC Zemun",
+      "lat": 44.84119,
+      "lon": 20.40645,
+      "at": true
+     },
+     "minutes": 41,
+     "transfers": 1,
+     "lines": [
+      "36",
+      "18"
+     ],
+     "modes": [
+      "bus",
+      "bus"
+     ],
+     "found": 68,
+     "key": "Zemun@44.8420,20.4130"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "sarajevo": {
+   "hub": {
+    "id": "ba-ZFBiH_SARA",
+    "name": "Sarajevo",
+    "lat": 43.86046,
+    "lon": 18.39895,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T17:54:00Z",
+    "total": 130,
+    "groups": {
+     "tram": {
+      "count": 100,
+      "lines": [
+       "1",
+       "4"
+      ],
+      "operators": [
+       "Ministarstvo saobraćaja Kantona Sarajevo"
+      ]
+     },
+     "bus": {
+      "count": 19,
+      "lines": [
+       "23",
+       "23a"
+      ],
+      "operators": [
+       "Ministarstvo saobraćaja Kantona Sarajevo"
+      ]
+     },
+     "regional": {
+      "count": 11,
+      "lines": [
+       "P",
+       "B"
+      ],
+      "operators": [
+       "Željeznice FBiH d.o.o."
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "ba-ZFBiH_SARA",
+      "name": "Sarajevo",
+      "lat": 43.86046,
+      "lon": 18.39895,
+      "at": true
+     },
+     "to": {
+      "id": "ba-Sarajevo-MSKS_1454",
+      "name": "Baščaršija",
+      "lat": 43.86004,
+      "lon": 18.43139,
+      "at": true
+     },
+     "minutes": 18,
+     "transfers": 0,
+     "lines": [
+      "1"
+     ],
+     "modes": [
+      "tram"
+     ],
+     "found": 54,
+     "key": "Baščaršija@43.8600,18.4310"
+    },
+    {
+     "from": {
+      "id": "ba-ZFBiH_SARA",
+      "name": "Sarajevo",
+      "lat": 43.86046,
+      "lon": 18.39895,
+      "at": true
+     },
+     "to": {
+      "id": "ba-Sarajevo-MSKS_149",
+      "name": "Ilidža",
+      "lat": 43.83118,
+      "lon": 18.30879,
+      "at": true
+     },
+     "minutes": 26,
+     "transfers": 0,
+     "lines": [
+      "P 2405"
+     ],
+     "modes": [
+      "regional"
+     ],
+     "found": 27,
+     "key": "Ilidža@43.8310,18.3090"
+    },
+    {
+     "from": {
+      "id": "ba-ZFBiH_SARA",
+      "name": "Sarajevo",
+      "lat": 43.86046,
+      "lon": 18.39895,
+      "at": true
+     },
+     "to": {
+      "id": "ba-Centrotrans_1879",
+      "name": "AERODROM SARAJEVO",
+      "lat": 43.82738,
+      "lon": 18.33784,
+      "at": true
+     },
+     "minutes": 43,
+     "transfers": 1,
+     "lines": [
+      "4",
+      "47"
+     ],
+     "modes": [
+      "tram",
+      "bus"
+     ],
+     "found": 24,
+     "key": "Aerodrom Sarajevo@43.8274,18.3378"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "mostar": {
+   "hub": {
+    "id": "ba-ZFBiH_MOST",
+    "name": "Mostar",
+    "lat": 43.349,
+    "lon": 17.81389,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:01:00Z",
+    "until": "2027-01-12T17:54:00Z",
+    "total": 139,
+    "groups": {
+     "bus": {
+      "count": 136,
+      "lines": [
+       "6",
+       "23",
+       "10",
+       "20",
+       "13",
+       "21",
+       "16",
+       "14",
+       "22",
+       "12"
+      ],
+      "operators": [
+       "Mostar Bus"
+      ]
+     },
+     "regional": {
+      "count": 3,
+      "lines": [
+       "B"
+      ],
+      "operators": [
+       "Željeznice FBiH d.o.o."
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "ba-ZFBiH_MOST",
+      "name": "Mostar",
+      "lat": 43.349,
+      "lon": 17.81389,
+      "at": true
+     },
+     "to": {
+      "id": "43.3373,17.8150",
+      "name": "Stari most",
+      "lat": 43.3373,
+      "lon": 17.815,
+      "at": true
+     },
+     "minutes": 10,
+     "transfers": 0,
+     "lines": [
+      "6"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 9,
+     "key": "Stari most@43.3373,17.8150"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "banja-luka": {
+   "hub": {
+    "id": "ba-ZFBiH_BANJ",
+    "name": "Banja Luka",
+    "lat": 44.78866,
+    "lon": 17.21264,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T18:00:00Z",
+    "total": 149,
+    "groups": {
+     "bus": {
+      "count": 146,
+      "lines": [
+       "6",
+       "14B",
+       "10",
+       "8"
+      ],
+      "operators": [
+       "SatBUS Banja Luka"
+      ]
+     },
+     "regional": {
+      "count": 3,
+      "lines": [
+       "P"
+      ],
+      "operators": [
+       "Željeznice RSrp d.o.o."
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "ba-ZFBiH_BANJ",
+      "name": "Banja Luka",
+      "lat": 44.78866,
+      "lon": 17.21264,
+      "at": true
+     },
+     "to": {
+      "id": "ba-BL_605",
+      "name": "Centar - Park P. Kočić",
+      "lat": 44.77059,
+      "lon": 17.18796,
+      "at": true
+     },
+     "minutes": 13,
+     "transfers": 0,
+     "lines": [
+      "8"
+     ],
+     "modes": [
+      "bus"
+     ],
+     "found": 22,
+     "key": "Centar - Park P. Kočić@44.7720,17.1910"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "tuzla": {
+   "hub": {
+    "id": "ba-Tuzla_23252",
+    "name": "BKC",
+    "lat": 44.5329,
+    "lon": 18.65533,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:02:00Z",
+    "until": "2027-01-12T12:15:00Z",
+    "total": 377,
+    "groups": {
+     "bus": {
+      "count": 377,
+      "lines": [
+       "10B",
+       "5",
+       "Ka",
+       "Kb",
+       "9A",
+       "13A",
+       "16",
+       "11",
+       "7",
+       "24A",
+       "9B",
+       "20",
+       "9C",
+       "10C"
+      ],
+      "operators": [
+       "GIPS Tuzla"
+      ]
+     }
+    }
+   },
+   "trips": [],
+   "date": "2027-01-12"
+  },
+  "podgorica": {
+   "hub": {
+    "id": "me-zpcg_8",
+    "name": "Podgorica",
+    "lat": 42.43201,
+    "lon": 19.26941,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T18:00:00Z",
+    "total": 149,
+    "groups": {
+     "bus": {
+      "count": 133,
+      "lines": [
+       "6A",
+       "23",
+       "54B",
+       "3",
+       "30",
+       "16",
+       "55",
+       "62",
+       "11",
+       "12"
+      ],
+      "operators": [
+       "Putevi"
+      ]
+     },
+     "regional": {
+      "count": 11,
+      "lines": [],
+      "operators": [
+       "Željeznički prevoz Crne Gore"
+      ]
+     },
+     "coach": {
+      "count": 5,
+      "lines": [],
+      "operators": [
+       "Zejdin Tours",
+       "Vetoni Tourist",
+       "Ms Tours"
+      ]
+     }
+    }
+   },
+   "trips": [
+    {
+     "from": {
+      "id": "me-zpcg_8",
+      "name": "Podgorica",
+      "lat": 42.43201,
+      "lon": 19.26941,
+      "at": true
+     },
+     "to": {
+      "id": "me-zpcg_1",
+      "name": "Bar",
+      "lat": 42.08726,
+      "lon": 19.10549,
+      "at": true
+     },
+     "minutes": 60,
+     "transfers": 0,
+     "lines": [
+      "Bijelo Polje - Bar"
+     ],
+     "modes": [
+      "regional"
+     ],
+     "found": 6,
+     "key": "Bar@42.0870,19.1050"
+    }
+   ],
+   "date": "2027-01-12"
+  },
+  "tirana": {
+   "hub": {
+    "id": "al-tirana_42",
+    "name": "Biblioteka",
+    "lat": 41.32836,
+    "lon": 19.82094,
+    "at": true
+   },
+   "departures": {
+    "radius": 250,
+    "from": "2027-01-12T06:00:00Z",
+    "until": "2027-01-12T10:21:00Z",
+    "total": 405,
+    "groups": {
+     "bus": {
+      "count": 404,
+      "lines": [
+       "13B",
+       "11",
+       "5A",
+       "8A",
+       "5B",
+       "15B",
+       "15A",
+       "2",
+       "3B",
+       "4",
+       "9A",
+       "9B",
+       "10C",
+       "8B"
+      ],
+      "operators": [
+       "Municipality of Tirana"
+      ]
+     },
+     "coach": {
+      "count": 1,
+      "lines": [],
+      "operators": [
+       "Nela Travel"
+      ]
+     }
+    }
+   },
+   "trips": [],
+   "date": "2027-01-12"
   }
  }
 }
