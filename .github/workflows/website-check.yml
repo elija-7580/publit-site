@@ -10,7 +10,7 @@ permissions:
 jobs:
   validate:
     name: Website check
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.51 requires a supported OS image
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,3 +41,4 @@ jobs:
             sleep 1
           done
           node tools/seo-browser.cjs
+
