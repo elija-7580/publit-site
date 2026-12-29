@@ -29,6 +29,48 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
           assert.equal(await page.locator('label[for=rp-from]').textContent(), lang === 'zh-Hant' ? '出發地' : '出发地');
         }
       }
+      // Reproduce the New Year's Eve feed discrepancy using deterministic MOTIS fixtures.
+      await page.route('https://api.transitous.org/**', async route => {
+        const url = new URL(route.request().url());
+        const stop = (name, lat, lon, id) => ({ name, lat, lon, id, stopId: id, type: 'STOP', tz: 'Europe/Vienna', track: '2' });
+        const sp = stop('Wien Stephansplatz', 48.2081, 16.3716, 'at:49:1320:0:2');
+        const hbf = stop('Wien Hauptbahnhof', 48.1852, 16.3764, 'hbf');
+        const kagran = stop('Wien Kagran', 48.2431, 16.4346, 'kagran');
+        const get = name => [sp, hbf, kagran].find(s => s.name === name);
+        let body;
+        if (url.pathname.endsWith('/geocode')) body = [get(url.searchParams.get('text'))].filter(Boolean);
+        else {
+          const time = url.searchParams.get('time'), from = url.searchParams.get('fromPlace') === sp.id ? sp : hbf;
+          const to = url.searchParams.get('toPlace') === kagran.id ? kagran : hbf;
+          const endTime = new Date(Date.parse(time) + 300000).toISOString();
+          body = { itineraries: [{ startTime: time, endTime, duration: 300, transfers: 0, legs: [{
+            mode: 'SUBWAY', routeShortName: 'U1', displayName: 'U1', agencyName: 'Wiener Linien',
+            startTime: time, endTime, duration: 300, from, to, intermediateStops: from === hbf ? [sp] : [],
+          }] }] };
+        }
+        await route.fulfill({ json: body, headers: { 'Access-Control-Allow-Origin': '*' } });
+      });
+      await page.goto(base + '/routenplaner/?lang=en');
+      // Consent can be dismissed independently of routing.
+      const reject = page.locator('#publit-analytics-consent button').last();
+      if (await reject.isVisible()) await reject.click();
+      await page.locator('#rp-mode').selectOption('dep');
+      await page.locator('#rp-date').fill('2026-12-31');
+      await page.locator('#rp-time').fill('20:30'); // browser context UTC = 21:30 Vienna
+      await page.locator('#rp-from').fill('Wien Stephansplatz');
+      await page.locator('#rp-to').fill('Wien Hauptbahnhof');
+      await page.locator('#rp-form button[type=submit]').click();
+      await page.getByText('Affected boardings and alightings have been hidden.', { exact: false }).waitFor();
+      assert.equal(await page.locator('.rp-it').count(), 0, 'closed station must not offer U1');
+      assert(await page.locator('#rp-out a[href="https://www.wienerlinien.at/silvester-2026"]').isVisible());
+      await page.locator('#rp-date').fill('2026-12-31');
+      await page.locator('#rp-time').fill('23:30'); // 00:30 Vienna
+      await page.locator('#rp-from').fill('Wien Hauptbahnhof');
+      await page.locator('#rp-to').fill('Wien Kagran');
+      await page.locator('#rp-form button[type=submit]').click();
+      await page.locator('.rp-it').first().waitFor();
+      assert.equal(await page.locator('.rp-it').count(), 1, 'unaffected overnight U1 still offered');
+      assert.equal(await page.locator('#rp-out a[href="https://www.wienerlinien.at/silvester-2026"]').count(), 0);
       assert.deepEqual(errors, [], engine.name());
       console.log(engine.name() + ': 6 pages browser-tested');
     } finally { await browser.close(); }
