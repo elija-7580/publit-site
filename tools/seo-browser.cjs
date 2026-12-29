@@ -115,6 +115,19 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
       await page.locator('.rp-it').first().waitFor();
       assert.equal(await page.locator('.rp-it').count(), 1, 'unaffected overnight U1 still offered');
       assert.equal(await page.locator('#rp-out a[href="https://www.wienerlinien.at/silvester-2026"]').count(), 0);
+      for (const locale of 'ja ko zh-hant zh-hans fr es it pt-br hr sl bs sr bg ro'.split(' ')) {
+        await page.setViewportSize({width: 390, height: 844});
+        await page.goto(base + '/' + locale + '/');
+        const hero = page.locator('.signhead .photo img');
+        assert(await hero.isVisible(), locale + ': mobile hero');
+        await hero.evaluate(img => img.decode());
+        assert.equal(await page.locator('.trip .stop').count(), 6, locale);
+        await page.setViewportSize({width: 1280, height: 900});
+        await page.locator('#plan button').evaluate(button => button.click());
+        const screen = page.locator('#plan .phone img:not(.dark)').first();
+        assert(await screen.isVisible(), locale + ': desktop route preview');
+        await screen.evaluate(img => img.decode());
+      }
       assert.deepEqual(errors, [], engine.name());
       console.log(engine.name() + ': international pages, airport guides, directory and language menu browser-tested');
     } finally { await browser.close(); }
