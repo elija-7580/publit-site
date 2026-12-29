@@ -13,7 +13,20 @@ on:
 concurrency: deploy
 permissions: {}
 jobs:
+  seo_guard:
+    name: SEO index inventory gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_seo_index_guard.py
+      - run: python3 tools/seo_index_guard.py
+
   deploy:
+    needs: seo_guard
     runs-on: ubuntu-latest
     steps:
       - name: Update server checkout
