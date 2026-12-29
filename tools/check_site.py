@@ -64,6 +64,8 @@ for page in Path(".").glob("**/index.html"):
 # SEO / AI search: every indexable page has title, description, a self-canonical, valid JSON-LD and is in
 # the sitemap; sitemap and llms.txt only point at pages that exist; landing pages match their JSON source.
 import subprocess, sys
+subprocess.run([sys.executable, "tools/test_seo_index_guard.py"], check=True)
+subprocess.run([sys.executable, "tools/seo_index_guard.py"], check=True)
 sitemap = set(re.findall(r"<loc>https://publit\.eu/([^<]*)</loc>", Path("sitemap.xml").read_text()))
 for page in Path(".").glob("**/index.html"):
     if any(part in ("services", "node_modules") or part.startswith(".") for part in page.parts):
