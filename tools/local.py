@@ -361,7 +361,7 @@ def shell(lang, path, title, desc, crumbs, body, graph, alts, prefix, attrs="", 
 {foot}
 <script>window.PUBLIT_NAV_EN = {{}};</script>
 {ex}{js}
-<script src="/analytics-consent.js" defer></script>
+<script src="/analytics-consent.js?v={hashlib.sha1((ROOT / "analytics-consent.js").read_bytes()).hexdigest()[:7]}" defer></script>
 </body>
 </html>
 ''')

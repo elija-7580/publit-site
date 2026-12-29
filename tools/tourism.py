@@ -55,18 +55,32 @@ def buttons(lang):
     l = labels(lang)
     return f'<div class="cta"><a class="key key-ink" href="{store(lang)}">{esc(l[2])}</a><a class="key" href="/android/">{esc(l[3])}</a></div>'
 
+LEGAL = {
+    "en": ("Privacy", "Legal notice (German)", "Skip to content"),
+    "de": ("Datenschutz (Englisch)", "Impressum", "Zum Inhalt"),
+    "zh-Hant": ("隱私權（英文）", "法律資訊（德文）", "跳至內容"),
+    "zh-Hans": ("隐私政策（英文）", "法律信息（德文）", "跳至内容"),
+    "ja": ("プライバシー（英語）", "法的情報（ドイツ語）", "本文へ"),
+    "ko": ("개인정보 (영어)", "법적 고지 (독일어)", "본문으로 이동"),
+    "fr": ("Confidentialité (anglais)", "Mentions légales (allemand)", "Aller au contenu"),
+    "es": ("Privacidad (inglés)", "Aviso legal (alemán)", "Ir al contenido"),
+    "it": ("Privacy (inglese)", "Informazioni legali (tedesco)", "Vai al contenuto"),
+    "pt-BR": ("Privacidade (inglês)", "Aviso legal (alemão)", "Ir ao conteúdo"),
+}
+
 def chrome_bits(lang, alts):
     l = labels(lang)
+    privacy, legal, skip = LEGAL[lang]
     nav = f'<a href="{route_url(lang)}">{esc(l[0])}</a><a href="/{dict(tc.guide_paths())[lang]}">{esc(l[6])}</a>'
     return (f'''<header class="top">
-<a class="skip" href="#main">Publit</a><a class="brand" href="/{dict(tc.guide_paths())[lang]}" aria-label="Publit">{chrome.LOGO}<span>publit</span></a>
+<a class="skip" href="#main">{esc(skip)}</a><a class="brand" href="/{dict(tc.guide_paths())[lang]}" aria-label="Publit">{chrome.LOGO}<span>publit</span></a>
 <nav>{nav}<a class="nav-cta" href="{store(lang)}">{esc(l[2])}</a>
 <details class="mnav"><summary aria-label="{esc(l[4])}">{chrome.BARS}</summary><div class="mnav-sheet">{nav}<a href="{store(lang)}">{esc(l[2])}</a><a href="#languages">{esc(l[4])}</a></div></details></nav>
 </header>''',
 f'''<footer class="foot">
 <div class="foot-sign"><a class="foot-word" href="/{dict(tc.guide_paths())[lang]}" aria-label="Publit">{chrome.BIG_P}<span aria-hidden="true">publit</span></a><div class="foot-claim"><p>{esc(TEXT[lang]["note"])}</p>{buttons(lang)}</div></div>
 <div class="foot-langs" id="languages" aria-label="{esc(l[4])}">{language_links(alts,lang)}</div>
-<div class="foot-base"><a href="/privacy/">Privacy</a> · <a href="/impressum/">Legal notice</a> · <a href="/abdeckung/">{esc(l[5])}</a> · © 2026 Publit</div></footer>''')
+<div class="foot-base"><a href="/privacy/" hreflang="en">{esc(privacy)}</a> · <a href="/impressum/" hreflang="de">{esc(legal)}</a> · <a href="/abdeckung/">{esc(l[5])}</a> · © 2026 Publit</div></footer>''')
 
 def shell(lang, path, title, desc, h1, intro, body, alts, planner=False):
     url = BASE + path
@@ -120,7 +134,7 @@ def shell(lang, path, title, desc, h1, intro, body, alts, planner=False):
 </main>
 {foot}
 {js}
-<script src="/analytics-consent.js" defer></script>
+<script src="/analytics-consent.js?v={hashlib.sha1((ROOT / "analytics-consent.js").read_bytes()).hexdigest()[:7]}" defer></script>
 </body>
 </html>
 ''')
@@ -157,10 +171,10 @@ def destination(lang,d):
     path = tc.path_for(lang,d["slug"])
     if lang == "en":
         h1 = f"{name} without a car: public transport for visitors"
-        generic = "Plan trains, buses and local transfers using the available open timetable data. Search the actual date and check the operator before travel."
+        generic = "Plan available public transport services and local transfers using open timetable data. Search the actual date and check the operator before travel."
     elif lang == "de":
         h1 = f"{name} ohne Auto: Anreise und öffentliche Verkehrsmittel"
-        generic = "Plane Bahn, Bus und lokale Anschlüsse anhand verfügbarer offener Fahrpläne. Suche den Reisetag und prüfe die Angaben beim Betreiber."
+        generic = "Plane verfügbare öffentliche Verkehrsmittel und lokale Anschlüsse anhand offener Fahrpläne. Suche den Reisetag und prüfe die Angaben beim Betreiber."
     elif lang == "zh-Hant":
         h1 = f"{name}自由行交通攻略：火車、公車與路線規劃"
         generic = "用開放時刻表規劃行程、當地交通及轉乘。請輸入實際旅行日期，並向營運業者確認班次與車票；並非所有地區皆有完整資料。"
@@ -186,7 +200,7 @@ def destination(lang,d):
     if source.startswith(BASE): source = source[len(BASE)-1:]
     body = f'<div class="cta"><a class="key key-ink" href="{href}">{esc(l[9])}</a></div>'
     body += f'<div class="rp-info"><h2>{esc(l[7])}</h2><a class="rp-route" href="{href}"><b>{esc(d["origin"])} → {esc(d["target"])}</b><span>{esc(l[9])}</span></a></div>'
-    body += f'<div class="rp-info"><h2>{esc(l[8])}</h2><p>{esc(d["tips"][lang])}</p><p>{esc(generic)}</p><a class="key" href="{esc(source)}">{esc(l[5])}</a></div>'
+    body += f'<div class="rp-info"><h2>{esc(l[8])}</h2><p>{esc(d["tips"][lang])}</p><a class="key" href="{esc(source)}">{esc(l[5])}</a></div>'
     body += f'<div class="rp-info"><h2>{esc(l[10])}</h2><p>{esc(TEXT[lang]["note"])}</p>{buttons(lang)}</div>'
     body += f'<div class="rp-info"><h2>{esc(l[11])}</h2><a class="key" href="/{dict(tc.guide_paths())[lang]}">{esc(l[6])}</a></div>'
     alts = [(other, tc.path_for(other,d["slug"])) for other in tc.LANGS]

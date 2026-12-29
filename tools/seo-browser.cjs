@@ -19,6 +19,10 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
         assert.equal(await page.locator('html').getAttribute('lang'), lang, path);
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), 'https://publit.eu' + path);
         assert(await page.locator('h1').isVisible(), path);
+        const dialogLabels = { 'zh-Hant': '隱私權設定', 'zh-Hans': '隐私设置', hr: 'Postavke privatnosti', ja: 'プライバシー設定' };
+        if (dialogLabels[lang]) {
+          assert.equal(await page.locator('#publit-analytics-consent').getAttribute('aria-label'), dialogLabels[lang], path + ': consent language');
+        }
         if (path === '/zh-hant/' || path === '/zh-hans/') {
           assert(await page.locator('#rp-from').isVisible());
           assert(await page.locator('#rp-to').isVisible());
