@@ -45,7 +45,7 @@ def pages():
     return result
 def category(p):
     if p.startswith(("flughaefen/","airports/","zh-hant/airports/","zh-hans/airports/")) or "airport-by-public-transport" in p or "oeffis-zum-flughafen" in p: return 0
-    if p.startswith(("routes/","routen/")): return 2
+    if p.startswith(("routes/","verbindungen/","routen/")): return 2
     if p.startswith(("lines/","linien/")): return 3
     if p.startswith(("travel/","reise/","zh-hans/","zh-hant/")) or p in ("public-transport/visitors/","oeffis/besucher/"): return 4
     if p.startswith(("oeffis/","public-transport/")) and "karte/" not in p and "map/" not in p: return 1
