@@ -31,6 +31,8 @@ EN = {
     "footVienna": "Vienna transit app", "footEurope": "Transit app for Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footAlt": "Alternatives & comparisons", "footGuides": "Guides",
     "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press",
     "footData": "Timetable data: Transitous and open data sources",
+    "navExplore": "Explore", "navLanguage": "Languages", "footAirports": "Airport transport",
+    "footLines": "Lines & timetables", "footDestinations": "Travel destinations", "footDirectory": "All pages",
     "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>",
 }
 
@@ -78,7 +80,7 @@ def english_links(text):
 
 
 NAV = [("features/", "navFeat", "Funktionen"), ("routenplaner/", "navRoute", "Routenplaner"),
-       ("abdeckung/", "navCov", "Abdeckung")]
+       ("entdecken/", "navExplore", "Entdecken")]
 
 
 def header(prefix, current=""):
@@ -97,13 +99,14 @@ def header(prefix, current=""):
 {links}
     <a class="nav-tickets" href="{TICKETS}#/konto" data-tickets aria-label="Konto">{ACCOUNT}<span class="tk-label" data-t="navAccount">Konto</span><b class="tk-count" hidden></b></a>
     <a class="nav-biz" href="{prefix}partner/" data-t="navBiz"{cur("partner/")}>Für Unternehmen</a>
-    <button class="lang" type="button" aria-label="Sprache / Language">EN</button>
+    {language_selector(prefix, '<button class="lang" type="button" aria-label="Sprache / Language">EN</button>')}
     <a class="nav-cta" href="{prefix}#laden" data-t="navGet">App laden</a>
     <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu">{BARS}</summary>
       <div class="mnav-sheet" onclick="if(event.target.closest('a'))this.parentNode.open=false">
 {sheet}
         <a href="{TICKETS}#/konto" data-tickets><span><span class="tk-label" data-t="navAccount">Konto</span><b class="tk-count" hidden></b></span></a>
         <a href="{prefix}partner/" data-t="navBiz">Für Unternehmen</a>
+        <a href="{prefix}abdeckung/" data-t="navCov">Abdeckung</a>
         <hr>
         <a class="mnav-small" href="{prefix}wuensche/" data-t="navWishes">Wünsche</a>
         <a class="mnav-small" href="{prefix}staedte/" data-t="navCities">Für Städte</a>
@@ -152,12 +155,28 @@ def asset_version():
 
 
 # The country page of every language of tools/local.py, in its own name; from here search engines and readers find them on every page
-LANGS = [("hr", "Hrvatski", "hr/"), ("sl", "Slovenščina", "sl/"), ("bs", "Bosanski", "bs/"), ("sr", "Srpski", "sr/"), ("bg", "Български", "bg/"), ("ro", "Română", "ro/")]
+LANGS = [("de", "Deutsch", ""), ("en", "English", "en/"),
+         ("hr", "Hrvatski", "hr/"), ("sl", "Slovenščina", "sl/"), ("bs", "Bosanski", "bs/"),
+         ("sr", "Srpski", "sr/"), ("bg", "Български", "bg/"), ("ro", "Română", "ro/"),
+         ("fr", "Français", "fr/"), ("es", "Español", "es/"), ("it", "Italiano", "it/"),
+         ("pt-BR", "Português (Brasil)", "pt-br/"), ("zh-Hant", "繁體中文", "zh-hant/"),
+         ("zh-Hans", "简体中文", "zh-hans/"), ("ja", "日本語", "ja/"), ("ko", "한국어", "ko/")]
+
+def language_selector(prefix="", toggle="", alternates=None, label=None, current=None):
+    """Native details: no script or hover required. The old EN/DE switch remains
+    available for equivalent pages; every locale is explicitly linked."""
+    actual = dict(alternates or [])
+    links = "".join(f'<a href="/{actual.get(code, path)}" hreflang="{code}" lang="{code}"' +
+                    (' aria-current="page"' if code == current else '') + f'>{name}</a>' for code,name,path in LANGS)
+    summary = f'<summary>{label}</summary>' if label else '<summary data-t="navLanguage">Sprachen</summary>'
+    return ('<details class="language-menu">'+summary+'<div class="language-panel">'+
+        ('<div class="language-quick">'+toggle+'</div>' if toggle else '')+'<div class="language-links">'+links+'</div></div></details>')
+
 
 
 def footer(prefix):
     home = prefix or "./"
-    langs = "\n".join(f'    <a href="{prefix}{path}" hreflang="{code}" lang="{code}">{name}</a>' for code, name, path in LANGS)
+    langs = "\n".join(f'    <a href="/{path}" hreflang="{code}" lang="{code}">{name}</a>' for code, name, path in LANGS)
     return f'''<footer class="foot">
   <script src="/account.js?v={asset_version()}" defer></script>
   <script src="/line.js?v={line_version()}" defer></script>
@@ -192,6 +211,9 @@ def footer(prefix):
       <a href="{prefix}oeffi-app-wien/" data-t="footVienna">Öffi-App Wien</a>
       <a href="{prefix}oeffis-europa/" data-t="footEurope">Öffi-App für Europa</a>
       <a href="{prefix}oeffis/" data-t="footCountries">Routenplaner nach Land</a>
+      <a href="{prefix}flughaefen/" data-t="footAirports">Flughafen-Anreise</a>
+      <a href="{prefix}linien/" data-t="footLines">Linien &amp; Fahrpläne</a>
+      <a href="{prefix}entdecken/" data-t="footDirectory">Alle Unterseiten</a>
       <a href="{prefix}klimaticket-deutschlandticket/" data-t="footTickets">KlimaTicket &amp; Deutschlandticket</a>
       <a href="{prefix}alternativen/" data-t="footAlt">Alternativen &amp; Vergleiche</a>
       <a href="{prefix}ratgeber/" data-t="footGuides">Ratgeber</a>
@@ -251,7 +273,7 @@ def main():
         if any(p.startswith(".") or p in ("services", "node_modules") for p in rel.parts):
             continue
         text = page.read_text()
-        if any(f"Generated by tools/{g}" in text for g in ("landing.py", "places.py", "local.py", "lines.py", "english_home.py", "english_pages.py", "wiki.py", "tourism.py")):
+        if any(f"Generated by tools/{g}" in text for g in ("landing.py", "places.py", "local.py", "lines.py", "english_home.py", "english_pages.py", "wiki.py", "tourism.py", "airports.py", "discover.py")):
             continue
         if '<header class="top">' not in text:
             new = stamp(text)

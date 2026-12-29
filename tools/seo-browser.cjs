@@ -29,6 +29,31 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
           assert.equal(await page.locator('label[for=rp-from]').textContent(), lang === 'zh-Hant' ? '出發地' : '出发地');
         }
       }
+      // Every language is reachable from a native menu at phone and desktop widths.
+      for (const width of [390, 1280]) {
+        await page.setViewportSize({width, height: 844});
+        for (const [path, lang] of [['/sl/', 'sl'], ['/airports/london-heathrow/', 'en'], ['/zh-hant/airports/', 'zh-Hant'], ['/entdecken/', 'de']]) {
+          const response = await page.goto(base + path);
+          assert.equal(response.status(), 200, path);
+          assert.equal(await page.locator('html').getAttribute('lang'), lang, path);
+          const consent = page.locator('#publit-analytics-consent button').last();
+          if (await consent.isVisible()) await consent.click();
+          const selector = page.locator('.language-menu > summary');
+          assert(await selector.isVisible(), path + ': language selector');
+          await selector.click();
+          const links = page.locator('.language-menu .language-links a');
+          assert.equal(await links.count(), 16, path + ': all editions');
+          assert(await links.filter({hasText:'繁體中文'}).isVisible());
+          await selector.click();
+          if (path === '/entdecken/') {
+            const input = page.locator('#directory-search');
+            await input.fill('Heathrow');
+            assert(await page.locator('[data-directory-link][href="/flughaefen/london-heathrow/"]').isVisible());
+            assert(!(await page.locator('[data-directory-link][href="/flughaefen/paris-charles-de-gaulle/"]').isVisible()));
+          }
+        }
+      }
+      await page.setViewportSize({width:390,height:844});
       // Reproduce the New Year's Eve feed discrepancy using deterministic MOTIS fixtures.
       await page.route('https://api.transitous.org/**', async route => {
         const url = new URL(route.request().url());
@@ -80,7 +105,7 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
       assert.equal(await page.locator('.rp-it').count(), 1, 'unaffected overnight U1 still offered');
       assert.equal(await page.locator('#rp-out a[href="https://www.wienerlinien.at/silvester-2026"]').count(), 0);
       assert.deepEqual(errors, [], engine.name());
-      console.log(engine.name() + ': 6 pages browser-tested');
+      console.log(engine.name() + ': international pages, airport guides, directory and language menu browser-tested');
     } finally { await browser.close(); }
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

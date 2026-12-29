@@ -94,6 +94,9 @@ subprocess.run([sys.executable, "tools/wiki.py", "--check"], check=True)
 # International visitor and travel pages match their editorial source and reciprocal SEO clusters.
 subprocess.run([sys.executable, "tools/tourism.py", "--check"], check=True)
 subprocess.run([sys.executable, "tools/test_seo.py"], check=True)
+subprocess.run([sys.executable, "tools/airports.py", "--check"], check=True)
+subprocess.run([sys.executable, "tools/discover.py", "--check"], check=True)
+subprocess.run([sys.executable, "tools/test_airports.py"], check=True)
 # country and route pages match their data
 subprocess.run([sys.executable, "tools/places.py", "--check"], check=True)
 # pages in Croatian, Slovenian, Bulgarian and Romanian match the same data

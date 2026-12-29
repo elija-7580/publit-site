@@ -19,6 +19,14 @@ ROWS = {
     "sr": ["Pređi na sadržaj", "Funkcije", "Planer putovanja", "Pokrivenost", "Nalog", "Za preduzeća", "Preuzmi aplikaciju", "Predlozi", "Za gradove", "Mediji", "O Publitu", "Podrži Publit", "Jedna aplikacija za gradski i međugradski javni prevoz širom Evrope. Razvijena u Beču, otvorenog koda.", "Proizvod", "Poslovanje", "Više", "Projekat", "Prevoznici", "Kontakt", "Mapa uživo", "iPhone beta", "Javni prevoz u Beču", "Javni prevoz u Evropi", "Planer po državama", "Alternative i poređenja", "Vodiči", "Izvori podataka", "Privatnost", "Uslovi", "Pravne informacije", "Redovi vožnje: Transitous i otvoreni izvori podataka"],
     "bs": ["Preskoči na sadržaj", "Funkcije", "Planer putovanja", "Pokrivenost", "Račun", "Za preduzeća", "Preuzmi aplikaciju", "Prijedlozi", "Za gradove", "Mediji", "O Publitu", "Podrži Publit", "Jedna aplikacija za gradski i međugradski javni prijevoz širom Evrope. Razvijena u Beču, otvorenog koda.", "Proizvod", "Poslovanje", "Više", "Projekt", "Prijevoznici", "Kontakt", "Karta uživo", "iPhone beta", "Javni prijevoz u Beču", "Javni prijevoz u Evropi", "Planer po državama", "Alternative i poređenja", "Vodiči", "Izvori podataka", "Privatnost", "Uslovi", "Pravne informacije", "Redovi vožnje: Transitous i otvoreni izvori podataka"],
 }
+EXTRA = {
+    "hr": ["Istraži","Jezici","Prijevoz do zračne luke","Linije i vozni redovi","Sve stranice"],
+    "sl": ["Razišči","Jeziki","Prevoz do letališča","Linije in vozni redi","Vse strani"],
+    "bg": ["Разгледай","Езици","Транспорт до летището","Линии и разписания","Всички страници"],
+    "ro": ["Explorează","Limbi","Transport la aeroport","Linii și orare","Toate paginile"],
+    "sr": ["Istraži","Jezici","Prevoz do aerodroma","Linije i redovi vožnje","Sve stranice"],
+    "bs": ["Istraži","Jezici","Prevoz do aerodroma","Linije i redovi vožnje","Sve stranice"],
+}
 DEVELOPED = {"hr": "razvio", "sl": "razvil", "bg": "разработено от", "ro": "dezvoltat de", "sr": "razvio", "bs": "razvio"}
 MENU = {"hr": "Izbornik", "sl": "Meni", "bg": "Меню", "ro": "Meniu", "sr": "Meni", "bs": "Meni"}
 CRUMB = {"hr": "Putanja", "sl": "Navigacija", "bg": "Навигация", "ro": "Navigare", "sr": "Putanja", "bs": "Putanja"}
@@ -26,6 +34,7 @@ CRUMB = {"hr": "Putanja", "sl": "Navigacija", "bg": "Навигация", "ro": 
 def translate(block, lang):
     assert len(ROWS[lang]) == len(KEYS)
     words = dict(zip(KEYS, ROWS[lang]))
+    words.update(zip(("navExplore","navLanguage","footAirports","footLines","footDirectory"),EXTRA[lang]))
     def replace(m):
         key = m.group(2)
         return m.group(1) + html.escape(words[key], quote=False) + "<" if key in words else m.group(0)

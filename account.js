@@ -11,10 +11,12 @@
   let info = null;
   const show = () => {
     if (!info) return;
-    const de = document.documentElement.lang === 'de';
+    const locale = document.documentElement.lang.split('-')[0];
+    const labels = {de:['Konto','Anmelden','Angemeldet'],en:['Account','Sign in','Signed in'],sl:['Račun','Prijava','Prijavljen'],hr:['Račun','Prijava','Prijavljen'],bs:['Račun','Prijava','Prijavljen'],sr:['Nalog','Prijava','Prijavljen'],bg:['Профил','Вход','Влязъл'],ro:['Cont','Autentificare','Autentificat']};
+    const [account,signIn,signedInLabel] = labels[locale] || labels.en;
     const mine = info.signedIn || info.tickets > 0;
     // Signed in: initial and first name, the link goes to the account. Signed out: "Anmelden", the link opens the sign-in.
-    const text = info.signedIn ? (info.name || (de ? 'Konto' : 'Account')) : (de ? 'Anmelden' : 'Sign in');
+    const text = info.signedIn ? (info.name || account) : signIn;
     links.forEach(a => {
       const count = a.querySelector('.tk-count');
       if (count) { count.hidden = !(info.tickets > 0); count.textContent = info.tickets; }
@@ -28,8 +30,8 @@
       a.href = TICKETS + (info.signedIn ? '/#/konto' : '/#/anmelden');
       a.classList.toggle('has', mine);
       a.classList.toggle('in', info.signedIn);
-      a.title = info.signedIn ? (de ? 'Angemeldet' : 'Signed in') + (info.name ? ` · ${info.name}` : '') : '';
-      if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', info.signedIn ? `${de ? 'Konto' : 'Account'}: ${text}` : text);
+      a.title = info.signedIn ? signedInLabel + (info.name ? ` · ${info.name}` : '') : '';
+      if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', info.signedIn ? `${account}: ${text}` : text);
     });
   };
   addEventListener('message', e => {

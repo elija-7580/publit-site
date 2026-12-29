@@ -1,0 +1,3862 @@
+{
+  "checked": "2026-12-29",
+  "airports": [
+    {
+      "iata": "LHR",
+      "country": "gb",
+      "slug": "london-heathrow",
+      "names": {
+        "en": "London Heathrow",
+        "de": "London Heathrow",
+        "zh-Hant": "倫敦希斯洛",
+        "zh-Hans": "伦敦希思罗"
+      },
+      "origin": "Heathrow Airport Terminals 2 & 3",
+      "target": "London Paddington",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Heathrow Express",
+          "destination": "London Paddington"
+        },
+        {
+          "mode": "rail",
+          "name": "Elizabeth line",
+          "destination": "London Paddington"
+        },
+        {
+          "mode": "metro",
+          "name": "Piccadilly line",
+          "destination": "Piccadilly Circus"
+        }
+      ],
+      "sources": [
+        "https://tfl.gov.uk/modes/Elizabeth-line/getting-to-and-from-heathrow-on-the-Elizabeth-line",
+        "https://www.heathrow.com/transport-and-directions/getting-to-central-london"
+      ]
+    },
+    {
+      "iata": "LGW",
+      "country": "gb",
+      "slug": "london-gatwick",
+      "names": {
+        "en": "London Gatwick",
+        "de": "London Gatwick",
+        "zh-Hant": "倫敦蓋威克",
+        "zh-Hans": "伦敦盖特威克"
+      },
+      "origin": "Gatwick Airport",
+      "target": "London Victoria",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Gatwick Express",
+          "destination": "London Victoria"
+        },
+        {
+          "mode": "rail",
+          "name": "Thameslink",
+          "destination": "London St Pancras"
+        },
+        {
+          "mode": "rail",
+          "name": "Southern",
+          "destination": "London Victoria"
+        }
+      ],
+      "sources": [
+        "https://www.gatwickairport.com/transport-options/train.html",
+        "https://www.thameslinkrailway.com/journey/gatwick-airport-to-london-victoria"
+      ]
+    },
+    {
+      "iata": "STN",
+      "country": "gb",
+      "slug": "london-stansted",
+      "names": {
+        "en": "London Stansted",
+        "de": "London Stansted",
+        "zh-Hant": "倫敦史坦斯特",
+        "zh-Hans": "伦敦斯坦斯特德"
+      },
+      "origin": "Stansted Airport",
+      "target": "London Liverpool Street",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Stansted Express",
+          "destination": "London Liverpool Street"
+        },
+        {
+          "mode": "coach",
+          "name": "Airport coaches",
+          "destination": "London Victoria"
+        }
+      ],
+      "sources": [
+        "https://www.stanstedairport.com/getting-to-and-from/by-bus-and-coach/",
+        "https://www.stanstedairport.com/getting-to-and-from/stansted-to-london/",
+        "https://www.stanstedairport.com/getting-to-and-from/by-train/",
+        "https://www.stanstedairport.com/getting-to-and-from/by-stansted-express/"
+      ]
+    },
+    {
+      "iata": "LTN",
+      "country": "gb",
+      "slug": "london-luton",
+      "names": {
+        "en": "London Luton",
+        "de": "London Luton",
+        "zh-Hant": "倫敦盧頓",
+        "zh-Hans": "伦敦卢顿"
+      },
+      "origin": "London Luton Airport",
+      "target": "London St Pancras International",
+      "options": [
+        {
+          "mode": "combo",
+          "name": "Luton DART + rail",
+          "destination": "Luton Airport Parkway → London St Pancras"
+        }
+      ],
+      "sources": [
+        "https://www.london-luton.co.uk/to-and-from-lla/trains/luton-dart",
+        "https://www.london-luton.co.uk/to-and-from-lla/use-our-farefinder"
+      ]
+    },
+    {
+      "iata": "LCY",
+      "country": "gb",
+      "slug": "london-city",
+      "names": {
+        "en": "London City",
+        "de": "London City",
+        "zh-Hant": "倫敦城市",
+        "zh-Hans": "伦敦城市"
+      },
+      "origin": "London City Airport",
+      "target": "Canning Town",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "DLR",
+          "destination": "Canning Town"
+        },
+        {
+          "mode": "bus",
+          "name": "474",
+          "destination": "Canning Town"
+        }
+      ],
+      "sources": [
+        "https://www.londoncityairport.com/getting-to-and-from",
+        "https://www.londoncityairport.com/en-IE/getting-to-and-from?locale=en"
+      ]
+    },
+    {
+      "iata": "SEN",
+      "country": "gb",
+      "slug": "london-southend",
+      "names": {
+        "en": "London Southend",
+        "de": "London Southend",
+        "zh-Hant": "倫敦紹森德",
+        "zh-Hans": "伦敦绍森德"
+      },
+      "origin": "Southend Airport",
+      "target": "London Liverpool Street",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Greater Anglia",
+          "destination": "London Liverpool Street"
+        }
+      ],
+      "sources": [
+        "https://londonsouthendairport.com/getting-to-and-from/london-to-southend/",
+        "https://londonsouthendairport.com/getting-to-and-from/trains/london-underground/"
+      ]
+    },
+    {
+      "iata": "MAN",
+      "country": "gb",
+      "slug": "manchester",
+      "names": {
+        "en": "Manchester",
+        "de": "Manchester",
+        "zh-Hant": "曼徹斯特",
+        "zh-Hans": "曼彻斯特"
+      },
+      "origin": "Manchester Airport",
+      "target": "Manchester Piccadilly",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Train",
+          "destination": "Manchester Piccadilly"
+        },
+        {
+          "mode": "tram",
+          "name": "Metrolink Airport line",
+          "destination": "St Peter's Square"
+        }
+      ],
+      "sources": [
+        "https://tfgm.com/getting-to-manchester-airport",
+        "https://www.manchesterairport.co.uk/getting-to-and-from/by-train/?clickref=1100ly3YsGsq"
+      ]
+    },
+    {
+      "iata": "BHX",
+      "country": "gb",
+      "slug": "birmingham",
+      "names": {
+        "en": "Birmingham",
+        "de": "Birmingham",
+        "zh-Hant": "伯明罕",
+        "zh-Hans": "伯明翰"
+      },
+      "origin": "Birmingham Airport",
+      "target": "Birmingham New Street",
+      "options": [
+        {
+          "mode": "combo",
+          "name": "Air-Rail Link + train",
+          "destination": "Birmingham International → Birmingham New Street"
+        }
+      ],
+      "sources": [
+        "https://airport.birminghamairport.co.uk/transport-links/by-train/",
+        "https://www.birminghamairport.co.uk/transport-links/by-train/"
+      ]
+    },
+    {
+      "iata": "EDI",
+      "country": "gb",
+      "slug": "edinburgh",
+      "names": {
+        "en": "Edinburgh",
+        "de": "Edinburgh",
+        "zh-Hant": "愛丁堡",
+        "zh-Hans": "爱丁堡"
+      },
+      "origin": "Edinburgh Airport",
+      "target": "Edinburgh Waverley",
+      "options": [
+        {
+          "mode": "tram",
+          "name": "Edinburgh Trams",
+          "destination": "Princes Street"
+        },
+        {
+          "mode": "bus",
+          "name": "Airlink 100",
+          "destination": "City centre"
+        }
+      ],
+      "sources": [
+        "https://www.edinburghairport.com/transport-links/trams",
+        "https://www.edinburghairport.com/transport-links/buses-and-coaches/edinburgh-city-bus-links/"
+      ]
+    },
+    {
+      "iata": "GLA",
+      "country": "gb",
+      "slug": "glasgow",
+      "names": {
+        "en": "Glasgow",
+        "de": "Glasgow",
+        "zh-Hant": "格拉斯哥",
+        "zh-Hans": "格拉斯哥"
+      },
+      "origin": "Glasgow Airport",
+      "target": "Buchanan Bus Station",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Airport Express 500",
+          "destination": "Buchanan Bus Station"
+        }
+      ],
+      "sources": [
+        "https://www.glasgowairport.com/to-and-from/glasgow-airport-express-service-500/",
+        "https://www.firstbus.co.uk/greater-glasgow/routes-and-maps/glasgow-airport-express"
+      ]
+    },
+    {
+      "iata": "BRS",
+      "country": "gb",
+      "slug": "bristol",
+      "names": {
+        "en": "Bristol",
+        "de": "Bristol",
+        "zh-Hant": "布里斯托",
+        "zh-Hans": "布里斯托"
+      },
+      "origin": "Bristol Airport",
+      "target": "Bristol Temple Meads",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Airport Flyer A1",
+          "destination": "Bristol Bus Station / Temple Meads"
+        }
+      ],
+      "sources": [
+        "https://www.bristolairport.co.uk/to-and-from-the-airport/by-bus-and-coach",
+        "https://www.bristolairport.co.uk/to-and-from-the-airport/by-airport-flyer"
+      ]
+    },
+    {
+      "iata": "NCL",
+      "country": "gb",
+      "slug": "newcastle",
+      "names": {
+        "en": "Newcastle",
+        "de": "Newcastle",
+        "zh-Hant": "紐卡索",
+        "zh-Hans": "纽卡斯尔"
+      },
+      "origin": "Newcastle Airport",
+      "target": "Newcastle Central Station",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "Tyne and Wear Metro",
+          "destination": "Haymarket / Monument / Central Station"
+        }
+      ],
+      "sources": [
+        "https://www.newcastleairport.com/getting-to-and-from/getting-to-the-airport/by-metro/",
+        "https://support.newcastleairport.com/hc/en-gb/articles/5811447959967-Is-there-a-Metro-station-at-Newcastle-Airport"
+      ]
+    },
+    {
+      "iata": "LPL",
+      "country": "gb",
+      "slug": "liverpool",
+      "names": {
+        "en": "Liverpool John Lennon",
+        "de": "Liverpool John Lennon",
+        "zh-Hant": "利物浦",
+        "zh-Hans": "利物浦"
+      },
+      "origin": "Liverpool John Lennon Airport",
+      "target": "Liverpool South Parkway",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Arriva airport buses",
+          "destination": "Liverpool South Parkway / Liverpool"
+        }
+      ],
+      "sources": [
+        "https://www.arrivabus.co.uk/airport-services/liverpool-john-lennon"
+      ]
+    },
+    {
+      "iata": "EMA",
+      "country": "gb",
+      "slug": "east-midlands",
+      "names": {
+        "en": "East Midlands",
+        "de": "East Midlands",
+        "zh-Hant": "東密德蘭",
+        "zh-Hans": "东米德兰兹"
+      },
+      "origin": "East Midlands Airport",
+      "target": "Nottingham",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Skylink",
+          "destination": "Nottingham / Derby / Leicester"
+        }
+      ],
+      "sources": [
+        "https://www.eastmidlandsairport.com/getting-to-and-from/by-bus/",
+        "https://www.eastmidlandsrailway.co.uk/routes-destinations/airports/east-midlands-airport"
+      ]
+    },
+    {
+      "iata": "LBA",
+      "country": "gb",
+      "slug": "leeds-bradford",
+      "names": {
+        "en": "Leeds Bradford",
+        "de": "Leeds Bradford",
+        "zh-Hant": "里茲布拉德福",
+        "zh-Hans": "利兹布拉德福德"
+      },
+      "origin": "Leeds Bradford Airport",
+      "target": "Leeds",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Flyer",
+          "destination": "Leeds / Bradford / Harrogate"
+        }
+      ],
+      "sources": [
+        "https://www.transdevbus.co.uk/flyer-0",
+        "https://www.wymetro.com/timetable-pdf?serviceNumber=A1#page=1"
+      ]
+    },
+    {
+      "iata": "DUB",
+      "country": "ie",
+      "slug": "dublin",
+      "names": {
+        "en": "Dublin",
+        "de": "Dublin",
+        "zh-Hant": "都柏林",
+        "zh-Hans": "都柏林"
+      },
+      "origin": "Dublin Airport",
+      "target": "O'Connell Street Dublin",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Aircoach 700/700X",
+          "destination": "Dublin city centre"
+        }
+      ],
+      "sources": [
+        "https://www.aircoach.ie/dublin",
+        "https://www.dublinairport.com/to-from-the-airport/by-bus/dublin-buses"
+      ]
+    },
+    {
+      "iata": "CDG",
+      "country": "fr",
+      "slug": "paris-charles-de-gaulle",
+      "names": {
+        "en": "Paris Charles de Gaulle",
+        "de": "Paris Charles de Gaulle",
+        "zh-Hant": "巴黎戴高樂",
+        "zh-Hans": "巴黎戴高乐"
+      },
+      "origin": "Aéroport Charles de Gaulle 2 TGV",
+      "target": "Paris Gare du Nord",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "RER B",
+          "destination": "Gare du Nord / Châtelet–Les Halles"
+        },
+        {
+          "mode": "bus",
+          "name": "350",
+          "destination": "Paris"
+        }
+      ],
+      "sources": [
+        "https://www.bonjour-ratp.fr/en/aeroports/roissy-charles-de-gaulle/acces/rer/",
+        "https://www.iledefrance-mobilites.fr/en/actualites/fin-roissy-bus"
+      ]
+    },
+    {
+      "iata": "ORY",
+      "country": "fr",
+      "slug": "paris-orly",
+      "names": {
+        "en": "Paris Orly",
+        "de": "Paris Orly",
+        "zh-Hant": "巴黎奧利",
+        "zh-Hans": "巴黎奥利"
+      },
+      "origin": "Aéroport d’Orly",
+      "target": "Châtelet Paris",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "14",
+          "destination": "Châtelet"
+        },
+        {
+          "mode": "tram",
+          "name": "T7",
+          "destination": "Villejuif"
+        },
+        {
+          "mode": "combo",
+          "name": "Orlyval + RER B",
+          "destination": "Antony → Paris"
+        }
+      ],
+      "sources": [
+        "https://www.iledefrance-mobilites.fr/en/acceder-aux-aeroports",
+        "https://www.ratp.fr/visiter-paris/accedez-aux-gares-et-aeroports"
+      ]
+    },
+    {
+      "iata": "BVA",
+      "country": "fr",
+      "slug": "paris-beauvais",
+      "names": {
+        "en": "Paris Beauvais",
+        "de": "Paris Beauvais",
+        "zh-Hant": "巴黎博韋",
+        "zh-Hans": "巴黎博韦"
+      },
+      "origin": "Aéroport Paris Beauvais",
+      "target": "Paris Porte Maillot",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Aérobus A01",
+          "destination": "Porte Maillot"
+        }
+      ],
+      "sources": [
+        "https://www.aerobus.fr/aeroport-paris-beauvais-porte-maillot?arrivalStation=FRPARABE&currency=EUR&departureArea=FRPARPB&locale=en&retailerPartnerNumber=807197",
+        "https://www.aerobus.fr/aeroport-paris-beauvais-porte-maillot?arrivalStation=FRPARABE&currency=%E2%82%AC&departureArea=FRPARPB&locale=en"
+      ]
+    },
+    {
+      "iata": "NCE",
+      "country": "fr",
+      "slug": "nice",
+      "names": {
+        "en": "Nice Côte d’Azur",
+        "de": "Nizza Côte d’Azur",
+        "zh-Hant": "尼斯蔚藍海岸",
+        "zh-Hans": "尼斯蔚蓝海岸"
+      },
+      "origin": "Aéroport Nice Côte d’Azur",
+      "target": "Jean Médecin Nice",
+      "options": [
+        {
+          "mode": "tram",
+          "name": "2",
+          "destination": "Jean Médecin / Port Lympia"
+        }
+      ],
+      "sources": [
+        "https://www.nice.aeroport.fr/en/directions/public-transport",
+        "https://www.lignesdazur.com/en/airport"
+      ]
+    },
+    {
+      "iata": "LYS",
+      "country": "fr",
+      "slug": "lyon",
+      "names": {
+        "en": "Lyon Saint-Exupéry",
+        "de": "Lyon Saint-Exupéry",
+        "zh-Hant": "里昂聖艾修伯里",
+        "zh-Hans": "里昂圣埃克苏佩里"
+      },
+      "origin": "Lyon Saint-Exupéry TGV",
+      "target": "Lyon Part-Dieu",
+      "options": [
+        {
+          "mode": "tram",
+          "name": "Rhônexpress",
+          "destination": "Lyon Part-Dieu"
+        },
+        {
+          "mode": "bus",
+          "name": "C200",
+          "destination": "Genas / Vaulx-en-Velin La Soie"
+        }
+      ],
+      "sources": [
+        "https://www.lyonaeroports.com/en/lyon-airport-to-city-center-transport",
+        "https://www.lyonaeroports.com/en/access-transports/bus-lines-tcl"
+      ]
+    },
+    {
+      "iata": "MRS",
+      "country": "fr",
+      "slug": "marseille",
+      "names": {
+        "en": "Marseille Provence",
+        "de": "Marseille Provence",
+        "zh-Hant": "馬賽普羅旺斯",
+        "zh-Hans": "马赛普罗旺斯"
+      },
+      "origin": "Aéroport Marseille Provence",
+      "target": "Marseille Saint-Charles",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "A1 (formerly 91)",
+          "destination": "Marseille Saint-Charles"
+        }
+      ],
+      "sources": [
+        "https://www.lametropolemobilite.fr/en/airport-train-station-shuttles/",
+        "https://www.garesetconnexions.sncf/en/stations-services/marseille-saint-charles/intermodal-transport/marseille-provence-airport-shuttle"
+      ]
+    },
+    {
+      "iata": "TLS",
+      "country": "fr",
+      "slug": "toulouse",
+      "names": {
+        "en": "Toulouse Blagnac",
+        "de": "Toulouse Blagnac",
+        "zh-Hant": "土魯斯",
+        "zh-Hans": "图卢兹"
+      },
+      "origin": "Aéroport Toulouse-Blagnac",
+      "target": "Toulouse Matabiau",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Navette aéroport",
+          "destination": "Jeanne d’Arc / Matabiau"
+        }
+      ],
+      "sources": [
+        "https://www.toulouse.aeroport.fr/en/transports/public-transport?tabs4633=tab_4630",
+        "https://www.garesetconnexions.sncf/en/stations-services/toulouse-matabiau/intermodal-transport/toulouse-blagnac-airport-shuttle"
+      ]
+    },
+    {
+      "iata": "BOD",
+      "country": "fr",
+      "slug": "bordeaux",
+      "names": {
+        "en": "Bordeaux Mérignac",
+        "de": "Bordeaux Mérignac",
+        "zh-Hant": "波爾多",
+        "zh-Hans": "波尔多"
+      },
+      "origin": "Aéroport Bordeaux Mérignac",
+      "target": "Bordeaux Saint-Jean",
+      "options": [
+        {
+          "mode": "tram",
+          "name": "F",
+          "destination": "Hôtel de Ville / Gare Saint-Jean"
+        }
+      ],
+      "sources": [
+        "https://www.bordeaux.aeroport.fr/en/tram",
+        "https://www.bordeaux.aeroport.fr/acces-transports/tram"
+      ]
+    },
+    {
+      "iata": "NTE",
+      "country": "fr",
+      "slug": "nantes",
+      "names": {
+        "en": "Nantes Atlantique",
+        "de": "Nantes Atlantique",
+        "zh-Hant": "南特",
+        "zh-Hans": "南特"
+      },
+      "origin": "Aéroport Nantes Atlantique",
+      "target": "Gare de Nantes",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Navette aéroport",
+          "destination": "Gare de Nantes / city centre"
+        }
+      ],
+      "sources": [
+        "https://www.nantes.aeroport.fr/en/acces-and-transports/airport-shuttle",
+        "https://naolib.fr/medias/fichier/depliant-aeroport-web_1784108970753?INLINE=FALSE#page=1"
+      ]
+    },
+    {
+      "iata": "MPL",
+      "country": "fr",
+      "slug": "montpellier",
+      "names": {
+        "en": "Montpellier Méditerranée",
+        "de": "Montpellier Méditerranée",
+        "zh-Hant": "蒙彼利埃",
+        "zh-Hans": "蒙彼利埃"
+      },
+      "origin": "Aéroport Montpellier Méditerranée",
+      "target": "Place de l'Europe Montpellier",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "620",
+          "destination": "Place de l’Europe / Gare Sud de France"
+        }
+      ],
+      "sources": [
+        "https://www.herault-transport.fr/lignes-regulieres/620-navette-aeroport",
+        "https://www.montpellier.aeroport.fr/en/passengers/parking-access/access"
+      ]
+    },
+    {
+      "iata": "AMS",
+      "country": "nl",
+      "slug": "amsterdam-schiphol",
+      "names": {
+        "en": "Amsterdam Schiphol",
+        "de": "Amsterdam Schiphol",
+        "zh-Hant": "阿姆斯特丹史基浦",
+        "zh-Hans": "阿姆斯特丹史基浦"
+      },
+      "origin": "Schiphol Airport",
+      "target": "Amsterdam Centraal",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "NS",
+          "destination": "Amsterdam Centraal"
+        },
+        {
+          "mode": "bus",
+          "name": "Airport Express 397",
+          "destination": "Leidseplein / Museumplein"
+        }
+      ],
+      "sources": [
+        "https://www.schiphol.nl/en/from-to-schiphol/by-public-transport/train/",
+        "https://www.ns.nl/en/travel/destinations/taking-the-train-to-the-airport",
+        "https://www.connexxion.nl/en/our-routes/special-routes/amsterdam-airport-express"
+      ]
+    },
+    {
+      "iata": "EIN",
+      "country": "nl",
+      "slug": "eindhoven",
+      "names": {
+        "en": "Eindhoven",
+        "de": "Eindhoven",
+        "zh-Hant": "恩荷芬",
+        "zh-Hans": "埃因霍温"
+      },
+      "origin": "Eindhoven Airport",
+      "target": "Eindhoven Centraal",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "400 / 401",
+          "destination": "Eindhoven Centraal"
+        },
+        {
+          "mode": "bus",
+          "name": "20",
+          "destination": "Best"
+        }
+      ],
+      "sources": [
+        "https://www.eindhovenairport.nl/en/public-transport",
+        "https://www.eindhovenairport.nl/en/frequently-asked-questions"
+      ]
+    },
+    {
+      "iata": "BRU",
+      "country": "be",
+      "slug": "brussels-zaventem",
+      "names": {
+        "en": "Brussels Zaventem",
+        "de": "Brüssel Zaventem",
+        "zh-Hant": "布魯塞爾札芬登",
+        "zh-Hans": "布鲁塞尔扎芬特姆"
+      },
+      "origin": "Brussels Airport-Zaventem",
+      "target": "Bruxelles-Central",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "SNCB / NMBS",
+          "destination": "Bruxelles-Central / Leuven / Antwerpen"
+        }
+      ],
+      "sources": [
+        "https://www.brusselsairport.be/en/passenger/mobility/public-transport/train",
+        "https://www.brusselsairport.be/en/passenger/mobility/bus/"
+      ]
+    },
+    {
+      "iata": "CRL",
+      "country": "be",
+      "slug": "brussels-charleroi",
+      "names": {
+        "en": "Brussels South Charleroi",
+        "de": "Brüssel Charleroi",
+        "zh-Hant": "布魯塞爾沙勒羅瓦",
+        "zh-Hans": "布鲁塞尔沙勒罗瓦"
+      },
+      "origin": "Charleroi Airport",
+      "target": "Bruxelles-Midi",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Flibco",
+          "destination": "Bruxelles-Midi"
+        }
+      ],
+      "sources": [
+        "https://www.flibco.com/en/shuttle/bus-brussels-charleroi-airport"
+      ]
+    },
+    {
+      "iata": "LUX",
+      "country": "lu",
+      "slug": "luxembourg",
+      "names": {
+        "en": "Luxembourg Findel",
+        "de": "Luxemburg Findel",
+        "zh-Hant": "盧森堡",
+        "zh-Hans": "卢森堡"
+      },
+      "origin": "Luxembourg Airport",
+      "target": "Luxembourg Gare Centrale",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "16 / 29",
+          "destination": "Gare Centrale"
+        },
+        {
+          "mode": "tram",
+          "name": "Luxtram",
+          "destination": "Luxembourg"
+        }
+      ],
+      "sources": [
+        "https://www.lux-airport.lu/faq/how-do-i-get-from-luxembourg-airport-to-the-city-centre/",
+        "https://www.mobiliteit.lu/en/lines-and-maps/all-lines/line-details/tram-t1-luxtram/",
+        "https://www.lux-airport.lu/de/parken-transport/getting-to-the-airport/"
+      ]
+    },
+    {
+      "iata": "FRA",
+      "country": "de",
+      "slug": "frankfurt",
+      "names": {
+        "en": "Frankfurt Main",
+        "de": "Frankfurt am Main",
+        "zh-Hant": "法蘭克福",
+        "zh-Hans": "法兰克福"
+      },
+      "origin": "Frankfurt Flughafen Regionalbahnhof",
+      "target": "Frankfurt Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "S8 / S9",
+          "destination": "Frankfurt Hauptbahnhof"
+        },
+        {
+          "mode": "rail",
+          "name": "ICE / IC",
+          "destination": "Frankfurt Flughafen Fernbahnhof"
+        }
+      ],
+      "sources": [
+        "https://www.frankfurt-airport.com/en/transport-and-parking/to-from-the-airport/travel-by-train.suffix.html/a20260703tw403.html",
+        "https://www.frankfurt-airport.com/en/transport-and-parking/to-from-the-airport/travel-by-train.suffix.html/a20261015qr067.html"
+      ]
+    },
+    {
+      "iata": "MUC",
+      "country": "de",
+      "slug": "munich",
+      "names": {
+        "en": "Munich",
+        "de": "München",
+        "zh-Hant": "慕尼黑",
+        "zh-Hans": "慕尼黑"
+      },
+      "origin": "München Flughafen Terminal",
+      "target": "München Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "S1 / S8",
+          "destination": "München Hauptbahnhof"
+        },
+        {
+          "mode": "coach",
+          "name": "Lufthansa Express Bus",
+          "destination": "München Hauptbahnhof / Nord"
+        },
+        {
+          "mode": "bus",
+          "name": "635",
+          "destination": "Freising"
+        }
+      ],
+      "sources": [
+        "https://www.munich-airport.com/public-transport-260822",
+        "https://www.munich-airport.de/oeffentliche-verkehrsmittel-90215"
+      ]
+    },
+    {
+      "iata": "BER",
+      "country": "de",
+      "slug": "berlin-brandenburg",
+      "names": {
+        "en": "Berlin Brandenburg",
+        "de": "Berlin Brandenburg",
+        "zh-Hant": "柏林布蘭登堡",
+        "zh-Hans": "柏林勃兰登堡"
+      },
+      "origin": "Flughafen BER",
+      "target": "Berlin Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "FEX",
+          "destination": "Berlin Hbf / Potsdamer Platz / Südkreuz"
+        },
+        {
+          "mode": "bus",
+          "name": "X7",
+          "destination": "Rudow"
+        }
+      ],
+      "sources": [
+        "https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en",
+        "https://www.vbb.de/en/driving-information/ber-airport/"
+      ]
+    },
+    {
+      "iata": "DUS",
+      "country": "de",
+      "slug": "duesseldorf",
+      "names": {
+        "en": "Düsseldorf",
+        "de": "Düsseldorf",
+        "zh-Hant": "杜塞道夫",
+        "zh-Hans": "杜塞尔多夫"
+      },
+      "origin": "Düsseldorf Flughafen Terminal",
+      "target": "Düsseldorf Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "S11",
+          "destination": "Düsseldorf Hauptbahnhof"
+        },
+        {
+          "mode": "combo",
+          "name": "SkyTrain + rail",
+          "destination": "Düsseldorf Flughafen"
+        }
+      ],
+      "sources": [
+        "https://www.dus.com/en/to-and-from/bus-and-train",
+        "https://www.dus.com/en/anreisen/bus-und-bahn"
+      ]
+    },
+    {
+      "iata": "HAM",
+      "country": "de",
+      "slug": "hamburg",
+      "names": {
+        "en": "Hamburg",
+        "de": "Hamburg",
+        "zh-Hant": "漢堡",
+        "zh-Hans": "汉堡"
+      },
+      "origin": "Hamburg Airport",
+      "target": "Hamburg Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "S1",
+          "destination": "Hamburg Hauptbahnhof"
+        }
+      ],
+      "sources": [
+        "https://www.s-bahn-hamburg.de/fahrplan/hamburg-airport",
+        "https://www.hamburg.de/verkehr/flughafen/anreise-mit-oeffentlichen-verkehrsmitteln-1099406"
+      ]
+    },
+    {
+      "iata": "CGN",
+      "country": "de",
+      "slug": "cologne-bonn",
+      "names": {
+        "en": "Cologne Bonn",
+        "de": "Köln/Bonn",
+        "zh-Hant": "科隆波昂",
+        "zh-Hans": "科隆波恩"
+      },
+      "origin": "Köln/Bonn Flughafen",
+      "target": "Köln Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "S19 / RE6 / RB27",
+          "destination": "Köln Hauptbahnhof"
+        }
+      ],
+      "sources": [
+        "https://www.swb-busundbahn.de/service/weitere-mobilitaetsangebote/flug-und-bahnreisende/",
+        "https://www.cologne-bonn-airport.com/en/passengers/transport/train-bus.html"
+      ]
+    },
+    {
+      "iata": "STR",
+      "country": "de",
+      "slug": "stuttgart",
+      "names": {
+        "en": "Stuttgart",
+        "de": "Stuttgart",
+        "zh-Hant": "斯圖加特",
+        "zh-Hans": "斯图加特"
+      },
+      "origin": "Stuttgart Flughafen/Messe",
+      "target": "Stuttgart Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "S2 / S3",
+          "destination": "Stuttgart Hauptbahnhof"
+        },
+        {
+          "mode": "metro",
+          "name": "U6",
+          "destination": "Stuttgart city centre"
+        }
+      ],
+      "sources": [
+        "https://www.stuttgart-airport.com/en/travellers-visitors/arrival-parking/public-transport",
+        "https://www.stuttgart-airport.com/de/reisende-besucher/anreise-parken/bus-und-bahn"
+      ]
+    },
+    {
+      "iata": "HAJ",
+      "country": "de",
+      "slug": "hannover",
+      "names": {
+        "en": "Hanover",
+        "de": "Hannover",
+        "zh-Hant": "漢諾威",
+        "zh-Hans": "汉诺威"
+      },
+      "origin": "Hannover Flughafen",
+      "target": "Hannover Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "S5",
+          "destination": "Hannover Hauptbahnhof"
+        },
+        {
+          "mode": "bus",
+          "name": "470",
+          "destination": "Langenhagen Zentrum"
+        }
+      ],
+      "sources": [
+        "https://www.hannover-airport.de/verkehrsanbindung/anreise/",
+        "https://www.bahn.de/strecke/flughafen-hannover"
+      ]
+    },
+    {
+      "iata": "NUE",
+      "country": "de",
+      "slug": "nuremberg",
+      "names": {
+        "en": "Nuremberg",
+        "de": "Nürnberg",
+        "zh-Hant": "紐倫堡",
+        "zh-Hans": "纽伦堡"
+      },
+      "origin": "Nürnberg Flughafen",
+      "target": "Nürnberg Hauptbahnhof",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "U2",
+          "destination": "Nürnberg Hauptbahnhof"
+        }
+      ],
+      "sources": [
+        "https://tourismus.nuernberg.de/en/information/arrival/by-plane",
+        "https://live.vgn.de/en/getting-around/nuernberg-airport/"
+      ]
+    },
+    {
+      "iata": "BRE",
+      "country": "de",
+      "slug": "bremen",
+      "names": {
+        "en": "Bremen",
+        "de": "Bremen",
+        "zh-Hant": "不來梅",
+        "zh-Hans": "不来梅"
+      },
+      "origin": "Bremen Flughafen",
+      "target": "Bremen Hauptbahnhof",
+      "options": [
+        {
+          "mode": "tram",
+          "name": "6",
+          "destination": "Domsheide / Bremen Hauptbahnhof"
+        }
+      ],
+      "sources": [
+        "https://www.bremen.eu/life-in-bremen/mobility-and-traffic/airport-bremen",
+        "https://www.bsag.de/fileadmin/user_upload/redakteure/auskunft/pdf/HUP_Flughafen_250818_.pdf#page=1"
+      ]
+    },
+    {
+      "iata": "FMM",
+      "country": "de",
+      "slug": "memmingen",
+      "names": {
+        "en": "Memmingen",
+        "de": "Memmingen",
+        "zh-Hant": "梅明根",
+        "zh-Hans": "梅明根"
+      },
+      "origin": "Memmingen Airport",
+      "target": "Memmingen Bahnhof",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Allgäu Airport Express",
+          "destination": "München Hauptbahnhof"
+        },
+        {
+          "mode": "bus",
+          "name": "Airport City Shuttle",
+          "destination": "Memmingen Bahnhof"
+        }
+      ],
+      "sources": [
+        "https://www.memmingen-airport.de/an-abreise/oeffentliche-verkehrsmittel/",
+        "https://www.memmingen-airport.com/arrival-departure/bus-train/"
+      ]
+    },
+    {
+      "iata": "HHN",
+      "country": "de",
+      "slug": "frankfurt-hahn",
+      "names": {
+        "en": "Frankfurt Hahn",
+        "de": "Frankfurt Hahn",
+        "zh-Hant": "法蘭克福哈恩",
+        "zh-Hans": "法兰克福哈恩"
+      },
+      "origin": "Flughafen Frankfurt-Hahn",
+      "target": "Frankfurt Hauptbahnhof",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Flibco",
+          "destination": "Frankfurt am Main"
+        }
+      ],
+      "sources": [
+        "https://www.flibco.com/en/shuttle/bus-frankfurt-hahn-airport",
+        "https://www.flibco.com/de/shuttle/bus-frankfurt-flughafen-hahn"
+      ]
+    },
+    {
+      "iata": "ZRH",
+      "country": "ch",
+      "slug": "zurich",
+      "names": {
+        "en": "Zurich",
+        "de": "Zürich",
+        "zh-Hant": "蘇黎世",
+        "zh-Hans": "苏黎世"
+      },
+      "origin": "Zürich Flughafen",
+      "target": "Zürich HB",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "SBB / S-Bahn",
+          "destination": "Zürich HB"
+        },
+        {
+          "mode": "tram",
+          "name": "Glattalbahn",
+          "destination": "Zürich"
+        }
+      ],
+      "sources": [
+        "https://www.zuerich.com/en/inform-plan/getting-there-and-mobility-on-location/travel-to-zurich/zurich-airport-to-city-center",
+        "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/train-tram-and-bus",
+        "https://www.flughafen-zuerich.ch/de/passagiere/praktisches/parking-und-transport/zug-tram-und-bus"
+      ]
+    },
+    {
+      "iata": "GVA",
+      "country": "ch",
+      "slug": "geneva",
+      "names": {
+        "en": "Geneva",
+        "de": "Genf",
+        "zh-Hant": "日內瓦",
+        "zh-Hans": "日内瓦"
+      },
+      "origin": "Genève Aéroport",
+      "target": "Genève-Cornavin",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "SBB",
+          "destination": "Genève-Cornavin"
+        },
+        {
+          "mode": "bus",
+          "name": "TPG",
+          "destination": "Genève"
+        }
+      ],
+      "sources": [
+        "https://www.gva.ch/en/passengers/access-and-transport/trains/train-access",
+        "https://www.gva.ch/en/passengers/access-and-transport/buses-coaches-and-shuttles/geneva-public-transport"
+      ]
+    },
+    {
+      "iata": "BSL",
+      "country": "ch",
+      "slug": "basel-mulhouse",
+      "names": {
+        "en": "Basel-Mulhouse EuroAirport",
+        "de": "Basel-Mülhausen EuroAirport",
+        "zh-Hant": "巴塞爾米盧斯",
+        "zh-Hans": "巴塞尔米卢斯"
+      },
+      "origin": "EuroAirport Basel-Mulhouse-Freiburg",
+      "target": "Basel SBB",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "50 (Swiss sector)",
+          "destination": "Basel SBB"
+        },
+        {
+          "mode": "bus",
+          "name": "11 (French sector)",
+          "destination": "Saint-Louis SNCF"
+        }
+      ],
+      "sources": [
+        "https://www.euroairport.com/en/transport",
+        "https://www.basel.com/en/visit-basel/plan-your-trip/aeroplane"
+      ]
+    },
+    {
+      "iata": "VIE",
+      "country": "at",
+      "slug": "vienna",
+      "names": {
+        "en": "Vienna",
+        "de": "Wien",
+        "zh-Hant": "維也納",
+        "zh-Hans": "维也纳"
+      },
+      "origin": "Flughafen Wien",
+      "target": "Wien Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "S7",
+          "destination": "Wien Mitte"
+        },
+        {
+          "mode": "rail",
+          "name": "Railjet",
+          "destination": "Wien Hauptbahnhof"
+        },
+        {
+          "mode": "coach",
+          "name": "Vienna Airport Bus",
+          "destination": "Wien"
+        },
+        {
+          "mode": "coach",
+          "name": "CAT replacement coach",
+          "destination": "Wien Mitte"
+        }
+      ],
+      "sources": [
+        "https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway",
+        "https://www.cityairporttrain.com/en/home-bus/",
+        "https://viennaairport.com/en/passengers/arrival__parking/bus_connections"
+      ]
+    },
+    {
+      "iata": "SZG",
+      "country": "at",
+      "slug": "salzburg",
+      "names": {
+        "en": "Salzburg",
+        "de": "Salzburg",
+        "zh-Hant": "薩爾斯堡",
+        "zh-Hans": "萨尔茨堡"
+      },
+      "origin": "Salzburg Airport",
+      "target": "Salzburg Hauptbahnhof",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "2",
+          "destination": "Salzburg Hauptbahnhof"
+        },
+        {
+          "mode": "bus",
+          "name": "10",
+          "destination": "Salzburg centre"
+        }
+      ],
+      "sources": [
+        "https://www.salzburg-airport.com/en/flights-arrival/arrival-to-the-airport/public-transportation",
+        "https://www.salzburg-airport.com/fluege-anreise/anreise/oeffentliche-verkehrsmittel"
+      ]
+    },
+    {
+      "iata": "INN",
+      "country": "at",
+      "slug": "innsbruck",
+      "names": {
+        "en": "Innsbruck",
+        "de": "Innsbruck",
+        "zh-Hant": "因斯布魯克",
+        "zh-Hans": "因斯布鲁克"
+      },
+      "origin": "Innsbruck Flughafen",
+      "target": "Innsbruck Hauptbahnhof",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "F",
+          "destination": "Innsbruck Hauptbahnhof"
+        },
+        {
+          "mode": "bus",
+          "name": "FX Airport Express (seasonal Sundays)",
+          "destination": "Innsbruck centre"
+        }
+      ],
+      "sources": [
+        "https://www.ivb.at/en/passenger/mobility/airport-express/",
+        "https://www.innsbruck-airport.com/en/passengers-visitors/arrival-parking/public-transport/"
+      ]
+    },
+    {
+      "iata": "GRZ",
+      "country": "at",
+      "slug": "graz",
+      "names": {
+        "en": "Graz",
+        "de": "Graz",
+        "zh-Hant": "格拉茲",
+        "zh-Hans": "格拉茨"
+      },
+      "origin": "Flughafen Graz",
+      "target": "Graz Hauptbahnhof",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Regional train",
+          "destination": "Graz Hauptbahnhof"
+        },
+        {
+          "mode": "bus",
+          "name": "630",
+          "destination": "Puntigam / Zentralfriedhof"
+        }
+      ],
+      "sources": [
+        "https://graz-airport.at/en/passengers/at-the-airport/to-and-from/",
+        "https://www.verbundlinie.at/en/service-network/service/arriving-in-graz"
+      ]
+    },
+    {
+      "iata": "LNZ",
+      "country": "at",
+      "slug": "linz",
+      "names": {
+        "en": "Linz",
+        "de": "Linz",
+        "zh-Hant": "林茲",
+        "zh-Hans": "林茨"
+      },
+      "origin": "Flughafen Linz",
+      "target": "Linz Hauptbahnhof",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "601",
+          "destination": "Linz Hauptbahnhof"
+        },
+        {
+          "mode": "combo",
+          "name": "Train + ROXI shuttle",
+          "destination": "Hörsching"
+        }
+      ],
+      "sources": [
+        "https://www.linz-airport.com/en/Passengers-Visitors/To-and-from-Linz/Public-transport",
+        "https://www.linz-airport.com/de/Passagiere-Besucher/An-und-Abreise/%C3%96ffentliche-Verkehrsmittel"
+      ]
+    },
+    {
+      "iata": "CPH",
+      "country": "dk",
+      "slug": "copenhagen",
+      "names": {
+        "en": "Copenhagen",
+        "de": "Kopenhagen",
+        "zh-Hant": "哥本哈根",
+        "zh-Hans": "哥本哈根"
+      },
+      "origin": "Københavns Lufthavn",
+      "target": "København H",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "Metro",
+          "destination": "Nørreport"
+        },
+        {
+          "mode": "rail",
+          "name": "DSB",
+          "destination": "København H"
+        }
+      ],
+      "sources": [
+        "https://www.cph.dk/en/parking-transport/bus-train-metro-taxi/metro",
+        "https://www.visitcopenhagen.dk/node/1109",
+        "https://public.cph.dk/en/parking-transport/bus-train-metro-taxi/train",
+        "https://www.cph.dk/en/customer-service/faq%20generelt%20-%20engelsk"
+      ]
+    },
+    {
+      "iata": "BLL",
+      "country": "dk",
+      "slug": "billund",
+      "names": {
+        "en": "Billund",
+        "de": "Billund",
+        "zh-Hant": "比隆",
+        "zh-Hans": "比隆"
+      },
+      "origin": "Billund Lufthavn",
+      "target": "Aarhus Rutebilstation",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "912X",
+          "destination": "Aarhus / Skanderborg / Horsens"
+        }
+      ],
+      "sources": [
+        "https://www.midttrafik.dk/rejsemuligheder/lufthavnsbusser/billund-airport_english",
+        "https://midttrafik.dk/rejsemuligheder/lufthavnsbusser/billund-airport/"
+      ]
+    },
+    {
+      "iata": "ARN",
+      "country": "se",
+      "slug": "stockholm-arlanda",
+      "names": {
+        "en": "Stockholm Arlanda",
+        "de": "Stockholm Arlanda",
+        "zh-Hant": "斯德哥爾摩阿蘭達",
+        "zh-Hans": "斯德哥尔摩阿兰达"
+      },
+      "origin": "Stockholm Arlanda",
+      "target": "Stockholm Centralstation",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Arlanda Express",
+          "destination": "Stockholm Central"
+        },
+        {
+          "mode": "rail",
+          "name": "SL commuter rail",
+          "destination": "Arlanda Central / Stockholm"
+        },
+        {
+          "mode": "coach",
+          "name": "Flygbussarna 960",
+          "destination": "Stockholm"
+        }
+      ],
+      "sources": [
+        "https://www.swedavia.com/arlanda/trains/",
+        "https://www.arlandaexpress.com/plan-your-journey/"
+      ]
+    },
+    {
+      "iata": "GOT",
+      "country": "se",
+      "slug": "gothenburg-landvetter",
+      "names": {
+        "en": "Gothenburg Landvetter",
+        "de": "Göteborg Landvetter",
+        "zh-Hant": "哥德堡",
+        "zh-Hans": "哥德堡"
+      },
+      "origin": "Landvetter flygplats",
+      "target": "Göteborg Nils Ericson Terminal",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Flygbussarna",
+          "destination": "Göteborg C"
+        }
+      ],
+      "sources": [
+        "https://www.flygbussarna.se/en/landvetter",
+        "https://www.flygbussarna.se/en/landvetter%29"
+      ]
+    },
+    {
+      "iata": "OSL",
+      "country": "no",
+      "slug": "oslo-gardermoen",
+      "names": {
+        "en": "Oslo Gardermoen",
+        "de": "Oslo Gardermoen",
+        "zh-Hant": "奧斯陸加勒穆恩",
+        "zh-Hans": "奥斯陆加勒穆恩"
+      },
+      "origin": "Oslo Lufthavn",
+      "target": "Oslo S",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Flytoget",
+          "destination": "Oslo S"
+        },
+        {
+          "mode": "rail",
+          "name": "Vy",
+          "destination": "Oslo S"
+        },
+        {
+          "mode": "coach",
+          "name": "Flybussen FB1",
+          "destination": "Oslo"
+        }
+      ],
+      "sources": [
+        "https://www.avinor.no/en/airport/oslo/info/public-transportation/",
+        "https://www.vy.no/en/travelling-with-vy/to-and-from-airport"
+      ]
+    },
+    {
+      "iata": "BGO",
+      "country": "no",
+      "slug": "bergen",
+      "names": {
+        "en": "Bergen Flesland",
+        "de": "Bergen Flesland",
+        "zh-Hant": "卑爾根",
+        "zh-Hans": "卑尔根"
+      },
+      "origin": "Bergen lufthavn",
+      "target": "Bergen busstasjon",
+      "options": [
+        {
+          "mode": "tram",
+          "name": "Bybanen 1",
+          "destination": "Bergen busstasjon / city centre"
+        },
+        {
+          "mode": "bus",
+          "name": "23",
+          "destination": "Straume"
+        }
+      ],
+      "sources": [
+        "https://www.skyss.no/en/travel/Airports/",
+        "https://www.skyss.no/en/travel/airports/"
+      ]
+    },
+    {
+      "iata": "TRD",
+      "country": "no",
+      "slug": "trondheim",
+      "names": {
+        "en": "Trondheim Værnes",
+        "de": "Trondheim Værnes",
+        "zh-Hant": "特隆赫姆",
+        "zh-Hans": "特隆赫姆"
+      },
+      "origin": "Trondheim lufthavn Værnes",
+      "target": "Trondheim S",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Værnes Express",
+          "destination": "Trondheim"
+        },
+        {
+          "mode": "rail",
+          "name": "Train",
+          "destination": "Trondheim"
+        }
+      ],
+      "sources": [
+        "https://www.avinor.no/en/airport/trondheim/info/public-transportation/",
+        "https://www.avinor.no/en/airport/trondheim/info/flybuss/"
+      ]
+    },
+    {
+      "iata": "SVG",
+      "country": "no",
+      "slug": "stavanger",
+      "names": {
+        "en": "Stavanger Sola",
+        "de": "Stavanger Sola",
+        "zh-Hant": "斯塔萬格",
+        "zh-Hans": "斯塔万格"
+      },
+      "origin": "Stavanger lufthavn",
+      "target": "Stavanger sentrum",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Flybussen",
+          "destination": "Stavanger"
+        }
+      ],
+      "sources": [
+        "https://www.avinor.no/en/airport/stavanger/info/to-and-from-the-airport/",
+        "https://www.avinor.no/en/airport/Stavanger/info/to-and-from-the-airport/"
+      ]
+    },
+    {
+      "iata": "HEL",
+      "country": "fi",
+      "slug": "helsinki-vantaa",
+      "names": {
+        "en": "Helsinki Vantaa",
+        "de": "Helsinki Vantaa",
+        "zh-Hant": "赫爾辛基萬塔",
+        "zh-Hans": "赫尔辛基万塔"
+      },
+      "origin": "Helsinki Airport",
+      "target": "Helsinki Central Station",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "I / P",
+          "destination": "Helsinki Central"
+        },
+        {
+          "mode": "bus",
+          "name": "600",
+          "destination": "Helsinki"
+        }
+      ],
+      "sources": [
+        "https://customerservice.finavia.fi/en/support/solutions/articles/79000119795-what-bus-connections-does-helsinki-airport-have-",
+        "https://www.finavia.fi/en/airports/helsinki-airport/access",
+        "https://www.hsl.fi/en/travelling/visitors/airport-train",
+        "https://www.hsl.fi/matkustaminen/matkailijat/lentokenttajuna"
+      ]
+    },
+    {
+      "iata": "KEF",
+      "country": "is",
+      "slug": "reykjavik-keflavik",
+      "names": {
+        "en": "Reykjavík Keflavík",
+        "de": "Reykjavík Keflavík",
+        "zh-Hant": "雷克雅維克凱夫拉維克",
+        "zh-Hans": "雷克雅未克凯夫拉维克"
+      },
+      "origin": "Keflavík Airport",
+      "target": "Reykjavík BSÍ",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Flybus",
+          "destination": "Reykjavík"
+        }
+      ],
+      "sources": [
+        "https://flybus.is/keflavik-reykjavik-airport-transfer/",
+        "https://www.kefairport.com/bus"
+      ]
+    },
+    {
+      "iata": "RIX",
+      "country": "lv",
+      "slug": "riga",
+      "names": {
+        "en": "Riga",
+        "de": "Riga",
+        "zh-Hant": "里加",
+        "zh-Hans": "里加"
+      },
+      "origin": "Riga Airport",
+      "target": "Riga Central Station",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "22",
+          "destination": "Riga centre"
+        }
+      ],
+      "sources": [
+        "https://www.riga-airport.com/en/public-transport",
+        "https://www.riga-airport.com/en/transport-0"
+      ]
+    },
+    {
+      "iata": "TLL",
+      "country": "ee",
+      "slug": "tallinn",
+      "names": {
+        "en": "Tallinn",
+        "de": "Tallinn",
+        "zh-Hant": "塔林",
+        "zh-Hans": "塔林"
+      },
+      "origin": "Tallinn Airport",
+      "target": "Tallinn city centre",
+      "options": [
+        {
+          "mode": "tram",
+          "name": "T2 / T4",
+          "destination": "Tallinn"
+        },
+        {
+          "mode": "bus",
+          "name": "2",
+          "destination": "Tallinn"
+        }
+      ],
+      "sources": [
+        "https://airport.ee/en/public-transport/",
+        "https://visittallinn.ee/eng/visitor/faq"
+      ]
+    },
+    {
+      "iata": "VNO",
+      "country": "lt",
+      "slug": "vilnius",
+      "names": {
+        "en": "Vilnius",
+        "de": "Vilnius",
+        "zh-Hant": "維爾紐斯",
+        "zh-Hans": "维尔纽斯"
+      },
+      "origin": "Vilnius Airport",
+      "target": "Vilnius Railway Station",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "LTG Link",
+          "destination": "Vilnius railway station"
+        }
+      ],
+      "sources": [
+        "https://vilnius-airport.lt/en/transportation/public-transport/trains/",
+        "https://vilnius-airport.lt/en/transportation/public-transport/public-transport/"
+      ]
+    },
+    {
+      "iata": "KUN",
+      "country": "lt",
+      "slug": "kaunas",
+      "names": {
+        "en": "Kaunas",
+        "de": "Kaunas",
+        "zh-Hant": "考納斯",
+        "zh-Hans": "考纳斯"
+      },
+      "origin": "Kaunas Airport",
+      "target": "Kaunas railway station",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "29",
+          "destination": "Bus Station / railway station"
+        }
+      ],
+      "sources": [
+        "https://kaunas-airport.lt/en/transportation/kaunas-city-public-transport/public-transport/",
+        "https://kaunas-airport.lt/susisiekimas/kauno-miesto-viesasis-transportas/miesto-viesasis-transportas/"
+      ]
+    },
+    {
+      "iata": "MAD",
+      "country": "es",
+      "slug": "madrid-barajas",
+      "names": {
+        "en": "Madrid Barajas",
+        "de": "Madrid Barajas",
+        "zh-Hant": "馬德里巴拉哈斯",
+        "zh-Hans": "马德里巴拉哈斯"
+      },
+      "origin": "Aeropuerto Madrid Barajas",
+      "target": "Madrid Atocha",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Exprés Aeropuerto 203",
+          "destination": "Atocha"
+        },
+        {
+          "mode": "metro",
+          "name": "8",
+          "destination": "Nuevos Ministerios"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/bus.html",
+        "https://www.emtmadrid.es/aeropuerto",
+        "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/underground.html",
+        "https://www.aena.es/es/adolfo-suarez-madrid-barajas/como-llegar/metro.html"
+      ]
+    },
+    {
+      "iata": "BCN",
+      "country": "es",
+      "slug": "barcelona-el-prat",
+      "names": {
+        "en": "Barcelona El Prat",
+        "de": "Barcelona El Prat",
+        "zh-Hant": "巴塞隆納埃爾普拉特",
+        "zh-Hans": "巴塞罗那埃尔普拉特"
+      },
+      "origin": "Barcelona Aeroport T1",
+      "target": "Plaça de Catalunya",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Aerobús A1 / A2",
+          "destination": "Plaça de Catalunya"
+        },
+        {
+          "mode": "bus",
+          "name": "46",
+          "destination": "Plaça Espanya"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/getting-there/bus.html",
+        "https://airportcities.aena.es/en/web/josep-tarradellas-barcelona-el-prat/autobus"
+      ]
+    },
+    {
+      "iata": "AGP",
+      "country": "es",
+      "slug": "malaga",
+      "names": {
+        "en": "Málaga Costa del Sol",
+        "de": "Málaga Costa del Sol",
+        "zh-Hant": "馬拉加",
+        "zh-Hans": "马拉加"
+      },
+      "origin": "Málaga Aeropuerto",
+      "target": "Málaga María Zambrano",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "C1",
+          "destination": "María Zambrano / Centro Alameda / Fuengirola"
+        },
+        {
+          "mode": "bus",
+          "name": "A Express",
+          "destination": "Málaga"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/malaga-costa-del-sol/getting-there/trains.html",
+        "https://www.aena.es/de/malaga-costa-del-sol/anreise/zug.html",
+        "https://www.aena.es/en/malaga-costa-del-sol/getting-there/bus.html",
+        "https://www.aena.es/de/malaga-costa-del-sol/anreise/bus.html"
+      ]
+    },
+    {
+      "iata": "ALC",
+      "country": "es",
+      "slug": "alicante",
+      "names": {
+        "en": "Alicante-Elche",
+        "de": "Alicante-Elche",
+        "zh-Hant": "阿利坎特",
+        "zh-Hans": "阿利坎特"
+      },
+      "origin": "Alicante Aeropuerto",
+      "target": "Alicante-Luceros",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "C6",
+          "destination": "Alicante railway station / Luceros"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/bus.html",
+        "https://www.aena.es/en/alicante-elche-miguel-hernandez/how-to-get-there/train-tram.html"
+      ]
+    },
+    {
+      "iata": "VLC",
+      "country": "es",
+      "slug": "valencia",
+      "names": {
+        "en": "Valencia",
+        "de": "Valencia",
+        "zh-Hant": "瓦倫西亞",
+        "zh-Hans": "瓦伦西亚"
+      },
+      "origin": "Aeroport Valencia",
+      "target": "Xàtiva Valencia",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "3 / 5",
+          "destination": "Valencia centre"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/valencia/como-llegar/underground.html",
+        "https://www.aena.es/en/valencia/arriving/underground.html"
+      ]
+    },
+    {
+      "iata": "SVQ",
+      "country": "es",
+      "slug": "seville",
+      "names": {
+        "en": "Seville",
+        "de": "Sevilla",
+        "zh-Hant": "塞維亞",
+        "zh-Hans": "塞维利亚"
+      },
+      "origin": "Aeropuerto de Sevilla",
+      "target": "Sevilla Santa Justa",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "EA",
+          "destination": "Santa Justa / Sevilla"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/sevilla/getting-there/bus.html",
+        "https://www.aena.es/es/sevilla/como-llegar/autobus.html"
+      ]
+    },
+    {
+      "iata": "BIO",
+      "country": "es",
+      "slug": "bilbao",
+      "names": {
+        "en": "Bilbao",
+        "de": "Bilbao",
+        "zh-Hant": "畢爾包",
+        "zh-Hans": "毕尔巴鄂"
+      },
+      "origin": "Bilbao Aeropuerto",
+      "target": "Bilbao Intermodal",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "A3247",
+          "destination": "Bilbao Termibus / Moyúa"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/bilbao/getting-there/bus.html",
+        "https://www.aena.es/es/bilbao/como-llegar/autobus.html"
+      ]
+    },
+    {
+      "iata": "PMI",
+      "country": "es",
+      "slug": "palma-de-mallorca",
+      "names": {
+        "en": "Palma de Mallorca",
+        "de": "Palma de Mallorca",
+        "zh-Hant": "馬略卡島帕爾馬",
+        "zh-Hans": "马略卡岛帕尔马"
+      },
+      "origin": "Palma de Mallorca Airport",
+      "target": "Palma Estació Intermodal",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "A1",
+          "destination": "Palma centre"
+        },
+        {
+          "mode": "bus",
+          "name": "A2",
+          "destination": "S’Arenal"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/palma-de-mallorca/getting-there/bus.html",
+        "https://www.aena.es/de/palma-de-mallorca/anreise/bus.html"
+      ]
+    },
+    {
+      "iata": "IBZ",
+      "country": "es",
+      "slug": "ibiza",
+      "names": {
+        "en": "Ibiza",
+        "de": "Ibiza",
+        "zh-Hant": "伊比薩島",
+        "zh-Hans": "伊维萨岛"
+      },
+      "origin": "Ibiza Airport",
+      "target": "Eivissa bus station",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "AERO2 / AERO3",
+          "destination": "Eivissa"
+        },
+        {
+          "mode": "bus",
+          "name": "AERO1",
+          "destination": "Sant Antoni"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/ibiza/getting-there/bus.html",
+        "https://www.aena.es/de/ibiza/anreise/bus.html"
+      ]
+    },
+    {
+      "iata": "LPA",
+      "country": "es",
+      "slug": "gran-canaria",
+      "names": {
+        "en": "Gran Canaria",
+        "de": "Gran Canaria",
+        "zh-Hant": "大加那利島",
+        "zh-Hans": "大加那利岛"
+      },
+      "origin": "Gran Canaria Airport",
+      "target": "Las Palmas San Telmo",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "60",
+          "destination": "Las Palmas (San Telmo / Santa Catalina)"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/gran-canaria/getting-there/bus.html",
+        "https://guaguasglobal.com/en/routes-timetables/line-info/?id=60"
+      ]
+    },
+    {
+      "iata": "TFS",
+      "country": "es",
+      "slug": "tenerife-south",
+      "names": {
+        "en": "Tenerife South",
+        "de": "Teneriffa Süd",
+        "zh-Hant": "特內里費南部",
+        "zh-Hans": "特内里费南部"
+      },
+      "origin": "Aeropuerto Tenerife Sur",
+      "target": "Costa Adeje",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "40",
+          "destination": "Los Cristianos / Costa Adeje"
+        },
+        {
+          "mode": "bus",
+          "name": "343",
+          "destination": "Tenerife Norte"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/tenerife-sur/getting-there/bus.html",
+        "https://www.aena.es/de/tenerife-sur/anreise/bus.html"
+      ]
+    },
+    {
+      "iata": "TFN",
+      "country": "es",
+      "slug": "tenerife-north",
+      "names": {
+        "en": "Tenerife North",
+        "de": "Teneriffa Nord",
+        "zh-Hant": "特內里費北部",
+        "zh-Hans": "特内里费北部"
+      },
+      "origin": "Aeropuerto Tenerife Norte",
+      "target": "Santa Cruz de Tenerife",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "20",
+          "destination": "Santa Cruz / La Laguna"
+        },
+        {
+          "mode": "bus",
+          "name": "104",
+          "destination": "Puerto de la Cruz"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/tenerife-norte-ciudad-de-la-laguna/how-to-get-here/bus.html",
+        "https://www.aena.es/de/tenerife-norte-ciudad-de-la-laguna/anreise/bus.html"
+      ]
+    },
+    {
+      "iata": "ACE",
+      "country": "es",
+      "slug": "lanzarote",
+      "names": {
+        "en": "Lanzarote",
+        "de": "Lanzarote",
+        "zh-Hant": "蘭薩羅特島",
+        "zh-Hans": "兰萨罗特岛"
+      },
+      "origin": "Lanzarote Airport",
+      "target": "Arrecife",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "22 / 23",
+          "destination": "Arrecife"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/cesar-manrique-lanzarote/getting-there/bus.html",
+        "https://www.aena.es/de/cesar-manrique-lanzarote/anreise/bus.html"
+      ]
+    },
+    {
+      "iata": "FUE",
+      "country": "es",
+      "slug": "fuerteventura",
+      "names": {
+        "en": "Fuerteventura",
+        "de": "Fuerteventura",
+        "zh-Hant": "富埃特文圖拉島",
+        "zh-Hans": "富埃特文图拉岛"
+      },
+      "origin": "Fuerteventura Airport",
+      "target": "Puerto del Rosario",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "3",
+          "destination": "Puerto del Rosario / Caleta de Fuste"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/fuerteventura/getting-there/bus.html",
+        "https://www.aena.es/de/fuerteventura/anreise/bus.html"
+      ]
+    },
+    {
+      "iata": "GRO",
+      "country": "es",
+      "slug": "girona",
+      "names": {
+        "en": "Girona Costa Brava",
+        "de": "Girona Costa Brava",
+        "zh-Hant": "赫羅納",
+        "zh-Hans": "赫罗纳"
+      },
+      "origin": "Girona Airport",
+      "target": "Barcelona Estació del Nord",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Airport coach",
+          "destination": "Barcelona Estació del Nord"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/girona-costa-brava/getting-there/bus.html",
+        "https://www.sagales.com/en/trip/17"
+      ]
+    },
+    {
+      "iata": "REU",
+      "country": "es",
+      "slug": "reus",
+      "names": {
+        "en": "Reus",
+        "de": "Reus",
+        "zh-Hant": "雷烏斯",
+        "zh-Hans": "雷乌斯"
+      },
+      "origin": "Reus Airport",
+      "target": "Reus Plaça de la Llibertat",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "50",
+          "destination": "Reus railway station / city centre"
+        }
+      ],
+      "sources": [
+        "https://www.aena.es/en/reus/getting-there/bus.html",
+        "https://www.spain.info/en/aeroplane/reus-airport/"
+      ]
+    },
+    {
+      "iata": "LIS",
+      "country": "pt",
+      "slug": "lisbon",
+      "names": {
+        "en": "Lisbon",
+        "de": "Lissabon",
+        "zh-Hant": "里斯本",
+        "zh-Hans": "里斯本"
+      },
+      "origin": "Aeroporto Lisboa",
+      "target": "Lisboa Oriente",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "Metro",
+          "destination": "Oriente / city centre"
+        }
+      ],
+      "sources": [
+        "https://www.lisbonairport.pt/en/lis/access-parking/getting-to-and-from-the-airport/public-transportation?language=en",
+        "https://www.lisbonairport.pt/en/taxonomy/term/23"
+      ]
+    },
+    {
+      "iata": "OPO",
+      "country": "pt",
+      "slug": "porto",
+      "names": {
+        "en": "Porto",
+        "de": "Porto",
+        "zh-Hant": "波多",
+        "zh-Hans": "波尔图"
+      },
+      "origin": "Porto Aeroporto",
+      "target": "Trindade Porto",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "E",
+          "destination": "Porto centre"
+        },
+        {
+          "mode": "bus",
+          "name": "STCP",
+          "destination": "Porto"
+        }
+      ],
+      "sources": [
+        "https://www.portoairport.pt/en/opo/access-parking/getting-to-and-from-the-airport/public-transportation?language=en",
+        "https://backoffice.visitporto.travel/en-GB/faq"
+      ]
+    },
+    {
+      "iata": "FAO",
+      "country": "pt",
+      "slug": "faro",
+      "names": {
+        "en": "Faro",
+        "de": "Faro",
+        "zh-Hant": "法魯",
+        "zh-Hans": "法鲁"
+      },
+      "origin": "Faro Aeroporto",
+      "target": "Faro Bus Terminal",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Airport city buses",
+          "destination": "Faro city centre"
+        }
+      ],
+      "sources": [
+        "https://www.faroairport.pt/en/fao/access-parking/getting-to-and-from-the-airport/public-transportation"
+      ]
+    },
+    {
+      "iata": "FNC",
+      "country": "pt",
+      "slug": "madeira-funchal",
+      "names": {
+        "en": "Madeira Funchal",
+        "de": "Madeira Funchal",
+        "zh-Hant": "馬德拉豐沙爾",
+        "zh-Hans": "马德拉丰沙尔"
+      },
+      "origin": "Madeira Airport",
+      "target": "Funchal",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Airport shuttle",
+          "destination": "Funchal"
+        }
+      ],
+      "sources": [
+        "https://www.madeiraairport.pt/en/fnc/access-parking/getting-to-and-from-the-airport/public-transportation",
+        "https://www.madeiraairport.pt/en/fnc/access-parking/getting-to-and-from-the-airport/public-transportation?language=en"
+      ]
+    },
+    {
+      "iata": "FCO",
+      "country": "it",
+      "slug": "rome-fiumicino",
+      "names": {
+        "en": "Rome Fiumicino",
+        "de": "Rom Fiumicino",
+        "zh-Hant": "羅馬菲烏米奇諾",
+        "zh-Hans": "罗马菲乌米奇诺"
+      },
+      "origin": "Fiumicino Aeroporto",
+      "target": "Roma Termini",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Leonardo Express",
+          "destination": "Roma Termini"
+        },
+        {
+          "mode": "rail",
+          "name": "FL1",
+          "destination": "Roma Trastevere / Ostiense / Tiburtina"
+        }
+      ],
+      "sources": [
+        "https://www.trenitalia.com/content/trenitalia/en/services/connections-to-and-from-rome-fiumicino-airport.html",
+        "https://www.atac.roma.it/en/frequently-asked-questions/which-ticket-can-i-use-to-travel-from-fiumicino-airport-to-rome",
+        "https://www.adr.it/c/document_library/get_file?groupId=49178&uuid=b8e121f6-8604-47d3-a85e-a87411737b2f#page=6",
+        "https://www.adr.it/documents/49178/10352281/master-fiumicino-DE.pdf/884c0d58-7163-4dc5-8a0b-e90d554e34b6#page=8"
+      ]
+    },
+    {
+      "iata": "CIA",
+      "country": "it",
+      "slug": "rome-ciampino",
+      "names": {
+        "en": "Rome Ciampino",
+        "de": "Rom Ciampino",
+        "zh-Hant": "羅馬錢皮諾",
+        "zh-Hans": "罗马钱皮诺"
+      },
+      "origin": "Ciampino Aeroporto",
+      "target": "Roma Termini",
+      "options": [
+        {
+          "mode": "combo",
+          "name": "Ciampino Airlink",
+          "destination": "Ciampino station → Roma Termini"
+        }
+      ],
+      "sources": [
+        "https://www.trenitalia.com/en/connections/ciampino-airlink.html",
+        "https://www.turismoroma.it/en/page/plane"
+      ]
+    },
+    {
+      "iata": "MXP",
+      "country": "it",
+      "slug": "milan-malpensa",
+      "names": {
+        "en": "Milan Malpensa",
+        "de": "Mailand Malpensa",
+        "zh-Hant": "米蘭馬爾彭薩",
+        "zh-Hans": "米兰马尔彭萨"
+      },
+      "origin": "Malpensa Aeroporto T1",
+      "target": "Milano Centrale",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Malpensa Express",
+          "destination": "Milano Centrale / Cadorna"
+        },
+        {
+          "mode": "coach",
+          "name": "Malpensa Shuttle",
+          "destination": "Milano Centrale"
+        }
+      ],
+      "sources": [
+        "https://www.trenord.it/en/routes-and-timetables/services/airport-routes-mxp/",
+        "https://malpensabus.it/file/Timetable-Milano-Centrale-Malpensa-from-16-11-2026.pdf#page=1",
+        "https://www.malpensashuttle.it/en/routes",
+        "https://malpensashuttle.it/en/routes"
+      ]
+    },
+    {
+      "iata": "LIN",
+      "country": "it",
+      "slug": "milan-linate",
+      "names": {
+        "en": "Milan Linate",
+        "de": "Mailand Linate",
+        "zh-Hant": "米蘭利納特",
+        "zh-Hans": "米兰利纳特"
+      },
+      "origin": "Linate Aeroporto",
+      "target": "San Babila Milano",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "M4",
+          "destination": "San Babila"
+        }
+      ],
+      "sources": [
+        "https://www.yesmilano.it/en/articles/metro-m4-linate-airport-to-milano-city-centre",
+        "https://www.atm.it/en/ViaggiaConNoi/InfoTraffico/Pages/M4passengerserviceinformation2.aspx"
+      ]
+    },
+    {
+      "iata": "BGY",
+      "country": "it",
+      "slug": "milan-bergamo",
+      "names": {
+        "en": "Milan Bergamo Orio al Serio",
+        "de": "Mailand Bergamo Orio al Serio",
+        "zh-Hant": "米蘭貝加莫",
+        "zh-Hans": "米兰贝加莫"
+      },
+      "origin": "Bergamo Orio al Serio Airport",
+      "target": "Milano Centrale",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Orioshuttle",
+          "destination": "Milano Centrale / Malpensa"
+        }
+      ],
+      "sources": [
+        "https://www.autoservizilocatelli.it/en/orioshuttle",
+        "https://www.orioshuttle.com/en/timetables-and-lines/orio-al-serio-milan-central"
+      ]
+    },
+    {
+      "iata": "VCE",
+      "country": "it",
+      "slug": "venice-marco-polo",
+      "names": {
+        "en": "Venice Marco Polo",
+        "de": "Venedig Marco Polo",
+        "zh-Hant": "威尼斯馬可波羅",
+        "zh-Hans": "威尼斯马可波罗"
+      },
+      "origin": "Venezia Aeroporto Marco Polo",
+      "target": "Venezia Piazzale Roma",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "ACTV 5-Aerobus",
+          "destination": "Piazzale Roma"
+        },
+        {
+          "mode": "boat",
+          "name": "Alilaguna",
+          "destination": "Venezia / Murano / Lido"
+        }
+      ],
+      "sources": [
+        "https://www.veneziaunica.it/en/things-to-do-in-venice/how-to-reach-venice/marco-polo-airport",
+        "https://www.veneziaunica.it/en/buy-tickets/airport-transfers-marco-polo-and-canova/alilaguna-water-transfer-marco-polo-airport-venice",
+        "https://www.veneziaairport.it/en_gb/transport/transport-services/boat/",
+        "https://www.veneziaairport.it/en_gb/assistance/faqs-water-connections"
+      ]
+    },
+    {
+      "iata": "TSF",
+      "country": "it",
+      "slug": "venice-treviso",
+      "names": {
+        "en": "Venice Treviso",
+        "de": "Venedig Treviso",
+        "zh-Hant": "威尼斯特雷維索",
+        "zh-Hans": "威尼斯特雷维索"
+      },
+      "origin": "Treviso Aeroporto",
+      "target": "Venezia Mestre",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "ATVO Airport Bus Express / 351",
+          "destination": "Mestre / Venezia"
+        }
+      ],
+      "sources": [
+        "https://www.atvo.it/en/services-provided/airport-services/treviso-airport-bus-express/",
+        "https://www.veneziaunica.it/en/buy-tickets/airport-transfers-marco-polo-and-canova/atvo-transfer-airport-canova-treviso-mestre-venice"
+      ]
+    },
+    {
+      "iata": "BLQ",
+      "country": "it",
+      "slug": "bologna",
+      "names": {
+        "en": "Bologna Guglielmo Marconi",
+        "de": "Bologna Guglielmo Marconi",
+        "zh-Hant": "波隆那",
+        "zh-Hans": "博洛尼亚"
+      },
+      "origin": "Bologna Aeroporto",
+      "target": "Bologna Centrale",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Marconi Express",
+          "destination": "Bologna Centrale"
+        }
+      ],
+      "sources": [
+        "https://www.bologna-airport.it/en/from-and-to-the-airport/transfer-from-and-to-the-airport/train-to-the-city-centre/?idC=62594",
+        "https://www.marconiexpress.it/en/information/the-service/"
+      ]
+    },
+    {
+      "iata": "NAP",
+      "country": "it",
+      "slug": "naples",
+      "names": {
+        "en": "Naples Capodichino",
+        "de": "Neapel Capodichino",
+        "zh-Hant": "拿坡里",
+        "zh-Hans": "那不勒斯"
+      },
+      "origin": "Napoli Aeroporto",
+      "target": "Napoli Centrale",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Alibus",
+          "destination": "Napoli Centrale / Porto"
+        }
+      ],
+      "sources": [
+        "https://www.anm.it/s/alibus?language=en_US",
+        "https://aeroportodinapoli.it/en/web/gesac/by-bus"
+      ]
+    },
+    {
+      "iata": "CTA",
+      "country": "it",
+      "slug": "catania",
+      "names": {
+        "en": "Catania Fontanarossa",
+        "de": "Catania Fontanarossa",
+        "zh-Hant": "卡塔尼亞",
+        "zh-Hans": "卡塔尼亚"
+      },
+      "origin": "Catania Aeroporto",
+      "target": "Catania Centrale",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Alibus",
+          "destination": "Catania centre"
+        }
+      ],
+      "sources": [
+        "https://www.aeroporto.catania.it/en/how-to-reach-the-airport/by-bus",
+        "https://www.aeroporto.catania.it/how-to-reach-the-airport/by-bus"
+      ]
+    },
+    {
+      "iata": "PMO",
+      "country": "it",
+      "slug": "palermo",
+      "names": {
+        "en": "Palermo Falcone Borsellino",
+        "de": "Palermo Falcone Borsellino",
+        "zh-Hant": "巴勒摩",
+        "zh-Hans": "巴勒莫"
+      },
+      "origin": "Palermo Aeroporto",
+      "target": "Palermo Centrale",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Trenitalia",
+          "destination": "Palermo Centrale"
+        },
+        {
+          "mode": "coach",
+          "name": "Prestia e Comandè",
+          "destination": "Palermo Centrale"
+        }
+      ],
+      "sources": [
+        "https://www.trenitalia.com/en/connections/palermo-airport-falcone-borsellino.html",
+        "https://www.aeroportodipalermo.it/en/at-the-airport/reach-the-airport/by-train/",
+        "https://www.aeroportodipalermo.it/en/at-the-airport/reach-the-airport/by-bus/",
+        "https://www.aeroportodipalermo.it/wp-content/uploads/2025/06/Carta%20dei%20Servizi%202025.pdf#page=18"
+      ]
+    },
+    {
+      "iata": "PSA",
+      "country": "it",
+      "slug": "pisa",
+      "names": {
+        "en": "Pisa Galileo Galilei",
+        "de": "Pisa Galileo Galilei",
+        "zh-Hant": "比薩",
+        "zh-Hans": "比萨"
+      },
+      "origin": "Pisa Aeroporto",
+      "target": "Pisa Centrale",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Pisamover",
+          "destination": "Pisa Centrale"
+        }
+      ],
+      "sources": [
+        "https://www.pisa-mover.com/en/location/",
+        "https://www.pisa-mover.com/en/services/airport-shuttle-pisa-central-station/"
+      ]
+    },
+    {
+      "iata": "FLR",
+      "country": "it",
+      "slug": "florence",
+      "names": {
+        "en": "Florence Peretola",
+        "de": "Florenz Peretola",
+        "zh-Hant": "佛羅倫斯",
+        "zh-Hans": "佛罗伦萨"
+      },
+      "origin": "Peretola Aeroporto",
+      "target": "Firenze Santa Maria Novella",
+      "options": [
+        {
+          "mode": "tram",
+          "name": "T2",
+          "destination": "Firenze centre"
+        }
+      ],
+      "sources": [
+        "https://www.gestramvia.it/airport/?lang=en",
+        "https://www.gestramvia.it/aeroporto/"
+      ]
+    },
+    {
+      "iata": "BRI",
+      "country": "it",
+      "slug": "bari",
+      "names": {
+        "en": "Bari",
+        "de": "Bari",
+        "zh-Hant": "巴里",
+        "zh-Hans": "巴里"
+      },
+      "origin": "Bari Aeroporto",
+      "target": "Bari Centrale",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Ferrotramviaria",
+          "destination": "Bari Centrale"
+        }
+      ],
+      "sources": [
+        "https://www.ferrotramviaria.it/en-GB/web/guest/itaairways",
+        "https://statix.aeroportidipuglia.it/wp-content/uploads/2026/06/20260605_Carta_dei_Servizi_2026_web_def.pdf#page=17"
+      ]
+    },
+    {
+      "iata": "TRN",
+      "country": "it",
+      "slug": "turin",
+      "names": {
+        "en": "Turin Caselle",
+        "de": "Turin Caselle",
+        "zh-Hant": "杜林",
+        "zh-Hans": "都灵"
+      },
+      "origin": "Torino Aeroporto",
+      "target": "Torino Porta Nuova",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Arriva Airport Bus",
+          "destination": "Piazza Carlo Felice"
+        },
+        {
+          "mode": "coach",
+          "name": "Flibco",
+          "destination": "Corso Vittorio Emanuele II"
+        }
+      ],
+      "sources": [
+        "https://www.aeroportoditorino.it/en/tomove/parking-transport/by-bus",
+        "https://www.aeroportoditorino.it/en/tomove/parking-transport/by-train"
+      ]
+    },
+    {
+      "iata": "TRS",
+      "country": "it",
+      "slug": "trieste",
+      "names": {
+        "en": "Trieste",
+        "de": "Triest",
+        "zh-Hant": "的里雅斯特",
+        "zh-Hans": "的里雅斯特"
+      },
+      "origin": "Trieste Airport",
+      "target": "Trieste Centrale",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Regional train",
+          "destination": "Trieste / Udine / Venezia"
+        }
+      ],
+      "sources": [
+        "https://triesteairport.it/en/airport/departures/come-arrivare/in-treno/",
+        "https://triesteairport.it/en/trains/"
+      ]
+    },
+    {
+      "iata": "BUD",
+      "country": "hu",
+      "slug": "budapest",
+      "names": {
+        "en": "Budapest Liszt Ferenc",
+        "de": "Budapest Liszt Ferenc",
+        "zh-Hant": "布達佩斯",
+        "zh-Hans": "布达佩斯"
+      },
+      "origin": "Budapest Liszt Ferenc Airport",
+      "target": "Deák Ferenc tér",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "100E Airport Express",
+          "destination": "Deák Ferenc tér"
+        },
+        {
+          "mode": "combo",
+          "name": "200E + metro",
+          "destination": "Kőbánya-Kispest"
+        }
+      ],
+      "sources": [
+        "https://www.bud.hu/en/parking-transport/transportation/public-transportation/public-transportation-by-bus/100e-airport-express-your-direct-link-between-liszt-ferenc-international-airport-and-budapest-city-centre.html",
+        "https://bkk.hu/en/travel-information/airport-express/0"
+      ]
+    },
+    {
+      "iata": "PRG",
+      "country": "cz",
+      "slug": "prague",
+      "names": {
+        "en": "Prague Václav Havel",
+        "de": "Prag Václav Havel",
+        "zh-Hant": "布拉格",
+        "zh-Hans": "布拉格"
+      },
+      "origin": "Praha Letiště Václava Havla",
+      "target": "Praha hlavní nádraží",
+      "options": [
+        {
+          "mode": "combo",
+          "name": "59 + Metro A",
+          "destination": "Nádraží Veleslavín"
+        },
+        {
+          "mode": "combo",
+          "name": "100 + Metro B",
+          "destination": "Zličín"
+        },
+        {
+          "mode": "coach",
+          "name": "Airport Express AE",
+          "destination": "Praha hl.n."
+        }
+      ],
+      "sources": [
+        "https://www.prg.aero/en/public-transport-buses-to-airport",
+        "https://www.prg.aero/en/public-transport-buses"
+      ]
+    },
+    {
+      "iata": "BTS",
+      "country": "sk",
+      "slug": "bratislava",
+      "names": {
+        "en": "Bratislava",
+        "de": "Bratislava",
+        "zh-Hant": "布拉提斯拉瓦",
+        "zh-Hans": "布拉迪斯拉发"
+      },
+      "origin": "Bratislava Letisko",
+      "target": "Bratislava hlavná stanica",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "61",
+          "destination": "Hlavná stanica"
+        }
+      ],
+      "sources": [
+        "https://www.bts.aero/en/parking-and-transport/transport-from-the-airport/",
+        "https://www.bts.aero/en/parking-and-transport/transport-to-the-airport/"
+      ]
+    },
+    {
+      "iata": "WAW",
+      "country": "pl",
+      "slug": "warsaw-chopin",
+      "names": {
+        "en": "Warsaw Chopin",
+        "de": "Warschau Chopin",
+        "zh-Hant": "華沙蕭邦",
+        "zh-Hans": "华沙肖邦"
+      },
+      "origin": "Warszawa Lotnisko Chopina",
+      "target": "Warszawa Centralna",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "SKM / regional rail",
+          "destination": "Warszawa Centralna / Śródmieście"
+        },
+        {
+          "mode": "bus",
+          "name": "175",
+          "destination": "Warszawa centrum"
+        },
+        {
+          "mode": "bus",
+          "name": "N32",
+          "destination": "Warszawa Centralna"
+        }
+      ],
+      "sources": [
+        "https://www.airportchopin.com/en/info/transport",
+        "https://warszawa19115.pl/web/guest/-/how-to-get-to-the-airport-"
+      ]
+    },
+    {
+      "iata": "WMI",
+      "country": "pl",
+      "slug": "warsaw-modlin",
+      "names": {
+        "en": "Warsaw Modlin",
+        "de": "Warschau Modlin",
+        "zh-Hant": "華沙莫德林",
+        "zh-Hans": "华沙莫德林"
+      },
+      "origin": "Warszawa Modlin Airport",
+      "target": "Warszawa Centralna",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Contbus / FlixBus",
+          "destination": "Warszawa"
+        }
+      ],
+      "sources": [
+        "https://en.modlinairport.pl/page/bus",
+        "https://en.modlinairport.pl/page/train"
+      ]
+    },
+    {
+      "iata": "KRK",
+      "country": "pl",
+      "slug": "krakow",
+      "names": {
+        "en": "Kraków",
+        "de": "Krakau",
+        "zh-Hant": "克拉科夫",
+        "zh-Hans": "克拉科夫"
+      },
+      "origin": "Kraków Airport",
+      "target": "Kraków Główny",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Koleje Małopolskie",
+          "destination": "Kraków Główny"
+        },
+        {
+          "mode": "bus",
+          "name": "300",
+          "destination": "Kraków"
+        }
+      ],
+      "sources": [
+        "https://krakowairport.pl/en/passenger/transport-en/train-en",
+        "https://krakowairport.pl/en/passenger/transporten/directions/from-to-krakow-airport"
+      ]
+    },
+    {
+      "iata": "GDN",
+      "country": "pl",
+      "slug": "gdansk",
+      "names": {
+        "en": "Gdańsk Lech Wałęsa",
+        "de": "Danzig Lech Wałęsa",
+        "zh-Hant": "格但斯克",
+        "zh-Hans": "格但斯克"
+      },
+      "origin": "Gdańsk Port Lotniczy",
+      "target": "Gdańsk Główny",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "PKM",
+          "destination": "Gdańsk Główny / Wrzeszcz"
+        },
+        {
+          "mode": "rail",
+          "name": "Regional train",
+          "destination": "Kartuzy / Kościerzyna"
+        }
+      ],
+      "sources": [
+        "https://www.airport.gdansk.pl/en/before-travel/getting-to-the-airport/train",
+        "https://www.airport.gdansk.pl/en/before-travel/getting-to-the-airport/bus"
+      ]
+    },
+    {
+      "iata": "WRO",
+      "country": "pl",
+      "slug": "wroclaw",
+      "names": {
+        "en": "Wrocław",
+        "de": "Breslau",
+        "zh-Hant": "弗羅茨瓦夫",
+        "zh-Hans": "弗罗茨瓦夫"
+      },
+      "origin": "Wrocław Port Lotniczy",
+      "target": "Wrocław Główny",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "106",
+          "destination": "Wrocław Główny / bus station"
+        }
+      ],
+      "sources": [
+        "https://airport.wroclaw.pl/en/passenger/departure/how-to-get-to-the-airport/",
+        "https://airport.wroclaw.pl/en/passenger/arrival/how-to-get-to-the-city/"
+      ]
+    },
+    {
+      "iata": "KTW",
+      "country": "pl",
+      "slug": "katowice",
+      "names": {
+        "en": "Katowice",
+        "de": "Katowice",
+        "zh-Hant": "卡托維茲",
+        "zh-Hans": "卡托维兹"
+      },
+      "origin": "Katowice Airport",
+      "target": "Katowice Dworzec",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "AP",
+          "destination": "Katowice Dworzec"
+        }
+      ],
+      "sources": [
+        "https://rj.transportgzm.pl/v2/rozklady/3-ap/?lang=en",
+        "https://rj.transportgzm.pl/v2/rozklady/3-ap/?lang=pl"
+      ]
+    },
+    {
+      "iata": "POZ",
+      "country": "pl",
+      "slug": "poznan",
+      "names": {
+        "en": "Poznań",
+        "de": "Posen",
+        "zh-Hant": "波茲南",
+        "zh-Hans": "波兹南"
+      },
+      "origin": "Poznań Ławica Airport",
+      "target": "Poznań Główny",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "159",
+          "destination": "Poznań railway station"
+        }
+      ],
+      "sources": [
+        "https://poznanairport.pl/en/before-the-trip/access-to-the-airport/access-to-the-centre/",
+        "https://www.mpk.poznan.pl/rozklad-jazdy/?data=20261227&linia=159"
+      ]
+    },
+    {
+      "iata": "RZE",
+      "country": "pl",
+      "slug": "rzeszow",
+      "names": {
+        "en": "Rzeszów Jasionka",
+        "de": "Rzeszów Jasionka",
+        "zh-Hant": "熱舒夫",
+        "zh-Hans": "热舒夫"
+      },
+      "origin": "Rzeszów Jasionka Airport",
+      "target": "Rzeszów Główny",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "POLREGIO",
+          "destination": "Rzeszów city centre"
+        }
+      ],
+      "sources": [
+        "https://www.rzeszowairport.pl/en/passenger/access-to-the-airport/access-by-train",
+        "https://www.rzeszowairport.pl/en/passenger/access-to-the-airport/public-bus"
+      ]
+    },
+    {
+      "iata": "OTP",
+      "country": "ro",
+      "slug": "bucharest-otopeni",
+      "names": {
+        "en": "Bucharest Henri Coandă",
+        "de": "Bukarest Henri Coandă",
+        "zh-Hant": "布加勒斯特",
+        "zh-Hans": "布加勒斯特"
+      },
+      "origin": "Aeroport Henri Coandă",
+      "target": "București Gara de Nord",
+      "options": [
+        {
+          "mode": "rail",
+          "name": "Airport train",
+          "destination": "Gara de Nord"
+        },
+        {
+          "mode": "bus",
+          "name": "100",
+          "destination": "Piața Unirii"
+        }
+      ],
+      "sources": [
+        "https://bucharestairports.ro/aeroportul-international-henri-coanda-bucuresti/acces-la-si-de-la-aeroport/tren/",
+        "https://tpbi.ro/programul-de-transport/"
+      ]
+    },
+    {
+      "iata": "CLJ",
+      "country": "ro",
+      "slug": "cluj-napoca",
+      "names": {
+        "en": "Cluj-Napoca",
+        "de": "Cluj-Napoca",
+        "zh-Hant": "克盧日",
+        "zh-Hans": "克卢日"
+      },
+      "origin": "Aeroport Cluj",
+      "target": "Cluj-Napoca centre",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "A1E / 5 / 8",
+          "destination": "Cluj-Napoca"
+        }
+      ],
+      "sources": [
+        "https://www.airportcluj.ro/en/transport-si-acces/transport-public/",
+        "https://www.airportcluj.ro/transport-si-acces/transport-public/"
+      ]
+    },
+    {
+      "iata": "IAS",
+      "country": "ro",
+      "slug": "iasi",
+      "names": {
+        "en": "Iași",
+        "de": "Iași",
+        "zh-Hant": "雅西",
+        "zh-Hans": "雅西"
+      },
+      "origin": "Aeroport Iași",
+      "target": "Gara Iași",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "50",
+          "destination": "Iași centre / Gara"
+        }
+      ],
+      "sources": [
+        "https://aeroport-iasi.ro/en/transport-and-parking/public-transport/",
+        "https://www.sctpiasi.ro/en/routes/traseul50"
+      ]
+    },
+    {
+      "iata": "TSR",
+      "country": "ro",
+      "slug": "timisoara",
+      "names": {
+        "en": "Timișoara",
+        "de": "Temeswar",
+        "zh-Hant": "蒂米什瓦拉",
+        "zh-Hans": "蒂米什瓦拉"
+      },
+      "origin": "Aeroport Timișoara",
+      "target": "Timișoara Nord",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "E4 / E4b",
+          "destination": "City centre / Timișoara Nord"
+        }
+      ],
+      "sources": [
+        "https://www.aerotim.ro/en/index.php/bus/",
+        "https://smtt.ro/programul-de-transport/"
+      ]
+    },
+    {
+      "iata": "ATH",
+      "country": "gr",
+      "slug": "athens",
+      "names": {
+        "en": "Athens Eleftherios Venizelos",
+        "de": "Athen Eleftherios Venizelos",
+        "zh-Hant": "雅典",
+        "zh-Hans": "雅典"
+      },
+      "origin": "Athens Airport",
+      "target": "Syntagma",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "3",
+          "destination": "Syntagma"
+        },
+        {
+          "mode": "bus",
+          "name": "X95",
+          "destination": "Syntagma"
+        },
+        {
+          "mode": "bus",
+          "name": "X96",
+          "destination": "Piraeus"
+        },
+        {
+          "mode": "bus",
+          "name": "X93 / X97",
+          "destination": "Athens"
+        }
+      ],
+      "sources": [
+        "https://www.oasa.gr/en/visit-athens/airport-express-bus-lines/",
+        "https://www.oasa.gr/en/routes/special-bus-lines/24-hour-service-bus-lines/",
+        "https://www.aia.gr/en/traveller/transportation-airport/"
+      ]
+    },
+    {
+      "iata": "SKG",
+      "country": "gr",
+      "slug": "thessaloniki",
+      "names": {
+        "en": "Thessaloniki",
+        "de": "Thessaloniki",
+        "zh-Hant": "塞薩洛尼基",
+        "zh-Hans": "塞萨洛尼基"
+      },
+      "origin": "Thessaloniki Airport",
+      "target": "Thessaloniki Railway Station",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "1X / 1N",
+          "destination": "City centre / KTEL Makedonia"
+        }
+      ],
+      "sources": [
+        "https://www.skg-airport.gr/en/category-detailed/ctg_id-37/nd_id-425",
+        "https://oseth.com.gr/en/search-bus-schedules?route=01X"
+      ]
+    },
+    {
+      "iata": "HER",
+      "country": "gr",
+      "slug": "heraklion",
+      "names": {
+        "en": "Heraklion",
+        "de": "Heraklion",
+        "zh-Hant": "伊拉克利翁",
+        "zh-Hans": "伊拉克利翁"
+      },
+      "origin": "Heraklion Airport",
+      "target": "Heraklion city centre",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Heraklion Urban Bus",
+          "destination": "Heraklion city centre"
+        }
+      ],
+      "sources": [
+        "https://www.aerodromio.com.gr/en/heraklion-airport.html",
+        "https://astiko-irakleiou.gr/en/contact-us/",
+        "https://astiko-irakleiou.gr/wp-content/uploads/irakleio/dromologia/kur4.pdf?v=20261216182442#page=2"
+      ]
+    },
+    {
+      "iata": "RHO",
+      "country": "gr",
+      "slug": "rhodes",
+      "names": {
+        "en": "Rhodes Diagoras",
+        "de": "Rhodos Diagoras",
+        "zh-Hant": "羅德島",
+        "zh-Hans": "罗得岛"
+      },
+      "origin": "Rhodes Airport",
+      "target": "Rhodes Town",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Airport city bus",
+          "destination": "Rhodes Town"
+        }
+      ],
+      "sources": [
+        "https://www.rho-airport.gr/en/category-detailed/ctg_id-265/nd_id-973",
+        "https://www.eurowings.com/en/information/at-the-airport/airports-and-terminals.originRHO.html"
+      ]
+    },
+    {
+      "iata": "CFU",
+      "country": "gr",
+      "slug": "corfu",
+      "names": {
+        "en": "Corfu",
+        "de": "Korfu",
+        "zh-Hant": "科孚島",
+        "zh-Hans": "科孚岛"
+      },
+      "origin": "Corfu Airport",
+      "target": "San Rocco Corfu",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "15",
+          "destination": "Green Bus Station / San Rocco / port"
+        }
+      ],
+      "sources": [
+        "https://astikoktelkerkyras.gr/wp-content/uploads/2026/10/15-airport.pdf#page=1",
+        "https://astikoktelkerkyras.gr/en/connection-with-the-airport/"
+      ]
+    },
+    {
+      "iata": "CHQ",
+      "country": "gr",
+      "slug": "chania",
+      "names": {
+        "en": "Chania",
+        "de": "Chania",
+        "zh-Hant": "哈尼亞",
+        "zh-Hans": "哈尼亚"
+      },
+      "origin": "Chania Airport",
+      "target": "Chania Bus Station",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "KTEL airport buses",
+          "destination": "Chania / Rethymno"
+        }
+      ],
+      "sources": [
+        "https://www.chq-airport.gr/en/category-detailed/ctg_id-69/nd_id-450",
+        "https://www.aerodromio.com.gr/en/chania-airport.html"
+      ]
+    },
+    {
+      "iata": "SOF",
+      "country": "bg",
+      "slug": "sofia",
+      "names": {
+        "en": "Sofia",
+        "de": "Sofia",
+        "zh-Hant": "索菲亞",
+        "zh-Hans": "索菲亚"
+      },
+      "origin": "Sofia Airport Terminal 2",
+      "target": "Serdika Sofia",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "M4",
+          "destination": "Sofia centre"
+        }
+      ],
+      "sources": [
+        "https://visitsofia.bg/images/Event_Planners_Guide_Sofia_2026-2027.pdf#page=12",
+        "https://visitsofia.bg/en/bus-transport",
+        "https://www.metropolitan.bg/en/scheme/operating-metro/sofia-airport"
+      ]
+    },
+    {
+      "iata": "VAR",
+      "country": "bg",
+      "slug": "varna",
+      "names": {
+        "en": "Varna",
+        "de": "Warna",
+        "zh-Hant": "瓦爾納",
+        "zh-Hans": "瓦尔纳"
+      },
+      "origin": "Varna Airport",
+      "target": "Varna centre",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "409",
+          "destination": "Varna / Golden Sands"
+        }
+      ],
+      "sources": [
+        "https://varna-airport.bg/en/getting-around/public-transport",
+        "https://www.eurowings.com/en/information/at-the-airport/airports-and-terminals.originVAR.html"
+      ]
+    },
+    {
+      "iata": "BOJ",
+      "country": "bg",
+      "slug": "burgas",
+      "names": {
+        "en": "Burgas",
+        "de": "Burgas",
+        "zh-Hant": "布爾加斯",
+        "zh-Hans": "布尔加斯"
+      },
+      "origin": "Burgas Airport",
+      "target": "Burgas Bus Station",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "15",
+          "destination": "Burgas central bus station"
+        }
+      ],
+      "sources": [
+        "https://burgas-airport.bg/en/getting-around/public-transport",
+        "https://burgasbus.info/eng/?page_id=5705"
+      ]
+    },
+    {
+      "iata": "ZAG",
+      "country": "hr",
+      "slug": "zagreb",
+      "names": {
+        "en": "Zagreb Franjo Tuđman",
+        "de": "Zagreb Franjo Tuđman",
+        "zh-Hant": "札格雷布",
+        "zh-Hans": "萨格勒布"
+      },
+      "origin": "Zagreb Airport",
+      "target": "Autobusni kolodvor Zagreb",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Pleso Prijevoz",
+          "destination": "Zagreb central bus station"
+        },
+        {
+          "mode": "bus",
+          "name": "ZET 290",
+          "destination": "Kvaternikov trg / Velika Gorica"
+        }
+      ],
+      "sources": [
+        "https://www.zagreb-airport.hr/en/passengers/to-from-the-airport/by-airportshuttle/89",
+        "https://zagreb-airport.hr/en/passengers/need-help/faq/parking-transportation/347"
+      ]
+    },
+    {
+      "iata": "SPU",
+      "country": "hr",
+      "slug": "split",
+      "names": {
+        "en": "Split",
+        "de": "Split",
+        "zh-Hant": "斯普利特",
+        "zh-Hans": "斯普利特"
+      },
+      "origin": "Split Airport",
+      "target": "Autobusni kolodvor Split",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Platanus",
+          "destination": "Split bus station / ferry port"
+        }
+      ],
+      "sources": [
+        "https://www.split-airport.hr/to-from-the-airport/",
+        "https://platanus.hr/split-airport-shuttle-bus/"
+      ]
+    },
+    {
+      "iata": "DBV",
+      "country": "hr",
+      "slug": "dubrovnik",
+      "names": {
+        "en": "Dubrovnik",
+        "de": "Dubrovnik",
+        "zh-Hant": "杜布羅夫尼克",
+        "zh-Hans": "杜布罗夫尼克"
+      },
+      "origin": "Dubrovnik Airport",
+      "target": "Dubrovnik Autobusni kolodvor",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Platanus",
+          "destination": "Old Town / Gruž bus station"
+        }
+      ],
+      "sources": [
+        "https://platanus.hr/dubrovnik-airport-shuttle/",
+        "https://platanus.hr/dubrovnik-to-airport-shuttle-bus/"
+      ]
+    },
+    {
+      "iata": "ZAD",
+      "country": "hr",
+      "slug": "zadar",
+      "names": {
+        "en": "Zadar",
+        "de": "Zadar",
+        "zh-Hant": "札達爾",
+        "zh-Hans": "扎达尔"
+      },
+      "origin": "Zadar Airport",
+      "target": "Zadar Bus Station",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Airport shuttle",
+          "destination": "Gaženica / bus station / Old Town"
+        }
+      ],
+      "sources": [
+        "https://www.zadar-airport.hr/en/how-to-get-here/",
+        "https://www.zadar-airport.hr/en/how-to-get-here/?sekcija=putnici"
+      ]
+    },
+    {
+      "iata": "PUY",
+      "country": "hr",
+      "slug": "pula",
+      "names": {
+        "en": "Pula",
+        "de": "Pula",
+        "zh-Hant": "普拉",
+        "zh-Hans": "普拉"
+      },
+      "origin": "Pula Airport",
+      "target": "Pula Bus Station",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Airport shuttle",
+          "destination": "Pula main bus station"
+        }
+      ],
+      "sources": [
+        "https://airport-pula.hr/en/passenger-info/shuttle-bus/",
+        "https://airport-pula.hr/info-za-putnike/shuttle-bus/"
+      ]
+    },
+    {
+      "iata": "RJK",
+      "country": "hr",
+      "slug": "rijeka",
+      "names": {
+        "en": "Rijeka",
+        "de": "Rijeka",
+        "zh-Hant": "里耶卡",
+        "zh-Hans": "里耶卡"
+      },
+      "origin": "Rijeka Airport",
+      "target": "Rijeka",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Airport shuttle",
+          "destination": "Rijeka"
+        }
+      ],
+      "sources": [
+        "https://rijeka-airport.hr/en/bus",
+        "https://rijeka-airport.hr/de/bus"
+      ]
+    },
+    {
+      "iata": "LJU",
+      "country": "si",
+      "slug": "ljubljana",
+      "names": {
+        "en": "Ljubljana Jože Pučnik",
+        "de": "Ljubljana Jože Pučnik",
+        "zh-Hant": "盧比安納",
+        "zh-Hans": "卢布尔雅那"
+      },
+      "origin": "Letališče Ljubljana",
+      "target": "Avtobusna postaja Ljubljana",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Public airport bus",
+          "destination": "Ljubljana"
+        }
+      ],
+      "sources": [
+        "https://lju-airport.si/en/transport/bus",
+        "https://www.lju-airport.si/en/transport/bus"
+      ]
+    },
+    {
+      "iata": "TIA",
+      "country": "al",
+      "slug": "tirana",
+      "names": {
+        "en": "Tirana International",
+        "de": "Tirana International",
+        "zh-Hant": "地拉那",
+        "zh-Hans": "地拉那"
+      },
+      "origin": "Tirana International Airport",
+      "target": "Tirana Opera",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "LU-NA",
+          "destination": "Tirana Opera"
+        },
+        {
+          "mode": "bus",
+          "name": "LU-NA",
+          "destination": "South and North Bus Terminal"
+        }
+      ],
+      "sources": [
+        "https://www.tirana-airport.com/en//article/15/By-Bus",
+        "https://www.tirana-airport.com/en/transport-and-directions/15/By-BusTravel"
+      ]
+    },
+    {
+      "iata": "BEG",
+      "country": "rs",
+      "slug": "belgrade",
+      "names": {
+        "en": "Belgrade Nikola Tesla",
+        "de": "Belgrad Nikola Tesla",
+        "zh-Hant": "貝爾格勒",
+        "zh-Hans": "贝尔格莱德"
+      },
+      "origin": "Belgrade Nikola Tesla Airport",
+      "target": "Zeleni Venac",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "72",
+          "destination": "Zeleni Venac"
+        },
+        {
+          "mode": "bus",
+          "name": "72N",
+          "destination": "Republic Square"
+        },
+        {
+          "mode": "coach",
+          "name": "A1",
+          "destination": "Slavija"
+        }
+      ],
+      "sources": [
+        "https://beg.aero/eng/practical-informations/public-transportation",
+        "https://beg.aero/lat/prevoz/javni/a1-mini-bus"
+      ]
+    },
+    {
+      "iata": "SJJ",
+      "country": "ba",
+      "slug": "sarajevo",
+      "names": {
+        "en": "Sarajevo",
+        "de": "Sarajevo",
+        "zh-Hant": "塞拉耶佛",
+        "zh-Hans": "萨拉热窝"
+      },
+      "origin": "Sarajevo Airport",
+      "target": "Baščaršija Sarajevo",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Airport–Baščaršija shuttle",
+          "destination": "Baščaršija"
+        }
+      ],
+      "sources": [
+        "https://sarajevo-airport.ba/Dokumenti/Dokument/3ca12950-78bd-4a54-9c14-85411208a78e#page=1",
+        "https://www.sarajevonavigator.ba/en/news/getting-to-the-center-of-sarajevo-from-the-sarajevo-international-airport-555"
+      ]
+    },
+    {
+      "iata": "SKP",
+      "country": "mk",
+      "slug": "skopje",
+      "names": {
+        "en": "Skopje",
+        "de": "Skopje",
+        "zh-Hant": "史高比耶",
+        "zh-Hans": "斯科普里"
+      },
+      "origin": "Skopje International Airport",
+      "target": "Skopje",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Erak Transporter",
+          "destination": "Skopje"
+        }
+      ],
+      "sources": [
+        "https://airports.com.mk/en/transports/bus",
+        "https://eraktransporter.com/"
+      ]
+    },
+    {
+      "iata": "PRN",
+      "country": "xk",
+      "slug": "pristina",
+      "names": {
+        "en": "Pristina Adem Jashari",
+        "de": "Pristina Adem Jashari",
+        "zh-Hant": "普里斯提納",
+        "zh-Hans": "普里什蒂纳"
+      },
+      "origin": "Prishtina Airport",
+      "target": "Prishtina",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "1A",
+          "destination": "Prishtina"
+        }
+      ],
+      "sources": [
+        "https://trafikurban-pr.com/2022/linja-e-aeroportit/"
+      ]
+    },
+    {
+      "iata": "TGD",
+      "country": "me",
+      "slug": "podgorica",
+      "names": {
+        "en": "Podgorica",
+        "de": "Podgorica",
+        "zh-Hant": "波德戈里察",
+        "zh-Hans": "波德戈里察"
+      },
+      "origin": "Podgorica Airport",
+      "target": "Podgorica Central Bus Station",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "BTC Zeta / MS Tours / Zejdin",
+          "destination": "Podgorica bus station"
+        }
+      ],
+      "sources": [
+        "https://montenegroairports.com/en/podgorica-airport/parking-and-transportation"
+      ]
+    },
+    {
+      "iata": "IST",
+      "country": "tr",
+      "slug": "istanbul",
+      "names": {
+        "en": "Istanbul Airport",
+        "de": "Istanbul Flughafen",
+        "zh-Hant": "伊斯坦堡",
+        "zh-Hans": "伊斯坦布尔"
+      },
+      "origin": "İstanbul Havalimanı",
+      "target": "Gayrettepe",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "M11",
+          "destination": "Gayrettepe"
+        },
+        {
+          "mode": "coach",
+          "name": "Havaist",
+          "destination": "Istanbul"
+        }
+      ],
+      "sources": [
+        "https://www.turkishairlines.com/en-kt/reaching-istanbul-airport/",
+        "https://www.turkishairlines.com/en-kw/reaching-istanbul-airport/"
+      ]
+    },
+    {
+      "iata": "SAW",
+      "country": "tr",
+      "slug": "istanbul-sabiha-gokcen",
+      "names": {
+        "en": "Istanbul Sabiha Gökçen",
+        "de": "Istanbul Sabiha Gökçen",
+        "zh-Hant": "伊斯坦堡薩比哈",
+        "zh-Hans": "伊斯坦布尔萨比哈"
+      },
+      "origin": "Sabiha Gökçen Havalimanı",
+      "target": "Kadıköy",
+      "options": [
+        {
+          "mode": "metro",
+          "name": "M4",
+          "destination": "Kadıköy"
+        }
+      ],
+      "sources": [
+        "https://www.sabihagokcen.aero/passengers-and-visitors/transport-and-parking/transportation/metro-en"
+      ]
+    },
+    {
+      "iata": "AYT",
+      "country": "tr",
+      "slug": "antalya",
+      "names": {
+        "en": "Antalya",
+        "de": "Antalya",
+        "zh-Hant": "安塔利亞",
+        "zh-Hans": "安塔利亚"
+      },
+      "origin": "Antalya Airport",
+      "target": "Meydan Antalya",
+      "options": [
+        {
+          "mode": "tram",
+          "name": "AntRay",
+          "destination": "Meydan / Fatih"
+        },
+        {
+          "mode": "bus",
+          "name": "City bus",
+          "destination": "Antalya bus terminal"
+        }
+      ],
+      "sources": [
+        "https://www.antalya-airport.aero/en/passengers-visitors/transportation/buses-and-mass-transport"
+      ]
+    },
+    {
+      "iata": "DLM",
+      "country": "tr",
+      "slug": "dalaman",
+      "names": {
+        "en": "Dalaman",
+        "de": "Dalaman",
+        "zh-Hant": "達拉曼",
+        "zh-Hans": "达拉曼"
+      },
+      "origin": "Dalaman Airport",
+      "target": "Fethiye Otogar",
+      "options": [
+        {
+          "mode": "coach",
+          "name": "Havaş",
+          "destination": "Fethiye / Marmaris"
+        }
+      ],
+      "sources": [
+        "https://www.dalamanairport.aero/en/passengers/public-transport",
+        "https://www.dalamanairport.aero/en/passengers/public-transport/"
+      ]
+    },
+    {
+      "iata": "MLA",
+      "country": "mt",
+      "slug": "malta",
+      "names": {
+        "en": "Malta International",
+        "de": "Malta International",
+        "zh-Hant": "馬爾他",
+        "zh-Hans": "马耳他"
+      },
+      "origin": "Malta Airport",
+      "target": "Valletta",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "Airport Direct TD4",
+          "destination": "Valletta / Gozo Fast Ferry"
+        }
+      ],
+      "sources": [
+        "https://www.publictransport.com.mt/other-services/airport-direct/?l=1",
+        "https://www.transport.gov.mt/land/public-transport-4273"
+      ]
+    },
+    {
+      "iata": "LCA",
+      "country": "cy",
+      "slug": "larnaca",
+      "names": {
+        "en": "Larnaca",
+        "de": "Larnaka",
+        "zh-Hant": "拉納卡",
+        "zh-Hans": "拉纳卡"
+      },
+      "origin": "Larnaca Airport",
+      "target": "Larnaca",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "425",
+          "destination": "Larnaca / Dekelia"
+        }
+      ],
+      "sources": [
+        "https://www.publictransport.com.cy/routes/page/routes-and-timetables?agency=10",
+        "https://publictransport.com.cy/Documents/Maps/larnaca-425.pdf#page=1"
+      ]
+    },
+    {
+      "iata": "PFO",
+      "country": "cy",
+      "slug": "paphos",
+      "names": {
+        "en": "Paphos",
+        "de": "Paphos",
+        "zh-Hant": "帕福斯",
+        "zh-Hans": "帕福斯"
+      },
+      "origin": "Paphos Airport",
+      "target": "Karavella Bus Station",
+      "options": [
+        {
+          "mode": "bus",
+          "name": "613",
+          "destination": "Karavella Bus Station"
+        }
+      ],
+      "sources": [
+        "https://www.pafosbuses.com/pafos-airport-bus-routes-1/613"
+      ]
+    }
+  ]
+}
