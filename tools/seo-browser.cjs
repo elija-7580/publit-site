@@ -131,6 +131,53 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
           await screen.elementHandle(), {timeout: 10000});
         await screen.evaluate(img => img.decode());
       }
+      // Same actions in the sign, the English version and a translated landing page.
+      await page.setViewportSize({width: 1280, height: 900});
+      for (const [path, selector] of [['/', '.apps .key'], ['/en/', '.apps .key'], ['/ja/', 'main .cta .key']]) {
+        await page.emulateMedia({reducedMotion: 'no-preference'});
+        await page.goto(base + path);
+        const consent = page.locator('#publit-analytics-consent button').last();
+        if (await consent.isVisible()) await consent.click();
+        const key = page.locator(selector).first();
+        const href = await key.getAttribute('href');
+        assert(href);
+        await page.evaluate(() => document.fonts.ready);
+        const box = () => key.evaluate(el => [el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight]);
+        const before = await box();
+        assert(before[3] >= 48);
+        await key.focus();
+        assert(await key.evaluate(el => el === document.activeElement));
+        const hover = await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches);
+        if (hover) {
+          await key.hover({position: {x: 12, y: 12}});
+          await page.waitForFunction(sel => document.querySelector(sel).classList.contains('tracking'), selector);
+          assert(await key.evaluate(el => Math.abs(parseFloat(el.style.getPropertyValue('--pull-x'))) <= 3));
+          assert.deepEqual(await box(), before, path + ': hover must keep the layout stable');
+          await page.mouse.move(1, 1);
+          assert.equal(await key.evaluate(el => el.classList.contains('tracking')), false);
+          await key.hover();
+          await page.waitForFunction(sel => document.querySelector(sel).classList.contains('tracking'), selector);
+        }
+        await page.emulateMedia({reducedMotion: 'reduce'});
+        await page.waitForFunction(() => !document.querySelector('.key.tracking'));
+        await key.hover({position: {x: 10, y: 10}});
+        assert.equal(await key.evaluate(el => getComputedStyle(el).translate), 'none');
+        assert.equal(await key.getAttribute('href'), href);
+        assert.deepEqual(await box(), before);
+      }
+      // A touch or pen should never trigger mouse feedback, even on a hybrid laptop.
+      await page.emulateMedia({reducedMotion: 'no-preference'});
+      for (const width of [320, 390]) {
+        await page.setViewportSize({width, height: 844});
+        await page.goto(base + '/');
+        const submit = page.locator('.ask > .key').first();
+        assert(await submit.isVisible());
+        for (const pointerType of ['touch', 'pen']) {
+          await submit.dispatchEvent('pointermove', {pointerType, clientX: 10, clientY: 10});
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => resolve())));
+          assert.equal(await submit.evaluate(el => el.classList.contains('tracking')), false);
+        }
+      }
       assert.deepEqual(errors, [], engine.name());
       console.log(engine.name() + ': international pages, airport guides, directory and language menu browser-tested');
     } finally { await browser.close(); }
