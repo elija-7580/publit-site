@@ -36,6 +36,8 @@
 <link rel="icon" href="/assets/publit.svg">
 <link rel="stylesheet" href="/site.css?v=6d25b86">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://publit.eu/ja/#webpage", "url": "https://publit.eu/ja/", "name": "ヨーロッパ個人旅行の交通ガイド：鉄道・地下鉄・バス | Publit", "description": "初めてのヨーロッパ旅行に。鉄道の乗り継ぎ、地下鉄やバスの切符、空港から市内への移動を確認し、Publitで国境を越えるルートを無料で検索できます。", "inLanguage": "ja", "isPartOf": {"@id": "https://publit.eu/#website"}, "breadcrumb": {"@id": "https://publit.eu/ja/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://publit.eu/ja/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Publit", "item": "https://publit.eu/"}, {"@type": "ListItem", "position": 2, "name": "ヨーロッパ個人旅行の交通ガイド：鉄道・地下鉄・バス", "item": "https://publit.eu/ja/"}]}]}</script>
+<link rel="stylesheet" href="/home.css?v=c9665fcbe1">
+<script defer src="/international-trip.js?v=bcfabeda52"></script>
 </head>
 <body>
 <header class="top">
@@ -47,9 +49,9 @@
 <section class="rp rp-place">
 <div class="signhead">
 <nav class="crumbs"><a href="/ja/">ヨーロッパ交通ガイド</a></nav>
-<h1>ヨーロッパ個人旅行の交通ガイド：鉄道・地下鉄・バス</h1>
+<div class="b2b-hero"><div><h1>ヨーロッパ個人旅行の交通ガイド：鉄道・地下鉄・バス</h1>
 <p class="rp-sub">ヨーロッパを公共交通で周遊するとき、都市ごとに違うアプリを探す必要はありません。Publit は各交通事業者が公開する時刻表に基づいて、徒歩や乗り継ぎを含む経路を検索します。</p>
-<div class="cta"><a class="key key-ink" href="/routenplaner/">経路を検索（英語）</a></div>
+<div class="cta"><a class="key key-ink" href="/routenplaner/">経路を検索（英語）</a></div></div><figure class="photo"><img src="/assets/team/publit-in-der-hand-800.webp?v=3" srcset="/assets/team/publit-in-der-hand-800.webp?v=3 800w, /assets/team/publit-in-der-hand-1600.webp?v=3 1600w" sizes="(max-width:900px) 92vw, 460px" alt="" fetchpriority="high" width="800" height="1000"></figure></div>
 </div>
 <div class="cta"><a class="key key-ink" href="https://apps.apple.com/app/id6824481988">iPhone アプリ</a><a class="key" href="/android/">Android 版</a></div><div class="rp-info"><div class="cards"><article class="card"><h3>鉄道とレイルパス</h3><p>日付を指定して経路を検索し、高速列車や夜行列車の座席予約の要否を事業者に確認してください。</p></article><article class="card"><h3>切符と改札</h3><p>改札機がない都市でも有効な切符が必要です。紙の切符は乗車前に刻印が必要な場合があります。</p></article><article class="card"><h3>空港からの移動</h3><p>空港駅と宿泊先の住所を入力します。空港区間には特別な運賃が適用されることがあります。</p></article><article class="card"><h3>出発前に</h3><p>現地の駅名も保存しておきましょう。バスやフェリーの一部は公開データに含まれません。</p></article></div></div><div class="rp-info"><h2>旅行先ガイド</h2><div class="rp-routes"><a class="rp-route" href="/travel/hallstatt/" hreflang="en" lang="en"><b>Hallstatt</b><span>Wien Hbf → Hallstatt Bahnhof</span></a>
 <a class="rp-route" href="/travel/salzburg/" hreflang="en" lang="en"><b>Salzburg</b><span>Wien Hbf → Salzburg Hbf</span></a>
@@ -90,6 +92,65 @@
 <a class="rp-route" href="/travel/skopje/" hreflang="en" lang="en"><b>Skopje</b><span>Sofia → Skopje</span></a>
 <a class="rp-route" href="/travel/pristina/" hreflang="en" lang="en"><b>Pristina</b><span>Prishtina → Prishtina Airport</span></a></div></div><div class="rp-info"><h2>切符とデータについて</h2><p>Publit は無料の経路検索サービスです。切符は各事業者にご確認ください。経路・リアルタイム・オフライン機能の対応状況は地域やアプリのバージョンによって異なります。</p><a class="key" href="/abdeckung/">交通事業者・データ</a></div>
 </section>
+<div class="home">
+<section class="trip-sec" aria-labelledby="trip-title">
+  <div class="trip-head">
+    <h2 id="trip-title">Publitでの移動</h2>
+  </div>
+  <ol class="trip">
+  <li id="nearby" class="stop on">
+    <h3><button type="button" aria-expanded="true" aria-controls="nearby-text"><span>近くの出発時刻</span></button></h3>
+    <div class="stop-text" id="nearby-text">
+      <p>路線や行き先、乗り場を確認できます。</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-nearby-en.webp" alt="" width="600" height="1305" loading="lazy"><img class="dark" data-src="/assets/app/web-nearby-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img src="/assets/app/web-nearby-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img class="dark" data-src="/assets/app/web-nearby-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+  </li>
+  <li id="plan" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="plan-text"><span>経路を比較</span></button></h3>
+    <div class="stop-text" id="plan-text">
+      <p>出発時刻と到着時刻を並べて比較できます。</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-plan-en.webp" alt="" width="600" height="1305" loading="lazy"><img class="dark" data-src="/assets/app/web-plan-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img src="/assets/app/web-plan-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img class="dark" data-src="/assets/app/web-plan-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+  </li>
+  <li id="route" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="route-text"><span>乗り換え案内</span></button></h3>
+    <div class="stop-text" id="route-text">
+      <p>徒歩区間と乗り換え先のホームを確認できます。</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-route-en.webp" alt="" width="600" height="1305" loading="lazy"><img class="dark" data-src="/assets/app/web-route-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div></div>
+  </li>
+  <li id="live" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="live-text"><span>移動中の案内</span></button></h3>
+    <div class="stop-text" id="live-text">
+      <p>降りる駅が近づくとお知らせします。</p>
+    </div>
+    <div class="stop-screens"><div class="film"><div class="phone" data-film>
+      <div class="slide on"><img src="/assets/app/web-live-up-en.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-src="/assets/app/web-live-up-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="slide"><img src="/assets/app/web-live-overview-en.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-src="/assets/app/web-live-overview-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="slide"><img src="/assets/app/web-live-en.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-src="/assets/app/web-live-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="island" aria-hidden="true"><span class="ln">U6</span><span class="mid">Marienplatz</span><span class="min">8 min</span></div>
+      <div class="banner" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/><circle class="y" cx="18" cy="5" r="2.6"/></svg><div><b>Marienplatz</b><span>下車 · U6 → Klinikum Großhadern</span></div></div>
+    </div>
+    <ol class="film-steps"><li class="on">乗車</li><li>移動中</li><li>下車</li></ol></div><div class="phone android"><img src="/assets/app/web-live-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img class="dark" data-src="/assets/app/web-live-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+  </li>
+  <li id="tickets" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="tickets-text"><span>チケットを保存</span></button></h3>
+    <div class="stop-text" id="tickets-text">
+      <p>PDFや写真からチケットを追加できます。</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-passes-en.webp" alt="" width="600" height="1305" loading="lazy"></div></div>
+  </li>
+  <li id="watch" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="watch-text"><span>Apple Watch</span></button></h3>
+    <div class="stop-text" id="watch-text">
+      <p>手首で次の停車駅を確認できます。</p>
+    </div>
+    <div class="stop-screens"><div class="watches"><img src="/assets/app/watch-nearby-en.webp" alt="" loading="lazy" width="628" height="1000"><img src="/assets/app/watch-leg-en.webp" alt="" loading="lazy" width="628" height="1000"></div></div>
+  </li>
+  </ol>
+</section>
+<section class="maker"><figure class="photo maker-main"><img src="/assets/team/elija-portrait-800.webp?v=2" srcset="/assets/team/elija-portrait-800.webp?v=2 800w, /assets/team/elija-portrait-1600.webp?v=2 1600w" sizes="(max-width:900px) 92vw, 460px" alt="" loading="lazy" width="800" height="1000"></figure><div><h2>Publitの開発者</h2><p>Elija Friedrich-Ulrich</p></div></section>
+</div>
 </main>
 <footer class="foot">
 <div class="foot-sign"><a class="foot-word" href="/ja/" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a><div class="foot-claim"><p>Publit は無料の経路検索サービスです。切符は各事業者にご確認ください。経路・リアルタイム・オフライン機能の対応状況は地域やアプリのバージョンによって異なります。</p><div class="cta"><a class="key key-ink" href="https://apps.apple.com/app/id6824481988">iPhone アプリ</a><a class="key" href="/android/">Android 版</a></div></div></div>

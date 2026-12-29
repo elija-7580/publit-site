@@ -36,6 +36,8 @@
 <link rel="icon" href="/assets/publit.svg">
 <link rel="stylesheet" href="/site.css?v=6d25b86">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://publit.eu/fr/#webpage", "url": "https://publit.eu/fr/", "name": "Voyager en Europe en transports en commun : train, métro, bus | Publit", "description": "Préparez votre voyage en Europe sans voiture : billets, correspondances, trains internationaux, transports depuis les aéroports et planificateur gratuit Publit.", "inLanguage": "fr", "isPartOf": {"@id": "https://publit.eu/#website"}, "breadcrumb": {"@id": "https://publit.eu/fr/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://publit.eu/fr/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Publit", "item": "https://publit.eu/"}, {"@type": "ListItem", "position": 2, "name": "Voyager en Europe en transports en commun : train, métro, bus", "item": "https://publit.eu/fr/"}]}]}</script>
+<link rel="stylesheet" href="/home.css?v=c9665fcbe1">
+<script defer src="/international-trip.js?v=bcfabeda52"></script>
 </head>
 <body>
 <header class="top">
@@ -47,9 +49,9 @@
 <section class="rp rp-place">
 <div class="signhead">
 <nav class="crumbs"><a href="/fr/">Guide Europe</a></nav>
-<h1>Voyager en Europe en transports en commun : train, métro, bus</h1>
+<div class="b2b-hero"><div><h1>Voyager en Europe en transports en commun : train, métro, bus</h1>
 <p class="rp-sub">Une seule recherche pour combiner les transports urbains et les trains ou cars entre plusieurs pays. Publit utilise les horaires ouverts des opérateurs.</p>
-<div class="cta"><a class="key key-ink" href="/routenplaner/">Planifier un trajet (anglais)</a></div>
+<div class="cta"><a class="key key-ink" href="/routenplaner/">Planifier un trajet (anglais)</a></div></div><figure class="photo"><img src="/assets/team/publit-in-der-hand-800.webp?v=3" srcset="/assets/team/publit-in-der-hand-800.webp?v=3 800w, /assets/team/publit-in-der-hand-1600.webp?v=3 1600w" sizes="(max-width:900px) 92vw, 460px" alt="" fetchpriority="high" width="800" height="1000"></figure></div>
 </div>
 <div class="cta"><a class="key key-ink" href="https://apps.apple.com/app/id6824481988">Télécharger sur iPhone</a><a class="key" href="/android/">Version Android</a></div><div class="rp-info"><div class="cards"><article class="card"><h3>Trains et pass</h3><p>Choisissez la date réelle du trajet. Certains trains rapides et de nuit nécessitent une réservation en plus du pass.</p></article><article class="card"><h3>Billets urbains</h3><p>L&#x27;absence de portillons ne signifie pas que le trajet est gratuit. Validez le billet si nécessaire avant de monter.</p></article><article class="card"><h3>Aéroport</h3><p>Recherchez le terminal ou la gare de l&#x27;aéroport et l&#x27;adresse de votre hébergement. Vérifiez les tarifs particuliers.</p></article><article class="card"><h3>Avant de partir</h3><p>Enregistrez vos trajets et les noms locaux des gares. Les données de certains cars et ferries peuvent manquer.</p></article></div></div><div class="rp-info"><h2>Guides des destinations</h2><div class="rp-routes"><a class="rp-route" href="/travel/hallstatt/" hreflang="en" lang="en"><b>Hallstatt</b><span>Wien Hbf → Hallstatt Bahnhof</span></a>
 <a class="rp-route" href="/travel/salzburg/" hreflang="en" lang="en"><b>Salzburg</b><span>Wien Hbf → Salzburg Hbf</span></a>
@@ -90,6 +92,65 @@
 <a class="rp-route" href="/travel/skopje/" hreflang="en" lang="en"><b>Skopje</b><span>Sofia → Skopje</span></a>
 <a class="rp-route" href="/travel/pristina/" hreflang="en" lang="en"><b>Pristina</b><span>Prishtina → Prishtina Airport</span></a></div></div><div class="rp-info"><h2>Billets et données</h2><p>Le planificateur Publit est gratuit. Vérifiez l&#x27;achat du billet auprès de l&#x27;opérateur. La disponibilité des données en temps réel et hors connexion dépend de la région et de la version de l&#x27;application.</p><a class="key" href="/abdeckung/">Opérateurs et données</a></div>
 </section>
+<div class="home">
+<section class="trip-sec" aria-labelledby="trip-title">
+  <div class="trip-head">
+    <h2 id="trip-title">Un trajet avec Publit</h2>
+  </div>
+  <ol class="trip">
+  <li id="nearby" class="stop on">
+    <h3><button type="button" aria-expanded="true" aria-controls="nearby-text"><span>Départs à proximité</span></button></h3>
+    <div class="stop-text" id="nearby-text">
+      <p>Consultez la ligne, la direction et le quai.</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-nearby-en.webp" alt="" width="600" height="1305" loading="lazy"><img class="dark" data-src="/assets/app/web-nearby-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img src="/assets/app/web-nearby-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img class="dark" data-src="/assets/app/web-nearby-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+  </li>
+  <li id="plan" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="plan-text"><span>Comparer les trajets</span></button></h3>
+    <div class="stop-text" id="plan-text">
+      <p>Comparez les heures de départ et d’arrivée.</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-plan-en.webp" alt="" width="600" height="1305" loading="lazy"><img class="dark" data-src="/assets/app/web-plan-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img src="/assets/app/web-plan-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img class="dark" data-src="/assets/app/web-plan-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+  </li>
+  <li id="route" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="route-text"><span>Correspondances</span></button></h3>
+    <div class="stop-text" id="route-text">
+      <p>Repérez les trajets à pied et les changements de quai.</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-route-en.webp" alt="" width="600" height="1305" loading="lazy"><img class="dark" data-src="/assets/app/web-route-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div></div>
+  </li>
+  <li id="live" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="live-text"><span>En chemin</span></button></h3>
+    <div class="stop-text" id="live-text">
+      <p>Recevez une alerte avant votre arrêt.</p>
+    </div>
+    <div class="stop-screens"><div class="film"><div class="phone" data-film>
+      <div class="slide on"><img src="/assets/app/web-live-up-en.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-src="/assets/app/web-live-up-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="slide"><img src="/assets/app/web-live-overview-en.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-src="/assets/app/web-live-overview-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="slide"><img src="/assets/app/web-live-en.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-src="/assets/app/web-live-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="island" aria-hidden="true"><span class="ln">U6</span><span class="mid">Marienplatz</span><span class="min">8 min</span></div>
+      <div class="banner" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/><circle class="y" cx="18" cy="5" r="2.6"/></svg><div><b>Marienplatz</b><span>Arrivée · U6 → Klinikum Großhadern</span></div></div>
+    </div>
+    <ol class="film-steps"><li class="on">Départ</li><li>Trajet</li><li>Arrivée</li></ol></div><div class="phone android"><img src="/assets/app/web-live-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img class="dark" data-src="/assets/app/web-live-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+  </li>
+  <li id="tickets" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="tickets-text"><span>Vos billets</span></button></h3>
+    <div class="stop-text" id="tickets-text">
+      <p>Ajoutez vos billets au format PDF ou en photo.</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-passes-en.webp" alt="" width="600" height="1305" loading="lazy"></div></div>
+  </li>
+  <li id="watch" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="watch-text"><span>Apple Watch</span></button></h3>
+    <div class="stop-text" id="watch-text">
+      <p>Consultez le prochain arrêt à votre poignet.</p>
+    </div>
+    <div class="stop-screens"><div class="watches"><img src="/assets/app/watch-nearby-en.webp" alt="" loading="lazy" width="628" height="1000"><img src="/assets/app/watch-leg-en.webp" alt="" loading="lazy" width="628" height="1000"></div></div>
+  </li>
+  </ol>
+</section>
+<section class="maker"><figure class="photo maker-main"><img src="/assets/team/elija-portrait-800.webp?v=2" srcset="/assets/team/elija-portrait-800.webp?v=2 800w, /assets/team/elija-portrait-1600.webp?v=2 1600w" sizes="(max-width:900px) 92vw, 460px" alt="" loading="lazy" width="800" height="1000"></figure><div><h2>Le créateur de Publit</h2><p>Elija Friedrich-Ulrich</p></div></section>
+</div>
 </main>
 <footer class="foot">
 <div class="foot-sign"><a class="foot-word" href="/fr/" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a><div class="foot-claim"><p>Le planificateur Publit est gratuit. Vérifiez l&#x27;achat du billet auprès de l&#x27;opérateur. La disponibilité des données en temps réel et hors connexion dépend de la région et de la version de l&#x27;application.</p><div class="cta"><a class="key key-ink" href="https://apps.apple.com/app/id6824481988">Télécharger sur iPhone</a><a class="key" href="/android/">Version Android</a></div></div></div>

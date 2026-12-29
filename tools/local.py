@@ -19,6 +19,7 @@ from datetime import datetime
 from pathlib import Path
 
 import chrome
+import international_home
 import local_texts
 import local_nav
 import places
@@ -589,7 +590,7 @@ def main():
         if not c.get("local"):
             continue
         p, html = country_page(c)
-        files[p] = html
+        files[p] = international_home.render(p, html)
         urls.append((p, places.lastmod(city_date, c), "0.7"))
         for city in c["city_list"]:
             if city.get("local"):

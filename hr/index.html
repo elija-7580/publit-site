@@ -34,6 +34,8 @@
 <meta name="twitter:description" content="Besplatna aplikacija za javni prijevoz u Hrvatskoj i cijeloj Europi: tramvaj, autobus i vlak u jednoj pretrazi, s vremenima uživo gdje ih prijevoznici objavljuju. Bez računa, bez oglasa.">
 <meta name="twitter:image" content="https://publit.eu/assets/publit-social.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://publit.eu/hr/#webpage", "url": "https://publit.eu/hr/", "name": "Javni prijevoz u Hrvatskoj: aplikacija za polaske i planer putovanja | Publit", "description": "Besplatna aplikacija za javni prijevoz u Hrvatskoj i cijeloj Europi: tramvaj, autobus i vlak u jednoj pretrazi, s vremenima uživo gdje ih prijevoznici objavljuju. Bez računa, bez oglasa.", "inLanguage": "hr", "isPartOf": {"@id": "https://publit.eu/#website"}, "breadcrumb": {"@id": "https://publit.eu/hr/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://publit.eu/hr/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Publit", "item": "https://publit.eu/"}, {"@type": "ListItem", "position": 2, "name": "Hrvatska", "item": "https://publit.eu/hr/"}]}, {"@type": "MobileApplication", "@id": "https://publit.eu/#app", "name": "Publit", "operatingSystem": "iOS, watchOS, Android", "applicationCategory": "TravelApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://publit.eu/"}, {"@type": "FAQPage", "@id": "https://publit.eu/hr/#faq", "inLanguage": "hr", "mainEntity": [{"@type": "Question", "name": "Postoji li besplatna aplikacija za javni prijevoz u Hrvatskoj?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Publit je besplatna aplikacija za iPhone, Apple Watch i Android koja planira putovanja u Hrvatskoj i u cijeloj Europi, bez računa i bez oglasa. Podaci dolaze iz otvorenih voznih redova prijevoznika preko projekta Transitous."}}, {"@type": "Question", "name": "Prikazuje li Publit kašnjenja?", "acceptedAnswer": {"@type": "Answer", "text": "Da, gdje i kada prijevoznici šalju podatke uživo, na primjer u Zagrebu (ZET) i za dio autobusa u Rijeci. Drugdje Publit pokazuje vozni red."}}, {"@type": "Question", "name": "Mogu li u Publitu kupiti kartu?", "acceptedAnswer": {"@type": "Answer", "text": "Još ne. Publit pokazuje vezu, a kartu za sada kupujete kod prijevoznika. Kupnja karata u Publitu je planirana."}}]}]}</script>
+<link rel="stylesheet" href="/home.css?v=c9665fcbe1">
+<script defer src="/international-trip.js?v=bcfabeda52"></script>
 </head>
 <body>
 <header class="top">
@@ -73,8 +75,8 @@
 <section class="rp rp-place" data-lang="hr" data-alt="../public-transport/croatia/" data-base="../">
 <div class="signhead">
   <nav class="crumbs" aria-label="Putanja"><a href="../">Publit</a> › <span>Hrvatska</span></nav>
-  <h1>Javni prijevoz u Hrvatskoj i cijeloj Europi, u jednoj aplikaciji.</h1>
-  <p class="rp-sub">Publit planira putovanja od vrata do vrata: gradski prijevoz, regionalni vlak i međugradski autobus u jednoj pretrazi, i preko granice. Besplatno, otvorenog koda, bez računa, bez oglasa i bez praćenja.</p>
+  <div class="b2b-hero"><div><h1>Javni prijevoz u Hrvatskoj i cijeloj Europi, u jednoj aplikaciji.</h1>
+  <p class="rp-sub">Publit planira putovanja od vrata do vrata: gradski prijevoz, regionalni vlak i međugradski autobus u jednoj pretrazi, i preko granice. Besplatno, otvorenog koda, bez računa, bez oglasa i bez praćenja.</p></div><figure class="photo"><img src="/assets/team/publit-in-der-hand-800.webp?v=3" srcset="/assets/team/publit-in-der-hand-800.webp?v=3 800w, /assets/team/publit-in-der-hand-1600.webp?v=3 1600w" sizes="(max-width:900px) 92vw, 460px" alt="" fetchpriority="high" width="800" height="1000"></figure></div>
 </div>
   <div class="rp-grid">
     <form class="rp-form" id="rp-form" autocomplete="off">
@@ -187,6 +189,65 @@
     </div>
   </div>
 </section>
+<div class="home">
+<section class="trip-sec" aria-labelledby="trip-title">
+  <div class="trip-head">
+    <h2 id="trip-title">Putovanje uz Publit</h2>
+  </div>
+  <ol class="trip">
+  <li id="nearby" class="stop on">
+    <h3><button type="button" aria-expanded="true" aria-controls="nearby-text"><span>Polasci u blizini</span></button></h3>
+    <div class="stop-text" id="nearby-text">
+      <p>Provjeri liniju, smjer i peron.</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-nearby-en.webp" alt="" width="600" height="1305" loading="lazy"><img class="dark" data-src="/assets/app/web-nearby-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img src="/assets/app/web-nearby-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img class="dark" data-src="/assets/app/web-nearby-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+  </li>
+  <li id="plan" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="plan-text"><span>Usporedi rute</span></button></h3>
+    <div class="stop-text" id="plan-text">
+      <p>Usporedi vremena polaska i dolaska.</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-plan-en.webp" alt="" width="600" height="1305" loading="lazy"><img class="dark" data-src="/assets/app/web-plan-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img src="/assets/app/web-plan-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img class="dark" data-src="/assets/app/web-plan-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+  </li>
+  <li id="route" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="route-text"><span>Presjedanja</span></button></h3>
+    <div class="stop-text" id="route-text">
+      <p>Pogledaj pješačke dionice i perone za presjedanje.</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-route-en.webp" alt="" width="600" height="1305" loading="lazy"><img class="dark" data-src="/assets/app/web-route-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div></div>
+  </li>
+  <li id="live" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="live-text"><span>Na putu</span></button></h3>
+    <div class="stop-text" id="live-text">
+      <p>Primi obavijest prije svoje stanice.</p>
+    </div>
+    <div class="stop-screens"><div class="film"><div class="phone" data-film>
+      <div class="slide on"><img src="/assets/app/web-live-up-en.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-src="/assets/app/web-live-up-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="slide"><img src="/assets/app/web-live-overview-en.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-src="/assets/app/web-live-overview-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="slide"><img src="/assets/app/web-live-en.webp" alt="" loading="lazy" width="600" height="1305"><img class="dark" data-src="/assets/app/web-live-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="island" aria-hidden="true"><span class="ln">U6</span><span class="mid">Marienplatz</span><span class="min">8 min</span></div>
+      <div class="banner" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/><circle class="y" cx="18" cy="5" r="2.6"/></svg><div><b>Marienplatz</b><span>Izlazak · U6 → Klinikum Großhadern</span></div></div>
+    </div>
+    <ol class="film-steps"><li class="on">Ulazak</li><li>Vožnja</li><li>Izlazak</li></ol></div><div class="phone android"><img src="/assets/app/web-live-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img class="dark" data-src="/assets/app/web-live-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+  </li>
+  <li id="tickets" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="tickets-text"><span>Tvoje karte</span></button></h3>
+    <div class="stop-text" id="tickets-text">
+      <p>Dodaj karte iz PDF-a ili fotografije.</p>
+    </div>
+    <div class="stop-screens"><div class="phone"><img src="/assets/app/web-passes-en.webp" alt="" width="600" height="1305" loading="lazy"></div></div>
+  </li>
+  <li id="watch" class="stop">
+    <h3><button type="button" aria-expanded="false" aria-controls="watch-text"><span>Apple Watch</span></button></h3>
+    <div class="stop-text" id="watch-text">
+      <p>Provjeri sljedeću stanicu na satu.</p>
+    </div>
+    <div class="stop-screens"><div class="watches"><img src="/assets/app/watch-nearby-en.webp" alt="" loading="lazy" width="628" height="1000"><img src="/assets/app/watch-leg-en.webp" alt="" loading="lazy" width="628" height="1000"></div></div>
+  </li>
+  </ol>
+</section>
+<section class="maker"><figure class="photo maker-main"><img src="/assets/team/elija-portrait-800.webp?v=2" srcset="/assets/team/elija-portrait-800.webp?v=2 800w, /assets/team/elija-portrait-1600.webp?v=2 1600w" sizes="(max-width:900px) 92vw, 460px" alt="" loading="lazy" width="800" height="1000"></figure><div><h2>Tko je izradio Publit</h2><p>Elija Friedrich-Ulrich</p></div></section>
+</div>
 </main>
 <footer class="foot">
   <script src="/account.js?v=6d25b86" defer></script>

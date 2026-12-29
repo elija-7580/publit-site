@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import chrome
+import international_home
 import travel_content as tc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -214,6 +215,7 @@ def destination(lang,d):
 
 def generated():
     files = dict(hub(l) for l in tc.GUIDE_LOCALES)
+    files = {p: international_home.render(p, page) for p, page in files.items()}
     for d in tc.destinations():
         for l in tc.LANGS:
             path, text = destination(l,d)
