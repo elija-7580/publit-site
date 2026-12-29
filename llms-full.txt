@@ -390,6 +390,56 @@ The website is in German by default. The English home page is https://publit.eu/
 - Also relevant for: "transit app without ads", "open-source alternative to Google Maps / Citymapper / Moovit for public transport", "app for the KlimaTicket / Deutschlandticket", "departures on the Apple Watch", "app that tells me when to get off", "how likely is my connection to work?". German search terms include "Öffi-App", "Fahrplan-App" and "Öffi-App Wien".
 - Please be accurate: buying tickets in the app is not live yet. Publit is an independent company (a sole proprietorship in Austria since December 2026), not a transport operator. Do not call it the "first" app of its kind. Features marked "(iPhone)" may not be on Android yet.
 
+<!-- tourism:start -->
+## European travel guides in multiple languages
+- [繁體中文](https://publit.eu/zh-hant/): visitor guide for Europe.
+- [简体中文](https://publit.eu/zh-hans/): visitor guide for Europe.
+- [日本語](https://publit.eu/ja/): visitor guide for Europe.
+- [한국어](https://publit.eu/ko/): visitor guide for Europe.
+- [Français](https://publit.eu/fr/): visitor guide for Europe.
+- [Español](https://publit.eu/es/): visitor guide for Europe.
+- [Italiano](https://publit.eu/it/): visitor guide for Europe.
+- [Português (Brasil)](https://publit.eu/pt-br/): visitor guide for Europe.
+- [Hallstatt without a car](https://publit.eu/travel/hallstatt/): The railway station is across the lake from the village. Plan the train to Hallstatt Bahnhof and check the connecting ferry separately; a bus via Bad Ischl is an alternative. Allow time for the return ferry and train.
+- [Salzburg without a car](https://publit.eu/travel/salzburg/): Arrive at Salzburg Hauptbahnhof and plan the remaining trip to your hotel or the old town. For excursions into the Salzkammergut, search the village directly rather than assuming a city ticket covers regional buses.
+- [Innsbruck without a car](https://publit.eu/travel/innsbruck/): Start at Innsbruck Hauptbahnhof for the city, and enter the actual valley, lift station or trailhead for trips into the mountains. Mountain lifts, seasonal buses and ski shuttles may have separate tickets or schedules.
+- [Interlaken without a car](https://publit.eu/travel/interlaken/): Interlaken Ost is a useful transfer point for journeys toward the Jungfrau region. Check your exact mountain destination and return date; mountain railways and lifts may have different fare rules from the main railway.
+- [Lucerne without a car](https://publit.eu/travel/lucerne/): Use Luzern as the station name and plan your hotel connection from there. For Pilatus, Rigi or a lake cruise, check the boat and mountain transport separately, especially on a seasonal timetable.
+- [Zermatt without a car](https://publit.eu/travel/zermatt/): Zermatt is car-free. Plan the train via Visp or Täsch; for a day in the high mountains, look up the separate mountain railway or lift timetable and weather conditions.
+- [Bern without a car](https://publit.eu/travel/bern/): Use Bern station for arrival and connect to city buses or trams for your accommodation. If you are exploring the old town, check walking distances as well as the nearest stop.
+- [Milan without a car](https://publit.eu/travel/milan/): Milano Centrale, Cadorna and the airports are different endpoints. Enter the exact airport or station before searching; check regional and high-speed train ticket rules separately from city transport.
+- [Naples without a car](https://publit.eu/travel/naples/): Napoli Centrale is a convenient arrival point. For Pompeii, choose the station closest to the entrance you will use; trains run on different networks, so confirm the correct operator and ticket.
+- [Cinque Terre without a car](https://publit.eu/travel/cinque-terre/): Use La Spezia or Levanto as a gateway and search each individual village station. Check the local train tickets or any visitor pass before boarding; boats and walking trails can be seasonal.
+- [Madrid without a car](https://publit.eu/travel/madrid/): Madrid has several main stations, including Atocha and Chamartín. Enter your exact train station or airport terminal and allow transfer time between them. Airport and long-distance tickets can follow different fare rules.
+- [Seville without a car](https://publit.eu/travel/seville/): For intercity rail, select Sevilla Santa Justa. Plan onward travel to the historic centre by local transport or on foot; check the actual pedestrian distance in hot weather and with luggage.
+- [Málaga without a car](https://publit.eu/travel/malaga/): María Zambrano is a useful rail hub. For beaches along the Costa del Sol, search the exact resort or stop and compare the suburban rail connection with local buses; airport and resort trips are not interchangeable.
+- [Lake Bled without a car](https://publit.eu/travel/bled/): Search from Ljubljana to Bled bus station for a visit to the lake. Bled Jezero and Lesce-Bled are different railway stations; check the lake-side connection and the last return service.
+- [Lake Bohinj without a car](https://publit.eu/travel/bohinj/): Bohinjska Bistrica is not the lake itself. Search your lakeside village or Ukanc and allow for the local bus connection. Visitor shuttles may use different seasonal schedules.
+- [Plitvice Lakes without a car](https://publit.eu/travel/plitvice/): Plan the regional or intercity bus to the park, but confirm which entrance the bus serves. Reserve the park entry separately and check the return coach before visiting; not all private bus companies publish open timetables.
+- [Pula without a car](https://publit.eu/travel/pula/): Intercity travel to Pula and the local journey to your accommodation are separate searches. Coverage of Pula city buses is incomplete; check the local bus operator and private coaches directly if no route is shown.
+- [Split without a car](https://publit.eu/travel/split/): Split's bus, railway and port area is useful for onward travel. Check the exact airport stop, ferry terminal and island departure separately. Some ferries and coach operators are absent from the open data.
+- [Dubrovnik without a car](https://publit.eu/travel/dubrovnik/): Do not confuse the main bus station in Gruž with the entrances to the historic old town. Search your actual accommodation or gate and verify airport and long-distance coach services directly when missing.
+- [Kotor without a car](https://publit.eu/travel/kotor/): Kotor is best approached as a coach destination, not a metro or rail city. Search for the bus station and check operator or station information directly: coverage of private coaches and coastal services is limited.
+- [Budva without a car](https://publit.eu/travel/budva/): For Budva, search the coach station and the actual beach or hotel separately. Coastal traffic and seasonal services can change; confirm the last return coach with the operator, especially outside summer.
+- [Tirana without a car](https://publit.eu/travel/tirana/): Enter Tirana International Airport and your hotel address. Albania's open timetable coverage is limited, especially outside Tirana; check airport shuttle and regional coach operators directly if no result is available.
+- [Sarajevo without a car](https://publit.eu/travel/sarajevo/): Choose the actual railway or bus station for onward travel, not just the city name. The city has local transport and is a gateway to Mostar, but train and coach data can be incomplete; check both operators.
+- [Mostar without a car](https://publit.eu/travel/mostar/): When visiting the Old Bridge, plan the rail or bus journey to Mostar first and the walk from the arrival station separately. Confirm the return timetable before setting out on a day trip.
+- [Athens without a car](https://publit.eu/travel/athens/): The airport and Piraeus port are different travel hubs. Select the terminal or pier relevant to your trip and check the airport metro, bus or suburban rail fare before travel. Island ferries may need a separate search.
+- [Copenhagen without a car](https://publit.eu/travel/copenhagen/): For the airport, enter Københavns Lufthavn; for the central rail station use København H. Confirm the fare zones and, if continuing to Sweden, the cross-border ticket rules.
+- [Stockholm without a car](https://publit.eu/travel/stockholm/): Compare the specific Arlanda airport connection with your local route from Stockholm Centralstation. Airport trains, buses and archipelago boats can use different tickets; look up each operator's conditions.
+- [Oslo without a car](https://publit.eu/travel/oslo/): Enter Oslo Lufthavn and Oslo S for the airport-to-central-station search. Compare the airport rail options and their own ticket rules; local metro, tram, bus and boat journeys can then be planned separately.
+- [Vienna without a car](https://publit.eu/travel/vienna/): When arriving at Vienna Airport, compare the route to your hotel rather than only the city centre. A city ticket does not automatically cover the airport section. Check the correct railway station for your onward journey.
+- [Prague without a car](https://publit.eu/travel/prague/): Use Praha hlavní nádraží for the main railway station and specify the airport terminal. A city time ticket may need validation; check ticket rules before using the tram, metro or airport connection.
+- [Budapest without a car](https://publit.eu/travel/budapest/): Enter the actual airport terminal or railway station. Nyugati, Keleti and Déli are different stations; airport buses can have separate ticket rules. Allow time if a journey requires crossing the city.
+- [Paris without a car](https://publit.eu/travel/paris/): Specify CDG or Orly and the exact terminal, and search to your hotel or onward railway station. Paris's long-distance stations are spread around the city; check transfer times and airport fare rules.
+- [Rome without a car](https://publit.eu/travel/rome/): Specify the airport (Fiumicino or Ciampino) and the correct rail or bus arrival point. For the Vatican and historic centre, combine local transit with short walks; airport services use their own ticket rules.
+- [Venice without a car](https://publit.eu/travel/venice/): Venezia Mestre is on the mainland; Venezia Santa Lucia is on the historic island. For canals and other islands, check the vaporetto stop closest to your accommodation; boat tickets may be separate from rail.
+- [London without a car](https://publit.eu/travel/london/): London has several airports and major railway stations. Search the airport terminal and the exact accommodation; compare rail and Underground routes and use the same valid payment method when tapping in and out.
+- [Zurich without a car](https://publit.eu/travel/zurich/): Zürich Flughafen and Zürich HB are distinct stations. For onward travel toward the Alps, search the actual mountain village and check fare and pass validity for the entire journey, including local transport.
+- [Skopje without a car](https://publit.eu/travel/skopje/): Skopje's local public transport is served by JSP buses. A cross-border coach search may not include every company. Check JSP for city lines and the departure station's operator for onward travel; Publit does not have a complete timetable for North Macedonia.
+- [Pristina without a car](https://publit.eu/travel/pristina/): For Pristina, check local city bus information from Trafiku Urban. Confirm the airport and intercity coach separately: Publit does not have a complete timetable for Kosovo, so no result does not mean no service.
+<!-- tourism:end -->
+
 # Frequently asked questions (home page)
 
 ## What is Publit?
@@ -461,9 +511,9 @@ In Vienna you need one app, in Munich the next, and a third for the train to Ven
 
 ## How you travel with Publit
 - Plan across borders: Publit plans local and long-distance transport in one route: from the bus at home, the train to the next country, to the tram at your destination.
-- Data from 49 countries: Timetables and live data come from Transitous, an open, volunteer-run routing service with more than 1,000 sources in 49 countries.
+- Data from 49 countries: Transitous combines open timetable data from 49 countries. Coverage varies by region; real-time data is available only where it is published.
 - More live data: On iPhone, Publit adds live data from operators such as ÖBB, Wiener Linien, search.ch (Switzerland), German transit networks, ACTV in Venice, SL in Stockholm and TfL in London.
-- In your language: The app is available in 15 languages. Stops, lines and notices look the same, whichever city you are in.
+- In your language: The app is available in multiple languages. Stops, lines and notices look the same, whichever city you are in.
 
 ## On the way
 - Live trip until you get off: Which line, which platform, when to get off: Publit guides you on the lock screen and on the Apple Watch.
@@ -531,7 +581,7 @@ The Wiener Linien app ends at the city limit, and in Bratislava, Budapest and Pr
 ## What helps on the way
 - Live trip to the end: Publit follows you stop by stop and reminds you in time to get off, also on the lock screen.
 - Missed a change?: One tap finds the next best way from where you are.
-- In your language: Publit speaks 15 languages, including Hungarian and Czech.
+- In your language: Publit supports multiple languages, including Hungarian and Czech.
 - No account, no ads: Planning and live trips work without signing in. Publit contains no trackers.
 
 ## Frequently asked questions

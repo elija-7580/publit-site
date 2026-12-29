@@ -91,6 +91,9 @@ for path in re.findall(r"https://publit\.eu/([a-z0-9/.-]*[a-z0-9/])", Path("llms
 subprocess.run([sys.executable, "tools/landing.py", "--check"], check=True)
 # the wiki (/wiki/, /en/wiki/) matches tools/wiki_content.py
 subprocess.run([sys.executable, "tools/wiki.py", "--check"], check=True)
+# International visitor and travel pages match their editorial source and reciprocal SEO clusters.
+subprocess.run([sys.executable, "tools/tourism.py", "--check"], check=True)
+subprocess.run([sys.executable, "tools/test_seo.py"], check=True)
 # country and route pages match their data
 subprocess.run([sys.executable, "tools/places.py", "--check"], check=True)
 # pages in Croatian, Slovenian, Bulgarian and Romanian match the same data

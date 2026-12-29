@@ -30,6 +30,7 @@ from pathlib import Path
 
 import chrome
 import local_texts
+import travel_content as travel
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://publit.eu/"
@@ -50,7 +51,7 @@ FORM_EN = {"from": "From", "to": "To", "fromPh": "Stop, place or address", "toPh
                    'Publit does not store it. <a href="https://transitous.org/sources/" rel="noopener">Data sources</a> · <a href="../privacy/">Privacy</a>'}
 
 
-TEXT_DATE = "2026-12-28"  # when texts and data were last changed: a timetable can be read for a day in the future, a page not
+TEXT_DATE = "2026-12-29"  # when texts and data were last changed: a timetable can be read for a day in the future, a page not
 
 
 def lastmod(read, *countries):
@@ -367,14 +368,14 @@ def live_text(c, lang):
     pct = round(c["live"] * 100)
     if lang == "en":
         if pct >= 60:
-            return "Live times almost everywhere", f"About {pct} % of the stops have real-time data. Delays and cancellations show up right in the search."
+            return "Many data sources with live updates", f"About {pct} % of indexed stops are served by sources that publish real-time data. Availability varies by operator and service."
         if pct >= 5:
-            return "Live times in parts of the country", f"About {pct} % of the stops have real-time data. Elsewhere the planner shows the planned timetable."
+            return "Live times in parts of the country", f"About {pct} % of indexed stops are served by sources that publish real-time data. Where live updates are missing, the planner shows scheduled times."
         return "Planned times for now", "Operators here publish timetables as open data, but hardly any real-time data yet. The planner shows planned times."
     if pct >= 60:
-        return "Live-Zeiten fast überall", f"Rund {pct} % der Haltestellen haben Echtzeitdaten. Verspätungen und Ausfälle stehen direkt in der Suche."
+        return "Viele Quellen mit Live-Daten", f"Rund {pct} % der erfassten Haltestellen werden von Quellen mit Echtzeitdaten bedient. Je nach Betrieb und Fahrt kann die Verfügbarkeit abweichen."
     if pct >= 5:
-        return "Live-Zeiten in Teilen des Landes", f"Rund {pct} % der Haltestellen haben Echtzeitdaten. Sonst zeigt der Routenplaner den geplanten Fahrplan."
+        return "Live-Zeiten in Teilen des Landes", f"Rund {pct} % der erfassten Haltestellen werden von Quellen mit Echtzeitdaten bedient. Wo Live-Daten fehlen, gilt der Fahrplan."
     return "Vorerst geplante Zeiten", "Die Betriebe veröffentlichen hier Fahrpläne als offene Daten, aber noch kaum Echtzeitdaten. Der Routenplaner zeigt die geplanten Zeiten."
 
 
@@ -384,50 +385,59 @@ def country_page(c, lang, cov_date, versions):
     path, alt = f"{HUB[lang]}/{c['slug_' + lang]}/", f"{HUB['de' if en else 'en']}/{c['slug_de' if en else 'slug_en']}/"
     stops, ops = num(c["stops"], lang), num(c["nfeeds"], lang)
     lt, lx = live_text(c, lang)
+    observed = {m for city in c["city_list"] for m in city["snap"]["departures"]["groups"]}
+    if observed:
+        modes = ", ".join(MODES[lang][m].lower() if en else MODES[lang][m] for m in MODE_ORDER if m in observed)
+        mode_fact = (("At sampled city stations", f"Open timetables include {modes}. Coverage differs by location.") if en
+                     else ("An erfassten Stadtbahnhöfen", f"Die offenen Fahrpläne umfassen {modes}. Die Abdeckung variiert je nach Ort."))
+    else:
+        mode_fact = None
     if en:
         title = f"Public transport {where}: route planner and coverage map | Publit"
-        desc = f"Free route planner and coverage map for public transport {where}: train, tram, metro and bus in one search, about {stops} stops from {ops} open data sources. No sign-up, no ads."
+        desc = f"Free route planner and coverage map for public transport {where}: available services in one search, about {stops} stops from {ops} open data sources. No sign-up, no ads."
         h1 = f"Public transport route planner for {name[0].upper() + name[1:] if not name.startswith('the ') else name}."
-        sub = f"Plan trips {where} and across the border by train, tram, metro and bus. The open timetable data covers about {stops} stops from {ops} sources. Free, no sign-up."
+        sub = f"Plan trips {where} and across the border using the available public transport services. The open timetable data covers about {stops} stops from {ops} sources. Free, no sign-up."
         cov_h, routes_h = f"What the planner knows {where}", f"Popular connections {where}"
         items = [(f"About {stops} stops", f"From {ops} open data sources published by operators and transport authorities, last counted on {day(cov_date, lang)}."), (lt, lx),
-                 ("Local and long distance together", "Tram, bus, regional train and long-distance train appear in the same connection, even when several operators run it.")]
+                 ("Local and long distance together", "The planner combines local and long-distance services where timetable data is available, even when several operators run the trip.")]
         if c["gaps"]:
             items.append(("Not complete yet", "; ".join(f"{g['en']}: {', '.join(GAPS['en'][k] for k in g['gaps'])} missing from the open data" for g in c["gaps"]) + "."))
         else:
             items.append(("Across the border", "A trip does not end at the border: connections into neighbouring countries appear in the same search."))
         faq = [(f"Is there one route planner for all public transport {where}?",
-                f"Publit plans trips {where} with train, tram, metro and bus in one search, using {ops} open timetable sources (about {stops} stops). Where an operator publishes no open data, its services are missing."),
+                f"Publit plans trips {where} with available services in one search, using {ops} open timetable sources (about {stops} stops). Where an operator publishes no open data, its services are missing."),
                (f"Does Publit show delays {where}?", lx),
                (f"Can I plan a trip from {name} to another country?",
-                "Yes. Publit uses open timetables from all over Europe, so a connection can start with a local tram and continue with a long-distance train across the border."),
+                "Yes. Publit uses open timetables from all over Europe, so a connection can combine local services with long-distance transport where the data permits it."),
                ("Is the route planner free?", "Yes. The planner in the browser and the apps for iPhone, Apple Watch and Android are free, with no account and no ads."),
                ("Can I buy tickets in Publit?", "Not yet. Publit shows the connection; for now you buy the ticket from the operator. Ticket sales in Publit are planned and will start operator by operator.")]
         items.append(("Coverage map", f"The map shows region by region where the open data {where} has stops and live times, and which sources they come from."))
         more = [("Live map", f"../{MAP['en']}/" + (map_at(c["city_list"][0], 11) if c["city_list"] else "")), (f"Coverage map of {name}", f"../../abdeckung/?lang=en#{c['iso']}"), ("All countries", "../"), ("Get the app", "../../#laden")]
         crumbs = [("Publit", ""), ("Public transport in Europe", HUB["en"] + "/"), (name[0].upper() + name[1:], None)]
     else:
-        title = f"Öffi-Routenplaner für {name}: Zug, Bus und Bim | Publit"
-        desc = f"Kostenloser Routenplaner für öffentliche Verkehrsmittel {where}: Zug, Straßenbahn, U-Bahn und Bus in einer Suche, rund {stops} Haltestellen aus {ops} offenen Datenquellen. Ohne Anmeldung."
+        title = f"Öffi-Routenplaner für {name}: Fahrplan und Abdeckung | Publit"
+        desc = f"Kostenloser Routenplaner für öffentliche Verkehrsmittel {where}: verfügbare Verkehrsmittel in einer Suche, rund {stops} Haltestellen aus {ops} offenen Datenquellen. Ohne Anmeldung."
         h1 = f"Öffi-Routenplaner für {name}." if not name.endswith("lande") else "Öffi-Routenplaner für die Niederlande."
-        sub = f"Plane Fahrten {where} und über die Grenze mit Zug, Straßenbahn, U-Bahn und Bus. Die offenen Fahrplandaten decken rund {stops} Haltestellen aus {ops} Quellen ab. Kostenlos und ohne Anmeldung."
+        sub = f"Plane Fahrten {where} und über die Grenze mit den verfügbaren öffentlichen Verkehrsmitteln. Die offenen Fahrplandaten decken rund {stops} Haltestellen aus {ops} Quellen ab. Kostenlos und ohne Anmeldung."
         cov_h, routes_h = f"Was der Routenplaner {where} kennt", f"Beliebte Verbindungen {where}"
         items = [(f"Rund {stops} Haltestellen", f"Aus {ops} offenen Datenquellen von Verkehrsunternehmen und Verbünden, zuletzt gezählt am {day(cov_date, lang)}."), (lt, lx),
-                 ("Nah- und Fernverkehr zusammen", "Straßenbahn, Bus, Regionalzug und Fernzug stehen in derselben Verbindung, auch wenn mehrere Betriebe fahren.")]
+                 ("Nah- und Fernverkehr zusammen", "Verfügbarer Nah- und Fernverkehr steht in derselben Verbindung, auch wenn mehrere Betriebe fahren.")]
         if c["gaps"]:
             items.append(("Noch nicht vollständig", "; ".join(f"{g['de']}: {', '.join(GAPS['de'][k] for k in g['gaps'])} fehlen in den offenen Daten" for g in c["gaps"]) + "."))
         else:
             items.append(("Über die Grenze", "Eine Fahrt endet nicht an der Grenze: Verbindungen in die Nachbarländer stehen in derselben Suche."))
         faq = [(f"Gibt es einen Routenplaner für alle Öffis {where}?",
-                f"Publit plant Fahrten {where} mit Zug, Straßenbahn, U-Bahn und Bus in einer Suche, mit {ops} offenen Fahrplanquellen (rund {stops} Haltestellen). Wo ein Betrieb keine offenen Daten veröffentlicht, fehlen seine Linien."),
+                f"Publit plant Fahrten {where} mit den verfügbaren Verkehrsmitteln in einer Suche, mit {ops} offenen Fahrplanquellen (rund {stops} Haltestellen). Wo ein Betrieb keine offenen Daten veröffentlicht, fehlen seine Linien."),
                (f"Zeigt Publit Verspätungen {where}?", lx),
                (f"Kann ich eine Reise von {name} in ein anderes Land planen?",
-                "Ja. Publit nutzt offene Fahrpläne aus ganz Europa. Eine Verbindung kann mit der Straßenbahn beginnen und mit dem Fernzug über die Grenze weitergehen."),
+                "Ja. Publit nutzt offene Fahrpläne aus ganz Europa. Wo die Daten es erlauben, verbindet der Planer Nah- und Fernverkehr über Ländergrenzen hinweg."),
                ("Ist der Routenplaner kostenlos?", "Ja. Der Routenplaner im Browser und die Apps für iPhone, Apple Watch und Android sind kostenlos, ohne Konto und ohne Werbung."),
                ("Kann ich in Publit Tickets kaufen?", "Noch nicht. Publit zeigt die Verbindung, das Ticket kaufst du vorerst beim Verkehrsunternehmen. Der Ticketkauf in Publit ist geplant und startet Betrieb für Betrieb.")]
         items.append(("Abdeckungskarte", f"Die Karte zeigt Region für Region, wo die offenen Daten {where} Haltestellen und Live-Zeiten haben und aus welchen Quellen sie stammen."))
         more = [("Live-Karte", f"../{MAP['de']}/" + (map_at(c["city_list"][0], 11) if c["city_list"] else "")), (f"Abdeckung: {name}", f"../../abdeckung/?lang=de#{c['iso']}"), ("Alle Länder", "../"), ("App laden", "../../#laden")]
         crumbs = [("Publit", ""), ("Öffis in Europa", HUB["de"] + "/"), (name, None)]
+    if mode_fact:
+        items.insert(1, mode_fact)
     body = [f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>', planner(lang),
             f'  <div class="rp-info">\n    <h2>{esc(cov_h)}</h2>\n{cards(items)}\n  </div>']
     if c["city_list"]:
@@ -752,8 +762,8 @@ def city_page(city, lang, snap_date, versions, all_cities):
     elif city["app_live"]:
         app_live = city["app_live"][0 if en else 1]
         live_t = ("Live times in the app" if en else "Live-Zeiten in der App")
-        live_x = (f"{app_live}. In the web planner, live times depend on the open data: about {pct} % of the stops {c['in_en']} send real-time data."
-                  if en else f"{app_live}. Im Web-Routenplaner hängen Live-Zeiten an den offenen Daten: Rund {pct} % der Haltestellen {c['in_de']} liefern Echtzeit.")
+        live_x = (f"{app_live}. In the web planner, live times depend on the open data: about {pct} % of indexed stops {c['in_en']} are served by sources with real-time data; individual services vary."
+                  if en else f"{app_live}. Im Web-Routenplaner hängen Live-Zeiten an den offenen Daten: Rund {pct} % der erfassten Haltestellen {c['in_de']} werden von Quellen mit Echtzeitdaten bedient; je nach Fahrt variiert die Verfügbarkeit.")
     else:
         live_t, live_x = country_live
     facts = [(live_t, live_x)]
@@ -763,11 +773,11 @@ def city_page(city, lang, snap_date, versions, all_cities):
                       (f"{', '.join(GAPS['en'][k] for k in g['gaps'])} are missing from the open data so far." if en else
                        f"{', '.join(GAPS['de'][k] for k in g['gaps'])} fehlen bisher in den offenen Daten.").capitalize()))
     facts.append(("Door to door" if en else "Von Tür zu Tür",
-                  f"Type an address in {name} instead of a stop: Publit adds the walk and plans tram, bus and train together, also when several operators run the trip."
-                  if en else f"Gib statt einer Haltestelle eine Adresse in {name} ein: Publit plant den Fußweg dazu und kombiniert Bim, Bus und Zug, auch wenn mehrere Betriebe fahren."))
+                  f"Type an address in {name} instead of a stop: Publit adds the walk and combines the available transport services, even when several operators run the trip."
+                  if en else f"Gib statt einer Haltestelle eine Adresse in {name} ein: Publit plant den Fußweg dazu und kombiniert die verfügbaren Verkehrsmittel, auch wenn mehrere Betriebe fahren."))
     facts.append(("Across the border" if en else "Über die Grenze",
-                  f"From {name} the same search continues by long-distance train or bus into the neighbouring countries." if en else
-                  f"Ab {name} geht dieselbe Suche mit Fernzug oder Fernbus in die Nachbarländer weiter."))
+                  f"From {name} the same search can include cross-border services where schedules are available." if en else
+                  f"Ab {name} kann die Suche grenzüberschreitende Verbindungen einbeziehen, soweit Fahrpläne verfügbar sind."))
     if en:
         # "app" in the titles for the "<city> public transport app" searches; in German, Vienna has its own app page (/oeffi-app-wien/)
         title = f"Public transport in {name}: app, route planner and live times | Publit"
@@ -916,7 +926,7 @@ def visitors_page(lang, cities, versions):
     vc = [x for x in cities if x.get("visitor")]
     if en:
         title = "Public transport in Europe for first-time visitors: tickets, airports, apps | Publit"
-        desc = (f"How metro, tram, bus and trains work in Europe if you are visiting from the US, Canada, Australia or elsewhere: tickets, stamping, "
+        desc = (f"How metro, tram, bus and trains work in Europe for international visitors: tickets, stamping, "
                 f"tap to pay, airports, plus city guides for {len(vc)} cities and a free route planner.")
         h1 = "Public transport in Europe: a guide for first-time visitors."
         sub = ("Europe's cities are easy to get around without a car, once you know a few local rules. "
@@ -924,7 +934,7 @@ def visitors_page(lang, cities, versions):
         th, ch = "What to know before your first ride", "City guides"
         crumbs = [("Publit", ""), ("Public transport in Europe", HUB["en"] + "/"), ("For visitors", None)]
         faq = [("Do I need a different app in every European city?", "No. Publit plans trips in cities and between countries across Europe in one app, in English, free and without an account. Local operators' apps are still useful for buying tickets."),
-               ("Can I use my US credit card on public transport in Europe?", "Where tap-to-pay exists (London, Amsterdam, Lisbon, the Rome and Budapest metro, many buses) contactless Visa, Mastercard and phone wallets usually work. Your bank may charge foreign transaction fees. Elsewhere, ticket machines take cards."),
+               ("Can I use a foreign credit card on public transport in Europe?", "Where tap-to-pay exists (London, Amsterdam, Lisbon, the Rome and Budapest metro, many buses) contactless Visa, Mastercard and phone wallets usually work. Your card issuer may charge foreign transaction fees. Check accepted payment methods with the local operator."),
                ("Is public transport in Europe safe at night?", "Generally yes in the big cities; night buses and weekend night metro run in many of them. Watch your phone and wallet in crowded trains, as you would at home."),
                ("Should I buy a Eurail pass?", "It depends on how many long trips you take. A pass pays off for several long or spontaneous train trips; for two or three planned trips, tickets booked ahead are often cheaper. Some high-speed trains need a seat booking even with a pass."),
                ("Can I buy tickets in Publit?", "Not yet. Publit shows the connection and links to the operator's official shop; ticket sales in Publit are planned.")]
@@ -947,7 +957,12 @@ def visitors_page(lang, cities, versions):
             planner(lang),
             faq_block(lang, faq),
             '  <div class="rp-info">\n    <div class="cta">' + "".join(f'<a class="key" href="{h}">{esc(t)}</a>' for t, h in more) + "</div>\n  </div>"]
-    return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [faq_ld(BASE + path, lang, faq)], versions)
+    guide_links = key_links([(name, "/" + p, code) for code, (p, name) in travel.GUIDE_LOCALES.items()])
+    travel_links = "".join(f'<a class="rp-route" href="/{travel.path_for(lang, d["slug"])}"><b>{esc(d["names"][lang])}</b><span>{esc(d["origin"])} → {esc(d["target"])}</span></a>' for d in travel.destinations())
+    body.insert(2, f'<div class="rp-info"><h2>{"Visitor guides in your language" if en else "Reiseführer in deiner Sprache"}</h2><div class="cta">{guide_links}</div></div>')
+    body.insert(3, f'<div class="rp-info"><h2>{"More destinations without a car" if en else "Weitere Reiseziele ohne Auto"}</h2><div class="rp-routes">{travel_links}</div></div>')
+    return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [faq_ld(BASE + path, lang, faq)], versions,
+                       local=[(code, p) for code, (p, name) in travel.GUIDE_LOCALES.items()])
 
 
 def map_at(city, zoom=14):
@@ -1049,16 +1064,16 @@ def hub_page(lang, countries, routes, cov_date, versions):
     if en:
         title = "Public transport in Europe: route planner by country | Publit"
         desc = f"One free route planner for public transport in {len(countries)} European countries: train, tram, metro and bus, about {total} stops. Pick a country or a connection."
-        h1, sub = "Public transport in Europe, country by country.", (f"One route planner for {len(countries)} countries: about {total} stops from {ops} open timetable sources, "
-                                                                    f"counted on {day(cov_date, lang)}. Search here or pick a country.")
+        h1, sub = "Public transport in Europe, country by country.", (f"This directory has individual guides for {len(countries)} European countries: about {total} stops from {ops} open timetable sources, "
+                                                                    f"counted on {day(cov_date, lang)}. The routing network can cover additional regions; see the coverage map. Search here or pick a country.")
         ch, rh = "Countries", "Popular connections"
         crumbs = [("Publit", ""), ("Public transport in Europe", None)]
         label = lambda c: (c["en"][0].upper() + c["en"][1:], f"about {num(c['stops'], lang)} stops")
     else:
         title = "Öffis in Europa: Routenplaner nach Land | Publit"
         desc = f"Ein kostenloser Routenplaner für öffentliche Verkehrsmittel in {len(countries)} Ländern Europas: Zug, Straßenbahn, U-Bahn und Bus, rund {total} Haltestellen. Wähl ein Land oder eine Verbindung."
-        h1, sub = "Öffis in Europa, Land für Land.", (f"Ein Routenplaner für {len(countries)} Länder: rund {total} Haltestellen aus {ops} offenen Fahrplanquellen, "
-                                                    f"gezählt am {day(cov_date, lang)}. Such gleich hier oder wähl ein Land.")
+        h1, sub = "Öffis in Europa, Land für Land.", (f"Dieses Verzeichnis enthält eigene Ratgeber für {len(countries)} europäische Länder: rund {total} Haltestellen aus {ops} offenen Fahrplanquellen, "
+                                                    f"gezählt am {day(cov_date, lang)}. Das Routing-Netz kann weitere Regionen abdecken; siehe Abdeckungskarte. Such hier oder wähl ein Land.")
         ch, rh = "Länder", "Beliebte Verbindungen"
         crumbs = [("Publit", ""), ("Öffis in Europa", None)]
         label = lambda c: (c["de"], f"rund {num(c['stops'], lang)} Haltestellen")
@@ -1108,7 +1123,7 @@ def main():
             p, t = city_page(x, lang, city_date, versions, all_cities)
             files[p], _ = t, urls.append((p, lastmod(city_date, x["country"]), "0.7"))
         p, t = visitors_page(lang, all_cities, versions)
-        files[p], _ = t, urls.append((p, max(x["visitor"]["checked"] for x in all_cities if x.get("visitor")), "0.8"))
+        files[p], _ = t, urls.append((p, max(TEXT_DATE, *(x["visitor"]["checked"] for x in all_cities if x.get("visitor"))), "0.8"))
         p, t = map_page(lang, all_cities, versions)
         files[p], _ = t, urls.append((p, MAP_DATE, "0.9"))
     stale = []

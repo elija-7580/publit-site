@@ -11,6 +11,30 @@ if (location.hostname === "www.publit.eu") {
   var siteId = "1";
   var consent = null;
   var trackerLoaded = false;
+  // Static language editions must not fall back to English for privacy choices.
+  var translations = {
+    de: ["Datenschutzeinstellungen", "Darf Publit anonyme Besuchsstatistiken mit Matomo auf dem eigenen Server erfassen? Es werden keine Tracking-Cookies gesetzt.", "Erlauben", "Ablehnen", "Datenschutz"],
+    en: ["Privacy settings", "May Publit collect anonymous visit statistics with Matomo on its own server? No tracking cookies are used.", "Allow", "Decline", "Privacy"],
+    hr: ["Postavke privatnosti", "Smije li Publit prikupljati anonimnu statistiku posjeta pomoću Matoma na vlastitom poslužitelju? Ne postavljamo kolačiće za praćenje.", "Dopusti", "Odbij", "Privatnost"],
+    sl: ["Nastavitve zasebnosti", "Ali lahko Publit z Matomom na lastnem strežniku zbira anonimno statistiko obiskov? Piškotkov za sledenje ne uporabljamo.", "Dovoli", "Zavrni", "Zasebnost"],
+    bg: ["Настройки за поверителност", "Може ли Publit да събира анонимна статистика за посещенията чрез Matomo на собствен сървър? Не използваме проследяващи бисквитки.", "Разреши", "Откажи", "Поверителност"],
+    ro: ["Setări de confidențialitate", "Poate Publit colecta statistici anonime despre vizite prin Matomo pe propriul server? Nu folosim cookie-uri de urmărire.", "Permite", "Refuză", "Confidențialitate"],
+    sr: ["Podešavanja privatnosti", "Da li Publit sme da prikuplja anonimnu statistiku poseta pomoću Matoma na sopstvenom serveru? Ne koristimo kolačiće za praćenje.", "Dozvoli", "Odbij", "Privatnost"],
+    bs: ["Postavke privatnosti", "Može li Publit prikupljati anonimnu statistiku posjeta pomoću Matoma na vlastitom serveru? Ne koristimo kolačiće za praćenje.", "Dozvoli", "Odbij", "Privatnost"],
+    "zh-hant": ["隱私權設定", "是否允許 Publit 在自己的伺服器上透過 Matomo 收集匿名造訪統計資料？不會使用追蹤 Cookie。", "允許", "拒絕", "隱私權"],
+    "zh-hans": ["隐私设置", "是否允许 Publit 在自己的服务器上通过 Matomo 收集匿名访问统计数据？不使用跟踪 Cookie。", "允许", "拒绝", "隐私政策"],
+    ja: ["プライバシー設定", "Publit が自社サーバーの Matomo で匿名の訪問統計を収集することを許可しますか？トラッキング Cookie は使用しません。", "許可", "拒否", "プライバシー"],
+    ko: ["개인정보 설정", "Publit이 자체 서버의 Matomo로 익명 방문 통계를 수집하도록 허용하시겠습니까? 추적 쿠키는 사용하지 않습니다.", "허용", "거부", "개인정보"],
+    fr: ["Paramètres de confidentialité", "Autorisez-vous Publit à collecter des statistiques de visite anonymes avec Matomo sur son propre serveur ? Aucun cookie de suivi n'est utilisé.", "Autoriser", "Refuser", "Confidentialité"],
+    es: ["Configuración de privacidad", "¿Permites que Publit recopile estadísticas de visitas anónimas con Matomo en su propio servidor? No utilizamos cookies de seguimiento.", "Permitir", "Rechazar", "Privacidad"],
+    it: ["Impostazioni sulla privacy", "Consenti a Publit di raccogliere statistiche anonime sulle visite tramite Matomo sul proprio server? Non usiamo cookie di tracciamento.", "Consenti", "Rifiuta", "Privacy"],
+    pt: ["Configurações de privacidade", "Você permite que o Publit colete estatísticas anônimas de visitas com o Matomo em seu próprio servidor? Não usamos cookies de rastreamento.", "Permitir", "Recusar", "Privacidade"]
+  };
+  function strings() {
+    var lang = document.documentElement.lang.toLowerCase();
+    return translations[lang] || translations[lang.split("-")[0]] || translations.en;
+  }
+
 
   function loadTracker() {
     if (trackerLoaded) {
@@ -45,11 +69,12 @@ if (location.hostname === "www.publit.eu") {
   }
 
   function render() {
+    var copy = strings();
     var old = document.getElementById("publit-analytics-consent");
     if (old) old.remove();
     var panel = document.createElement("aside");
     panel.id = "publit-analytics-consent";
-    panel.setAttribute("aria-label", "Privacy settings");
+    panel.setAttribute("aria-label", copy[0]);
 
     var footLink = document.getElementById("pc-consent-foot");
     if (footLink) footLink.remove();
@@ -61,7 +86,7 @@ if (location.hostname === "www.publit.eu") {
       footLink.type = "button";
       footLink.id = "pc-consent-foot";
       footLink.className = "pc-consent-foot";
-      footLink.textContent = document.documentElement.lang === "de" ? "Datenschutzeinstellungen" : "Privacy settings";
+      footLink.textContent = copy[0];
       footLink.addEventListener("click", reopen);
       base.appendChild(footLink);
       return;
@@ -69,33 +94,31 @@ if (location.hostname === "www.publit.eu") {
     if (consent) {
       panel.className = "pc-consent-settings";
       panel.appendChild(makeButton(
-        document.documentElement.lang === "de" ? "Datenschutzeinstellungen" : "Privacy settings",
+        copy[0],
         reopen,
         false
       ));
     } else {
       panel.className = "pc-consent-panel";
       var text = document.createElement("p");
-      text.textContent = document.documentElement.lang === "de"
-        ? "Darf Publit anonyme Besuchsstatistiken mit Matomo auf dem eigenen Server erfassen? Es werden keine Tracking-Cookies gesetzt."
-        : "May Publit collect anonymous visit statistics with Matomo on its own server? No tracking cookies are used.";
+      text.textContent = copy[1];
       panel.appendChild(text);
       var actions = document.createElement("div");
       actions.className = "pc-consent-actions";
-      actions.appendChild(makeButton(document.documentElement.lang === "de" ? "Erlauben" : "Allow", function () {
+      actions.appendChild(makeButton(copy[2], function () {
         consent = "accepted";
         try { localStorage.setItem(key, consent); } catch (_) {}
         render();
         loadTracker();
       }, true));
-      actions.appendChild(makeButton(document.documentElement.lang === "de" ? "Ablehnen" : "Decline", function () {
+      actions.appendChild(makeButton(copy[3], function () {
         consent = "declined";
         try { localStorage.setItem(key, consent); } catch (_) {}
         render();
       }, false));
       var privacy = document.createElement("a");
       privacy.href = "/privacy/#analytics";
-      privacy.textContent = document.documentElement.lang === "de" ? "Datenschutz" : "Privacy";
+      privacy.textContent = copy[4];
       actions.appendChild(privacy);
       panel.appendChild(actions);
     }
