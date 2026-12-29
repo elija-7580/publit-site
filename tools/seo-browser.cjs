@@ -45,7 +45,7 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
           const endTime = new Date(Date.parse(time) + 300000).toISOString();
           body = { itineraries: [{ startTime: time, endTime, duration: 300, transfers: 0, legs: [{
             mode: 'SUBWAY', routeShortName: 'U1', displayName: 'U1', agencyName: 'Wiener Linien',
-            startTime: time, endTime, duration: 300, from, to, intermediateStops: from === hbf ? [sp] : [],
+            startTime: time, endTime, duration: 300, from, to, intermediateStops: from === hbf ? [{ ...sp, arrival: new Date(Date.parse(time) + 120000).toISOString() }] : [],
           }] }] };
         }
         await route.fulfill({ json: body, headers: { 'Access-Control-Allow-Origin': '*' } });
@@ -55,16 +55,24 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
       const reject = page.locator('#publit-analytics-consent button').last();
       if (await reject.isVisible()) await reject.click();
       await page.locator('#rp-mode').selectOption('dep');
-      await page.locator('#rp-date').fill('2026-12-31');
-      await page.locator('#rp-time').fill('20:30'); // browser context UTC = 21:30 Vienna
+      const setSearchTime = async iso => {
+        const {date, time} = await page.evaluate(iso => {
+          const d = new Date(iso), p = n => String(n).padStart(2, '0');
+          return {date: `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`, time: `${p(d.getHours())}:${p(d.getMinutes())}`};
+        }, iso);
+        await page.locator('#rp-date').fill(date);
+        await page.locator('#rp-time').fill(time);
+      };
+      await setSearchTime('2026-12-31T21:30:00+01:00');
       await page.locator('#rp-from').fill('Wien Stephansplatz');
       await page.locator('#rp-to').fill('Wien Hauptbahnhof');
       await page.locator('#rp-form button[type=submit]').click();
       await page.getByText('Affected boardings and alightings have been hidden.', { exact: false }).waitFor();
       assert.equal(await page.locator('.rp-it').count(), 0, 'closed station must not offer U1');
       assert(await page.locator('#rp-out a[href="https://www.wienerlinien.at/silvester-2026"]').isVisible());
-      await page.locator('#rp-date').fill('2026-12-31');
-      await page.locator('#rp-time').fill('23:30'); // 00:30 Vienna
+      await page.goto(base + '/routenplaner/?lang=en');
+      await page.locator('#rp-mode').selectOption('dep');
+      await setSearchTime('2027-01-01T00:30:00+01:00');
       await page.locator('#rp-from').fill('Wien Hauptbahnhof');
       await page.locator('#rp-to').fill('Wien Kagran');
       await page.locator('#rp-form button[type=submit]').click();
