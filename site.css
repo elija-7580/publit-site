@@ -861,3 +861,22 @@ a[data-tickets].in .tk-icon{display:none!important}
 
 /* plain lists stand clear of the line in the gutter */
 .rp-info>ul:not([class]){padding-left:20px;display:grid;gap:8px;margin-top:14px;font-size:16.5px;line-height:1.5}.rp-info>ul:not([class]) li::marker{color:currentColor}
+
+/* A compact native language picker. All website editions are real crawlable links. */
+.language-menu{position:relative;flex:none}
+.language-menu>summary{list-style:none;display:flex;align-items:center;gap:7px;min-height:38px;padding:0 10px;border:1px solid var(--line-strong);border-radius:9px;color:inherit;cursor:pointer;font-size:13px;font-weight:650;white-space:nowrap}
+.language-menu>summary::-webkit-details-marker{display:none}
+.language-menu>summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 1px 3px}
+.language-menu[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.language-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(310px,calc(100vw - 24px));padding:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 35px rgba(0,0,0,.2);max-height:calc(100dvh - 100px);overflow:auto;z-index:45}
+.language-quick{padding:3px 4px 10px;margin-bottom:5px;border-bottom:1px solid var(--line)}
+.language-quick .lang{display:inline-flex!important;align-items:center;justify-content:center;min-height:40px;color:var(--ink)!important}
+.language-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.language-links a{display:flex;align-items:center;min-height:40px;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--ink);line-height:1.2}
+.language-links a:hover,.language-links a:focus-visible,.language-links a[aria-current=page]{background:var(--fill)}
+:root:has(.sign,.signhead) .top:not(.scrolled) .language-menu>summary{border-color:currentColor}
+@media (min-width:901px) and (max-width:1180px){.top nav{gap:15px}}
+@media (max-width:900px){.language-panel{position:fixed;right:12px;top:72px}.language-menu>summary{min-height:40px;max-width:128px}}
+.directory-search{display:block;width:min(100%,36rem);background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:9px;padding:12px 14px;margin:9px 0 12px;font:inherit}
+.directory-group{margin:12px 0;border-bottom:1px solid var(--line);padding-bottom:8px}
+.directory-group[hidden],.directory-group [hidden]{display:none!important}

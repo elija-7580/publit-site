@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=3ebec0e">
+<link rel="stylesheet" href="../site.css?v=6d25b86">
 <meta name="description" content="Publit als Moovit-Alternative: Öffi-App für Europa ohne Werbung, ohne Tracker und ohne Konto, mit offenem Code. Ehrlicher Vergleich, auch wo Moovit vorne liegt.">
 <link rel="canonical" href="https://publit.eu/moovit-alternative/">
 <link rel="alternate" hreflang="de" href="https://publit.eu/moovit-alternative/">
@@ -44,18 +44,19 @@
   <nav>
     <a href="../features/" data-t="navFeat">Funktionen</a>
     <a href="../routenplaner/" data-t="navRoute">Routenplaner</a>
-    <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
+    <a href="../entdecken/" data-t="navExplore">Entdecken</a>
     <a class="nav-tickets" href="https://tickets.publit.eu/#/konto" data-tickets aria-label="Konto"><svg class="tk-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 20a8 8 0 0 1 16 0"/></svg><span class="tk-label" data-t="navAccount">Konto</span><b class="tk-count" hidden></b></a>
     <a class="nav-biz" href="../partner/" data-t="navBiz">Für Unternehmen</a>
-    <button class="lang" type="button" aria-label="Sprache / Language">EN</button>
+    <details class="language-menu"><summary data-t="navLanguage">Sprachen</summary><div class="language-panel"><div class="language-quick"><button class="lang" type="button" aria-label="Sprache / Language">EN</button></div><div class="language-links"><a href="/" hreflang="de" lang="de">Deutsch</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a><a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a><a href="/bs/" hreflang="bs" lang="bs">Bosanski</a><a href="/sr/" hreflang="sr" lang="sr">Srpski</a><a href="/bg/" hreflang="bg" lang="bg">Български</a><a href="/ro/" hreflang="ro" lang="ro">Română</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></div></div></details>
     <a class="nav-cta" href="../#laden" data-t="navGet">App laden</a>
     <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu"><svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary>
       <div class="mnav-sheet" onclick="if(event.target.closest('a'))this.parentNode.open=false">
         <a href="../features/" data-t="navFeat">Funktionen</a>
         <a href="../routenplaner/" data-t="navRoute">Routenplaner</a>
-        <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
+        <a href="../entdecken/" data-t="navExplore">Entdecken</a>
         <a href="https://tickets.publit.eu/#/konto" data-tickets><span><span class="tk-label" data-t="navAccount">Konto</span><b class="tk-count" hidden></b></span></a>
         <a href="../partner/" data-t="navBiz">Für Unternehmen</a>
+        <a href="../abdeckung/" data-t="navCov">Abdeckung</a>
         <hr>
         <a class="mnav-small" href="../wuensche/" data-t="navWishes">Wünsche</a>
         <a class="mnav-small" href="../staedte/" data-t="navCities">Für Städte</a>
@@ -123,7 +124,7 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=3ebec0e" defer></script>
+  <script src="/account.js?v=6d25b86" defer></script>
   <script src="/line.js?v=6b921a1" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href="../" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
@@ -156,6 +157,9 @@
       <a href="../oeffi-app-wien/" data-t="footVienna">Öffi-App Wien</a>
       <a href="../oeffis-europa/" data-t="footEurope">Öffi-App für Europa</a>
       <a href="../oeffis/" data-t="footCountries">Routenplaner nach Land</a>
+      <a href="../flughaefen/" data-t="footAirports">Flughafen-Anreise</a>
+      <a href="../linien/" data-t="footLines">Linien &amp; Fahrpläne</a>
+      <a href="../entdecken/" data-t="footDirectory">Alle Unterseiten</a>
       <a href="../klimaticket-deutschlandticket/" data-t="footTickets">KlimaTicket &amp; Deutschlandticket</a>
       <a href="../alternativen/" data-t="footAlt">Alternativen &amp; Vergleiche</a>
       <a href="../ratgeber/" data-t="footGuides">Ratgeber</a>
@@ -173,12 +177,22 @@
     </nav>
   </div>
   <div class="foot-langs">
-    <a href="../hr/" hreflang="hr" lang="hr">Hrvatski</a>
-    <a href="../sl/" hreflang="sl" lang="sl">Slovenščina</a>
-    <a href="../bs/" hreflang="bs" lang="bs">Bosanski</a>
-    <a href="../sr/" hreflang="sr" lang="sr">Srpski</a>
-    <a href="../bg/" hreflang="bg" lang="bg">Български</a>
-    <a href="../ro/" hreflang="ro" lang="ro">Română</a>
+    <a href="/" hreflang="de" lang="de">Deutsch</a>
+    <a href="/en/" hreflang="en" lang="en">English</a>
+    <a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a>
+    <a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a>
+    <a href="/bs/" hreflang="bs" lang="bs">Bosanski</a>
+    <a href="/sr/" hreflang="sr" lang="sr">Srpski</a>
+    <a href="/bg/" hreflang="bg" lang="bg">Български</a>
+    <a href="/ro/" hreflang="ro" lang="ro">Română</a>
+    <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+    <a href="/es/" hreflang="es" lang="es">Español</a>
+    <a href="/it/" hreflang="it" lang="it">Italiano</a>
+    <a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    <a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+    <a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+    <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+    <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
   </div>
   <div class="foot-base">
     <span class="foot-dev">© 2026 Publit · <span data-t-html="footDev">entwickelt von <a href="https://friedrich-ulrich.com/" rel="author">Elija Friedrich-Ulrich</a></span></span>
@@ -187,7 +201,7 @@
 </footer>
 <script>
 (() => {
-const EN = {"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navAbout": "About Publit", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account", "footImprint": "Imprint", "footTerms": "Terms", "skip": "Skip to content", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footMap": "Live map", "footIphone": "iPhone beta", "footVienna": "Vienna transit app", "footEurope": "Transit app for Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footAlt": "Alternatives & comparisons", "footGuides": "Guides", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>", "ios": "Download on the App Store", "android": "Android test", "faqT": "Frequently asked questions", "moreT": "More about Publit", "home": "Home", "kick": "Alternatives", "h1": "The Moovit alternative without ads.", "lead": "Moovit is one of the biggest transit apps in the world. If you want the same job done without ads, trackers or an account, Publit is an open alternative for local and long-distance transport in Europe.", "s0": "Moovit and Publit compared", "s0c0": "Ads", "s0c0x": "Moovit shows ads in the free version; a subscription removes them. Publit has no ads and no subscription.", "s0c1": "Trackers →", "s0c1x": "Exodus Privacy found 14 trackers in Moovit for Android, including Google AdMob, Facebook Ads and AppsFlyer (report of 24 Nov 2026). Publit has none.", "s0c2": "Open code →", "s0c2x": "Moovit is not open source. Publit's code is on GitHub under AGPL-3.0, so anyone can check what the app does.", "s0c3": "Across borders →", "s0c3x": "Publit plans tram, bus and long-distance train in one connection across borders, for example from Vienna to Bratislava or Budapest.", "s1": "Where Moovit is ahead", "s1n": "Facts about Moovit from its App Store listing, moovit.com and Exodus Privacy, as of December 2026.", "s1c0": "Tickets", "s1c0x": "Since 2025 Moovit sells long-distance tickets in more than 40 European countries. In Publit, ticket sales are still planned.", "s1c1": "Cities worldwide →", "s1c1x": "Moovit lists more than 3,200 cities worldwide. Publit focuses on Europe and uses open timetable data; where an operator publishes none, its lines are missing.", "s2": "What Publit does differently", "s2c0": "Independent", "s2c0x": "Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too.", "s2c1": "No ads, no tracking →", "s2c1x": "No ads, no analytics libraries, no account needed. Your location is only used for the search.", "s2c2": "Open →", "s2c2x": "The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.", "s2c3": "Local and long distance together →", "s2c3x": "Tram, bus, metro, regional and long-distance trains in one connection, door to door.", "q0": "Is Publit a good Moovit alternative?", "a0": "For Europe yes, if you care about no ads and privacy: Publit shows departures, routes and live trips without ads, trackers or an account. You cannot buy tickets in Publit yet.", "q1": "Is Publit available for Android?", "a1": "Yes, Publit for Android is in testing on Google Play and available as an APK on GitHub. For iPhone, Publit is on the App Store.", "q2": "Where does Publit get its timetables?", "a2": "From operators' open timetable and real-time data, bundled by the community project Transitous. In Vienna, live data from Wiener Linien is added directly.", "l0": "All comparisons →", "l1": "Transit apps and trackers →", "l2": "Public transport by country →", "crumb": "Moovit alternative"};
+const EN = {"navFeat": "Features", "navRoute": "Route planner", "navCov": "Coverage", "navWishes": "Wishes", "navBiz": "For business", "navGet": "Get the app", "navCities": "For cities", "navSupport": "Support Publit", "navPress": "Press", "navAbout": "About Publit", "navHome": "Home", "navTickets": "Tickets", "navMyTickets": "My tickets", "navAccount": "Account", "footImprint": "Imprint", "footTerms": "Terms", "skip": "Skip to content", "footClaim": "One app for local and long-distance public transport across Europe. Made in Vienna, open source.", "fProd": "Product", "fBiz": "Business", "fMore": "More", "fProj": "Project", "footOps": "Transit operators", "footContact": "Contact", "footAndroid": "Android", "footMap": "Live map", "footIphone": "iPhone beta", "footVienna": "Vienna transit app", "footEurope": "Transit app for Europe", "footCountries": "Route planner by country", "footTickets": "KlimaTicket & Deutschlandticket", "footAlt": "Alternatives & comparisons", "footGuides": "Guides", "footSources": "Data sources", "footPrivacy": "Privacy", "footPress": "Press", "footData": "Timetable data: Transitous and open data sources", "navExplore": "Explore", "navLanguage": "Languages", "footAirports": "Airport transport", "footLines": "Lines & timetables", "footDestinations": "Travel destinations", "footDirectory": "All pages", "footDev": "built by <a href=\"https://friedrich-ulrich.com/\" rel=\"author\">Elija Friedrich-Ulrich</a>", "ios": "Download on the App Store", "android": "Android test", "faqT": "Frequently asked questions", "moreT": "More about Publit", "home": "Home", "kick": "Alternatives", "h1": "The Moovit alternative without ads.", "lead": "Moovit is one of the biggest transit apps in the world. If you want the same job done without ads, trackers or an account, Publit is an open alternative for local and long-distance transport in Europe.", "s0": "Moovit and Publit compared", "s0c0": "Ads", "s0c0x": "Moovit shows ads in the free version; a subscription removes them. Publit has no ads and no subscription.", "s0c1": "Trackers →", "s0c1x": "Exodus Privacy found 14 trackers in Moovit for Android, including Google AdMob, Facebook Ads and AppsFlyer (report of 24 Nov 2026). Publit has none.", "s0c2": "Open code →", "s0c2x": "Moovit is not open source. Publit's code is on GitHub under AGPL-3.0, so anyone can check what the app does.", "s0c3": "Across borders →", "s0c3x": "Publit plans tram, bus and long-distance train in one connection across borders, for example from Vienna to Bratislava or Budapest.", "s1": "Where Moovit is ahead", "s1n": "Facts about Moovit from its App Store listing, moovit.com and Exodus Privacy, as of December 2026.", "s1c0": "Tickets", "s1c0x": "Since 2025 Moovit sells long-distance tickets in more than 40 European countries. In Publit, ticket sales are still planned.", "s1c1": "Cities worldwide →", "s1c1x": "Moovit lists more than 3,200 cities worldwide. Publit focuses on Europe and uses open timetable data; where an operator publishes none, its lines are missing.", "s2": "What Publit does differently", "s2c0": "Independent", "s2c0x": "Publit belongs to no operator and no corporation. It shows all operators in one search, across borders too.", "s2c1": "No ads, no tracking →", "s2c1x": "No ads, no analytics libraries, no account needed. Your location is only used for the search.", "s2c2": "Open →", "s2c2x": "The code is open (AGPL-3.0). Timetables come from operators' open data via Transitous.", "s2c3": "Local and long distance together →", "s2c3x": "Tram, bus, metro, regional and long-distance trains in one connection, door to door.", "q0": "Is Publit a good Moovit alternative?", "a0": "For Europe yes, if you care about no ads and privacy: Publit shows departures, routes and live trips without ads, trackers or an account. You cannot buy tickets in Publit yet.", "q1": "Is Publit available for Android?", "a1": "Yes, Publit for Android is in testing on Google Play and available as an APK on GitHub. For iPhone, Publit is on the App Store.", "q2": "Where does Publit get its timetables?", "a2": "From operators' open timetable and real-time data, bundled by the community project Transitous. In Vienna, live data from Wiener Linien is added directly.", "l0": "All comparisons →", "l1": "Transit apps and trackers →", "l2": "Public transport by country →", "crumb": "Moovit alternative"};
 const els = () => [...document.querySelectorAll('[data-t]')], htmls = () => [...document.querySelectorAll('[data-t-html]')];
 const DE = {}, DEH = {}; els().forEach(e => DE[e.dataset.t] = e.textContent); htmls().forEach(e => DEH[e.dataset.tHtml] = e.innerHTML);
 let lang = new URLSearchParams(location.search).get('lang') || (/googlebot|google-inspectiontool|googleother|bingbot|duckduckbot|yandex|baiduspider|applebot|crawler|spider/i.test(navigator.userAgent) ? 'de' : localStorage.getItem('lang') || (navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en'));

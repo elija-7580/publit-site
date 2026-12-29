@@ -72,14 +72,20 @@ def chrome_bits(lang, alts):
     l = labels(lang)
     privacy, legal, skip = LEGAL[lang]
     nav = f'<a href="{route_url(lang)}">{esc(l[0])}</a><a href="/{dict(tc.guide_paths())[lang]}">{esc(l[6])}</a>'
+    airport_path = {"de":"flughaefen/","zh-Hant":"zh-hant/airports/","zh-Hans":"zh-hans/airports/"}.get(lang,"airports/")
+    air_label = {"en":"Airports","de":"Flughäfen","zh-Hant":"機場交通","zh-Hans":"机场交通","ja":"空港交通（英語）","ko":"공항 교통 (영어)","fr":"Aéroports (anglais)","es":"Aeropuertos (inglés)","it":"Aeroporti (inglese)","pt-BR":"Aeroportos (inglês)"}[lang]
+    nav += f'<a href="/{airport_path}">{esc(air_label)}</a>'
+    language = chrome.language_selector(alternates=alts,label=esc(l[4]),current=lang)
+    discover = "/entdecken/" if lang=="de" else "/discover/"
+    explore_label = {"en":"Explore","de":"Entdecken","zh-Hant":"瀏覽其他頁面（英文）","zh-Hans":"浏览其他页面（英文）","ja":"サイト一覧（英語）","ko":"전체 페이지 (영어)","fr":"Toutes les pages (anglais)","es":"Todas las páginas (inglés)","it":"Tutte le pagine (inglese)","pt-BR":"Todas as páginas (inglês)"}[lang]
     return (f'''<header class="top">
 <a class="skip" href="#main">{esc(skip)}</a><a class="brand" href="/{dict(tc.guide_paths())[lang]}" aria-label="Publit">{chrome.LOGO}<span>publit</span></a>
-<nav>{nav}<a class="nav-cta" href="{store(lang)}">{esc(l[2])}</a>
-<details class="mnav"><summary aria-label="{esc(l[4])}">{chrome.BARS}</summary><div class="mnav-sheet">{nav}<a href="{store(lang)}">{esc(l[2])}</a><a href="#languages">{esc(l[4])}</a></div></details></nav>
+<nav>{nav}{language}<a class="nav-cta" href="{store(lang)}">{esc(l[2])}</a>
+<details class="mnav"><summary aria-label="{esc(l[4])}">{chrome.BARS}</summary><div class="mnav-sheet">{nav}<a href="{discover}">{esc(explore_label)}</a><a href="{store(lang)}">{esc(l[2])}</a><a href="#languages">{esc(l[4])}</a></div></details></nav>
 </header>''',
 f'''<footer class="foot">
 <div class="foot-sign"><a class="foot-word" href="/{dict(tc.guide_paths())[lang]}" aria-label="Publit">{chrome.BIG_P}<span aria-hidden="true">publit</span></a><div class="foot-claim"><p>{esc(TEXT[lang]["note"])}</p>{buttons(lang)}</div></div>
-<div class="foot-langs" id="languages" aria-label="{esc(l[4])}">{language_links(alts,lang)}</div>
+<div class="foot-langs" id="languages" aria-label="{esc(l[4])}">{language_links(alts,lang)}</div><div class="foot-langs"><a href="/{airport_path}">{esc(air_label)}</a><a href="{discover}">{esc(explore_label)}</a></div>
 <div class="foot-base"><a href="/privacy/" hreflang="en">{esc(privacy)}</a> · <a href="/impressum/" hreflang="de">{esc(legal)}</a> · <a href="/abdeckung/">{esc(l[5])}</a> · © 2026 Publit</div></footer>''')
 
 def shell(lang, path, title, desc, h1, intro, body, alts, planner=False):
