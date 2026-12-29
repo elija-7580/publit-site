@@ -54,6 +54,17 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
         }
       }
       await page.setViewportSize({width:390,height:844});
+      // A language preference must not turn a German URL into a duplicate of its English twin.
+      for (const [de, en] of [['/ueber/', '/en/about/'], ['/partner/', '/en/partner/'], ['/klimaticket-deutschlandticket/', '/en/klimaticket-deutschlandticket-app/']]) {
+        await page.goto(base + de);
+        assert.equal(await page.locator('html').getAttribute('lang'), 'de');
+        assert.equal(await page.locator('.language-links a[lang="en"]').getAttribute('href'), en);
+        await page.goto(base + en);
+        assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+        assert.equal(await page.locator('.language-links a[lang="de"]').getAttribute('href'), de);
+      }
+      await page.goto(base + '/ueber/?lang=en');
+      await page.waitForURL(base + '/en/about/');
       // Reproduce the New Year's Eve feed discrepancy using deterministic MOTIS fixtures.
       await page.route('https://api.transitous.org/**', async route => {
         const url = new URL(route.request().url());

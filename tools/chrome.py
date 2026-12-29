@@ -51,11 +51,24 @@ BARS = ('<svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none
         '<svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
         'stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>')
 
-# Which language a German page shows. A crawler has no reader language (Googlebot calls itself en-US): it gets the
-# HTML as it is. Used on pages with an English twin, which would otherwise be copies of it for Google.
-LANG_JS = ("let lang = new URLSearchParams(location.search).get('lang') || (/googlebot|google-inspectiontool|googleother|bingbot|"
-           "duckduckbot|yandex|baiduspider|applebot|crawler|spider/i.test(navigator.userAgent) ? 'de' : localStorage.getItem('lang') || "
-           "(navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en'));")
+# Each translated article has a stable language and a real link to its twin.
+LANG_JS = "let lang = 'de';"
+
+def paired_article(text):
+    links = dict(re.findall(r'<link rel="alternate" hreflang="(de|en)" href="https://publit\.eu(/[^"]*)">', text))
+    if not links.get("en","").startswith("/en/") or not links.get("de") or "const btn = document.querySelector('.lang')" not in text:
+        return text
+    for code, path in links.items():
+        text = text.replace(f'href="{"/" if code=="de" else "/en/"}" hreflang="{code}"', f'href="{path}" hreflang="{code}"')
+    text = re.sub(r"^let lang = .*?;$", LANG_JS, text, count=1, flags=re.M)
+    target = links["en"]
+    switch = "btn.addEventListener('click', () => { try { localStorage.setItem('lang', 'en'); } catch (e) {} location.href = '" + target + "' + location.hash; });"
+    text = re.sub(r"^btn\.addEventListener\('click', .*?;$",lambda _:switch,text,count=1,flags=re.M)
+    # Preserve old explicit English links, including fragments.
+    redirect = "if (new URLSearchParams(location.search).get('lang') === 'en') location.replace('" + target + "' + location.hash);"
+    if redirect not in text:
+        text = text.replace(LANG_JS, LANG_JS+"\n"+redirect, 1)
+    return text
 
 
 @functools.lru_cache(maxsize=None)
@@ -261,7 +274,7 @@ MARK = re.compile(r"const EN = \{(/\*chrome\*/.*?/\*end\*/)?", re.S)
 def apply(text, prefix, current):
     text = re.sub(r'<header class="top">.*?</header>', lambda m: header(prefix, current), text, count=1, flags=re.S)
     text = re.sub(r'<footer class="foot">.*?</footer>', lambda m: footer(prefix), text, count=1, flags=re.S)
-    text = sign_head(text)
+    text = paired_article(sign_head(text))
     block = "/*chrome*/" + json.dumps(EN, ensure_ascii=False)[1:-1] + ",/*end*/"
     return MARK.sub(lambda m: "const EN = {" + block, text, count=1)
 

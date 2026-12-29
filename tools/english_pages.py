@@ -137,10 +137,11 @@ def build(de_dir):
     page = chrome.english_links(down_one_level(translate(head + "</head>" + body, en), de_dir))
     for de, eng in ALT.items():
         page = re.sub(rf'\b(alt|aria-label)="{re.escape(html.escape(de, quote=True))}"', rf'\1="{html.escape(eng)}"', page)
+    page = re.sub(r"^if .*?location\.replace\('/en/[^']+' \+ location\.hash\);\n", "", page, count=1, flags=re.M)
     # this page is English; the language button opens the German page
     page, n = re.subn(r"let lang = [^\n]*;", "let lang = 'en';", page, count=1)
     page, m = re.subn(r"btn\.addEventListener\('click', \(\) => \{[^\n]*\}\);",
-                      f"btn.addEventListener('click', () => {{ try {{ localStorage.setItem('lang', 'de'); }} catch (e) {{}} location.href = '/{de_dir}'; }});",
+                      f"btn.addEventListener('click', () => {{ try {{ localStorage.setItem('lang', 'de'); }} catch (e) {{}} location.href = '/{de_dir}' + location.hash; }});",
                       page, count=1)
     if not (n and m):
         raise SystemExit(f"{de_dir}: language script not found")
