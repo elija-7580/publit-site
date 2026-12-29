@@ -126,6 +126,9 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
         await page.locator('#plan button').evaluate(button => button.click());
         const screen = page.locator('#plan .phone img:not(.dark)').first();
         assert(await screen.isVisible(), locale + ': desktop route preview');
+        await screen.scrollIntoViewIfNeeded();
+        await page.waitForFunction(img => img.complete && img.naturalWidth > 0,
+          await screen.elementHandle(), {timeout: 10000});
         await screen.evaluate(img => img.decode());
       }
       assert.deepEqual(errors, [], engine.name());
