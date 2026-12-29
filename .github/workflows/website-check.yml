@@ -26,3 +26,18 @@ jobs:
           node --check analytics-consent.js
           python3 tools/check_site.py
           python3 tools/test_wishes_sync.py
+          node --check routenplaner/lang/zh.js
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium firefox webkit
+      - name: Check international pages in real browsers
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --silent --fail http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tools/seo-browser.cjs

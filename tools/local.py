@@ -20,6 +20,7 @@ from pathlib import Path
 
 import chrome
 import local_texts
+import local_nav
 import places
 from places import BASE, MODE_ORDER, TZ, block, clean_lines, clock, esc, operators
 
@@ -295,7 +296,8 @@ def shell(lang, path, title, desc, crumbs, body, graph, alts, prefix, attrs="", 
     """alts: [(hreflang, path)] for the same page in English, German and this language. attrs: from and to for the planner."""
     t = T[lang]
     url = BASE + path
-    head, foot = places.english(chrome.header(prefix)), places.english(chrome.footer(prefix))
+    head, foot = (local_nav.translate(places.english(chrome.header(prefix)), lang),
+                  local_nav.translate(places.english(chrome.footer(prefix)), lang))
     en_alt = next(p for l, p in alts if l == "en")
     head = head.replace('<button class="lang" type="button" aria-label="Sprache / Language">EN</button>',
                         f'<a class="lang" href="{prefix}{en_alt}" hreflang="en" aria-label="English">EN</a>')
@@ -352,7 +354,7 @@ def shell(lang, path, title, desc, crumbs, body, graph, alts, prefix, attrs="", 
 {head}
 <main id="main">
 <section class="rp rp-place" data-lang="{lang}" data-alt="{prefix}{en_alt}" data-base="{prefix}"{attrs}>
-  <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
+  <nav class="crumbs" aria-label="{local_nav.CRUMB[lang]}">{crumb_html}</nav>
 {body}
 </section>
 </main>

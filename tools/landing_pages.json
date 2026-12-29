@@ -190,9 +190,9 @@
           },
           {
             "t": "Daten aus 49 Ländern",
-            "x": "Fahrpläne und Echtzeit kommen von Transitous, einem offenen, ehrenamtlich betriebenen Routing-Dienst mit mehr als 1.000 Quellen in 49 Ländern.",
+            "x": "Transitous bündelt offene Fahrplandaten aus 49 Ländern. Der Datenumfang variiert je nach Region; Echtzeitdaten gibt es nur dort, wo sie veröffentlicht werden.",
             "t_en": "Data from 49 countries",
-            "x_en": "Timetables and live data come from Transitous, an open, volunteer-run routing service with more than 1,000 sources in 49 countries."
+            "x_en": "Transitous combines open timetable data from 49 countries. Coverage varies by region; real-time data is available only where it is published."
           },
           {
             "t": "Mehr Live-Daten",
@@ -202,9 +202,9 @@
           },
           {
             "t": "In deiner Sprache",
-            "x": "Die App gibt es in 15 Sprachen. Halte, Linien und Hinweise bleiben gleich aufgebaut, egal in welcher Stadt du gerade bist.",
+            "x": "Die App gibt es in mehreren Sprachen. Haltestellen, Linien und Hinweise bleiben gleich aufgebaut, egal in welcher Stadt du gerade bist.",
             "t_en": "In your language",
-            "x_en": "The app is available in 15 languages. Stops, lines and notices look the same, whichever city you are in."
+            "x_en": "The app is available in multiple languages. Stops, lines and notices look the same, whichever city you are in."
           }
         ]
       },
@@ -481,9 +481,9 @@
           },
           {
             "t": "In deiner Sprache",
-            "x": "Publit spricht 15 Sprachen, darunter Ungarisch und Tschechisch.",
+            "x": "Publit unterstützt mehrere Sprachen, darunter Ungarisch und Tschechisch.",
             "t_en": "In your language",
-            "x_en": "Publit speaks 15 languages, including Hungarian and Czech."
+            "x_en": "Publit supports multiple languages, including Hungarian and Czech."
           },
           {
             "t": "Ohne Konto, ohne Werbung",
