@@ -452,6 +452,36 @@ function preset(a, b, at) {
 }
 const ref = p => p.id || `${p.lat},${p.lon}`;
 const key = it => it.startTime + it.endTime + it.legs.map(l => l.tripId || l.mode).join();
+// Published Vienna New Year's Eve closure. The operator states the approximate start,
+// not the reopening time. Suppress confirmed Dec 31 boardings/alightings only;
+// on Jan 1 flag uncertain affected stops without inventing a closure end time.
+// https://www.wienerlinien.at/silvester-2026
+function silvesterStopStatus(l, stop, time) {
+  if (!stop || !['SUBWAY', 'METRO'].includes(l.mode)) return 0;
+  if (![l.routeShortName, l.displayName].some(v => /^U\s*[13]$/i.test(String(v || '').trim()))) return 0;
+  const name = String(stop.name || '').trim();
+  const vienna = /wiener linien/i.test(l.agencyName || '') ||
+    /(?:^|_)at:49:1320(?::|$)/.test(stop.stopId || '') ||
+    (Math.abs(Number(stop.lat) - 48.2081) < .003 && Math.abs(Number(stop.lon) - 16.3716) < .003);
+  if (!/^Wien\s+Stephansplatz$/i.test(name) && !(/^Stephansplatz$/i.test(name) && vienna)) return 0;
+  const t = Date.parse(time);
+  if (t >= Date.parse('2026-12-31T21:00:00+01:00') && t < Date.parse('2027-01-01T00:00:00+01:00')) return 2;
+  if (t >= Date.parse('2027-01-01T00:00:00+01:00') && t < Date.parse('2027-01-02T00:00:00+01:00')) return 1;
+  return 0;
+}
+function silvesterItineraryStatus(it) {
+  return Math.max(0, ...it.legs.map(l => Math.max(
+    silvesterStopStatus(l, l.from, l.startTime || l.scheduledStartTime),
+    silvesterStopStatus(l, l.to, l.endTime || l.scheduledEndTime))));
+}
+function silvesterNotice(level) {
+  if (!level) return '';
+  const de = lang === 'de';
+  const text = level === 2
+    ? (de ? 'Silvester in Wien: U1 und U3 halten am Stephansplatz am 31.12. ab ca. 21 Uhr nicht. Betroffene Ein- und Ausstiege wurden ausgeblendet. Die Wiederöffnung nach Mitternacht ist nicht angegeben. Bitte wähle bei Bedarf eine andere Haltestelle.' : 'New Year’s Eve in Vienna: U1 and U3 do not stop at Stephansplatz from about 21:00 on 31 December. Affected boardings and alightings have been hidden. The reopening time after midnight is not published. Choose another stop if needed.')
+    : (de ? 'Silvester in Wien: Die Wiederöffnung des Stephansplatzes nach Mitternacht ist nicht angegeben. Bitte prüfe vor dem Ein- oder Ausstieg die aktuelle Betriebslage.' : 'New Year’s Eve in Vienna: the reopening time for Stephansplatz after midnight is not published. Check live service information before boarding or alighting.');
+  return `<div class="rp-msg" role="status">${esc(text)} <a href="https://www.wienerlinien.at/silvester-2026" rel="noopener" target="_blank">Wiener Linien ↗</a></div>`;
+}
 async function search(cursor) {
   if (searchCtl) searchCtl.abort();
   searchCtl = new AbortController();
@@ -471,12 +501,14 @@ async function search(cursor) {
     if (!r.ok) throw new Error('plan ' + r.status);
     const d = await r.json();
     let its = (d.itineraries || []).sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
-    if (cursor && last && last.its.length) {
+    const closure = its.reduce((level, it) => Math.max(level, silvesterItineraryStatus(it)), 0);
+    its = its.filter(it => silvesterItineraryStatus(it) !== 2);
+    if (cursor && last) {
       // Earlier and Later extend the list, the open connection stays where it is
       const later = cursor === last.next, seen = new Set(last.its.map(key)), add = its.filter(it => !seen.has(key(it))), chosen = last.its[last.sel];
       its = later ? [...last.its, ...add] : [...add, ...last.its];
-      last = { from, to, its, prev: later ? last.prev : d.previousPageCursor, next: later ? d.nextPageCursor : last.next, sel: its.indexOf(chosen), open: last.open, drawn: last.drawn };
-    } else last = { from, to, its, prev: d.previousPageCursor, next: d.nextPageCursor, sel: -1 };
+      last = { from, to, its, prev: later ? last.prev : d.previousPageCursor, next: later ? d.nextPageCursor : last.next, sel: its.indexOf(chosen), open: last.open, drawn: last.drawn, closure: Math.max(last.closure || 0, closure) };
+    } else last = { from, to, its, prev: d.previousPageCursor, next: d.nextPageCursor, sel: -1, closure };
     busy = false;
     render();
     offers(its);
@@ -525,7 +557,7 @@ function ride(l) {
   const kind = [cat && ident(cat) !== ident(lineName(l)) ? cat : null, modeName(l.mode), op].filter(Boolean);
   const extras = [l.wheelchairAccessible === 'ACCESSIBLE' ? L.access : null, /MANDATORY|REQUIRED/i.test(l.reservation || '') ? L.reserve : null, l.bikesAllowed === true ? L.bikes : null].filter(Boolean);
   const inter = l.intermediateStops || [];
-  const stopRow = s => { const d = delayMin(s.arrival || s.departure, s.scheduledArrival || s.scheduledDeparture); return `<li${s.cancelled ? ' class="x"' : ''}><span>${hm(s.arrival || s.departure, s.tz)}${d > 0 ? `<small class="rp-late"> +${d}</small>` : ''}</span>${esc(s.name)}</li>`; };
+  const stopRow = s => { const d = delayMin(s.arrival || s.departure, s.scheduledArrival || s.scheduledDeparture); return `<li${s.cancelled || silvesterStopStatus(l, s, s.arrival || s.departure || s.scheduledArrival || s.scheduledDeparture) === 2 ? ' class="x"' : ''}><span>${hm(s.arrival || s.departure, s.tz)}${d > 0 ? `<small class="rp-late"> +${d}</small>` : ''}</span>${esc(s.name)}</li>`; };
   const live = l.realTime ? `<span class="rp-live">${L.live}</span>` : `<span class="rp-plan">${L.planned}</span>`;
   const info = `${inter.length ? L.inter(inter.length) + ' · ' : ''}${dur(l.duration)}`;
   const stops = inter.length ? `<details class="rp-stops"><summary>${info}${live}</summary><ol>${inter.map(stopRow).join('')}</ol></details>` : `<div class="rp-stops">${info}${live}</div>`;
@@ -594,7 +626,7 @@ const nameOf = (p, start) => p.name === 'START' ? last.from.name : p.name === 'E
 function render() {
   if (!last) return;
   const { from, to, its } = last;
-  if (!its.length) { out.innerHTML = `<div class="rp-msg" role="status"><b>${L.noneT}</b>${L.noneX}</div>${pager()}`; return; }
+  if (!its.length) { clearRoute(); out.innerHTML = `${silvesterNotice(last.closure)}<div class="rp-msg" role="status"><b>${L.noneT}</b>${L.noneX}</div>${pager()}`; return; }
   const day0 = dayOf(new Date().toISOString());
   // one time axis for the whole list, so the bars can be compared at a glance
   const t0 = Math.min(...its.map(it => +new Date(it.startTime))), t1 = Math.max(...its.map(it => +new Date(it.endTime))), span = Math.max(1, t1 - t0);
@@ -625,7 +657,7 @@ function render() {
       <div class="rp-actions">${buyKey(it)}<a class="key key-ink" href=${attr(deep)}>${L.open}</a><button class="key" type="button" data-share>${L.share}</button></div>
     </div></details></li>`;
   }).join('');
-  out.innerHTML = `<div class="rp-head"><b>${esc(from.name)} → ${esc(to.name)}</b><span>${L.results}</span></div><ol class="rp-list">${items}</ol>${pager()}
+  out.innerHTML = `${silvesterNotice(last.closure)}<div class="rp-head"><b>${esc(from.name)} → ${esc(to.name)}</b><span>${L.results}</span></div><ol class="rp-list">${items}</ol>${pager()}
     <div class="rp-app"><div><b>${L.appT}</b><span>${L.appX}</span></div><a class="key" href=${attr(BASE + '#laden')}>${L.appB}</a></div>`;
   its.forEach(it => { it.seen = true; });
   const keep = last.sel; last.sel = -1; select(keep >= 0 && keep < its.length ? keep : 0, keep >= 0);
