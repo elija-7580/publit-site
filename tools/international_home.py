@@ -47,6 +47,7 @@ def render(path, page):
 </div>'''
     page = page.replace('</main>', extra + '\n</main>')
     return page.replace('</head>', f'''<link rel="stylesheet" href="/home.css?v={version('home.css')}">
+<script defer src="/home-motion.js?v={version('home-motion.js')}"></script>
 <script defer src="/international-trip.js?v={version('international-trip.js')}"></script>
 </head>''')
 

@@ -258,3 +258,21 @@ html[lang=en] .sign h1{text-wrap:wrap}
   .home .last{border-top:1px solid var(--line);border-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){.lines-on .big-p.on path,.lines-on .big-p.on circle{transition:none}}
+
+/* Only the sign and primary homepage actions respond to a mouse. The existing
+   :active transform remains independent of the pull and the expanding rim. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :where(html:not(.shot) :is(main .cta,.home .apps,.home .ask)) > .key{
+    transition:background-size .34s var(--ease),color .2s .04s,border-color .2s,transform .28s var(--spring),translate .2s var(--spring)
+  }
+  :where(main .cta,.home .apps,.home .ask) > .key:active{transition-duration:.34s,.2s,.2s,.08s,.1s}
+  :is(main .cta,.home .apps,.home .ask) > .key.tracking{
+    translate:var(--pull-x) var(--pull-y)
+  }
+  :is(main .cta,.home .apps,.home .ask) > .key::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(76px circle at var(--light-x,50%) var(--light-y,50%),currentColor,transparent);
+    box-shadow:0 0 0 2px currentColor;opacity:0;transition:opacity .15s,scale .22s var(--spring)
+  }
+  :is(main .cta,.home .apps,.home .ask) > .key.tracking::after{opacity:.13;scale:1.025 1.08}
+}
