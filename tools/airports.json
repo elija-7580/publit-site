@@ -419,12 +419,24 @@
           "mode": "coach",
           "name": "Aircoach 700/700X",
           "destination": "Dublin city centre"
+        },
+        {
+          "mode": "coach",
+          "name": "Dublin Express",
+          "destination": "Dublin city centre"
+        },
+        {
+          "mode": "bus",
+          "name": "TFI 16 / 41",
+          "destination": "Dublin city centre"
         }
       ],
       "sources": [
         "https://www.aircoach.ie/dublin",
-        "https://www.dublinairport.com/to-from-the-airport/by-bus/dublin-buses"
-      ]
+        "https://www.dublinairport.com/to-from-the-airport/by-bus/dublin-buses",
+        "https://www.transportforireland.ie/plan-a-journey/network-maps/tfi-routes-to-dublin-airport/"
+      ],
+      "checked": "2026-12-30"
     },
     {
       "iata": "CDG",
@@ -506,12 +518,18 @@
           "mode": "coach",
           "name": "Aérobus A01",
           "destination": "Porte Maillot"
+        },
+        {
+          "mode": "coach",
+          "name": "Aérobus A04",
+          "destination": "Paris La Villette"
         }
       ],
       "sources": [
-        "https://www.aerobus.fr/aeroport-paris-beauvais-porte-maillot?arrivalStation=FRPARABE&currency=EUR&departureArea=FRPARPB&locale=en&retailerPartnerNumber=807197",
-        "https://www.aerobus.fr/aeroport-paris-beauvais-porte-maillot?arrivalStation=FRPARABE&currency=%E2%82%AC&departureArea=FRPARPB&locale=en"
-      ]
+        "https://www.aerobus.fr/aeroport-paris-beauvais-porte-maillot",
+        "https://www.aerobus.fr/aeroport-paris-beauvais-paris-la-villette"
+      ],
+      "checked": "2026-12-30"
     },
     {
       "iata": "NCE",
@@ -530,12 +548,18 @@
           "mode": "tram",
           "name": "2",
           "destination": "Jean Médecin / Port Lympia"
+        },
+        {
+          "mode": "bus",
+          "name": "12+",
+          "destination": "Place Masséna / Old Town"
         }
       ],
       "sources": [
         "https://www.nice.aeroport.fr/en/directions/public-transport",
-        "https://www.lignesdazur.com/en/airport"
-      ]
+        "https://autourdemoi.lignesdazur.com/en/schedules/line/L2"
+      ],
+      "checked": "2026-12-30"
     },
     {
       "iata": "LYS",
@@ -847,9 +871,9 @@
         }
       ],
       "sources": [
-        "https://www.frankfurt-airport.com/en/transport-and-parking/to-from-the-airport/travel-by-train.suffix.html/a20260703tw403.html",
-        "https://www.frankfurt-airport.com/en/transport-and-parking/to-from-the-airport/travel-by-train.suffix.html/a20261015qr067.html"
-      ]
+        "https://www.frankfurt-airport.com/en/transport-and-parking/to-and-from-the-airport/travel-by-train.html"
+      ],
+      "checked": "2026-12-30"
     },
     {
       "iata": "MUC",
@@ -3784,8 +3808,9 @@
       ],
       "sources": [
         "https://www.dalamanairport.aero/en/passengers/public-transport",
-        "https://www.dalamanairport.aero/en/passengers/public-transport/"
-      ]
+        "https://www.havas.net/en/bus-services"
+      ],
+      "checked": "2026-12-30"
     },
     {
       "iata": "MLA",
