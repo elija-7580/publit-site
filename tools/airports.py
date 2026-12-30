@@ -83,6 +83,7 @@ def hub(l,rows):
     return shell(l,path(l),t["hub"]+" | Publit",t["desc"],t["hub"],t["intro"],body,alts())
 
 def page(l,a,rows,checked,line_data):
+    checked = a.get("checked", checked)
     t=TEXT[l]; title=t["title"].format(name=name(a,l),iata=a["iata"])
     title=title.replace("Airport Airport","Airport").replace("機場機場","機場").replace("机场机场","机场")
     options=", ".join(o["name"] for o in a["options"])
@@ -150,9 +151,10 @@ def main():
         if not f.exists() or f.read_text()!=s:
             if check: stale.append(p)
             else: f.parent.mkdir(parents=True,exist_ok=True);f.write_text(s)
-    sm="\n".join(f'  <url><loc>{BASE}{p}</loc><lastmod>{checked}</lastmod><priority>{"0.8" if p in PATHS.values() else "0.7"}</priority></url>' for p in files)
+    dates={path(l,a):a.get("checked",checked) for a in rows for l in LANGS}
+    sm="\n".join(f'  <url><loc>{BASE}{p}</loc><lastmod>{dates.get(p,checked)}</lastmod><priority>{"0.8" if p in PATHS.values() else "0.7"}</priority></url>' for p in files)
     if not marked_file(ROOT/"sitemap.xml","  <!-- airports:start -->","  <!-- airports:end -->",sm,"</urlset>",check): stale.append("sitemap.xml")
-    ll="\n".join(["## Public transport to European airports",f"- [All airport guides]({BASE}{PATHS['en']}): public transport to {len(rows)} airports.",*[f'- [{name(a,"en")} ({a["iata"]}) airport transport]({BASE}{path("en",a)}): '+"; ".join(o["name"]+" → "+o["destination"] for o in a["options"])+". Official sources: "+", ".join(a["sources"])+". Checked "+checked+"; not a live timetable." for a in rows]])
+    ll="\n".join(["## Public transport to European airports",f"- [All airport guides]({BASE}{PATHS['en']}): public transport to {len(rows)} airports.",*[f'- [{name(a,"en")} ({a["iata"]}) airport transport]({BASE}{path("en",a)}): '+"; ".join(o["name"]+" → "+o["destination"] for o in a["options"])+". Official sources: "+", ".join(a["sources"])+". Checked "+a.get("checked",checked)+"; not a live timetable." for a in rows]])
     if not marked_file(ROOT/"llms.txt","<!-- airports:start -->","<!-- airports:end -->",ll,check=check): stale.append("llms.txt")
     if stale: raise SystemExit("Airport guide files stale: "+", ".join(stale[:20]))
     print(f"{len(rows)} airports, {len(files)} pages")

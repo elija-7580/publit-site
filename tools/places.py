@@ -890,6 +890,9 @@ def visitor_block(name, vis):
     official = f'<a href="{esc(vis["official"][1])}" rel="noopener">{esc(vis["official"][0])}</a>'
     note = (f"Checked on {day(vis['checked'], 'en')}. Fares and rules change: check {official} before you travel. "
             f'More tips in the <a href="../../{VISITORS["en"]}/">guide for first-time visitors</a>.')
+    if vis.get("airport_official"):
+        label, url = vis["airport_official"]
+        note += f' Airport service: <a href="{esc(url)}" rel="noopener">{esc(label)}</a>.'
     items = [("Paying for rides", vis["pay"]), ("Before you ride", vis["board"]), ("From the airport", vis["airport"]), ("Good to know", vis["tip"])]
     return (f'  <div class="rp-info" id="visitors">\n    <h2>{esc(f"Visiting {name}? How public transport works")}</h2>\n{cards(items)}\n'
             f'    <p class="rp-note">{note}</p>\n  </div>')

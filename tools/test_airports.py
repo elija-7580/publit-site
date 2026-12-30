@@ -6,6 +6,8 @@ from discover import PATHS
 class AirportSEO(unittest.TestCase):
     def test_clusters(self):
         date,rows=load()
+        ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
+        dates={u.findtext("s:loc",namespaces=ns):u.findtext("s:lastmod",namespaces=ns) for u in ET.parse(ROOT/"sitemap.xml").findall("s:url",ns)}
         self.assertGreaterEqual(len(rows),140)
         for a in rows:
             for lang in LANGS:
@@ -19,7 +21,8 @@ class AirportSEO(unittest.TestCase):
                 self.assertEqual(airport["iataCode"],a["iata"])
                 self.assertEqual(airport["address"]["addressCountry"],a["country"].upper())
                 self.assertEqual(graph[0]["citation"],a["sources"])
-                self.assertEqual(graph[0]["dateModified"],date)
+                self.assertEqual(graph[0]["dateModified"],a.get("checked",date))
+                self.assertEqual(dates[BASE+p],a.get("checked",date))
                 for url in a["sources"]:
                     self.assertIn(f'href="{url.replace("&","&amp;")}"',text)
                 self.assertIn("#q=",text)
