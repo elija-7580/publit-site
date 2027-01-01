@@ -119,7 +119,7 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
       // Holiday timetables are part of the existing city pages, with a working return to the planner.
       for (const [guide, city] of [['/ratgeber/', '/oeffis/oesterreich/wien/'], ['/en/guides/', '/public-transport/austria/vienna/']]) {
         await page.goto(base + guide);
-        await page.locator('main a[href$="#feiertage"]').click();
+        await page.locator(`main a[href$="${city}#feiertage"]`).click();
         await page.waitForURL(base + city + '#feiertage');
         const holiday = page.locator('#feiertage');
         assert(await holiday.locator('time[datetime]').isVisible());

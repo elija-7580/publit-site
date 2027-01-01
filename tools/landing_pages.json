@@ -1701,8 +1701,8 @@
     "crumb_en": "Guides",
     "title": "Ratgeber: Reisen mit Öffis in Europa | Publit",
     "title_en": "Guides: travelling by public transport in Europe | Publit",
-    "description": "Ratgeber für Reisen mit Bus und Bahn: Interrail-Route planen, mit Öffis zum Flughafen oder zum Skifahren, Nachtzug ab Wien. Mit echten Fahrplandaten und kostenlosem Routenplaner.",
-    "description_en": "Guides for travelling by bus and train in Europe: plan an Interrail route, get to the airport or the ski slopes by public transport, night trains from Vienna. With real timetable data.",
+    "description": "Reisen mit Bus und Bahn in Europa. Finde Nachtfahrten an Feiertagen in neun Städten, plane die Fahrt zum Flughafen oder deine Interrail-Route.",
+    "description_en": "Find night buses and trains on public holidays in nine cities, plan an airport transfer or map out an Interrail trip with Publit’s public transport guides.",
     "kicker": "Ratgeber",
     "kicker_en": "Guides",
     "h1": "Mit Öffis durch Europa: Ratgeber.",
@@ -1711,16 +1711,80 @@
     "lead_en": "Practical guides for travelling by bus and train, from the ride to the airport to an Interrail tour. Every page links the matching connections in the route planner.",
     "sections": [
       {
+        "h": "Nachtverkehr an Feiertagen",
+        "h_en": "Night services on public holidays",
+        "note": "Für die Heimfahrt nach Mitternacht zählt das neue Datum. Die Beispiele zeigen einzelne Fahrten im Jahr 2027. Für deine Strecke findest du auf jeder Stadtseite den Routenplaner und die Auskunft des Betreibers.",
+        "note_en": "For a trip after midnight, select the new calendar date. These examples cover selected services in 2027. Each city page includes a planner and a link to the operator.",
+        "cards": [
+          {
+            "t": "Wien",
+            "x": "Wie oft die U1 nach Mitternacht fährt und was an Silvester am Stephansplatz anders war.",
+            "t_en": "Vienna",
+            "x_en": "How often the U1 runs after midnight and what changed at Stephansplatz on New Year’s Eve.",
+            "href": "../oeffis/oesterreich/wien/#feiertage"
+          },
+          {
+            "t": "Graz",
+            "x": "Mit dem Nachtbus N2 zu Ostern und Pfingsten vom Jakominiplatz zum Hauptbahnhof.",
+            "t_en": "Graz",
+            "x_en": "Take the N2 from Jakominiplatz to the main station at Easter and Pentecost.",
+            "href": "../oeffis/oesterreich/graz/#feiertage"
+          },
+          {
+            "t": "Linz",
+            "x": "Die N82 vom Hauptplatz zum Hauptbahnhof an Ostermontag, Christi Himmelfahrt und Fronleichnam.",
+            "t_en": "Linz",
+            "x_en": "The N82 tram from Hauptplatz to the main station on Easter Monday, Ascension Day and Corpus Christi.",
+            "href": "../oeffis/oesterreich/linz/#feiertage"
+          },
+          {
+            "t": "Salzburg",
+            "x": "Wann der Obus 3 nach Mitternacht fährt und wie der Nachtstern funktioniert.",
+            "t_en": "Salzburg",
+            "x_en": "When trolleybus 3 runs after midnight and how the Nachtstern network works.",
+            "href": "../oeffis/oesterreich/salzburg/#feiertage"
+          },
+          {
+            "t": "Innsbruck",
+            "x": "Mit dem Nightliner zur Technik und wann das Anrufsammeltaxi pausiert.",
+            "t_en": "Innsbruck",
+            "x_en": "The night bus to Technik and evenings when the shared taxi takes a break.",
+            "href": "../oeffis/oesterreich/innsbruck/#feiertage"
+          },
+          {
+            "t": "München",
+            "x": "U3 und U6 ab Marienplatz zu Neujahr und an Dreikönig.",
+            "t_en": "Munich",
+            "x_en": "U3 and U6 departures from Marienplatz on New Year’s Day and Epiphany.",
+            "href": "../oeffis/deutschland/muenchen/#feiertage"
+          },
+          {
+            "t": "Nürnberg",
+            "x": "Die N1 zur Herrnhütte in der Nacht auf Karfreitag und Ostermontag.",
+            "t_en": "Nuremberg",
+            "x_en": "The N1 to Herrnhütte in the early hours of Good Friday and Easter Monday.",
+            "href": "../oeffis/deutschland/nuernberg/#feiertage"
+          },
+          {
+            "t": "Berlin",
+            "x": "Nachts mit der S-Bahn vom Alexanderplatz zum Hauptbahnhof am Frauentag, Karfreitag und Pfingstmontag.",
+            "t_en": "Berlin",
+            "x_en": "Night trains from Alexanderplatz to Hauptbahnhof on International Women’s Day, Good Friday and Whit Monday.",
+            "href": "../oeffis/deutschland/berlin/#feiertage"
+          },
+          {
+            "t": "Zürich",
+            "x": "Direkte Nachtzüge nach Winterthur an Karfreitag, Auffahrt und Pfingstmontag.",
+            "t_en": "Zurich",
+            "x_en": "Direct night trains to Winterthur on Good Friday, Ascension Day and Whit Monday.",
+            "href": "../oeffis/schweiz/zuerich/#feiertage"
+          }
+        ]
+      },
+      {
         "h": "Ratgeber",
         "h_en": "Guides",
         "cards": [
-          {
-            "t": "Feiertage und Silvester in Wien",
-            "x": "Wann fährt die U-Bahn durch? Vergleiche die Abfahrten der U1 zu Neujahr, an Dreikönig und am Ostermontag.",
-            "t_en": "Public holidays and New Year’s Eve in Vienna",
-            "x_en": "When does the U-Bahn run all night? Compare U1 departures on New Year’s Day, Epiphany and Easter Monday.",
-            "href": "../oeffis/oesterreich/wien/#feiertage"
-          },
           {
             "t": "Fahrplanwechsel Dezember 2026",
             "x": "Was sich mit dem neuen Fahrplan in Österreich ändert und was das für deine Fahrten heißt.",
@@ -1785,7 +1849,7 @@
         "cards": [
           {
             "t": "Öffis in Wien",
-            "x": "Was am Wien Hauptbahnhof abfährt und Beispielfahrten.",
+            "x": "Abfahrten am Wiener Hauptbahnhof und Beispiele für deine Weiterfahrt.",
             "t_en": "Public transport in Vienna",
             "x_en": "What leaves Wien Hauptbahnhof, with example trips.",
             "href": "../oeffis/oesterreich/wien/"

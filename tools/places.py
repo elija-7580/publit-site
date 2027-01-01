@@ -29,6 +29,7 @@ from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import chrome
+import holiday_content as holidays
 import local_texts
 import travel_content as travel
 
@@ -722,67 +723,85 @@ def mode_summary(lang, groups, limit=4):
     return ", ".join(parts[:-1]) + (" and " if lang == "en" else " und ") + parts[-1] if len(parts) > 1 else "".join(parts)
 
 
-# First four direct U1 departures from 01:00 local time, Karlsplatz to Hauptbahnhof.
-# Dated snapshots from Transitous, not recurring schedules. Recheck both the
-# times and Wiener Linien's special service before adding another year.
-VIENNA_CHECKED = "2027-01-01"
-VIENNA_NIGHTS = [
-    ("2027-01-01", "Neujahr", "New Year’s Day", "01:00 · 01:05 · 01:10 · 01:15"),
-    ("2027-01-06", "Heilige Drei Könige", "Epiphany", "01:10 · 01:25 · 01:40 · 01:55"),
-    ("2027-03-29", "Ostermontag", "Easter Monday", "01:10 · 01:25 · 01:40 · 01:55"),
-]
-
-
-def vienna_holidays(lang):
-    en = lang == "en"
-    if en:
-        heading = "Does the Vienna U-Bahn run all night on public holidays?"
-        rule = ("The U-Bahn usually runs every 15 minutes through the night before a public holiday, Saturday or Sunday. "
-                "The night after a holiday can be different. For a ride home at 01:00 on New Year’s Day, select 1 January.")
-        route = "U1 from Karlsplatz to Wien Hauptbahnhof"
-        note = "First four scheduled departures from 01:00, Vienna time. The ride takes three minutes."
+def vienna_special(lang):
+    if lang == "en":
         special = "Christmas Eve and New Year’s Eve in Vienna, 2026/27"
         details = [
             ("24 December 2026", "Wiener Linien ran a Saturday timetable until 18:00. The U-Bahn ran all night into Christmas Day."),
             ("31 December 2026", "All U-Bahn lines ran through the night. From about 21:00, U1 and U3 trains skipped Stephansplatz."),
             ("Trams and buses", "Trams D, 1 and 2 and buses 7A and 26A ran at least every 30 minutes all night. Regular NightLine buses did not run. The on-demand services N17, N24, N61, N90 and N91 were exceptions."),
         ]
-        tip = "Select “Depart”, set the date and time, then enter your stops or choose the Karlsplatz example."
-        action, current = "Plan a holiday trip", "Current Wiener Linien timetables"
-        checked, source, eve, nye = "Checked", "U-Bahn hours", "Christmas", "New Year’s Eve"
+        eve, nye = "Christmas", "New Year’s Eve"
     else:
-        heading = "Fährt die Wiener U-Bahn an Feiertagen die ganze Nacht?"
-        rule = ("In der Nacht vor einem Feiertag, Samstag oder Sonntag fährt die U-Bahn in der Regel alle 15 Minuten. "
-                "In der Nacht danach kann das anders sein. Für die Heimfahrt nach der Silvesterfeier um 01:00 Uhr wählst du den 1. Jänner.")
-        route = "U1 vom Karlsplatz zum Hauptbahnhof"
-        note = "Die ersten vier planmäßigen Abfahrten ab 01:00 Uhr Wiener Zeit. Die Fahrt dauert drei Minuten."
         special = "Weihnachten und Silvester in Wien 2026/27"
         details = [
             ("24. Dezember 2026", "Bis 18 Uhr galt bei den Wiener Linien der Samstagsfahrplan. Die U-Bahn fuhr in der Nacht auf den Christtag durch."),
             ("31. Dezember 2026", "Alle U-Bahn-Linien fuhren die ganze Nacht. Ab etwa 21 Uhr hielten U1 und U3 nicht mehr am Stephansplatz."),
             ("Bim und Bus", "Die Bim-Linien D, 1 und 2 sowie die Busse 7A und 26A fuhren die ganze Silvesternacht mindestens alle 30 Minuten. Die regulären NightLine-Busse entfielen. Die Rufbusse N17, N24, N61, N90 und N91 waren davon ausgenommen."),
         ]
-        tip = "Wähle „Abfahrt“, stell Datum und Uhrzeit ein und gib deine Haltestellen ein oder wähle das Beispiel ab Karlsplatz."
-        action, current = "Fahrt am Feiertag planen", "Aktuelle Fahrpläne der Wiener Linien"
-        checked, source, eve, nye = "Stand", "U-Bahn-Betriebszeiten", "Weihnachten", "Silvester"
-    def local_day(date):
-        return day(date, lang).replace("Januar ", "Jänner ")
-
-    times = [(f"{eng if en else de} · {local_day(date)}", departures) for date, de, eng, departures in VIENNA_NIGHTS]
-    return f'''  <div class="rp-info" id="feiertage">
-    <h2>{heading}</h2>
-    <p class="rp-sub">{rule}</p>
-    <p class="rp-sub"><strong>{route}</strong></p>
-    <p class="rp-note">{note}</p>
-{cards(times)}
-    <p class="rp-note">{checked} <time datetime="{VIENNA_CHECKED}">{local_day(VIENNA_CHECKED)}</time> · <a href="https://transitous.org/sources/">Transitous</a> · <a href="https://www.wien.info/de/reiseinfos/verkehr/u-bahn-362202">{source}</a></p>
-    <details class="fold">
+        eve, nye = "Weihnachten", "Silvester"
+    return f'''    <details class="fold">
       <summary>{special}</summary>
 {cards(details)}
       <p class="rp-note">Wiener Linien · <a href="https://www.wienerlinien.at/news/feiertagsverkehr">{eve}</a> · <a href="https://www.wienerlinien.at/silvester-2026">{nye}</a></p>
-    </details>
+    </details>'''
+
+
+def holiday_block(city, lang):
+    slug = city["slug_en"]
+    info = holidays.CITIES[slug]
+    en = lang == "en"
+    heading, rule = info[lang]
+    label, url = info["source"]
+    operator, link = info.get("operator", info["source"])
+    route = f'{info["line"]} · {" → ".join(info["stops"])}'
+
+    def local_day(date):
+        text = day(date, lang)
+        return text.replace("Januar ", "Jänner ") if city["country"]["iso"] == "at" else text
+
+    times = []
+    for date, departures in info["times"].items():
+        name = holidays.DAYS[date][1 if en else 0]
+        if slug == "zurich" and name == "Christi Himmelfahrt":
+            name = "Auffahrt"
+        times.append((f"{name} · {local_day(date)}", departures))
+    if en:
+        checked, action = "Checked", "Plan a holiday trip"
+        note = "Selected direct departures in local time. Check for changes before you travel."
+        tip = "Select “Depart”, set the date and time, then enter your stops or choose the example above in the planner."
+        special_title = "New Year’s Eve 2026/27"
+    else:
+        checked, action = "Stand", "Fahrt am Feiertag planen"
+        note = "Ausgewählte direkte Abfahrten in Ortszeit. Prüfe vor der Fahrt, ob sich etwas geändert hat."
+        tip = "Wähle „Abfahrt“, stell Datum und Uhrzeit ein und gib deine Haltestellen ein oder wähle die Beispielstrecke im Routenplaner."
+        special_title = "Silvester 2026/27"
+    if slug == "nuremberg":
+        note += (" Allow five minutes to walk from the station to the bus." if en else
+                 " Plane für den Weg vom Bahnhof zum Bus fünf Minuten ein.")
+    extra = ""
+    if slug == "vienna":
+        extra = vienna_special(lang)
+    elif "special" in info:
+        source, de_text, en_text = info["special"]
+        extra = f'''    <details class="fold">
+      <summary>{special_title}</summary>
+      <p class="rp-sub">{esc(en_text if en else de_text)}</p>
+      <p class="rp-note"><a href="{esc(source)}">{esc(operator)} · {special_title}</a></p>
+    </details>'''
+    actions = [(action, "#rp-form")]
+    if "operator" in info:
+        actions.append((operator + " ↗", esc(link)))
+    return f'''  <div class="rp-info" id="feiertage">
+    <h2>{esc(heading)}</h2>
+    <p class="rp-sub">{esc(rule)}</p>
+    <p class="rp-sub"><strong>{esc(route)}</strong></p>
+    <p class="rp-note">{note}</p>
+{cards(times)}
+    <p class="rp-note">{checked} <time datetime="{holidays.CHECKED}">{local_day(holidays.CHECKED)}</time> · <a href="https://transitous.org/sources/">Transitous</a> · <a href="{esc(url)}">{esc(label)}</a></p>
+{extra}
     <p class="rp-sub">{tip}</p>
-    <div class="cta">{key_links([(action, "#rp-form"), (current, "https://www.wienerlinien.at/fahrplaene")])}</div>
+    <div class="cta">{key_links(actions)}</div>
   </div>'''
 
 
@@ -907,17 +926,23 @@ def city_page(city, lang, snap_date, versions, all_cities):
         ends = [f"{x['lat']},{x['lon']}" if x.get("at") else n for x, n in ((t["from"], hub), (t["to"], t["to"]["name"]))]
         q = f"{ends[0]} {'to' if en else 'nach'} {ends[1]}"
         trips.append(f'      <a class="rp-route" rel="nofollow" href="../../../routenplaner/#q={esc(quote(q))}"><b>{esc(hub)} → {esc(trip_name(t))}</b><span>{esc(trip_line(t))}</span></a>')
-    vienna = city["slug_en"] == "vienna"
-    if vienna:
+    holiday = holidays.CITIES.get(city["slug_en"])
+    if city["slug_en"] == "vienna":
         desc = ("Plan a trip in Vienna and check when the U-Bahn runs overnight. See U1 departures on public holidays and what ran on New Year’s Eve 2026." if en else
                 "Plane deine Fahrt in Wien. Wann fährt die U-Bahn vor Feiertagen durch? Mit U1-Abfahrten ab Karlsplatz und dem Sonderfahrplan für Silvester 2026.")
+    elif holiday:
+        origin, destination = holiday["stops"]
+        desc = (f"Plan a trip in {name} with live times where available. See {holiday['line']} departures from {origin} to {destination} on selected public holidays." if en else
+                f"Plane deine Fahrt in {name} mit Live-Zeiten, soweit verfügbar. Feiertagsfahrplan für {holiday['line']} von {origin} nach {destination}.")
     body = [f"  <h1>{esc(h1)}</h1>", f'  <p class="rp-sub">{esc(sub)}</p>']
-    if vienna:
-        jump = "Public holidays and New Year’s Eve" if en else "Feiertage und Silvester in Wien"
+    if holiday:
+        jump = "Night services on public holidays" if en else "Nachtverkehr an Feiertagen"
+        if city["slug_en"] == "vienna" or "special" in holiday:
+            jump = "Public holidays and New Year’s Eve" if en else "Feiertage und Silvester"
         body.append(f'  <p class="rp-note"><a href="#feiertage">{jump} ↓</a></p>')
     body.append(planner(lang).replace('href="../../', 'href="../../../'))
-    if vienna:
-        body.append(vienna_holidays(lang))
+    if holiday:
+        body.append(holiday_block(city, lang))
     body.append(f'  <div class="rp-info">\n    <h2>{esc(dep_h)}</h2>\n{cards(mode_cards)}\n    <p class="rp-note">{esc(dep_note)}</p>\n  </div>')
     if en and city.get("visitor"):
         body.append(visitor_block(name, city["visitor"]))
@@ -945,8 +970,8 @@ def city_page(city, lang, snap_date, versions, all_cities):
     body.append('  <div class="rp-info">\n    <div class="cta">' + key_links(more) + "</div>\n  </div>")
     examples = [[hub, trip_name(t), *(f"{x['lat']},{x['lon']}" for x in (t["from"], t["to"]))] if t["from"].get("at") or t["to"].get("at") else [hub, t["to"]["name"]]
                 for t in sn["trips"]][:4]
-    if vienna:
-        examples.insert(0, ["Wien Karlsplatz", "Wien Hauptbahnhof"])
+    if holiday:
+        examples.insert(0, holiday["stops"])
     place_ld = {"@type": "City", "name": name, "geo": {"@type": "GeoCoordinates", "latitude": sn["hub"]["lat"], "longitude": sn["hub"]["lon"]},
                 "containedInPlace": {"@type": "Country", "name": c[lang]}}
     return path, shell(lang, path, alt, title, desc, crumbs, "\n".join(body), [faq_ld(BASE + path, lang, faq), place_ld], versions,
@@ -1201,8 +1226,8 @@ def main():
         for x in all_cities:
             p, t = city_page(x, lang, city_date, versions, all_cities)
             modified = lastmod(city_date, x["country"])
-            if x["slug_en"] == "vienna":
-                modified = max(modified, VIENNA_CHECKED)
+            if x["slug_en"] in holidays.CITIES:
+                modified = max(modified, holidays.CHECKED)
             files[p], _ = t, urls.append((p, modified, "0.7"))
         p, t = visitors_page(lang, all_cities, versions)
         files[p], _ = t, urls.append((p, max(TEXT_DATE, *(x["visitor"]["checked"] for x in all_cities if x.get("visitor"))), "0.8"))

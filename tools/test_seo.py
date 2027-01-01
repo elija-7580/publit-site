@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: LicenseRef-AllRightsReserved
 # SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich
 """Regression checks for international SEO clusters and discoverability."""
+import json
 import re
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
 
+import holiday_content as holidays
 import travel_content as tc
 import tourism
 
@@ -81,6 +83,30 @@ class SeoTests(unittest.TestCase):
             m = Metadata(home)
             for _, (path, _) in tc.GUIDE_LOCALES.items():
                 self.assertTrue(any(h.rstrip("/") == path.rstrip("/") or h.endswith("/"+path) for h in m.hrefs), (home,path))
+
+    def test_holiday_links_and_planner(self):
+        for guide, lang in (("ratgeber", "de"), ("en/guides", "en")):
+            links = {h.split("#")[0] for h in Metadata(guide).hrefs if h.endswith("#feiertage")}
+            self.assertEqual(len(links), len(holidays.CITIES))
+            cities = set()
+            for link in links:
+                path = (ROOT / guide / link).resolve()
+                with self.subTest(path=path):
+                    meta = Metadata(path)
+                    self.assertEqual(meta.lang, lang)
+                    slug = meta.alts["en"].rstrip("/").split("/")[-1]
+                    cities.add(slug)
+                    data = holidays.CITIES[slug]
+                    page = (path / "index.html").read_text()
+                    self.assertEqual(page.count('id="feiertage"'), 1)
+                    self.assertIn('href="#rp-form"', page)
+                    self.assertIn('id="rp-form"', page)
+                    examples = json.loads(re.search(r"window.PUBLIT_EXAMPLES = (.*?);", page)[1])
+                    self.assertIn(data["stops"], examples)
+                    for date, times in data["times"].items():
+                        self.assertIn(date, holidays.DAYS)
+                        self.assertIn(times, page)
+            self.assertEqual(cities, set(holidays.CITIES))
 
     def test_country_claims(self):
         for path in ("public-transport/albania/", "public-transport/montenegro/"):

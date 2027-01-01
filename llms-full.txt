@@ -959,8 +959,19 @@ Yes, the route planner on publit.eu runs in the browser, without signing in.
 
 Practical guides for travelling by bus and train, from the ride to the airport to an Interrail tour. Every page links the matching connections in the route planner.
 
+## Night services on public holidays
+- Vienna: How often the U1 runs after midnight and what changed at Stephansplatz on New Year’s Eve.
+- Graz: Take the N2 from Jakominiplatz to the main station at Easter and Pentecost.
+- Linz: The N82 tram from Hauptplatz to the main station on Easter Monday, Ascension Day and Corpus Christi.
+- Salzburg: When trolleybus 3 runs after midnight and how the Nachtstern network works.
+- Innsbruck: The night bus to Technik and evenings when the shared taxi takes a break.
+- Munich: U3 and U6 departures from Marienplatz on New Year’s Day and Epiphany.
+- Nuremberg: The N1 to Herrnhütte in the early hours of Good Friday and Easter Monday.
+- Berlin: Night trains from Alexanderplatz to Hauptbahnhof on International Women’s Day, Good Friday and Whit Monday.
+- Zurich: Direct night trains to Winterthur on Good Friday, Ascension Day and Whit Monday.
+For a trip after midnight, select the new calendar date. These examples cover selected services in 2027. Each city page includes a planner and a link to the operator.
+
 ## Guides
-- Public holidays and New Year’s Eve in Vienna: When does the U-Bahn run all night? Compare U1 departures on New Year’s Day, Epiphany and Easter Monday.
 - Timetable change December 2026: What the new timetable changes in Austria and what it means for your trips.
 - Plan an Interrail route: How to plan an Interrail trip with Publit: find routes, check reservations, replan on the way.
 - To the airport by public transport: How long it takes from the main station to the airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.
