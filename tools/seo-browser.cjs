@@ -144,7 +144,10 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
         await hero.evaluate(img => img.decode());
         assert.equal(await page.locator('.trip .stop').count(), 6, locale);
         await page.setViewportSize({width: 1280, height: 900});
-        await page.locator('#plan button').evaluate(button => button.click());
+        // The mobile layout expands every stop. Wait for the media-query
+        // change to collapse Plan on desktop before clicking to open it.
+        await page.locator('#plan button[aria-expanded="false"]').click();
+        assert.equal(await page.locator('#plan button').getAttribute('aria-expanded'), 'true', locale);
         const screen = page.locator('#plan .phone img:not(.dark)').first();
         assert(await screen.isVisible(), locale + ': desktop route preview');
         await screen.scrollIntoViewIfNeeded();
