@@ -960,6 +960,7 @@ Yes, the route planner on publit.eu runs in the browser, without signing in.
 Practical guides for travelling by bus and train, from the ride to the airport to an Interrail tour. Every page links the matching connections in the route planner.
 
 ## Guides
+- Public holidays and New Year’s Eve in Vienna: When does the U-Bahn run all night? Compare U1 departures on New Year’s Day, Epiphany and Easter Monday.
 - Timetable change December 2026: What the new timetable changes in Austria and what it means for your trips.
 - Plan an Interrail route: How to plan an Interrail trip with Publit: find routes, check reservations, replan on the way.
 - To the airport by public transport: How long it takes from the main station to the airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.
@@ -976,6 +977,9 @@ Practical guides for travelling by bus and train, from the ride to the airport t
 - All countries and cities: Route planner for 32 European countries.
 
 ## Frequently asked questions
+### How do I find my last connection on a public holiday?
+Select “Arrive” in the planner and enter the latest time you want to get home. For 01:00 after a New Year’s Eve party, choose 1 January. Check your final connection and the operator’s special timetable too.
+
 ### Where do the figures in the guides come from?
 From operators' open timetable data via Transitous, each with the date it was checked. The route planner always shows current connections.
 

@@ -1715,6 +1715,13 @@
         "h_en": "Guides",
         "cards": [
           {
+            "t": "Feiertage und Silvester in Wien",
+            "x": "Wann fährt die U-Bahn durch? Vergleiche die Abfahrten der U1 zu Neujahr, an Dreikönig und am Ostermontag.",
+            "t_en": "Public holidays and New Year’s Eve in Vienna",
+            "x_en": "When does the U-Bahn run all night? Compare U1 departures on New Year’s Day, Epiphany and Easter Monday.",
+            "href": "../oeffis/oesterreich/wien/#feiertage"
+          },
+          {
             "t": "Fahrplanwechsel Dezember 2026",
             "x": "Was sich mit dem neuen Fahrplan in Österreich ändert und was das für deine Fahrten heißt.",
             "t_en": "Timetable change December 2026",
@@ -1808,6 +1815,12 @@
       }
     ],
     "faq": [
+      {
+        "q": "Wie finde ich meine letzte Verbindung an einem Feiertag?",
+        "a": "Wähle im Routenplaner „Ankunft“ und gib an, wann du spätestens zu Hause sein willst. Für 01:00 Uhr nach der Silvesterfeier ist das der 1. Jänner. Prüfe auch den letzten Anschluss und die Sonderfahrpläne deines Verkehrsbetriebs.",
+        "q_en": "How do I find my last connection on a public holiday?",
+        "a_en": "Select “Arrive” in the planner and enter the latest time you want to get home. For 01:00 after a New Year’s Eve party, choose 1 January. Check your final connection and the operator’s special timetable too."
+      },
       {
         "q": "Woher kommen die Zahlen in den Ratgebern?",
         "a": "Aus offenen Fahrplandaten der Verkehrsbetriebe über Transitous, jeweils mit dem Datum der Abfrage. Der Routenplaner zeigt immer die aktuellen Verbindungen.",

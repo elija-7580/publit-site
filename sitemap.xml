@@ -51,8 +51,8 @@
   <url><loc>https://publit.eu/en/citymapper-alternative/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/google-maps-alternative-oeffis/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/en/google-maps-alternative-public-transport/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/ratgeber/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://publit.eu/en/guides/</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://publit.eu/ratgeber/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://publit.eu/en/guides/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://publit.eu/fahrplanwechsel/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/interrail-route-planen/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/en/plan-interrail-route/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
@@ -273,7 +273,7 @@
   <url><loc>https://publit.eu/routes/tallinn-tartu/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/sarajevo-mostar/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/routes/podgorica-bar/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
-  <url><loc>https://publit.eu/public-transport/austria/vienna/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/public-transport/austria/vienna/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/austria/graz/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/austria/linz/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/public-transport/austria/salzburg/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
@@ -537,7 +537,7 @@
   <url><loc>https://publit.eu/verbindungen/tallinn-tartu/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/sarajevo-mostar/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://publit.eu/verbindungen/podgorica-bar/</loc><lastmod>2026-12-29</lastmod><priority>0.6</priority></url>
-  <url><loc>https://publit.eu/oeffis/oesterreich/wien/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis/oesterreich/wien/</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/oesterreich/graz/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/oesterreich/linz/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/oeffis/oesterreich/salzburg/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
