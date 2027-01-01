@@ -72,11 +72,12 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
         const sp = stop('Wien Stephansplatz', 48.2081, 16.3716, 'at:49:1320:0:2');
         const hbf = stop('Wien Hauptbahnhof', 48.1852, 16.3764, 'hbf');
         const kagran = stop('Wien Kagran', 48.2431, 16.4346, 'kagran');
-        const get = name => [sp, hbf, kagran].find(s => s.name === name);
+        const karlsplatz = stop('Wien Karlsplatz', 48.2015, 16.3689, 'karlsplatz');
+        const get = name => [sp, hbf, kagran, karlsplatz].find(s => s.name === name);
         let body;
         if (url.pathname.endsWith('/geocode')) body = [get(url.searchParams.get('text'))].filter(Boolean);
         else {
-          const time = url.searchParams.get('time'), from = url.searchParams.get('fromPlace') === sp.id ? sp : hbf;
+          const time = url.searchParams.get('time'), from = [sp, hbf, karlsplatz].find(s => s.id === url.searchParams.get('fromPlace'));
           const to = url.searchParams.get('toPlace') === kagran.id ? kagran : hbf;
           const endTime = new Date(Date.parse(time) + 300000).toISOString();
           body = { itineraries: [{ startTime: time, endTime, duration: 300, transfers: 0, legs: [{
@@ -115,6 +116,26 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
       await page.locator('.rp-it').first().waitFor();
       assert.equal(await page.locator('.rp-it').count(), 1, 'unaffected overnight U1 still offered');
       assert.equal(await page.locator('#rp-out a[href="https://www.wienerlinien.at/silvester-2026"]').count(), 0);
+      // Holiday timetables are part of the existing city pages, with a working return to the planner.
+      for (const [guide, city] of [['/ratgeber/', '/oeffis/oesterreich/wien/'], ['/en/guides/', '/public-transport/austria/vienna/']]) {
+        await page.goto(base + guide);
+        await page.locator(`main a[href$="${city}#feiertage"]`).click();
+        await page.waitForURL(base + city + '#feiertage');
+        const holiday = page.locator('#feiertage');
+        assert(await holiday.locator('time[datetime]').isVisible());
+        await holiday.locator('summary').click();
+        assert(await holiday.locator('a[href*="wienerlinien.at/silvester-"]').isVisible());
+        await holiday.locator('a[href="#rp-form"]').click();
+        await page.locator('#rp-mode').selectOption('dep');
+        await setSearchTime('2027-01-06T01:00:00+01:00');
+        const request = page.waitForRequest(r => r.url().includes('/api/v5/plan?'));
+        await page.locator('.rp-ex button').filter({hasText: 'Wien Karlsplatz'}).click();
+        const params = new URL((await request).url()).searchParams;
+        assert.equal(params.get('time'), '2027-01-06T00:00:00.000Z');
+        assert.equal(params.get('fromPlace'), 'karlsplatz');
+        assert.equal(params.get('toPlace'), 'hbf');
+        await page.locator('.rp-it').first().waitFor();
+      }
       for (const locale of 'ja ko zh-hant zh-hans fr es it pt-br hr sl bs sr bg ro'.split(' ')) {
         await page.setViewportSize({width: 390, height: 844});
         await page.goto(base + '/' + locale + '/');
@@ -123,7 +144,10 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
         await hero.evaluate(img => img.decode());
         assert.equal(await page.locator('.trip .stop').count(), 6, locale);
         await page.setViewportSize({width: 1280, height: 900});
-        await page.locator('#plan button').evaluate(button => button.click());
+        // The mobile layout expands every stop. Wait for the media-query
+        // change to collapse Plan on desktop before clicking to open it.
+        await page.locator('#plan button[aria-expanded="false"]').click();
+        assert.equal(await page.locator('#plan button').getAttribute('aria-expanded'), 'true', locale);
         const screen = page.locator('#plan .phone img:not(.dark)').first();
         assert(await screen.isVisible(), locale + ': desktop route preview');
         await screen.scrollIntoViewIfNeeded();
