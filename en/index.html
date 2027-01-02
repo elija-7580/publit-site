@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/overpass-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=4c321bb">
-<link rel="stylesheet" href="../home.css?v=a5fe3be">
+<link rel="stylesheet" href="../site.css?v=8e5de76">
+<link rel="stylesheet" href="../home.css?v=16be697">
 <script defer src="/home-motion.js?v=28c53cb4b1"></script>
 <script>/* the store that fits the phone comes first */(u=>{const c=document.documentElement.classList;if(/Android/i.test(u))c.add('is-android');else if(/iPhone|iPad/i.test(u))c.add('is-ios')})(navigator.userAgent)</script>
 <meta name="description" content="Publit plans your trip by bus, tram, metro and train across Europe and guides you until you get off. Free, open source, for iPhone, Apple Watch and Android. With a route planner in the browser.">
@@ -84,12 +84,12 @@
     <a class="news" href="../android/"><span class="nw-de">Android-Tester gesucht für den Play Store</span><span class="nw-en">Android testers wanted for Google Play</span></a>
     <!-- 1.3-Hinweis ausgeblendet, bis 1.3 im App Store ist: zum Einblenden "hidden" entfernen. -->
     <a class="news" hidden href="../features/#neu"><span class="nw-de">Neu in 1.3: Live-Fahrt in Kacheln, die ganze Stadt live, CarPlay</span><span class="nw-en">New in 1.3: live trip in tiles, the whole city live, CarPlay</span></a>
-    <h1 data-t="heroTitle">One app for local and long-⁠distance transport across Europe.</h1>
-    <p class="lead" data-t="heroLead">Publit plans your trip by bus, tram, metro and train across borders and guides you until you get off. Free, with no account and no ads.</p>
+    <h1 data-t-html="heroTitle">All of Europe.<br>One app.</h1>
+    <p class="lead" data-t="heroLead">Publit plans local and long-distance transport across borders in one route: tram, bus, metro and train, from your door until you get off. Free, with no account and no ads.</p>
     <form class="ask" action="/routenplaner/" method="get" aria-label="Route planner">
-      <label><span data-t="pbFrom">From</span><input name="from" type="text" autocomplete="off" enterkeyhint="next" required placeholder="Vienna Central Station" data-ph="pbFromPh"></label>
+      <label><span data-t="pbFrom">From</span><input name="from" type="text" autocomplete="off" enterkeyhint="next" required placeholder="e.g. Vienna" data-ph="pbFromPh"></label>
       <button class="ask-here" type="button" aria-label="My location" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22"/></svg></button>
-      <label><span data-t="pbTo">To</span><input name="to" type="text" autocomplete="off" enterkeyhint="search" required placeholder="Munich" data-ph="pbToPh"></label>
+      <label><span data-t="pbTo">To</span><input name="to" type="text" autocomplete="off" enterkeyhint="search" required placeholder="e.g. Venice" data-ph="pbToPh"></label>
       <button class="key key-main" type="submit" data-t="pbGo">Find connections</button>
       <p class="ask-note" role="status"></p>
     </form>
@@ -98,7 +98,8 @@
       <a class="key app-android" href="https://github.com/elija-7580/Publit/releases/tag/native-latest" data-t="androidDownload">Get the Android app (APK)</a>
     </div>
   </div>
-  <!-- The network (netz.js): tap two cities, the line draws itself and fills the form. Built in the browser; without JavaScript the form is enough. -->
+  <!-- The network (netz.js): tap two cities, the line draws itself and fills the form. It starts with the example the form names (Wien – Venedig).
+       Built in the browser; without JavaScript the form is enough. -->
   <div class="netz" role="group" aria-label="Network map: tap two cities"></div>
 </section>
 
@@ -310,7 +311,7 @@
 </main>
 
 <footer class="foot">
-  <script src="/account.js?v=4c321bb" defer></script>
+  <script src="/account.js?v=8e5de76" defer></script>
   <script src="/line.js?v=c2ff03b" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href=".././" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
@@ -386,9 +387,9 @@
   </div>
 </footer>
 
-<script src="../site.js?v=4c321bb" defer></script>
+<script src="../site.js?v=8e5de76" defer></script>
 <script src="/analytics-consent.js" defer></script>
-<script src="../netz.js?v=9803e91" defer></script>
+<script src="../netz.js?v=1e520ba" defer></script>
 <script src="../coverage.js?v=europe-20261210" defer></script>
 </body>
 </html>
