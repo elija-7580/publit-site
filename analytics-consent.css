@@ -12,7 +12,7 @@
   font-size: 13.5px;
   color: #141414;
   background: #fff;
-  border: 1px solid #ddd;
+  border: 1px solid var(--line-strong, rgba(17, 17, 17, .18));
   border-radius: 14px;
   box-shadow: 0 10px 30px #0002;
 }
@@ -66,7 +66,10 @@
   .pc-consent-settings button {
     color: #f4f4f2;
     background: #1b1b1b;
-    border-color: #444;
+  }
+
+  .pc-consent-panel {
+    border-color: var(--line-strong, rgba(255, 255, 255, .2));
   }
 
   .pc-consent-actions button {

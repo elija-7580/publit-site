@@ -14,6 +14,10 @@
   /* the logo in the header stands on the line: same stroke, its stem in the gutter where the line runs (line.js) */
   --mark:calc(var(--ln)*11); --gutter:min(var(--pad)*.55,var(--pad) - 14px,44px);
   --pad:max(24px,calc((100vw - 1160px)/2));
+  /* Floating layers (menu, suggestions): their own surface, hover and top edge. Nested corners: inner radius = outer radius - inset - border */
+  --float:var(--surface); --float-fill:var(--fill); --float-edge:0 0 transparent; --r-sheet:16px; --r-pop:12px;
+  --icon:1.8; --icon-bold:2.2; /* strokes of a 24-unit icon next to regular and next to bold text */
+  --fade:24px; --swap:.2s;
   --ease:cubic-bezier(.2,.7,.2,1); --spring:cubic-bezier(.3,1.7,.5,1);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   color:var(--ink); background:var(--ground);
@@ -21,7 +25,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{overflow-x:hidden;min-height:100vh}
+body{overflow-x:hidden;min-height:100vh;min-height:100dvh}
 /* iOS Safari mis-targets taps on the fixed header when body clips with overflow:hidden; clip does not create a scroll container */
 @supports (overflow:clip){body{overflow-x:visible}html{overflow-x:clip}}
 img{display:block;max-width:100%;height:auto}
@@ -190,7 +194,9 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 /* Light / dark switch for the screens */
 
 /* Icons */
-.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico,.tk-icon,.ask-here svg,.rp-here svg,.rp-sugg svg,.lm-search svg{stroke-width:var(--icon)}
+.mnav summary svg,.rp-swap svg,.rp-chip svg,.rp-line svg,.rp-step b svg,.lm-close svg{stroke-width:var(--icon-bold)}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .ico .y{fill:var(--dot);stroke:none}.ico .f{fill:currentColor;stroke:none}.ico .w{fill:var(--surface)}
 
 /* Live section */
@@ -332,8 +338,9 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .faq details{padding:18px 0;border-bottom:1px solid var(--line)}
 .faq summary{font-weight:650;font-size:17px;line-height:1.35;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--faint);font-weight:700;font-size:24px;line-height:1;flex:none}
-.faq details[open] summary::after{content:"–"}
+/* plus: two bars; the upright one shrinks away when the answer opens */
+.faq summary::after{content:"";flex:none;width:14px;height:24px;color:var(--faint);background:linear-gradient(currentColor,currentColor) 50%/14px 3px no-repeat,linear-gradient(currentColor,currentColor) 50%/3px 14px no-repeat;transition:background-size var(--swap) var(--ease)}
+.faq details[open] summary::after{background-size:14px 3px,3px 0}
 .faq details p{font-size:16px;margin-top:10px;max-width:44em}
 .faq-sec h2{max-width:14em}
 .crumbs{font-size:14px;color:var(--faint);margin-bottom:18px}
@@ -481,12 +488,13 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .mnav summary{list-style:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;cursor:pointer;border:1px solid var(--line-strong)}
 .mnav summary::-webkit-details-marker{display:none}
 .mnav[open] summary{position:relative;z-index:41;background:var(--surface)}
-.mnav summary .x{display:none}.mnav[open] summary .x{display:block}.mnav[open] summary .bars{display:none}
-.mnav-sheet{position:fixed;left:12px;right:12px;top:72px;z-index:40;display:grid;gap:0;padding:8px 8px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--line);
-  box-shadow:0 18px 40px rgba(0,0,0,.16);max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain}
-.mnav-sheet a{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:12px 14px;border-radius:10px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.mnav summary svg{grid-area:1/1;transition:opacity var(--swap) var(--ease),filter var(--swap) var(--ease),transform var(--swap) var(--ease)}
+.mnav:not([open]) summary .x,.mnav[open] summary .bars{opacity:0;filter:blur(4px);transform:scale(.6)}
+.mnav-sheet{position:fixed;left:12px;right:12px;top:72px;z-index:40;display:grid;gap:0;--inset:8px;padding:var(--inset) var(--inset) 10px;border-radius:var(--r-sheet);background:var(--float);border:1px solid var(--line);
+  box-shadow:inset var(--float-edge),0 18px 40px rgba(0,0,0,.16);max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain}
+.mnav-sheet a{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:12px 14px;border-radius:calc(var(--r-sheet) - var(--inset) - 1px);font-size:17px;font-weight:600;letter-spacing:-.01em}
 .mnav-sheet a::after{content:"›";color:var(--faint);font-size:20px;font-weight:400}
-.mnav-sheet a:active,.mnav-sheet a:hover{background:var(--fill)}
+.mnav-sheet a:active,.mnav-sheet a:hover{background:var(--float-fill)}
 .mnav-sheet a.mnav-cta{margin-top:8px;background:var(--ink);color:var(--ground);justify-content:center;gap:8px}
 .mnav-sheet a.mnav-cta::after{content:none}
 .mnav-sheet hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
@@ -534,10 +542,11 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 @keyframes rp-pulse{50%{opacity:.35}}
 .rp-swap{right:52px;top:50%;margin-top:-18px;z-index:3;background:var(--surface);border:1px solid var(--line-strong)}
 .rp-swap:hover{background:var(--surface);border-color:var(--ink)}
-.rp-sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;list-style:none;padding:6px;border-radius:12px;background:var(--surface);border:1px solid var(--line-strong);box-shadow:0 14px 34px rgba(0,0,0,.14);max-height:300px;overflow:auto}
+.rp-sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;list-style:none;--inset:6px;padding:var(--inset);border-radius:var(--r-pop);background:var(--float);border:1px solid var(--line-strong);box-shadow:inset var(--float-edge),0 14px 34px rgba(0,0,0,.14);max-height:300px;overflow:auto}
 .rp-sugg[hidden]{display:none}
-.rp-sugg li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;padding:10px;border-radius:8px;cursor:pointer}
-.rp-sugg li[aria-selected="true"],.rp-sugg li:hover{background:var(--fill)}
+.rp-sugg li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:center;padding:10px;border-radius:calc(var(--r-pop) - var(--inset) - 1px);cursor:pointer}
+.rp-sugg li[aria-selected="true"],.rp-sugg li:hover{background:var(--float-fill)}
+.rp-sugg li:is([aria-selected="true"],:hover) small{color:var(--soft)}
 .rp-sugg svg{width:20px;height:20px;color:var(--soft)}
 .rp-sugg b{display:block;font-size:15.5px;font-weight:600;line-height:1.25}
 .rp-sugg small{display:block;font-size:13px;color:var(--faint);line-height:1.3}
@@ -764,6 +773,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   .key,.key:active,.rp-route,.door,.amount,.stem i,.stem b,.big-p path,.big-p circle{transition:none!important;transform:none}
   .rp-skel,.rp-list>li,.rp-bar i,.rp-detail,.rp-pin,.rp-pin i{animation:none}
   #rp-map{transition:none}
+  .mnav summary svg,.faq summary::after{transition:none}
+  .mnav summary svg{transform:none!important;filter:none!important}
 }
 /* screenshot mode (?shot) */
 .shot *,.shot *::after{transition:none!important;animation:none!important}
@@ -772,7 +783,8 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 :root{color-scheme:light dark}
 @media (prefers-color-scheme:dark){
   :root{--ground:#111; --surface:#1a1a1c; --fill:#242426; --ink:#f2f2f0; --soft:#a8a8a4; --faint:#93938d;
-    --line:rgba(255,255,255,.1); --line-strong:rgba(255,255,255,.2); --band:#1c1c1e; --ok:#4cc26e; --warn:#ff7b72}
+    --line:rgba(255,255,255,.1); --line-strong:rgba(255,255,255,.2); --band:#1c1c1e; --ok:#4cc26e; --warn:#ff7b72;
+    --float:#252528; --float-fill:#313135; --float-edge:0 1px 0 rgba(255,255,255,.1)}
   :root{--sign-bg:#000;--sign-ink:#ffc531;--sign-soft:#d8d3c4;--key:#ffc531;--key-ink:#111;--field:#1b1b1c;--field-ink:#f2f2f0;--rail:#f2f2f0;--logo-dot:#ffc531}
   .foot-sign{border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
   .top{background:rgba(17,17,17,.86)}
@@ -796,10 +808,21 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   .covlegend span,.covnote{color:#8e8e93}
   .covtip{box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.07)}
   .phone{filter:drop-shadow(0 calc(var(--w)*.07) calc(var(--w)*.07) rgba(0,0,0,.6)) drop-shadow(0 calc(var(--w)*.015) calc(var(--w)*.02) rgba(0,0,0,.5))}
-  .mnav-sheet,.rp-sugg{box-shadow:0 18px 40px rgba(0,0,0,.6)}
+  .mnav-sheet,.rp-sugg{box-shadow:inset var(--float-edge),0 18px 40px rgba(0,0,0,.6)}
   .mnav[open]::before{background:rgba(0,0,0,.55)}
   .rp-chip{background:#f2f2f0;color:#111}
   .rp-chip.walk{background:var(--fill);color:var(--soft)}
+}
+/* ---------- Bars that scroll sideways fade out softly, only on a side with more content (browsers without scroll timelines keep the hard edge) ---------- */
+@property --fade-l{syntax:"<length>";inherits:false;initial-value:0px}
+@property --fade-r{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes fade-sides{0%{--fade-l:0px;--fade-r:var(--fade)}8%,92%{--fade-l:var(--fade);--fade-r:var(--fade)}100%{--fade-l:var(--fade);--fade-r:0px}}
+@supports (animation-timeline:scroll(self inline)){
+  /* !important: this one is a look, not a motion, so "reduce motion" (animation:none!important) must not switch it off */
+  :root :is(.trip,.places .chiprow,.cycle-tabs,.tbl-wrap,.ln-wrap){animation:fade-sides 1s linear both!important;animation-timeline:scroll(self inline)!important;
+    -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--fade-l),#000 calc(100% - var(--fade-r)),transparent)}
+  /* a mask would also cut off the focus ring */
+  :root :is(.trip,.places .chiprow,.cycle-tabs,.tbl-wrap,.ln-wrap):focus-visible{-webkit-mask-image:none;mask-image:none}
 }
 /* ---------- Touch: fingers need 44px, iOS zooms into fields below 16px ---------- */
 a,button,summary,label,input,select{-webkit-tap-highlight-color:transparent}
