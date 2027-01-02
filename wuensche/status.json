@@ -741,6 +741,7 @@
     ]
   },
   "80": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/498"
     ]
@@ -764,11 +765,13 @@
     ]
   },
   "84": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/509"
     ]
   },
   "85": {
+    "status": "doing",
     "issues": [
       "https://github.com/elija-7580/publit/issues/510"
     ]
