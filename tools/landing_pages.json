@@ -1802,8 +1802,8 @@
           {
             "t": "Mit Öffis zum Flughafen",
             "x": "Wie lange es vom Hauptbahnhof zum Flughafen dauert, in Wien, Graz, Salzburg, Innsbruck, München, Prag, Bratislava und Budapest.",
-            "t_en": "To the airport by public transport",
-            "x_en": "How long it takes from the main station to the airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.",
+            "t_en": "European airport transfers by train and bus",
+            "x_en": "Find your airport by name or IATA code, check where to change and plan the trip into town or back to the terminal.",
             "href": "../oeffis-zum-flughafen/"
           },
           {
@@ -2184,81 +2184,81 @@
     "slug": "oeffis-zum-flughafen",
     "en_slug": "airport-by-public-transport",
     "crumb": "Mit Öffis zum Flughafen",
-    "crumb_en": "To the airport by public transport",
+    "crumb_en": "European airport transfers by train and bus",
     "title": "Mit Öffis zum Flughafen: Wien, Prag, Budapest, München & Co. | Publit",
-    "title_en": "To the airport by public transport: Vienna, Prague, Budapest, Munich and more | Publit",
+    "title_en": "Airport to city by public transport in Europe | Publit",
     "description": "Vom Hauptbahnhof zum Flughafen mit Öffis: Fahrzeit, Umstiege und Linien für Wien, Graz, Salzburg, Innsbruck, München, Prag, Bratislava und Budapest, laut Fahrplan.",
-    "description_en": "From the main station to the airport by public transport: travel time, changes and lines for Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.",
+    "description_en": "Find trains, buses and metro connections from European airports to the city. Search by airport code, check transfer stops and plan your return trip.",
     "kicker": "Ratgeber",
     "kicker_en": "Guides",
     "h1": "Mit Öffis zum Flughafen.",
-    "h1_en": "To the airport by public transport.",
+    "h1_en": "From the airport to the city by public transport",
     "lead": "Wie lange dauert es vom Hauptbahnhof zum Flughafen, und mit welcher Linie? Die beste Verbindung laut Fahrplan für Dienstag, 15.12.2026, morgens ab 8 Uhr. Für deine Abfahrt rechnet der Routenplaner live.",
-    "lead_en": "How long does it take from the main station to the airport, and on which line? The best connection in the timetable for Tuesday, 15 December 2026, from 8 am. For your own departure, the route planner works it out live.",
+    "lead_en": "Enter the three-letter code on your boarding pass. Choose a station near your hotel or your onward train, then check the return journey for your flight date.",
     "sections": [
       {
         "h": "Vom Hauptbahnhof zum Flughafen",
-        "h_en": "From the main station to the airport",
+        "h_en": "Eight airports and where to change",
         "cards": [
           {
             "t": "Wien: 14 Min.",
             "x": "Wien Hauptbahnhof → Flughafen Wien, direkt, mit IC 541.",
-            "t_en": "Vienna: 14 min",
-            "x_en": "Wien Hauptbahnhof → Vienna Airport, direct, with IC 541.",
-            "href": "../oeffis/oesterreich/wien/"
+            "t_en": "Vienna (VIE)",
+            "x_en": "Take a Railjet, Intercity or REX7 to Wien Hauptbahnhof for U1. During the main line closure the S7 serves St. Marx. For Wien Mitte, check the CAT replacement bus.",
+            "href": "../flughaefen/vienna/"
           },
           {
             "t": "Graz: 38 Min.",
             "x": "Graz Hbf → Flughafen Graz, 1 Umstieg, mit S1, 671.",
-            "t_en": "Graz: 38 min",
-            "x_en": "Graz Hbf → Graz Airport, 1 change, with S1, 671.",
-            "href": "../oeffis/oesterreich/graz/"
+            "t_en": "Graz (GRZ)",
+            "x_en": "For Graz Hauptbahnhof, look for a regional train. Bus 630 serves Puntigam and Zentralfriedhof.",
+            "href": "../flughaefen/graz/"
           },
           {
             "t": "Salzburg: 27 Min.",
             "x": "Salzburg Hbf → Flughafen Salzburg, direkt, mit 2.",
-            "t_en": "Salzburg: 27 min",
-            "x_en": "Salzburg Hbf → Salzburg Airport, direct, with 2.",
-            "href": "../oeffis/oesterreich/salzburg/"
+            "t_en": "Salzburg (SZG)",
+            "x_en": "Take bus 2 for the main station or check bus 10 for the city centre.",
+            "href": "../flughaefen/salzburg/"
           },
           {
             "t": "Innsbruck: 17 Min.",
             "x": "Innsbruck Hbf → Flughafen Innsbruck, direkt, mit F.",
-            "t_en": "Innsbruck: 17 min",
-            "x_en": "Innsbruck Hbf → Innsbruck Airport, direct, with F.",
-            "href": "../oeffis/oesterreich/innsbruck/"
+            "t_en": "Innsbruck (INN)",
+            "x_en": "Bus F serves Innsbruck Hauptbahnhof. Check the operating dates before relying on the seasonal FX express.",
+            "href": "../flughaefen/innsbruck/"
           },
           {
             "t": "München: 49 Min.",
             "x": "München Hbf → Flughafen München, direkt, mit S8.",
-            "t_en": "Munich: 49 min",
-            "x_en": "München Hbf → Munich Airport, direct, with S8.",
-            "href": "../oeffis/deutschland/muenchen/"
+            "t_en": "Munich (MUC)",
+            "x_en": "Both S1 and S8 serve München Hauptbahnhof. For a train from Freising, check bus 635 instead.",
+            "href": "../flughaefen/munich/"
           },
           {
             "t": "Prag: 34 Min.",
             "x": "Praha hl.n. → Flughafen Prag, direkt, mit AE.",
-            "t_en": "Prague: 34 min",
-            "x_en": "Praha hl.n. → Prague Airport, direct, with AE.",
-            "href": "../oeffis/tschechien/prag/"
+            "t_en": "Prague (PRG)",
+            "x_en": "For Praha hlavní nádraží check the AE bus. For metro A take 59 to Nádraží Veleslavín. For metro B take 100 to Zličín.",
+            "href": "../flughaefen/prague/"
           },
           {
             "t": "Bratislava: 24 Min.",
             "x": "Bratislava hl st → Flughafen Bratislava, direkt, mit 61.",
-            "t_en": "Bratislava: 24 min",
-            "x_en": "Bratislava hl st → Bratislava Airport, direct, with 61.",
-            "href": "../oeffis/slowakei/bratislava/"
+            "t_en": "Bratislava (BTS)",
+            "x_en": "For the main railway station, take bus 61 to Hlavná stanica.",
+            "href": "../flughaefen/bratislava/"
           },
           {
             "t": "Budapest: 42 Min.",
             "x": "Budapest-Keleti → Flughafen Budapest, 1 Umstieg, mit M4, 100E.",
-            "t_en": "Budapest: 42 min",
-            "x_en": "Budapest-Keleti → Budapest Airport, 1 change, with M4, 100E.",
-            "href": "../oeffis/ungarn/budapest/"
+            "t_en": "Budapest (BUD)",
+            "x_en": "Take the 100E Airport Express for Deák Ferenc tér or change from the 200E to the metro at Kőbánya-Kispest.",
+            "href": "../flughaefen/budapest/"
           }
         ],
         "note": "Quelle: offene Fahrplandaten über Transitous. Fahrzeit inklusive Fußwegen; bei mehreren Möglichkeiten zählt die schnellste mit wenig Umstiegen.",
-        "note_en": "Source: open timetable data via Transitous. Travel time includes walking; where there are several options, the fastest one with few changes counts."
+        "note_en": "Follow each link for airport services, operator information and both directions. Check departures for your date, especially for early flights."
       },
       {
         "h": "Tipps für die Fahrt",
@@ -2290,8 +2290,8 @@
       {
         "q": "Wie komme ich in Wien mit Öffis zum Flughafen?",
         "a": "Vom Wien Hauptbahnhof dauerte die beste Verbindung laut Fahrplan 14 Min. (direkt, mit IC 541). Ab anderen Orten zeigt der Routenplaner die schnellste Verbindung.",
-        "q_en": "How do I get to Vienna Airport by public transport?",
-        "a_en": "From Wien Hauptbahnhof the best connection in the timetable took 14 min (direct, with IC 541). From elsewhere, the route planner shows the fastest connection."
+        "q_en": "How do I get from Vienna Airport to the city?",
+        "a_en": "For Wien Hauptbahnhof, take a Railjet, Intercity or REX7. For Wien Mitte, check the CAT replacement bus. During the main line closure the S7 runs to St. Marx instead of Wien Mitte."
       },
       {
         "q": "Fliegt Publit auch?",

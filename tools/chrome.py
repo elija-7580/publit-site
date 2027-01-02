@@ -93,7 +93,7 @@ def english_links(text):
 
 
 NAV = [("features/", "navFeat", "Funktionen"), ("routenplaner/", "navRoute", "Routenplaner"),
-       ("entdecken/", "navExplore", "Entdecken")]
+       ("entdecken/", "navExplore", "Entdecken"), ("wuensche/", "navWishes", "Wünsche")]
 
 
 def header(prefix, current=""):
@@ -121,7 +121,6 @@ def header(prefix, current=""):
         <a href="{prefix}partner/" data-t="navBiz">Für Unternehmen</a>
         <a href="{prefix}abdeckung/" data-t="navCov">Abdeckung</a>
         <hr>
-        <a class="mnav-small" href="{prefix}wuensche/" data-t="navWishes">Wünsche</a>
         <a class="mnav-small" href="{prefix}staedte/" data-t="navCities">Für Städte</a>
         <a class="mnav-small" href="{prefix}presse/" data-t="navPress">Presse</a>
         <a class="mnav-small" href="{prefix}ueber/" data-t="navAbout">Über Publit</a>

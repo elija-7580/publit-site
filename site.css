@@ -701,13 +701,6 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
   section{padding:72px var(--pad)}
   .top{height:58px}
   html{scroll-padding-top:74px}
-  .top nav{gap:8px}
-  .top nav>a:not(.nav-cta){display:none}
-  .top nav .nav-cta{height:36px;padding:0 13px;font-size:14px}
-  .mnav{display:block}
-  .mnav[open]::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:39}
-  .mnav-sheet{top:66px}
-  .top nav .mnav-sheet a{display:flex}
   .hero{grid-template-columns:1fr;padding-top:92px;padding-bottom:64px;gap:44px}
   .hero-text{padding-top:0}
   .hero-phones{height:520px;margin-bottom:60px}.hero-phones .phone{--w:254px}
@@ -842,22 +835,50 @@ button,summary,.key,.link{touch-action:manipulation}
   .hero-phones{height:300px;margin-bottom:52px}.hero-phones .phone{--w:150px}
   .hero h1{font-size:clamp(28px,5vw,40px)}
 }
-/* Tickets link in the header: "My tickets · 2" once tickets.publit.eu reports a signed-in passenger */
+@media (max-width:1100px){
+  .top nav{gap:8px}
+  .top nav>a:not(.nav-cta){display:none}
+  .top nav .nav-cta{height:36px;padding:0 13px;font-size:14px}
+  .mnav{display:block}
+  .mnav[open]::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:39}
+  .mnav-sheet{top:66px}
+  .top nav .mnav-sheet a{display:flex}
+}
+/* Ticket count from the account bridge. */
 .top nav>a.nav-tickets{display:inline-flex;align-items:center;gap:5px}
-.top nav>a.nav-tickets.has{color:var(--ink);font-weight:600}
+.top nav>a.nav-tickets.has{color:var(--ink)}
 .tk-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--dot);color:#1a1400;font-size:12px;font-weight:700;margin-left:4px}
 .tk-count[hidden]{display:none}
 .top nav>a.nav-tickets .tk-icon{display:none;flex:none}
-@media (max-width:900px){.top nav>a.nav-tickets.has{display:inline-flex;font-size:14px}.top nav>a.nav-tickets.has .tk-label{display:none}}
+
 .top nav>a{white-space:nowrap}
-/* signed in at tickets.publit.eu: the initial in a circle and the first name instead of the person icon */
-.tk-avatar{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--dot);color:#1a1400;font-size:11px;font-weight:700;font-style:normal;line-height:1;flex:none}
-.mnav-sheet .tk-avatar{margin-right:8px;vertical-align:middle}
-a[data-tickets].in .tk-icon{display:none!important}
-@media (max-width:1100px){.top nav{gap:18px}.top nav>a.nav-tickets .tk-label{display:none}.top nav>a.nav-tickets .tk-icon{display:block}}
+/* Keep the account control in place while the ticket bridge responds. */
+.top nav>a.nav-tickets{position:relative}
+.top nav>a.nav-tickets.in{text-decoration:underline;text-underline-offset:4px}
+.top nav>a.nav-tickets .tk-count{position:absolute;left:100%;top:-9px;margin:0;font-size:10px;min-width:16px;height:16px;padding:0 3px}
+@media (max-width:1150px){
+  .top nav{gap:14px}
+  .top nav>a.nav-tickets{width:26px;justify-content:center}
+  .top nav>a.nav-tickets .tk-label{display:none}
+  .top nav>a.nav-tickets .tk-icon{display:block}
+  .top nav>a.nav-tickets .tk-count{left:16px}
+}
+@media (max-width:1100px){
+  .top nav{gap:8px}
+  .top nav>a.nav-tickets{display:inline-flex;height:40px}
+  .top nav>a[data-t="navWishes"]{display:inline-flex;align-items:center;min-height:40px;font-size:14px}
+}
+@media (max-width:660px){.top nav:has(a[data-t="navWishes"])>.nav-cta{display:none}}
+@media (max-width:410px){
+  .top nav:has(a[data-t="navWishes"])>a.nav-tickets{display:none}
+  .top:has(a[data-t="navWishes"]){padding-inline:14px;gap:4px}
+  .top nav:has(a[data-t="navWishes"]){gap:5px}
+}
+@media (max-width:365px){.top nav>a[data-t="navWishes"]{font-size:12px}.top:has(a[data-t="navWishes"]) .brand span{display:none}}
 
 /* Narrow phones: the app key lives in the menu sheet, so the menu key always fits */
-@media (max-width:420px){.top nav>.nav-cta{display:none}.top{gap:10px}h1,h2{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:15 6 5}}
+@media (max-width:520px){.top nav>.nav-cta{display:none}.top{gap:10px}}
+@media (max-width:420px){h1,h2{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:15 6 5}}
 
 /* plain lists stand clear of the line in the gutter */
 .rp-info>ul:not([class]){padding-left:20px;display:grid;gap:8px;margin-top:14px;font-size:16.5px;line-height:1.5}.rp-info>ul:not([class]) li::marker{color:currentColor}
@@ -880,3 +901,16 @@ a[data-tickets].in .tk-icon{display:none!important}
 .directory-search{display:block;width:min(100%,36rem);background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:9px;padding:12px 14px;margin:9px 0 12px;font:inherit}
 .directory-group{margin:12px 0;border-bottom:1px solid var(--line);padding-bottom:8px}
 .directory-group[hidden],.directory-group [hidden]{display:none!important}
+
+/* Search across the airport guide and the wider scheduled airport directory. */
+.airport-picker{margin-top:42px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}
+.airport-picker h2{font-size:clamp(25px,3vw,36px)}
+.airport-picker p,.airport-picker small{display:block;color:var(--soft);line-height:1.5;margin-top:8px;max-width:76ch}
+.airport-picker label{display:block;margin:20px 0 6px;font-weight:650}
+.airport-picker input{width:100%;padding:14px;font:inherit;font-size:16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--ground);color:var(--ink)}
+.airport-picker article{border-top:1px solid var(--line);padding:16px 0}
+.airport-picker article div{display:flex;flex-wrap:wrap;gap:4px 22px}
+.airport-picker a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
+.airport-picker article a{padding:10px 0;font-weight:600}
+.airport-picker [hidden]{display:none}
+.airport-picker [role=status]{margin:12px 0;font-size:14px}

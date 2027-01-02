@@ -489,7 +489,7 @@ The website is in German by default. The English home page is https://publit.eu/
 - [Zurich (ZRH) airport transport](https://publit.eu/airports/zurich/): SBB / S-Bahn → Zürich HB; Glattalbahn → Zürich. Official sources: https://www.zuerich.com/en/inform-plan/getting-there-and-mobility-on-location/travel-to-zurich/zurich-airport-to-city-center, https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/train-tram-and-bus, https://www.flughafen-zuerich.ch/de/passagiere/praktisches/parking-und-transport/zug-tram-und-bus. Checked 2026-12-29; not a live timetable.
 - [Geneva (GVA) airport transport](https://publit.eu/airports/geneva/): SBB → Genève-Cornavin; TPG → Genève. Official sources: https://www.gva.ch/en/passengers/access-and-transport/trains/train-access, https://www.gva.ch/en/passengers/access-and-transport/buses-coaches-and-shuttles/geneva-public-transport. Checked 2026-12-29; not a live timetable.
 - [Basel-Mulhouse EuroAirport (BSL) airport transport](https://publit.eu/airports/basel-mulhouse/): 50 (Swiss sector) → Basel SBB; 11 (French sector) → Saint-Louis SNCF. Official sources: https://www.euroairport.com/en/transport, https://www.basel.com/en/visit-basel/plan-your-trip/aeroplane. Checked 2026-12-29; not a live timetable.
-- [Vienna (VIE) airport transport](https://publit.eu/airports/vienna/): S7 → Wien Mitte; Railjet → Wien Hauptbahnhof; Vienna Airport Bus → Wien; CAT replacement coach → Wien Mitte. Official sources: https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway, https://www.cityairporttrain.com/en/home-bus/, https://viennaairport.com/en/passengers/arrival__parking/bus_connections. Checked 2026-12-29; not a live timetable.
+- [Vienna (VIE) airport transport](https://publit.eu/airports/vienna/): S7 → Wien St. Marx; Railjet / Intercity / REX7 → Wien Hauptbahnhof; Vienna Airport Bus → Wien; CAT replacement coach → Wien Mitte. Official sources: https://www.oebb.at/en/reiseplanung-services/oebb-zugverbindungen/anreise-zum-flughafen-wien, https://www.cityairporttrain.com/en/home-bus/, https://viennaairport.com/en/passengers/arrival__parking/bus_connections. Checked 2027-01-02; not a live timetable.
 - [Salzburg (SZG) airport transport](https://publit.eu/airports/salzburg/): 2 → Salzburg Hauptbahnhof; 10 → Salzburg centre. Official sources: https://www.salzburg-airport.com/en/flights-arrival/arrival-to-the-airport/public-transportation, https://www.salzburg-airport.com/fluege-anreise/anreise/oeffentliche-verkehrsmittel. Checked 2026-12-29; not a live timetable.
 - [Innsbruck (INN) airport transport](https://publit.eu/airports/innsbruck/): F → Innsbruck Hauptbahnhof; FX Airport Express (seasonal Sundays) → Innsbruck centre. Official sources: https://www.ivb.at/en/passenger/mobility/airport-express/, https://www.innsbruck-airport.com/en/passengers-visitors/arrival-parking/public-transport/. Checked 2026-12-29; not a live timetable.
 - [Graz (GRZ) airport transport](https://publit.eu/airports/graz/): Regional train → Graz Hauptbahnhof; 630 → Puntigam / Zentralfriedhof. Official sources: https://graz-airport.at/en/passengers/at-the-airport/to-and-from/, https://www.verbundlinie.at/en/service-network/service/arriving-in-graz. Checked 2026-12-29; not a live timetable.
@@ -974,7 +974,7 @@ For a trip after midnight, select the new calendar date. These examples cover se
 ## Guides
 - Timetable change December 2026: What the new timetable changes in Austria and what it means for your trips.
 - Plan an Interrail route: How to plan an Interrail trip with Publit: find routes, check reservations, replan on the way.
-- To the airport by public transport: How long it takes from the main station to the airport in Vienna, Graz, Salzburg, Innsbruck, Munich, Prague, Bratislava and Budapest.
+- European airport transfers by train and bus: Find your airport by name or IATA code, check where to change and plan the trip into town or back to the terminal.
 - Skiing by public transport: Travel times from Vienna, Munich and Innsbruck to seven ski resorts with a station.
 - Night trains from Vienna: Which night trains leave Wien Hauptbahnhof on one evening, from Hamburg to Rome.
 - Croatia without a car: By bus and train to Zagreb and the coast: direct departures, travel times and tips for the islands.
@@ -1053,20 +1053,20 @@ Not reliably for every train. Check reservation requirements in the Interrail ap
 ### Is the Interrail pass valid on city buses and trams?
 Usually not. For city transport you normally need a separate ticket from the local operator.
 
-# To the airport by public transport. (https://publit.eu/en/airport-by-public-transport/)
+# From the airport to the city by public transport (https://publit.eu/en/airport-by-public-transport/)
 
-How long does it take from the main station to the airport, and on which line? The best connection in the timetable for Tuesday, 15 December 2026, from 8 am. For your own departure, the route planner works it out live.
+Enter the three-letter code on your boarding pass. Choose a station near your hotel or your onward train, then check the return journey for your flight date.
 
-## From the main station to the airport
-- Vienna: 14 min: Wien Hauptbahnhof → Vienna Airport, direct, with IC 541.
-- Graz: 38 min: Graz Hbf → Graz Airport, 1 change, with S1, 671.
-- Salzburg: 27 min: Salzburg Hbf → Salzburg Airport, direct, with 2.
-- Innsbruck: 17 min: Innsbruck Hbf → Innsbruck Airport, direct, with F.
-- Munich: 49 min: München Hbf → Munich Airport, direct, with S8.
-- Prague: 34 min: Praha hl.n. → Prague Airport, direct, with AE.
-- Bratislava: 24 min: Bratislava hl st → Bratislava Airport, direct, with 61.
-- Budapest: 42 min: Budapest-Keleti → Budapest Airport, 1 change, with M4, 100E.
-Source: open timetable data via Transitous. Travel time includes walking; where there are several options, the fastest one with few changes counts.
+## Eight airports and where to change
+- Vienna (VIE): Take a Railjet, Intercity or REX7 to Wien Hauptbahnhof for U1. During the main line closure the S7 serves St. Marx. For Wien Mitte, check the CAT replacement bus.
+- Graz (GRZ): For Graz Hauptbahnhof, look for a regional train. Bus 630 serves Puntigam and Zentralfriedhof.
+- Salzburg (SZG): Take bus 2 for the main station or check bus 10 for the city centre.
+- Innsbruck (INN): Bus F serves Innsbruck Hauptbahnhof. Check the operating dates before relying on the seasonal FX express.
+- Munich (MUC): Both S1 and S8 serve München Hauptbahnhof. For a train from Freising, check bus 635 instead.
+- Prague (PRG): For Praha hlavní nádraží check the AE bus. For metro A take 59 to Nádraží Veleslavín. For metro B take 100 to Zličín.
+- Bratislava (BTS): For the main railway station, take bus 61 to Hlavná stanica.
+- Budapest (BUD): Take the 100E Airport Express for Deák Ferenc tér or change from the 200E to the metro at Kőbánya-Kispest.
+Follow each link for airport services, operator information and both directions. Check departures for your date, especially for early flights.
 
 ## Tips for the ride
 - Sort out the ticket first: Airport trains and buses often have their own fares or zones. Check the ticket with the operator before you board.
@@ -1074,8 +1074,8 @@ Source: open timetable data via Transitous. Travel time includes walking; where 
 - Door to door: Enter your address instead of the main station and Publit plans the whole way to the terminal.
 
 ## Frequently asked questions
-### How do I get to Vienna Airport by public transport?
-From Wien Hauptbahnhof the best connection in the timetable took 14 min (direct, with IC 541). From elsewhere, the route planner shows the fastest connection.
+### How do I get from Vienna Airport to the city?
+For Wien Hauptbahnhof, take a Railjet, Intercity or REX7. For Wien Mitte, check the CAT replacement bus. During the main line closure the S7 runs to St. Marx instead of Wien Mitte.
 
 ### Does Publit plan flights?
 No. Publit plans buses, trains and ferries, not flights. It gets you to the airport and onwards from it.

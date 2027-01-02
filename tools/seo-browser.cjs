@@ -10,7 +10,7 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
     try {
       const page = await browser.newPage({viewport: { width: 390, height: 844 }});
       const errors = [];
-      page.on('pageerror', error => errors.push(String(error)));
+      page.on('pageerror', error => errors.push(page.url() + ': ' + String(error)));
       // The SEO checks must not depend on Transitous or analytics availability.
       await page.route('**/*', route => route.request().url().startsWith(base + '/') ? route.continue() : route.abort());
       for (const [path, lang] of [['/zh-hant/', 'zh-Hant'], ['/zh-hans/', 'zh-Hans'], ['/zh-hant/hallstatt/', 'zh-Hant'], ['/travel/kotor/', 'en'], ['/ja/', 'ja'], ['/hr/', 'hr']]) {
@@ -29,6 +29,70 @@ const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
           assert.equal(await page.locator('label[for=rp-from]').textContent(), lang === 'zh-Hant' ? '出發地' : '出发地');
         }
       }
+      // The guide and the directory use the same search and planner contract.
+      for (const entry of ['/en/airport-by-public-transport/', '/airports/']) {
+        await page.goto(base + entry);
+        const input = page.locator('#airport-query');
+        const result = page.locator('#airport-results article').first();
+        const consent = page.locator('#publit-analytics-consent button').last();
+        if (await consent.isVisible()) await consent.click();
+        await input.fill('vie');
+        assert.match(await result.locator('h3').innerText(), /^VIE ·/);
+        const links = result.locator('a');
+        const from = await links.nth(0).getAttribute('href');
+        const to = await links.nth(1).getAttribute('href');
+        assert.equal(decodeURIComponent(from), '/routenplaner/#q=Flughafen Wien to Wien Hauptbahnhof');
+        assert.equal(decodeURIComponent(to), '/routenplaner/#q=Wien Hauptbahnhof to Flughafen Wien');
+        assert.equal(await links.nth(2).getAttribute('href'), '/airports/vienna/');
+        await input.fill('JTR');
+        assert.match(await result.locator('h3').innerText(), /^JTR ·/);
+        assert.equal(await links.count(), 2);
+        await input.fill('LEU');
+        assert.match(decodeURIComponent(await links.first().getAttribute('href')), /Pirineus la Seu .* to La Seu/);
+        await input.fill('not-an-airport-12345');
+        assert.equal(await page.locator('#airport-results article').count(), 0);
+        await input.fill('ZURICH');
+        assert.match(await result.locator('h3').innerText(), /ZRH/);
+        await input.fill('VIE');
+        await links.nth(entry === '/airports/' ? 1 : 0).click();
+        await page.waitForURL('**/routenplaner/#q=*');
+        const pair = ['Flughafen Wien', 'Wien Hauptbahnhof'];
+        if (entry === '/airports/') pair.reverse();
+        assert.equal(await page.locator('#rp-from').inputValue(), pair[0]);
+        assert.equal(await page.locator('#rp-to').inputValue(), pair[1]);
+      }
+      // account.js only activates on the production origin. Serve local files
+      // there, with synthetic bridge events and no real session or network.
+      await page.route('https://publit.eu/**', async route => {
+        const url = new URL(route.request().url());
+        const response = await page.request.get(base + url.pathname + url.search);
+        await route.fulfill({response});
+      });
+      await page.goto('https://publit.eu/en/');
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [320,390,901,1280]) {
+        await page.setViewportSize({width,height:844});
+        await page.waitForFunction(w => innerWidth === w, width);
+        const wishes = page.locator('.top nav > a[data-t="navWishes"]');
+        assert(await wishes.isVisible());
+        assert.equal(new URL(await wishes.getAttribute('href'),page.url()).pathname, '/wuensche/');
+        assert(await page.locator('.top nav').evaluate(nav => nav.getBoundingClientRect().right <= innerWidth));
+      }
+      const account = page.locator('.nav-tickets');
+      const label = account.locator('.tk-label');
+      const x = await label.evaluate(el => el.getBoundingClientRect().left);
+      for (const signedIn of [false, true, false]) {
+        await page.evaluate(state => window.dispatchEvent(new MessageEvent('message', {
+          origin: 'https://tickets.publit.eu',
+          data: {type: 'publit-tickets', signedIn: state, name: 'Test', tickets: state ? 2 : 0}
+        })), signedIn);
+        assert.equal(await label.textContent(), 'Account');
+        assert.equal(await label.evaluate(el => el.getBoundingClientRect().left), x);
+        assert.equal(await account.getAttribute('href'), 'https://tickets.publit.eu/#/' + (signedIn ? 'konto' : 'anmelden'));
+        assert.equal(await account.locator('.tk-count').isVisible(), signedIn);
+      }
+      await page.goto('about:blank');
+      await page.unroute('https://publit.eu/**');
       // Every language is reachable from a native menu at phone and desktop widths.
       for (const width of [390, 1280]) {
         await page.setViewportSize({width, height: 844});

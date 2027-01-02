@@ -11,6 +11,7 @@ from pathlib import Path
 from collections import defaultdict
 from html import escape
 from urllib.parse import urlparse
+from airport_finder import finder
 import tourism
 import travel_content as tc
 
@@ -80,6 +81,8 @@ def hub(l,rows):
         cards="".join(route_card(f'{name(a,l)} ({a["iata"]})', " · ".join(o["name"] for o in a["options"]),"/"+path(l,a)) for a in sorted(group,key=lambda a:name(a,l)))
         blocks.append(f'<section class="rp-info"><h2>{e(c)}</h2><div class="rp-routes">{cards}</div></section>')
     body=f'<div class="rp-info"><h2>{e(t["search"])}</h2><p>{len(rows)} · IATA</p></div>'+"".join(blocks)
+    if l=="en":
+        body = finder() + '<p class="rp-note"><a href="/en/airport-by-public-transport/">How to choose a train, metro or bus into town →</a></p>' + "".join(blocks)
     return shell(l,path(l),t["hub"]+" | Publit",t["desc"],t["hub"],t["intro"],body,alts())
 
 def page(l,a,rows,checked,line_data):
@@ -117,6 +120,10 @@ def page(l,a,rows,checked,line_data):
     body+=f'<section class="rp-info"><a class="key" href="/{PATHS[l]}">{e(t["hub"])}</a></section>'
     # A direct, answerable summary, with the same operator facts visible on the page.
     answer=" · ".join(f'{o["name"]} → {o["destination"]}' for o in a["options"])+". "+t["lead"]
+    if l == "en" and a["iata"] == "VIE":
+        answer = ("For Wien Hauptbahnhof (U1), take a Railjet, Intercity or REX7 from the airport station below the terminal. "
+                  "During the main line closure until the end of October 2027, the S7 serves St. Marx instead of Wien Mitte. "
+                  "For Wien Mitte, look for the CAT replacement bus outside Terminal 3. Check service changes before you leave.")
     result=shell(l,path(l,a),title+" | Publit",desc,title,answer,body,alts(a))
     url=BASE+path(l,a)
     def enrich(match):
@@ -152,6 +159,7 @@ def main():
             if check: stale.append(p)
             else: f.parent.mkdir(parents=True,exist_ok=True);f.write_text(s)
     dates={path(l,a):a.get("checked",checked) for a in rows for l in LANGS}
+    dates[PATHS["en"]] = "2027-01-02"
     sm="\n".join(f'  <url><loc>{BASE}{p}</loc><lastmod>{dates.get(p,checked)}</lastmod><priority>{"0.8" if p in PATHS.values() else "0.7"}</priority></url>' for p in files)
     if not marked_file(ROOT/"sitemap.xml","  <!-- airports:start -->","  <!-- airports:end -->",sm,"</urlset>",check): stale.append("sitemap.xml")
     ll="\n".join(["## Public transport to European airports",f"- [All airport guides]({BASE}{PATHS['en']}): public transport to {len(rows)} airports.",*[f'- [{name(a,"en")} ({a["iata"]}) airport transport]({BASE}{path("en",a)}): '+"; ".join(o["name"]+" → "+o["destination"] for o in a["options"])+". Official sources: "+", ".join(a["sources"])+". Checked "+a.get("checked",checked)+"; not a live timetable." for a in rows]])

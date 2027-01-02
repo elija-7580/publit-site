@@ -1264,6 +1264,7 @@
     },
     {
       "iata": "VIE",
+      "checked": "2027-01-02",
       "country": "at",
       "slug": "vienna",
       "names": {
@@ -1278,11 +1279,11 @@
         {
           "mode": "rail",
           "name": "S7",
-          "destination": "Wien Mitte"
+          "destination": "Wien St. Marx"
         },
         {
           "mode": "rail",
-          "name": "Railjet",
+          "name": "Railjet / Intercity / REX7",
           "destination": "Wien Hauptbahnhof"
         },
         {
@@ -1297,7 +1298,7 @@
         }
       ],
       "sources": [
-        "https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway",
+        "https://www.oebb.at/en/reiseplanung-services/oebb-zugverbindungen/anreise-zum-flughafen-wien",
         "https://www.cityairporttrain.com/en/home-bus/",
         "https://viennaairport.com/en/passengers/arrival__parking/bus_connections"
       ]

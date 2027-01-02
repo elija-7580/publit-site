@@ -76,6 +76,8 @@ def chrome_bits(lang, alts):
     airport_path = {"de":"flughaefen/","zh-Hant":"zh-hant/airports/","zh-Hans":"zh-hans/airports/"}.get(lang,"airports/")
     air_label = {"en":"Airports","de":"Flughäfen","zh-Hant":"機場交通","zh-Hans":"机场交通","ja":"空港交通（英語）","ko":"공항 교통 (영어)","fr":"Aéroports (anglais)","es":"Aeropuertos (inglés)","it":"Aeroporti (inglese)","pt-BR":"Aeroportos (inglês)"}[lang]
     nav += f'<a href="/{airport_path}">{esc(air_label)}</a>'
+    if lang in ("en", "de"):
+        nav += '<a href="/wuensche/">' + ("Wishes" if lang == "en" else "Wünsche") + "</a>"
     language = chrome.language_selector(alternates=alts,label=esc(l[4]),current=lang)
     discover = "/entdecken/" if lang=="de" else "/discover/"
     explore_label = {"en":"Explore","de":"Entdecken","zh-Hant":"瀏覽其他頁面（英文）","zh-Hans":"浏览其他页面（英文）","ja":"サイト一覧（英語）","ko":"전체 페이지 (영어)","fr":"Toutes les pages (anglais)","es":"Todas las páginas (inglés)","it":"Tutte le pagine (inglese)","pt-BR":"Todas as páginas (inglês)"}[lang]

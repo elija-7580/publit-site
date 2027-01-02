@@ -40,11 +40,18 @@ def path_to_url(path):
 
 
 def changed_urls(rev_range, known):
+    # Ignore shared asset revisions and generated header links. --numstat
+    # (unlike --name-only) evaluates -I and retains pages with other edits.
+    chrome = (r'^ *<(link rel="stylesheet".*site\.css\?v=|'
+              r'script .*src="[^"]*(site|account)\.js\?v=|'
+              r'(nav>|details class="mnav").*href="/(airports|flughaefen)/"|'
+              r'a .*data-t="navWishes")')
     out = subprocess.run(
-        ["git", "diff", "--name-only", "--diff-filter=AMR", rev_range],
+        ["git", "diff", "--numstat", "--no-renames", "--diff-filter=AM",
+         "-I", chrome, rev_range, "--", "*index.html"],
         cwd=ROOT, check=True, capture_output=True, text=True,
-    ).stdout.split()
-    urls = {path_to_url(p) for p in out}
+    ).stdout.splitlines()
+    urls = {path_to_url(row.split("\t", 2)[2]) for row in out}
     return sorted(u for u in urls if u and u in known)
 
 

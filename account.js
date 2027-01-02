@@ -11,27 +11,20 @@
   let info = null;
   const show = () => {
     if (!info) return;
-    const locale = document.documentElement.lang.split('-')[0];
-    const labels = {de:['Konto','Anmelden','Angemeldet'],en:['Account','Sign in','Signed in'],sl:['Račun','Prijava','Prijavljen'],hr:['Račun','Prijava','Prijavljen'],bs:['Račun','Prijava','Prijavljen'],sr:['Nalog','Prijava','Prijavljen'],bg:['Профил','Вход','Влязъл'],ro:['Cont','Autentificare','Autentificat']};
-    const [account,signIn,signedInLabel] = labels[locale] || labels.en;
+    // The translated navigation label is stable even while the bridge loads.
+    // The target, tooltip and badge reflect the session independently.
     const mine = info.signedIn || info.tickets > 0;
-    // Signed in: initial and first name, the link goes to the account. Signed out: "Anmelden", the link opens the sign-in.
-    const text = info.signedIn ? (info.name || account) : signIn;
     links.forEach(a => {
       const count = a.querySelector('.tk-count');
       if (count) { count.hidden = !(info.tickets > 0); count.textContent = info.tickets; }
       const label = a.querySelector('.tk-label');
-      if (label) { label.removeAttribute('data-t'); label.textContent = text; }
-      let avatar = a.querySelector('.tk-avatar');
-      if (info.signedIn) {
-        if (!avatar) { avatar = document.createElement('i'); avatar.className = 'tk-avatar'; avatar.setAttribute('aria-hidden', 'true'); (a.querySelector('.tk-icon') || label || a.firstChild).before(avatar); }
-        avatar.textContent = (info.name || '').charAt(0).toUpperCase() || '•';
-      } else if (avatar) avatar.remove();
+      const account = label?.textContent.trim() || '';
       a.href = TICKETS + (info.signedIn ? '/#/konto' : '/#/anmelden');
       a.classList.toggle('has', mine);
       a.classList.toggle('in', info.signedIn);
-      a.title = info.signedIn ? signedInLabel + (info.name ? ` · ${info.name}` : '') : '';
-      if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', info.signedIn ? `${account}: ${text}` : text);
+      const detail = info.signedIn && info.name ? account + ' · ' + info.name : account;
+      a.title = detail;
+      if (a.hasAttribute('aria-label')) a.setAttribute('aria-label', detail);
     });
   };
   addEventListener('message', e => {
