@@ -604,7 +604,7 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .rp-it>summary::-webkit-details-marker{display:none}
 .rp-times{font-size:21px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .rp-times small{font-size:13px;font-weight:650;margin-left:6px;vertical-align:1px}
-.rp-late{color:var(--warn)}.rp-ok{color:var(--ok)}
+.rp-next{color:var(--soft)}.rp-late{color:var(--warn)}.rp-ok{color:var(--ok)}
 .rp-dur{text-align:right;font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
 .rp-dur small{display:block;font-size:13px;font-weight:500;color:var(--faint)}
 .rp-legs{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}

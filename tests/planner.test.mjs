@@ -8,9 +8,8 @@ import { runInNewContext } from 'node:vm';
 import { parse } from 'acorn';
 import { night, addresses, stops } from './fixtures/transitous.mjs';
 
-// Temporary, while #162 holds the hash-stamped planner.js and its hundreds of callers.
-// Load the actual pure declarations from its IIFE, without executing DOM, network or
-// navigation code. Replace this adapter with a direct import when the module is split.
+// planner.js is one script without modules, loaded by hundreds of pages. Load the actual pure declarations from its IIFE, without executing DOM, network or
+// navigation code.
 function calculations(names) {
   const js = readFileSync('routenplaner/planner.js', 'utf8');
   const program = parse(js, { ecmaVersion: 'latest' });

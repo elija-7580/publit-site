@@ -229,3 +229,51 @@ test('back and forward restore the matching results and fields', async ({ replay
   await expect(page.locator('#rp-from')).toHaveValue('Wien Stephansplatz');
   await expect(page.locator('#rp-out [role=status]')).toContainText('Keine Verbindung gefunden');
 });
+
+test('a jump inside the page keeps the search, Back after it still works', async ({ replay, page }) => {
+  await page.goto(link);
+  await expect(page.locator('.rp-head')).toBeVisible();
+  await page.evaluate(() => { location.hash = 'rp-out'; });
+  await page.goBack();
+  await expect(page).toHaveURL(/from=Krems/);
+  await expect(page.locator('.rp-head')).toContainText('Krems → Wien Stephansplatz');
+  expect(replay.plans).toHaveLength(1);
+});
+
+test('a fixed trip on a page of its own shares the chosen arrival and keeps the address', async ({ replay, page }) => {
+  await page.goto('/verbindungen/belgrad-bar/?when=2026-10-07T07:00:00.000Z&arriveBy=true');
+  await expect(page.locator('.rp-head')).toBeVisible();
+  expect(replay.plans[0]).toMatchObject({ time: '2026-10-07T07:00:00.000Z', arriveBy: 'true' });
+  await page.locator('[data-share]').click();
+  const shared = new URL((await page.evaluate(() => window.shared)).url);
+  expect(shared.pathname).toBe('/verbindungen/belgrad-bar/');
+  expect(Object.fromEntries(shared.searchParams)).toEqual({ when: '2026-10-07T07:00:00.000Z', arriveBy: 'true' });
+});
+
+test.describe('own location', () => {
+  const here = { latitude: 48.20123, longitude: 16.36987 };
+  test.use({ geolocation: here, permissions: ['geolocation'] });
+  const secret = /48\.20|16\.36|Geheimgasse/;
+  for (const home of ['/', '/en/']) test('from the home page ' + home + ' the position never enters an address', async ({ replay, page }) => {
+    await page.route('**/__replay/api/v1/reverse-geocode?*', route => route.fulfill({ json: [{ type: 'ADDRESS', name: 'Geheimgasse 1' }] }));
+    const urls = [];
+    page.on('framenavigated', frame => urls.push(frame.url()));
+    await page.goto(home);
+    await page.locator('.ask-here').click();
+    await expect(page.locator('.ask [name=from]')).toHaveValue(home === '/' ? 'Mein Standort' : 'My location');
+    await page.locator('.ask [name=to]').fill('Wien Stephansplatz');
+    await page.locator('.ask [name=to]').press('Enter');
+    await expect(page).toHaveURL(/\/routenplaner\/\?/);
+    await expect(page.locator('.rp-head')).toBeVisible();
+    expect(replay.plans[0].fromPlace).toBe('48.20123,16.36987');
+    expect(await page.evaluate(() => sessionStorage.getItem('publit-here'))).toBeNull();
+    // also not as the destination, in the shared link or in the saved history state
+    await page.locator('.rp-swap').click();
+    await search(page);
+    await expect.poll(() => replay.plans[1]?.toPlace).toBe('48.20123,16.36987');
+    await expect(page.locator('.rp-head')).toBeVisible();
+    await page.locator('[data-share]').click();
+    const found = await page.evaluate(() => [location.href, JSON.stringify(history.state), window.shared.url]);
+    for (const text of [...urls, ...found]) expect(decodeURIComponent(text)).not.toMatch(secret);
+  });
+});

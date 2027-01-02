@@ -337,8 +337,9 @@ async function geocode(text, signal) {
     const areas = p.areas || [], city = areas.find(a => a.default) || areas.find(a => a.adminLevel === 8) || areas.find(a => a.adminLevel === 4);
     const country = areas.find(a => a.adminLevel === 2);
     const where = [city && city.name !== p.name ? city.name : '', country ? country.name : (p.country || '')].filter(Boolean).join(', ');
-    const street = p.type === 'ADDRESS' && p.houseNumber ? ` ${p.houseNumber}` : '';
-    return { name: p.name + street, id: p.type === 'STOP' ? p.id : '', lat: p.lat, lon: p.lon, type: p.type, where };
+    // some answers carry the house number in the name already ("Oranienstraße 25"), others only in its own field
+    const number = p.type === 'ADDRESS' && p.houseNumber && !` ${p.name} `.includes(` ${p.houseNumber} `) ? ` ${p.houseNumber}` : '';
+    return { name: p.name + number, id: p.type === 'STOP' ? p.id : '', lat: p.lat, lon: p.lon, type: p.type, where };
   });
   cache.set(key, list);
   return list;
@@ -347,7 +348,7 @@ const place = { from: null, to: null };
 function field(which) {
   const input = $(`#rp-${which}`), box = $(`#rp-${which}-sugg`);
   let ctl, timer, items = [], sel = -1;
-  const close = () => { box.hidden = true; input.setAttribute('aria-expanded', 'false'); sel = -1; };
+  const close = () => { box.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); sel = -1; };
   // a chosen suggestion starts the search as soon as both ends are known
   const pick = p => { place[which] = p; input.value = p.name; close(); if (which === 'from' && !$('#rp-to').value) $('#rp-to').focus(); else if (place.from && place.to) search(); };
   const draw = () => {
@@ -366,7 +367,7 @@ function field(which) {
   });
   input.addEventListener('keydown', e => {
     if (box.hidden) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; draw(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = e.key === 'ArrowDown' ? (sel + 1) % items.length : sel > 0 ? sel - 1 : items.length - 1; draw(); }
     else if (e.key === 'Enter' && items.length) { e.preventDefault(); pick(items[Math.max(0, sel)]); }
     else if (e.key === 'Escape') close();
   });
@@ -374,7 +375,7 @@ function field(which) {
   box.addEventListener('pointerdown', e => { const li = e.target.closest('li'); if (!li) return; e.preventDefault(); pick(items[[...box.children].indexOf(li)]); });
   input.addEventListener('blur', () => setTimeout(close, 120));
   input.addEventListener('focus', () => { if (items.length && !place[which]) draw(); });
-  return { set: p => { place[which] = p; input.value = p ? p.name : ''; items = []; close(); } };
+  return { set: p => { clearTimeout(timer); if (ctl) ctl.abort(); place[which] = p; input.value = p ? p.name : ''; items = []; close(); } };
 }
 const F = { from: field('from'), to: field('to') };
 $('.rp-swap').addEventListener('click', () => { const a = place.from, b = place.to, av = $('#rp-from').value, bv = $('#rp-to').value; F.from.set(b); F.to.set(a); if (!b) $('#rp-from').value = bv; if (!a) $('#rp-to').value = av; });
@@ -411,6 +412,27 @@ setNow();
 const syncWhen = () => { const now = modeSel.value === 'now'; dateIn.disabled = timeIn.disabled = now; if (now) setNow(); };
 modeSel.addEventListener('change', syncWhen); syncWhen();
 [dateIn, timeIn].forEach(i => i.addEventListener('change', () => { if (modeSel.value === 'now') modeSel.value = 'dep'; }));
+// A time that came with a link stays the exact instant until someone changes the fields: in the night the clocks go
+// back, 02:05 exists twice and the fields alone cannot say which one is meant.
+let pinned = null;
+const whenText = () => `${dateIn.value}T${timeIn.value || '00:00'}`;
+function whenIso() {
+  if (pinned && pinned.text === whenText()) return pinned.iso;
+  const d = new Date(whenText());
+  return (isNaN(d) ? new Date() : d).toISOString();
+}
+function setWhen(mode, iso) {
+  const d = new Date(iso || NaN);
+  modeSel.value = isNaN(d) ? 'now' : mode;
+  pinned = null;
+  syncWhen();
+  if (isNaN(d)) return;
+  dateIn.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; timeIn.value = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  pinned = { text: whenText(), iso: d.toISOString() };
+}
+// "Departure" or "arrival" with its instant, as a link carries it; a search for now has none
+const whenParams = () => modeSel.value === 'now' ? {} : { when: whenIso(), ...(modeSel.value === 'arr' ? { arriveBy: 'true' } : {}) };
+const readWhen = params => setWhen(params.get('arriveBy') === 'true' ? 'arr' : 'dep', params.get('when'));
 
 /* ---------- Search ---------- */
 const out = $('#rp-out');
@@ -435,11 +457,14 @@ out.addEventListener('toggle', e => {
   else if (last.open === last.its[+d.dataset.i]) last.open = null;
 }, true);
 
-async function resolve(which) {
+async function resolve(which, signal) {
   if (place[which]) return place[which];
   const text = $(`#rp-${which}`).value.trim();
   if (!text) { $(`#rp-${which}`).focus(); return null; }
-  const list = await geocode(text);
+  const list = await geocode(text, signal);
+  if (signal.aborted) throw new DOMException('superseded', 'AbortError');
+  // the traveller typed on while the lookup was running: their text stays
+  if ($(`#rp-${which}`).value.trim() !== text) return null;
   if (!list.length) { message(L.pickT, L.pickX(text)); return null; }
   F[which].set(list[0]);
   return list[0];
@@ -482,24 +507,61 @@ function silvesterNotice(level) {
     : (de ? 'Silvester in Wien: Die Wiederöffnung des Stephansplatzes nach Mitternacht ist nicht angegeben. Bitte prüfe vor dem Ein- oder Ausstieg die aktuelle Betriebslage.' : 'New Year’s Eve in Vienna: the reopening time for Stephansplatz after midnight is not published. Check live service information before boarding or alighting.');
   return `<div class="rp-msg" role="status">${esc(text)} <a href="https://www.wienerlinien.at/silvester-2026" rel="noopener" target="_blank">Wiener Linien ↗</a></div>`;
 }
-async function search(cursor) {
+// Every new search is a step in the browser history, so Back shows the one before. The places stay in memory: neither
+// the address nor the saved history state ever holds the traveller's position.
+const trail = new Map(), life = Date.now().toString(36);
+let step = null, entries = 0;
+function remember(from, to, back) {
+  const u = new URLSearchParams(), own = from.preset || to.preset;
+  if (!from.here) u.set('from', from.name);
+  if (!to.here) u.set('to', to.name);
+  if (qs.get('lang') && !FIXED) u.set('lang', lang);
+  const when = whenParams();
+  for (const k in when) u.set(k, when[k]);
+  const key = '?' + u, known = trail.get(step);
+  const fresh = known && known.key !== key && !back;
+  if (!step || fresh) step = `${life}-${++entries}`;
+  trail.set(step, { key, from, to, mode: modeSel.value, iso: whenIso() });
+  // a page of ours with a fixed trip keeps its own address
+  history[fresh ? 'pushState' : 'replaceState']({ rp: step }, '', own ? location.pathname + location.search : key);
+  shownAt = location.search;
+  last.link = own ? location.origin + location.pathname + (when.when ? '?' + new URLSearchParams(when) : '') : location.href.split('#')[0];
+}
+let shownAt = location.search;
+addEventListener('popstate', () => {
+  const id = history.state && history.state.rp, s = trail.get(id);
+  if (s ? id === step : location.search === shownAt) return; // a jump inside the page, same search
+  if (searchCtl) searchCtl.abort();
+  step = id || null; shownAt = location.search;
+  if (s) { F.from.set(s.from); F.to.set(s.to); setWhen(s.mode, s.mode === 'now' ? null : s.iso); }
+  else {
+    // a step from before the page was loaded again: only its address is left
+    const params = new URLSearchParams(location.search);
+    F.from.set(null); F.to.set(null);
+    fill('from', params.get('from') || ''); fill('to', params.get('to') || ''); readWhen(params);
+    if (!params.get('from') || !params.get('to')) { last = null; busy = false; clearRoute(); showEmpty(); return; }
+  }
+  search(null, true);
+});
+async function search(cursor, back) {
   if (searchCtl) searchCtl.abort();
   searchCtl = new AbortController();
+  const { signal } = searchCtl;
   busy = true;
   if (!cursor) out.innerHTML = '<div class="rp-list" aria-busy="true"><div class="rp-skel"></div><div class="rp-skel"></div><div class="rp-skel"></div></div>';
   try {
-    const from = await resolve('from'); if (!from) { busy = false; if (!$('.rp-msg', out)) showEmpty(); return; }
-    const to = await resolve('to'); if (!to) { busy = false; if (!$('.rp-msg', out)) showEmpty(); return; }
+    const from = await resolve('from', signal); if (!from) { busy = false; if (!$('.rp-msg', out)) showEmpty(); return; }
+    const to = await resolve('to', signal); if (!to) { busy = false; if (!$('.rp-msg', out)) showEmpty(); return; }
     if (ref(from) === ref(to) || (Math.abs(from.lat - to.lat) < 2e-4 && Math.abs(from.lon - to.lon) < 2e-4)) { busy = false; message(L.sameT, L.sameX); $('#rp-to').focus(); return; }
     if (modeSel.value === 'now') setNow();
-    const when = new Date(`${dateIn.value}T${timeIn.value || '00:00'}`);
-    const p = new URLSearchParams({ fromPlace: ref(from), toPlace: ref(to), time: (isNaN(when) ? new Date() : when).toISOString(), numItineraries: '5' });
+    const p = new URLSearchParams({ fromPlace: ref(from), toPlace: ref(to), time: whenIso(), numItineraries: '5' });
     if (modeSel.value === 'arr') p.set('arriveBy', 'true');
     if (cursor) { p.set('pageCursor', cursor); p.set('maxItineraries', '6'); }
-    const r = await fetch(`${API}/api/v5/plan?${p}`, { signal: searchCtl.signal });
+    const r = await fetch(`${API}/api/v5/plan?${p}`, { signal });
     if (r.status === 400 && /timetable window/.test(await r.clone().text())) { busy = false; message(L.dateT, L.dateX); return; }
     if (!r.ok) throw new Error('plan ' + r.status);
     const d = await r.json();
+    if (signal.aborted) return;
     let its = (d.itineraries || []).sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
     const closure = its.reduce((level, it) => Math.max(level, silvesterItineraryStatus(it)), 0);
     its = its.filter(it => silvesterItineraryStatus(it) !== 2);
@@ -507,16 +569,12 @@ async function search(cursor) {
       // Earlier and Later extend the list, the open connection stays where it is
       const later = cursor === last.next, seen = new Set(last.its.map(key)), add = its.filter(it => !seen.has(key(it))), chosen = last.its[last.sel];
       its = later ? [...last.its, ...add] : [...add, ...last.its];
-      last = { from, to, its, prev: later ? last.prev : d.previousPageCursor, next: later ? d.nextPageCursor : last.next, sel: its.indexOf(chosen), open: last.open, drawn: last.drawn, closure: Math.max(last.closure || 0, closure) };
+      last = { from, to, its, prev: later ? last.prev : d.previousPageCursor, next: later ? d.nextPageCursor : last.next, sel: its.indexOf(chosen), open: last.open, drawn: last.drawn, link: last.link, closure: Math.max(last.closure || 0, closure) };
     } else last = { from, to, its, prev: d.previousPageCursor, next: d.nextPageCursor, sel: -1, closure };
     busy = false;
     render();
     offers(its);
-    // a link that brings this search back
-    const u = new URLSearchParams({ from: from.here ? '' : from.name, to: to.name });
-    if (from.here) u.delete('from');
-    if (qs.get('lang') && !FIXED) u.set('lang', lang);
-    if (!from.preset && !to.preset) history.replaceState(null, '', '?' + u);
+    if (!cursor) remember(from, to, back);
     if (!cursor && innerWidth < 1000) (its.length ? mapWrap : out).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   } catch (e) {
     if (e.name === 'AbortError') return;
@@ -643,11 +701,14 @@ function render() {
     const tz1 = first.from.tz, tz2 = lastLeg.to.tz;
     const rt = first.realTime, dDep = delayMin(first.startTime, first.scheduledStartTime);
     const date = dayOf(it.startTime, tz1) !== day0 ? new Intl.DateTimeFormat(locale(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: tz1 }).format(new Date(it.startTime)) + ' · ' : '';
+    // an arrival on a later day says so, "00:19 +1 day", in the page's language
+    const days = Math.round((Date.parse(dayOf(it.endTime, tz2)) - Date.parse(dayOf(it.startTime, tz1))) / 864e5);
+    const later = days > 0 ? `<small class="rp-next">${new Intl.NumberFormat(locale(), { style: 'unit', unit: 'day', unitDisplay: 'long', signDisplay: 'always' }).format(days)}</small>` : '';
     const ops = [...new Set(it.legs.filter(l => !isWalk(l)).map(operator).filter(Boolean))];
     const deep = `${BASE}open/#route?${appQuery(it, from, to)}`;
     const open = last.open === it || (i === 0 && its.length === 1);
     return `<li${it.seen ? ' class="seen"' : ` style="--n:${fresh++}"`}><details class="rp-it" data-i="${i}"${open ? ' open' : ''}><summary>
-      <span class="rp-times">${hm(it.startTime, tz1)} – ${hm(it.endTime, tz2)}${delayTag(dDep, rt)}${badge}</span>
+      <span class="rp-times">${hm(it.startTime, tz1)} – ${hm(it.endTime, tz2)}${later}${delayTag(dDep, rt)}${badge}</span>
       <span class="rp-dur">${dur(it.duration)}<small>${L.transfers(it.transfers)}</small></span>
       <span class="rp-bar" aria-hidden="true">${bar}</span>
       <span class="rp-legs">${legs.map(chip).join('<span class="rp-sep">›</span>')}</span>
@@ -696,7 +757,7 @@ async function offers(its) {
 }
 const pager = () => last && (last.prev || last.next) ? `<div class="rp-more">${last.prev ? `<button class="key" type="button" data-page="${esc(last.prev)}">← ${L.earlier}</button>` : ''}${last.next ? `<button class="key" type="button" data-page="${esc(last.next)}">${L.later} →</button>` : ''}</div>` : '';
 async function shareLink(btn) {
-  const url = location.href, title = `${last.from.name} → ${last.to.name}`;
+  const url = last.link, title = `${last.from.name} → ${last.to.name}`;
   try {
     if (navigator.share) await navigator.share({ title, url });
     else { await navigator.clipboard.writeText(url); const t = btn.textContent; btn.textContent = L.copied; setTimeout(() => { btn.textContent = t; }, 1600); }
@@ -869,6 +930,7 @@ function fill(which, v) {
 }
 if (qFrom && !place.from) fill('from', qFrom);
 if (qTo && !place.to) fill('to', qTo);
+readWhen(qs);
 if (qFrom && qTo) search();
 else if (linkTo) {
   // Only a destination in the link: from where the person is, as in the app
