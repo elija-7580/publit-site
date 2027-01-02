@@ -50,7 +50,7 @@ h2 .dot{width:.6em;height:.6em;border-radius:50%;background:var(--yel);box-shado
 .mins small{color:var(--mute);margin-left:.15em}
 .mins .then{display:block;color:var(--mute);font-size:.8em}
 .now{font-size:1.25em!important;letter-spacing:.04em}
-.src{margin-top:.6em;color:#6c6c66;font-size:.72em}
+.src{margin-top:.6em;color:var(--mute);font-size:.72em}
 /* route */
 .ask{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
 .ask h1{font-size:2.6em;font-weight:800;letter-spacing:-.03em;line-height:1.05}
@@ -215,6 +215,7 @@ footer{display:flex;align-items:center;gap:1.4em}
   .qrs{margin-left:0;flex-wrap:wrap}
   .clock{font-size:1.5em}
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -428,6 +429,7 @@ function drawSvg(it) {
     ${lines.filter(l => l.mode !== 'WALK').map(l => `<path class="case" d="${l.d}" fill="none" stroke="#0b0b0a" stroke-width="${sw * 1.9}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
     ${lines.map(l => l.mode === 'WALK' ? `<path class="rt walk" d="${l.d}" stroke="#8d8d86" stroke-width="${upp * 2}" stroke-dasharray="${upp * 2} ${upp * 6}"/>` : `<path class="rt" d="${l.d}" stroke="${legColor(l.mode)}" stroke-width="${sw}"/>`).join('')}
     ${stops(it, upp)}${pin(a.lat, a.lon, '#ffc531')}${pin(z.lat, z.lon, '#f4f4f2')}${label(a, L().home, upp, 'end')}${label(z, it.destName || '', upp, 'end')}</svg><span class="maplabel">${esc(L().mapNote)}</span>`;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // draw the route leg by leg
   let delay = 0;
   box.querySelectorAll('.case').forEach(p => p.animate([{opacity: 0}, {opacity: 1}], {duration: 400, fill: 'forwards'}));
@@ -533,7 +535,7 @@ async function drawGL(it) {
   const opsH = wide && !$('#ops').hidden ? $('#ops').offsetHeight + 20 : 0, H = box.clientHeight;
   let top = Math.max(50, head - 5), bottom = Math.max(40, opsH - 50);
   if (H - top - bottom < 120) { const k = (H - 120) / (top + bottom); top = Math.max(20, top * k); bottom = Math.max(20, bottom * k); }
-  map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: {top, bottom, left: 60, right: info + 60}, maxZoom: 13, duration: 1400, essential: true});
+  map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: {top, bottom, left: 60, right: info + 60}, maxZoom: 13, duration: 1400});
   const a = it.legs[0].from, z = it.legs[it.legs.length - 1].to;
   const ride = it.legs.filter(l => l.mode !== 'WALK');
   const changes = ride.slice(1).map(l => l.from);
@@ -567,6 +569,7 @@ async function drawGL(it) {
     return out;
   };
   const fc = ls => ({type: 'FeatureCollection', features: ls.map(l => ({type: 'Feature', properties: {walk: l.walk, color: l.color}, geometry: {type: 'LineString', coordinates: l.c}}))});
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { map.getSource('route').setData(fc(legs)); return; }
   const rideCoords = legs.filter(l => !l.walk).flatMap(l => l.c);
   const rideLens = rideCoords.map((c, i) => i ? dist(rideCoords[i - 1], c) : 0), rideTotal = rideLens.reduce((x, y) => x + y, 0);
   const at = d => { let acc = 0; for (let j = 1; j < rideCoords.length; j++) { if (acc + rideLens[j] >= d) { const f = (d - acc) / (rideLens[j] || 1); return [rideCoords[j - 1][0] + (rideCoords[j][0] - rideCoords[j - 1][0]) * f, rideCoords[j - 1][1] + (rideCoords[j][1] - rideCoords[j - 1][1]) * f]; } acc += rideLens[j]; } return rideCoords[rideCoords.length - 1]; };
