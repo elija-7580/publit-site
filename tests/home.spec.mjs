@@ -129,21 +129,23 @@ test('with reduced motion the line is complete at once', async ({ page }) => {
   expect(state).toEqual({ way: 0, next: 0, train: 'hidden' });
 });
 
-for (const width of [320, 390]) test(`on a phone ${width} px wide everything fits and the app is close`, async ({ page }) => {
-  await page.setViewportSize({ width, height: 844 });
-  for (const home of ['/', '/en/']) {
+for (const width of [320, 390]) for (const [home, a, b] of [['/', 'Wien', 'Prag'], ['/en/', 'Vienna', 'Prague']]) {
+  test(`${home} on a phone ${width} px wide: everything fits and the app is close`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
     await page.goto(home);
-    await expect(page.locator('.netz-map button').first()).toBeVisible();
     await expect(title(page)).toContainText('–');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     await expect(page.locator('.ask [type=submit]')).toBeInViewport();
     await expect(page.locator('.sign .apps a:visible').first()).toBeInViewport();
     // no city name may be cut off at the edge
-    const cut = await page.locator('.netz-map button b').evaluateAll(bs => bs.filter(b => { const r = b.getBoundingClientRect(); return r.left < 0 || r.right > innerWidth; }).map(b => b.textContent));
+    const cut = await page.locator('.netz-map button b').evaluateAll(names => names.filter(n => {
+      const r = n.getBoundingClientRect();
+      return r.left < 0 || r.right > innerWidth;
+    }).map(n => n.textContent));
     expect(cut).toEqual([]);
-  }
-  await page.goto('/');
-  await city(page, 'Wien').click();
-  await city(page, 'Prag').click();
-  await expect(page.locator('.netz-go')).toBeVisible();
-});
+    // the network lies below the form here, so it brings its own search key
+    await city(page, a).click();
+    await city(page, b).click();
+    await expect(page.locator('.netz-go')).toBeVisible();
+  });
+}
