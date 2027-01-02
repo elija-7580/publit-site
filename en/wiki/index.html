@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/publit.svg">
-<link rel="stylesheet" href="../../site.css?v=3ecbce7">
+<link rel="stylesheet" href="../../site.css?v=4c321bb">
 <meta name="description" content="The Publit wiki explains every feature of the public transport app for iPhone and Android: departures, route planning, live trips, commutes, tickets, widgets and settings.">
 <link rel="canonical" href="https://publit.eu/en/wiki/">
 <link rel="alternate" hreflang="de" href="https://publit.eu/wiki/">
@@ -154,7 +154,7 @@
       <p>In the Plan tab you search connections door to door, with local and long-distance transport in one route and across borders.</p>
       <ul>
         <li data-k="from, to and stops on the way the start is your location unless you choose something else. &quot;swap&quot; reverses the direction. &quot;add stop&quot; plans stops on the way, with a stay if you want one. find places by search or with &quot;choose on map&quot;. plan"><a href="plan-a-route/#von-nach">From, To and stops on the way</a></li>
-        <li data-k="now, depart, arrive, last search from now, from a departure time or for an arrival time. &quot;last&quot; finds the last connection of the day that still gets you there tonight. plan, below from/to"><a href="plan-a-route/#zeit">Now, depart, arrive, last</a></li>
+        <li data-k="now, depart, arrive, last search from now, from a departure time or for an arrival time. &quot;last&quot; finds the last connection of the day that still gets you there tonight. example: you want to be there by 9 tomorrow. choose &quot;arrive&quot;, set the date to tomorrow and the time to 9:00. routes are then sorted by arrival time. plan, below from/to"><a href="plan-a-route/#zeit">Now, depart, arrive, last</a></li>
         <li data-k="the results routes are sorted by time. publit marks the recommended, the fastest, the one with fewest changes and the one with the least walking. each card shows when to leave, the lines and, where operator data gives a clear figure, an approximate price. below the list you load earlier and later connections. plan → &quot;search routes&quot;"><a href="plan-a-route/#ergebnisse">The results</a></li>
         <li data-k="whole day the calendar symbol at the top shows every connection of a day between start and destination, like a day overview at the station. plan, calendar symbol top right"><a href="plan-a-route/#ganzer-tag">Whole day</a></li>
         <li data-k="all routes on one map the map button at the top shows all routes found at once, the selected one in colour. plan, map button"><a href="plan-a-route/#alle-routen-karte">All routes on one map</a></li>
@@ -184,8 +184,8 @@
         <li data-k="steps and map at the top you see when to leave and when you arrive. the map shows lines in their colours, walks dotted, each change as a ring and closed sections as red dashes. under every step, &quot;show on map&quot; takes you right there. tap a route"><a href="route-details/#schritte">Steps and map</a></li>
         <li data-k="crowding where an open source knows how full a train is, it is shown under the ride, for example for ns in the netherlands and for swiss trains. route details, below the ride"><a href="route-details/#auslastung">Crowding</a></li>
         <li data-k="tickets and fares below the steps you find the ticket shops of the transport networks along the route, for long-distance trains and coaches often with the connection filled in. publit does not sell these tickets itself; the links go to the operators&#x27; official shops. route details → &quot;tickets&quot;"><a href="route-details/#tickets">Tickets and fares</a></li>
-        <li data-k="go on another way every expanded ride has &quot;go on another way&quot;: publit searches a different way from there and keeps what comes before. route details, expand a ride"><a href="route-details/#anders">Go on another way</a></li>
-        <li data-k="take the next one not going to make the tram? &quot;take the next one&quot; or a swipe to the left puts in the next ride of the same line and replans the rest. route details, expand or swipe a ride"><a href="route-details/#naechste">Take the next one</a></li>
+        <li data-k="go on another way every expanded ride has &quot;go on another way&quot;: publit searches a different way from there, with other lines too, and keeps what comes before. you choose from the ways you can still reach. this works as long as the route is not saved or started. check with the operator whether your ticket is valid on the new way. route details, expand a ride"><a href="route-details/#anders">Go on another way</a></li>
+        <li data-k="take the next one not going to make the tram? &quot;take the next one&quot; or a swipe to the left skips this ride and plans on from the same stop with the next one that fits. often that is the same line a few minutes later. this works as long as the route is not saved or started. route details, expand or swipe a ride"><a href="route-details/#naechste">Take the next one</a></li>
         <li data-k="change somewhere else lists the other stops where you could change from this ride, and what that does to your arrival. route details, expand a ride"><a href="route-details/#woanders">Change somewhere else</a></li>
         <li data-k="same connection, another time for a saved route or one you built yourself, move the same connection earlier or later. route details, below the steps"><a href="route-details/#andere-zeit">Same connection, another time</a></li>
         <li data-k="save, share, add to calendar the bar at the bottom saves the trip, shares it as a short link (also with people who don&#x27;t have publit) or adds it to your calendar. &quot;start trip&quot; guides you live. route details, bottom bar"><a href="route-details/#aktionen">Save, share, add to calendar</a></li>
@@ -228,15 +228,16 @@
         <li data-k="lost time for every past trip, publit works out how much later than planned you arrived and adds it up. saved → &quot;your statistics&quot; → &quot;lost time&quot;"><a href="saved/#verlorene-zeit">Lost time</a></li>
       </ul>
     </article>
-    <article class="wk-topic" data-k="storing and buying tickets the tickets tab holds your tickets with the code for inspection. you buy them in the operators&#x27; shops, and with first partners directly in publit.">
+    <article class="wk-topic" data-k="storing and buying tickets the tickets tab holds your tickets with the code for inspection. you buy them in the operators&#x27; shops. buying directly in publit is planned.">
       <h2><a href="tickets/">Tickets</a></h2>
-      <p>The Tickets tab holds your tickets with the code for inspection. You buy them in the operators&#x27; shops, and with first partners directly in Publit.</p>
+      <p>The Tickets tab holds your tickets with the code for inspection. You buy them in the operators&#x27; shops. Buying directly in Publit is planned.</p>
       <ul>
         <li data-k="add a ticket a photo, a screenshot, a pdf or a wallet pass (.pkpass) is enough. publit reads the code and the details on the device, for example for klimaticket or deutschlandticket. you check and complete the fields before it is saved. tickets → &quot;+&quot;"><a href="tickets/#hinzufuegen">Add a ticket</a></li>
         <li data-k="showing a ticket the ticket opens with a large code at full brightness. valid tickets come first; expired ones move to the archive a day after they end. wallet passes that support it update themselves. tickets"><a href="tickets/#kontrolle">Showing a ticket</a></li>
+        <li data-k="where is my ticket during the trip? open your trip and tap &quot;show ticket&quot;, or go to the tickets tab. both only show tickets you have stored in publit before. a ticket from an operator&#x27;s app stays there until you add it. if the code on your ticket keeps changing, only the operator&#x27;s app counts. a photo of it is no replacement. live trip → &quot;show ticket&quot; or the tickets tab"><a href="tickets/#waehrend-der-fahrt">Where is my ticket during the trip?</a></li>
         <li data-k="tickets on the trip if a stored ticket fits the route, publit shows it right in the trip. route details and live trip"><a href="tickets/#in-fahrten">Tickets on the trip</a></li>
-        <li data-k="buying tickets in route details, links go to the operators&#x27; official shops. where publit is allowed to offer tickets itself, you buy them in the app with an optional publit account. a ticket is meant to cost the same as at the operator. route details → &quot;tickets&quot;"><a href="tickets/#kaufen">Buying tickets</a></li>
-        <li data-k="publit account the account is optional. you need it for tickets you buy and, if you want, to keep saved places and routes in sync between devices. settings → &quot;publit account&quot;"><a href="tickets/#konto">Publit account</a></li>
+        <li data-k="buying tickets in route details, links go to the operators&#x27; official shops. you buy there, and their prices and terms apply. you cannot buy tickets in publit itself yet; that is planned. route details → &quot;tickets&quot;"><a href="tickets/#kaufen">Buying tickets</a></li>
+        <li data-k="publit account the account is optional. it keeps saved places and routes in sync between your devices. once tickets can be bought in publit, you will need it for that too. settings → &quot;publit account&quot;"><a href="tickets/#konto">Publit account</a></li>
         <li data-k="hide the tab if you don&#x27;t need tickets in publit, hide the tab. your tickets then live in settings. settings → general → &quot;tab bar&quot; → &quot;tickets tab&quot;"><a href="tickets/#tab-aus">Hide the tab</a></li>
       </ul>
     </article>
@@ -279,7 +280,7 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=3ecbce7" defer></script>
+  <script src="/account.js?v=4c321bb" defer></script>
   <script src="/line.js?v=c2ff03b" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href="../../" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
