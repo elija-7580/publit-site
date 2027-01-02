@@ -55,6 +55,10 @@ WebGL is disabled to exercise the planner's SVG fallback. Requests for the
 existing MapLibre CDN assets get empty local responses. Unknown external requests
 are blocked. No external API or map server is necessary for the tests.
 
+`home.spec.mjs` covers the sign of the home page: the network and the search form
+show the same example, typing ends it, own input stays, and the address of the
+planner never contains the position.
+
 ## Mobile measurements
 
 The Chromium lab samples the largest HTML file per template in a fresh mobile
