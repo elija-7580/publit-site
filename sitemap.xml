@@ -51,13 +51,13 @@
   <url><loc>https://publit.eu/en/citymapper-alternative/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/google-maps-alternative-oeffis/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/en/google-maps-alternative-public-transport/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/ratgeber/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://publit.eu/en/guides/</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://publit.eu/ratgeber/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://publit.eu/en/guides/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://publit.eu/fahrplanwechsel/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/interrail-route-planen/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/en/plan-interrail-route/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/oeffis-zum-flughafen/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/en/airport-by-public-transport/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/oeffis-zum-flughafen/</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/en/airport-by-public-transport/</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/mit-oeffis-zum-skifahren/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/en/skiing-by-train/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/nachtzug-ab-wien/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
@@ -946,7 +946,7 @@
   <url><loc>https://publit.eu/zh-hans/pristina/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <!-- tourism:end -->
   <!-- airports:start -->
-  <url><loc>https://publit.eu/airports/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://publit.eu/airports/</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://publit.eu/flughaefen/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://publit.eu/zh-hant/airports/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://publit.eu/zh-hans/airports/</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -1134,10 +1134,10 @@
   <url><loc>https://publit.eu/flughaefen/basel-mulhouse/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/zh-hant/airports/basel-mulhouse/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/zh-hans/airports/basel-mulhouse/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/airports/vienna/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/flughaefen/vienna/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/zh-hant/airports/vienna/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://publit.eu/zh-hans/airports/vienna/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/airports/vienna/</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/flughaefen/vienna/</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/zh-hant/airports/vienna/</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
+  <url><loc>https://publit.eu/zh-hans/airports/vienna/</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/airports/salzburg/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/flughaefen/salzburg/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://publit.eu/zh-hant/airports/salzburg/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>

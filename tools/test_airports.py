@@ -34,6 +34,20 @@ class AirportSEO(unittest.TestCase):
             self.assertTrue((ROOT/p/"index.html").is_file(),p)
             if p not in PATHS.values():
                 self.assertIn(f'data-directory-link href="/{p}"',directories,p)
+    def test_picker(self):
+        _, guides = load()
+        expected = {a["iata"]: a["slug"] for a in guides}
+        for path in ["airports/", "en/airport-by-public-transport/"]:
+            page = (ROOT/path/"index.html").read_text()
+            data = json.loads(re.search(r'id="airport-data">(.*?)</script>',page,re.S).group(1))
+            self.assertEqual(len({row[0] for row in data}),len(data))
+            self.assertEqual({row[0]:row[6] for row in data if len(row)>4},expected)
+            self.assertTrue({"VIE","LHR","CDG","JTR"} <= {row[0] for row in data})
+            for code, name, city, country, *extra in data:
+                self.assertRegex(code, r"^[A-Z]{3}$")
+                self.assertRegex(country, r"^[A-Z]{2}$")
+                self.assertTrue(name.strip() and city.strip(),code)
+                self.assertLessEqual(len(" to ".join(extra[:2] or [name,city])),200,code)
     def test_language_menu(self):
         from chrome import LANGS as choices
         for p in ["","en/","sl/","hr/","zh-hant/","airports/","entdecken/"]:
