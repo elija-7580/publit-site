@@ -9,6 +9,8 @@ import { pages } from './pages.mjs'
 
 const origin = 'https://publit.eu'
 const privatePages = new Set(['/messe/', '/open/'])
+// Bosnian and Serbian pages name the script in html[lang] (bs-Latn). hreflang and JSON-LD use the plain code.
+const code = lang => lang.replace(/-latn$/, '')
 const catalog = new Map(pages.map(page => [origin + page.path, inspect(page.file)]))
 
 function inspect(file) {
@@ -63,13 +65,13 @@ test('published URLs, languages and reciprocal hreflang clusters', () => {
 
     // German pages with inline translations and standalone beta pages have no other URL.
     if (!alternates.size && (lang === 'de' || ['/iphone/', '/android/'].includes(page.path))) continue
-    for (const code of ['de', 'en', 'x-default']) assert(alternates.has(code), url + ': missing hreflang ' + code)
-    assert.equal(alternates.get(lang), url, url + ': self hreflang')
-    for (const [code, href] of alternates) {
+    for (const key of ['de', 'en', 'x-default']) assert(alternates.has(key), url + ': missing hreflang ' + key)
+    assert.equal(alternates.get(code(lang)), url, url + ': self hreflang')
+    for (const [key, href] of alternates) {
       const peer = catalog.get(href)
-      const pair = url + ' → ' + code + ' ' + href
+      const pair = url + ' → ' + key + ' ' + href
       assert(peer && !peer.noindex, pair + ': missing or not indexable')
-      if (code !== 'x-default') assert.equal(peer.lang, code, pair + ': language')
+      if (key !== 'x-default') assert.equal(code(peer.lang), key, pair + ': language')
       assert.deepEqual(peer.alternates, alternates, pair + ': hreflang cluster')
     }
   }
@@ -152,7 +154,7 @@ test('JSON-LD graphs, URLs, lists, coordinates, offers and FAQs', () => {
   for (const [url, doc] of catalog) {
     if (doc.noindex && !doc.blocks.length) continue
     try {
-      checkGraph(doc, url, doc.lang)
+      checkGraph(doc, url, code(doc.lang))
     } catch (error) {
       throw new Error(url + ': ' + error.message, { cause: error })
     }
