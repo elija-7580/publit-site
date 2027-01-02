@@ -1134,8 +1134,8 @@ def map_page(lang, cities, versions):
                 "Alle Gebiete, für die Transitous offene Fahrpläne hat, mit Schwerpunkt Europa. Die Abdeckungskarte zeigt Region für Region, wo es Fahrpläne und wo es Live-Daten gibt."),
                ("Ist die Karte kostenlos?", "Ja, ohne Konto und ohne Werbung. Dieselben Daten stecken in der Publit-App für iPhone, Apple Watch und Android, mit Abfahrten in der Nähe und Live-Fahrt.")]
         more = [("Routenplaner", "../../routenplaner/"), ("Abdeckungskarte", "../../abdeckung/"), ("Alle Länder", "../"), ("App laden", "../../#laden")]
-    search_svg = ('<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/>'
-                  '<path d="M16 16l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>')
+    search_svg = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/>'
+                  '<path d="M16 16l4 4"/></svg>')
     me_svg = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'
               '<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg>')
     lm = f"""  <div class="lm" data-lang="{lang}" data-base="../../">

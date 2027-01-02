@@ -36,7 +36,9 @@ function place() {
   root.style.setProperty('--stem-x', `${x - top.getBoundingClientRect().left}px`);
   line.style.cssText = `left:${x - m.left + l.width * 48 / 1056}px;top:${y}px;height:${Math.max(0, s.bottom - m.top - y)}px`;
 }
-new ResizeObserver(place).observe(main);
+// in the next frame: placing the line inside the observer can change what it observes (WebKit: "ResizeObserver loop")
+let placing = 0;
+new ResizeObserver(() => { cancelAnimationFrame(placing); placing = requestAnimationFrame(place); }).observe(main);
 addEventListener('resize', place);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 place();

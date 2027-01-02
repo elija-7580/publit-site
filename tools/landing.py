@@ -119,12 +119,21 @@ def render(p, version):
             en[ck], en[ck + "x"] = c["t_en"] + (" →" if c.get("href") else ""), c["x_en"]
             title = f'<a href="{esc(c["href"])}" data-t="{ck}">{esc(c["t"])} →</a>' if c.get("href") else f'<span data-t="{ck}">{esc(c["t"])}</span>'
             cards.append(f'      <div class="card"><h3>{title}</h3><p data-t="{ck}x">{esc(c["x"])}</p></div>')
-        body.append(f'<div class="sup-block">\n    <h2 data-t="{k}">{esc(s["h"])}</h2>\n'
+        anchor = f' id="{s["id"]}"' if s.get("id") else ""
+        intro = ""
+        if s.get("intro"):
+            en[k + "i"] = s["intro_en"]
+            intro = f'    <p class="sup-intro" data-t="{k}i">{esc(s["intro"])}</p>\n'
+        body.append(f'<div class="sup-block"{anchor}>\n    <h2 data-t="{k}">{esc(s["h"])}</h2>\n{intro}'
                     f'    <div class="sup-steps">\n' + "\n".join(cards) + f'\n    </div>{note}\n  </div>')
     faq = []
     for qi, q in enumerate(p["faq"]):
         en[f"q{qi}"], en[f"a{qi}"] = q["q_en"], q["a_en"]
-        faq.append(f'      <details><summary data-t="q{qi}">{esc(q["q"])}</summary><p data-t="a{qi}">{esc(q["a"])}</p></details>')
+        more = ""
+        if q.get("href"):
+            en[f"m{qi}"] = q["link_en"]
+            more = f'<p><a class="textlink" href="{esc(q["href"])}" data-t="m{qi}">{esc(q["link"])}</a></p>'
+        faq.append(f'      <details><summary data-t="q{qi}">{esc(q["q"])}</summary><p data-t="a{qi}">{esc(q["a"])}</p>{more}</details>')
     body.append('<div class="sup-block" id="faq">\n    <h2 data-t="faqT">Häufige Fragen</h2>\n    <div class="faq">\n'
                 + "\n".join(faq) + '\n    </div>\n  </div>')
     links = []

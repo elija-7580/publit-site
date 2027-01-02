@@ -14,8 +14,8 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
 <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/overpass-latin-wght-normal.woff2" crossorigin>
-<link rel="stylesheet" href="../site.css?v=2f52667">
-<link rel="stylesheet" href="../home.css?v=b0b94bb">
+<link rel="stylesheet" href="../site.css?v=8e5de76">
+<link rel="stylesheet" href="../home.css?v=16be697">
 <script defer src="/home-motion.js?v=28c53cb4b1"></script>
 <script>/* the store that fits the phone comes first */(u=>{const c=document.documentElement.classList;if(/Android/i.test(u))c.add('is-android');else if(/iPhone|iPad/i.test(u))c.add('is-ios')})(navigator.userAgent)</script>
 <meta name="description" content="Publit plans your trip by bus, tram, metro and train across Europe and guides you until you get off. Free, open source, for iPhone, Apple Watch and Android. With a route planner in the browser.">
@@ -56,7 +56,7 @@
     <a class="nav-biz" href="../en/partner/" data-t="navBiz">For business</a>
     <details class="language-menu"><summary data-t="navLanguage">Languages</summary><div class="language-panel"><div class="language-quick"><button class="lang" type="button" aria-label="Sprache / Language">EN</button></div><div class="language-links"><a href="/" hreflang="de" lang="de">Deutsch</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a><a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a><a href="/bs/" hreflang="bs" lang="bs">Bosanski</a><a href="/sr/" hreflang="sr" lang="sr">Srpski</a><a href="/bg/" hreflang="bg" lang="bg">Български</a><a href="/ro/" hreflang="ro" lang="ro">Română</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></div></div></details>
     <a class="nav-cta" href="#laden" data-t="navGet">Get the app</a>
-    <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu"><svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary>
+    <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu"><svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary>
       <div class="mnav-sheet" onclick="if(event.target.closest('a'))this.parentNode.open=false">
         <a href="../features/" data-t="navFeat">Features</a>
         <a href="../routenplaner/" data-t="navRoute">Route planner</a>
@@ -84,12 +84,12 @@
     <a class="news" href="../android/"><span class="nw-de">Android-Tester gesucht für den Play Store</span><span class="nw-en">Android testers wanted for Google Play</span></a>
     <!-- 1.3-Hinweis ausgeblendet, bis 1.3 im App Store ist: zum Einblenden "hidden" entfernen. -->
     <a class="news" hidden href="../features/#neu"><span class="nw-de">Neu in 1.3: Live-Fahrt in Kacheln, die ganze Stadt live, CarPlay</span><span class="nw-en">New in 1.3: live trip in tiles, the whole city live, CarPlay</span></a>
-    <h1 data-t="heroTitle">One app for local and long-⁠distance transport across Europe.</h1>
-    <p class="lead" data-t="heroLead">Publit plans your trip by bus, tram, metro and train across borders and guides you until you get off. Free, with no account and no ads.</p>
+    <h1 data-t-html="heroTitle">All of Europe.<br>One app.</h1>
+    <p class="lead" data-t="heroLead">Publit plans local and long-distance transport across borders in one route: tram, bus, metro and train, from your door until you get off. Free, with no account and no ads.</p>
     <form class="ask" action="/routenplaner/" method="get" aria-label="Route planner">
-      <label><span data-t="pbFrom">From</span><input name="from" type="text" autocomplete="off" enterkeyhint="next" required placeholder="Vienna Central Station" data-ph="pbFromPh"></label>
+      <label><span data-t="pbFrom">From</span><input name="from" type="text" autocomplete="off" enterkeyhint="next" required placeholder="e.g. Vienna" data-ph="pbFromPh"></label>
       <button class="ask-here" type="button" aria-label="My location" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22"/></svg></button>
-      <label><span data-t="pbTo">To</span><input name="to" type="text" autocomplete="off" enterkeyhint="search" required placeholder="Munich" data-ph="pbToPh"></label>
+      <label><span data-t="pbTo">To</span><input name="to" type="text" autocomplete="off" enterkeyhint="search" required placeholder="e.g. Venice" data-ph="pbToPh"></label>
       <button class="key key-main" type="submit" data-t="pbGo">Find connections</button>
       <p class="ask-note" role="status"></p>
     </form>
@@ -98,7 +98,8 @@
       <a class="key app-android" href="https://github.com/elija-7580/Publit/releases/tag/native-latest" data-t="androidDownload">Get the Android app (APK)</a>
     </div>
   </div>
-  <!-- The network (netz.js): tap two cities, the line draws itself and fills the form. Built in the browser; without JavaScript the form is enough. -->
+  <!-- The network (netz.js): tap two cities, the line draws itself and fills the form. It starts with the example the form names (Wien – Venedig).
+       Built in the browser; without JavaScript the form is enough. -->
   <div class="netz" role="group" aria-label="Network map: tap two cities"></div>
 </section>
 
@@ -123,21 +124,21 @@
     <div class="stop-text" id="nearby-text">
       <p data-t="f1Text">Open Publit and see the next departures around you: line, direction, platform and the minutes until it leaves. Live times and delays right beside them.</p>
     </div>
-    <div class="stop-screens"><div class="phone"><img data-lang-src src="../assets/app/web-nearby.webp" alt="Publit: departures nearby" width="600" height="1305" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-nearby-dark.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img data-lang-src src="../assets/app/web-nearby-android.webp" alt="" width="600" height="1336" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-nearby-android-dark.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+    <div class="stop-screens"><div class="phone"><img data-lang-src src="../assets/app/web-nearby-en.webp" alt="Publit: departures nearby" width="600" height="1305" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-nearby-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img data-lang-src src="../assets/app/web-nearby-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-nearby-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
   </li>
   <li id="plan" class="stop">
     <h3><button type="button" aria-expanded="false" aria-controls="plan-text"><span data-t="f2Title">Every route on one timeline.</span></button></h3>
     <div class="stop-text" id="plan-text">
       <p data-t="f2Text">Publit puts every connection on the same time axis, so you see at a glance which one arrives first, where you change and where it gets tight.</p>
     </div>
-    <div class="stop-screens"><div class="phone"><img data-lang-src src="../assets/app/web-plan.webp" alt="Publit: plan connections" width="600" height="1305" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-plan-dark.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img data-lang-src src="../assets/app/web-plan-android.webp" alt="" width="600" height="1336" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-plan-android-dark.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+    <div class="stop-screens"><div class="phone"><img data-lang-src src="../assets/app/web-plan-en.webp" alt="Publit: plan connections" width="600" height="1305" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-plan-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div><div class="phone android"><img data-lang-src src="../assets/app/web-plan-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-plan-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
   </li>
   <li id="route" class="stop">
     <h3><button type="button" aria-expanded="false" aria-controls="route-text"><span data-t="f3Title">Know when to leave.</span></button></h3>
     <div class="stop-text" id="route-text">
       <p data-t="f3Text">Every route says when to leave and when you arrive, with every step, platforms, stops and delays.</p>
     </div>
-    <div class="stop-screens"><div class="phone"><img data-lang-src src="../assets/app/web-route.webp" alt="Publit: route with every step" width="600" height="1305" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-route-dark.webp" alt="" width="600" height="1305" loading="lazy"></div></div>
+    <div class="stop-screens"><div class="phone"><img data-lang-src src="../assets/app/web-route-en.webp" alt="Publit: route with every step" width="600" height="1305" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-route-dark-en.webp" alt="" width="600" height="1305" loading="lazy"></div></div>
   </li>
   <li id="live" class="stop">
     <h3><button type="button" aria-expanded="false" aria-controls="live-text"><span data-t="f4Title">From here until you get off.</span></button></h3>
@@ -145,27 +146,27 @@
       <p data-t="f4Text">On the way, Publit shows in large type which line you are on, how long is left and where to get off. Delays and platform changes appear at once, on the lock screen and in the Dynamic Island too.</p>
     </div>
     <div class="stop-screens"><div class="film"><div class="phone" data-film>
-      <div class="slide on"><img data-lang-src src="../assets/app/web-live-up.webp" alt="" loading="lazy" width="600" height="1305"><img data-lang-src class="dark" data-src="../assets/app/web-live-up-dark.webp" alt="" loading="lazy" width="600" height="1305"></div>
-      <div class="slide"><img data-lang-src src="../assets/app/web-live-overview.webp" alt="" loading="lazy" width="600" height="1305"><img data-lang-src class="dark" data-src="../assets/app/web-live-overview-dark.webp" alt="" loading="lazy" width="600" height="1305"></div>
-      <div class="slide"><img data-lang-src src="../assets/app/web-live.webp" alt="" loading="lazy" width="600" height="1305"><img data-lang-src class="dark" data-src="../assets/app/web-live-dark.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="slide on"><img data-lang-src src="../assets/app/web-live-up-en.webp" alt="" loading="lazy" width="600" height="1305"><img data-lang-src class="dark" data-src="../assets/app/web-live-up-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="slide"><img data-lang-src src="../assets/app/web-live-overview-en.webp" alt="" loading="lazy" width="600" height="1305"><img data-lang-src class="dark" data-src="../assets/app/web-live-overview-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
+      <div class="slide"><img data-lang-src src="../assets/app/web-live-en.webp" alt="" loading="lazy" width="600" height="1305"><img data-lang-src class="dark" data-src="../assets/app/web-live-dark-en.webp" alt="" loading="lazy" width="600" height="1305"></div>
       <div class="island" aria-hidden="true"><span class="ln">U6</span><span class="mid">Marienplatz</span><span class="min">8 min</span></div>
       <div class="banner" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/><circle class="y" cx="18" cy="5" r="2.6"/></svg><div><b data-t="filmBanner">Next stop: Marienplatz</b><span data-t="filmBannerSub">Get off now · U6 towards Klinikum Großhadern</span></div></div>
     </div>
-    <ol class="film-steps"><li class="on" data-t="film1">Board</li><li data-t="film2">On the way</li><li data-t="film3">Get off</li></ol></div><div class="phone android"><img data-lang-src src="../assets/app/web-live-android.webp" alt="" width="600" height="1336" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-live-android-dark.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
+    <ol class="film-steps"><li class="on" data-t="film1">Board</li><li data-t="film2">On the way</li><li data-t="film3">Get off</li></ol></div><div class="phone android"><img data-lang-src src="../assets/app/web-live-android-en.webp" alt="" width="600" height="1336" loading="lazy"><img data-lang-src class="dark" data-src="../assets/app/web-live-android-dark-en.webp" alt="" width="600" height="1336" loading="lazy"></div></div>
   </li>
   <li id="tickets" class="stop">
     <h3><button type="button" aria-expanded="false" aria-controls="tickets-text"><span data-t="f5Title">Your ticket is already there.</span></button></h3>
     <div class="stop-text" id="tickets-text">
       <p data-t="f5Text">Add tickets from a PDF, a photo or a screenshot. Publit reads the details on your iPhone and uploads nothing. When your ticket is checked, the code is ready.</p>
     </div>
-    <div class="stop-screens"><div class="phone"><img data-lang-src src="../assets/app/web-passes.webp" alt="Publit: stored tickets" width="600" height="1305" loading="lazy"></div></div>
+    <div class="stop-screens"><div class="phone"><img data-lang-src src="../assets/app/web-passes-en.webp" alt="Publit: stored tickets" width="600" height="1305" loading="lazy"></div></div>
   </li>
   <li id="watch" class="stop">
     <h3><button type="button" aria-expanded="false" aria-controls="watch-text"><span data-t="wTitle">On your wrist.</span></button></h3>
     <div class="stop-text" id="watch-text">
       <p data-t="wText">The Apple Watch app shows departures nearby and guides you through the trip: which line, how long, where to get off. A tap on your wrist reminds you to get off.</p>
     </div>
-    <div class="stop-screens"><div class="watches"><img data-lang-src src="../assets/app/watch-nearby.webp" alt="Publit on the Apple Watch" loading="lazy" width="628" height="1000"><img data-lang-src src="../assets/app/watch-leg.webp" alt="" loading="lazy" width="628" height="1000"></div></div>
+    <div class="stop-screens"><div class="watches"><img data-lang-src src="../assets/app/watch-nearby-en.webp" alt="Publit on the Apple Watch" loading="lazy" width="628" height="1000"><img data-lang-src src="../assets/app/watch-leg-en.webp" alt="" loading="lazy" width="628" height="1000"></div></div>
   </li>
   </ol>
   <p class="trip-more"><a class="textlink" href="../features/" data-t="allFeatures">See all features</a></p>
@@ -310,8 +311,8 @@
 </main>
 
 <footer class="foot">
-  <script src="/account.js?v=2f52667" defer></script>
-  <script src="/line.js?v=6b921a1" defer></script>
+  <script src="/account.js?v=8e5de76" defer></script>
+  <script src="/line.js?v=c2ff03b" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href=".././" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
     <div class="foot-claim">
@@ -386,9 +387,9 @@
   </div>
 </footer>
 
-<script src="../site.js?v=2f52667" defer></script>
+<script src="../site.js?v=8e5de76" defer></script>
 <script src="/analytics-consent.js" defer></script>
-<script src="../netz.js?v=9803e91" defer></script>
+<script src="../netz.js?v=1e520ba" defer></script>
 <script src="../coverage.js?v=europe-20261210" defer></script>
 </body>
 </html>

@@ -41,10 +41,12 @@ const GROUP = {
   SUBWAY: 'subway', METRO: 'subway', TRAM: 'tram', CABLE_CAR: 'tram', FUNICULAR: 'tram', AERIAL_LIFT: 'tram',
   BUS: 'bus', COACH: 'bus', TROLLEYBUS: 'bus', FERRY: 'ferry',
 };
-const GCOL = { rail: '#d1341f', subway: '#1f5fbf', tram: '#e07b00', bus: '#5a2d82', ferry: '#0a8a8a' };
+// our own colours where the timetable brings none: all OKLCH L 0.54, white text on them has at least 4.8:1
+const GCOL = { rail: '#c72914', subway: '#2b6bcc', tram: '#a45801', bus: '#8256ae', ferry: '#007f7f' };
 const groupOf = m => GROUP[m] || null;
 const hex = c => /^[0-9a-f]{6}$/i.test(c || '') ? '#' + c : null;
-const textOn = c => { const n = parseInt(c.slice(1), 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return l > 0.62 ? '#111' : '#fff'; };
+// black or white, whichever has more contrast (WCAG luminance; both are equal at 0.19)
+const textOn = c => { const n = parseInt(c.slice(1), 16), [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? '#111' : '#fff'; };
 const shown = new Set(Object.keys(GCOL));
 
 /* ---------- Helpers ---------- */
@@ -295,7 +297,7 @@ function openSheet(title, sub) {
   sheet.replaceChildren();
   const head = el('div', 'lm-head'), h = el('h3', null, title), x = el('button', 'lm-close');
   x.type = 'button'; x.setAttribute('aria-label', T.close);
-  x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   x.addEventListener('click', closeSheet);
   head.append(h); if (sub) head.append(sub); head.append(x);
   sheet.append(head);

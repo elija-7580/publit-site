@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: LicenseRef-AllRightsReserved
 // SPDX-FileCopyrightText: 2026 Elija Samuel Friedrich-Ulrich
 // Run against a real HTTP server: node tools/seo-browser.cjs
+// SEO_ENGINES=webkit (or a comma-separated list) limits the run, CI starts one job per engine.
 const assert = require('node:assert/strict');
-const { chromium, firefox, webkit } = require('playwright');
+const playwright = require('playwright');
+const engines = (process.env.SEO_ENGINES || 'chromium,firefox,webkit').split(',').map(name => playwright[name.trim()]);
 const base = process.env.SEO_TEST_URL || 'http://127.0.0.1:8765';
 (async () => {
-  for (const engine of [chromium, firefox, webkit]) {
+  for (const engine of engines) {
     const browser = await engine.launch();
     try {
       const page = await browser.newPage({viewport: { width: 390, height: 844 }});

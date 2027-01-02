@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#ffc531" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/publit.svg">
-<link rel="stylesheet" href="../site.css?v=2f52667">
+<link rel="stylesheet" href="../site.css?v=8e5de76">
 <meta name="description" content="Schlage Funktionen für Publit vor und stimme ab, was als Nächstes kommt. Ohne Anmeldung.">
 <link rel="canonical" href="https://publit.eu/wuensche/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -43,7 +43,7 @@
     <a class="nav-biz" href="../partner/" data-t="navBiz">Für Unternehmen</a>
     <details class="language-menu"><summary data-t="navLanguage">Sprachen</summary><div class="language-panel"><div class="language-quick"><button class="lang" type="button" aria-label="Sprache / Language">EN</button></div><div class="language-links"><a href="/" hreflang="de" lang="de">Deutsch</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/hr/" hreflang="hr" lang="hr">Hrvatski</a><a href="/sl/" hreflang="sl" lang="sl">Slovenščina</a><a href="/bs/" hreflang="bs" lang="bs">Bosanski</a><a href="/sr/" hreflang="sr" lang="sr">Srpski</a><a href="/bg/" hreflang="bg" lang="bg">Български</a><a href="/ro/" hreflang="ro" lang="ro">Română</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/it/" hreflang="it" lang="it">Italiano</a><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a><a href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/ko/" hreflang="ko" lang="ko">한국어</a></div></div></details>
     <a class="nav-cta" href="../#laden" data-t="navGet">App laden</a>
-    <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu"><svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary>
+    <details class="mnav" onclick="if(event.target===this)this.open=false"><summary aria-label="Menü / Menu"><svg class="bars" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></summary>
       <div class="mnav-sheet" onclick="if(event.target.closest('a'))this.parentNode.open=false">
         <a href="../features/" data-t="navFeat">Funktionen</a>
         <a href="../routenplaner/" data-t="navRoute">Routenplaner</a>
@@ -117,9 +117,9 @@
     <small data-t="fNote">Wünsche sind öffentlich (deine E-Mail nicht). Wir speichern keine IP-Adressen und kein Konto; dein Browser merkt sich nur eine zufällige Kennung, damit du nicht doppelt abstimmst.</small>
   </form>
   <div class="board" style="margin-top:44px">
-    <div class="chips" id="sort" role="tablist">
-      <button type="button" class="on" data-sort="top" data-t="sortTop">Beliebt</button>
-      <button type="button" data-sort="new" data-t="sortNew">Neu</button>
+    <div class="chips" id="sort">
+      <button type="button" class="on" data-sort="top" aria-pressed="true" data-t="sortTop">Beliebt</button>
+      <button type="button" data-sort="new" aria-pressed="false" data-t="sortNew">Neu</button>
     </div>
     <div class="bcols" id="wishes" aria-live="polite"></div>
     <div class="board-cta">
@@ -130,8 +130,8 @@
 </section>
 </main>
 <footer class="foot">
-  <script src="/account.js?v=2f52667" defer></script>
-  <script src="/line.js?v=6b921a1" defer></script>
+  <script src="/account.js?v=8e5de76" defer></script>
+  <script src="/line.js?v=c2ff03b" defer></script>
   <div class="foot-sign">
     <a class="foot-word" href="../" aria-label="Publit"><svg class="big-p" viewBox="340 215 420 630" width="420" height="630" aria-hidden="true"><path d="M400 790 V420 a150 150 0 1 1 150 150 H400" pathLength="1"/><circle cx="550" cy="420" r="58"/></svg><span aria-hidden="true">publit</span></a>
     <div class="foot-claim">
@@ -299,7 +299,7 @@ $('#wishes').addEventListener('click', async e => {
   render();
 });
 document.querySelectorAll('#sort button').forEach(b => b.addEventListener('click', () => {
-  sort = b.dataset.sort; document.querySelectorAll('#sort button').forEach(x => x.classList.toggle('on', x === b)); load();
+  sort = b.dataset.sort; document.querySelectorAll('#sort button').forEach(x => x.setAttribute('aria-pressed', x.classList.toggle('on', x === b))); load();
 }));
 $('#wishform').addEventListener('submit', async e => {
   e.preventDefault();
@@ -312,7 +312,7 @@ $('#wishform').addEventListener('submit', async e => {
     const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'},
       body: JSON.stringify({title, body: f.body.value.trim(), email: f.email.value.trim(), lang, voter, website: f.website.value})});
     const d = await r.json().catch(() => ({}));
-    if (r.ok) { msg.textContent = M().sent; f.reset(); sort = 'new'; document.querySelectorAll('#sort button').forEach(x => x.classList.toggle('on', x.dataset.sort === 'new')); load(); }
+    if (r.ok) { msg.textContent = M().sent; f.reset(); sort = 'new'; document.querySelectorAll('#sort button').forEach(x => x.setAttribute('aria-pressed', x.classList.toggle('on', x.dataset.sort === 'new'))); load(); }
     else { msg.textContent = M()[{422: ['links', 'email'].includes(d.error) ? d.error : 'title', 409: 'exists', 429: 'slow'}[r.status] || 'fail']; msg.classList.add('err'); }
   } catch (err) { msg.textContent = M().down; msg.classList.add('err'); }
   btn.disabled = false;
