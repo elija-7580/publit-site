@@ -472,6 +472,7 @@ p{font-size:17px;line-height:1.6;color:var(--soft)}
 .sup-block h2{font-size:clamp(28px,3.4vw,44px)}
 .sup-steps{display:grid;gap:36px 48px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .sup-steps .card p{font-size:15.5px;margin-top:6px}
+.sup-intro{margin-top:16px;max-width:42em;font-size:17px}
 .sup-note{font-size:14px;color:var(--faint);margin-top:16px;max-width:40em}
 
 /* Long lists: the first entries are open, the rest is one tap away (and stays in the page for search engines) */

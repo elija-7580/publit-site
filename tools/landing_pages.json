@@ -1133,8 +1133,11 @@
       {
         "q": "Kostet Publit etwas?",
         "q_en": "Is Publit free?",
-        "a": "Nein. Die Apps für iPhone, Apple Watch und Android und der Routenplaner im Browser sind kostenlos, ohne Werbung und ohne Abo.",
-        "a_en": "Yes. The apps for iPhone, Apple Watch and Android and the route planner in the browser are free, without ads and without a subscription."
+        "a": "Nein. Die Apps für iPhone, Apple Watch und Android und der Routenplaner im Browser sind kostenlos, ohne Werbung und ohne Abo. Das gilt auch für die Abfahrten jeder Haltestelle und den Fahrplan eines ganzen Tages.",
+        "a_en": "Yes. The apps for iPhone, Apple Watch and Android and the route planner in the browser are free, without ads and without a subscription. That includes the departures of every stop and the timetable of a whole day.",
+        "href": "../wiki/abfahrtstafel/#linie",
+        "link": "Abfahrtstafel mit Tagesfahrplan →",
+        "link_en": "Stop board with the timetable of a day →"
       }
     ],
     "links": [
@@ -1786,6 +1789,20 @@
         "h_en": "Guides",
         "cards": [
           {
+            "t": "Schaffe ich meinen Anschluss noch?",
+            "t_en": "Will I still make my connection?",
+            "x": "Zeiten vergleichen, Weg zum Gleis prüfen und bei Bedarf ab dem Umstieg neu planen.",
+            "x_en": "Compare the times, check the way to the platform and plan again from the change if you need to.",
+            "href": "#anschluss"
+          },
+          {
+            "t": "App und Haltestelle zeigen verschiedene Zeiten",
+            "t_en": "App and stop show different times",
+            "x": "Woran du Fahrplanzeit, Prognose und geschätzte Position erkennst.",
+            "x_en": "How to tell timetable time, prediction and estimated position apart.",
+            "href": "#abfahrtszeit"
+          },
+          {
             "t": "Fahrplanwechsel Dezember 2026",
             "x": "Was sich mit dem neuen Fahrplan in Österreich ändert und was das für deine Fahrten heißt.",
             "t_en": "Timetable change December 2026",
@@ -1840,6 +1857,103 @@
             "t_en": "KlimaTicket and Deutschlandticket",
             "x_en": "How Publit shows only trips your ticket covers.",
             "href": "../klimaticket-deutschlandticket/"
+          }
+        ]
+      },
+      {
+        "id": "anschluss",
+        "h": "Schaffe ich meinen Anschluss noch?",
+        "h_en": "Will I still make my connection?",
+        "intro": "Vergleich zuerst die aktuelle Ankunft mit der aktuellen Abfahrt, nicht die Zeiten aus dem Fahrplan. Ein erfundenes Beispiel: Dein Zug soll um 17:42 ankommen, der nächste fährt um 17:50. Mit sechs Minuten Verspätung bist du um 17:48 da. Fährt der zweite Zug pünktlich, bleiben dir zwei Minuten. Darin muss auch der Weg zum Gleis Platz haben.",
+        "intro_en": "First compare the current arrival with the current departure, not the times in the timetable. A made-up example: your train is due at 17:42, the next one leaves at 17:50. Six minutes late, you arrive at 17:48. If the second train is on time, you have two minutes, and the walk to the platform has to fit into them.",
+        "cards": [
+          {
+            "t": "1. Zeiten vergleichen",
+            "t_en": "1. Compare the times",
+            "x": "Öffne deine Route und lies Ankunft, Abfahrt und Verspätung ab. Live-Zeiten gibt es nur, wo Betriebe sie veröffentlichen. Siehst du nur Fahrplanzeiten, hilft die Anzeige am Bahnsteig.",
+            "x_en": "Open your route and read arrival, departure and delay. Live times only exist where operators publish them. If you only see timetable times, go by the display on the platform.",
+            "href": "../wiki/routendetails/"
+          },
+          {
+            "t": "2. Weg zum Gleis prüfen",
+            "t_en": "2. Check the way to the platform",
+            "x": "Schau, auf welchem Gleis es weitergeht. In der Live-Fahrt zeigt die Umstiegshilfe, wohin du gehst und wie viel Zeit bleibt.",
+            "x_en": "See which platform you leave from. In the live trip, the change guide shows where to walk and how much time you have.",
+            "href": "../wiki/live-fahrt/#umstiegshilfe"
+          },
+          {
+            "t": "3. Ab dem Umstieg neu planen",
+            "t_en": "3. Plan again from the change",
+            "x": "Zu knapp? Klapp in der Route die zweite Fahrt auf. „Die nächste nehmen“ lässt sie aus und fährt mit der nächsten passenden weiter, oft mit derselben Linie. „Anders weiterfahren“ zeigt neue Wege, auch mit anderen Linien.",
+            "x_en": "Too tight? Expand the second ride in the route. \"Take the next one\" skips it and goes on with the next one that fits, often the same line. \"Go on another way\" lists new ways, with other lines too.",
+            "href": "../wiki/routendetails/#naechste"
+          },
+          {
+            "t": "Die Fahrt läuft schon",
+            "t_en": "The trip is already running",
+            "x": "Hast du „Fahrt starten“ getippt, sucht Publit bei einem knappen Umstieg von selbst nach anderen Verbindungen. „Zu dieser Verbindung wechseln“ übernimmt eine davon.",
+            "x_en": "If you tapped \"Start trip\", Publit looks for other connections by itself when a change gets tight. \"Switch to this connection\" takes one of them over.",
+            "href": "../wiki/live-fahrt/#alternativen"
+          },
+          {
+            "t": "Im Browser",
+            "t_en": "In the browser",
+            "x": "Ohne App gibst du im Routenplaner den Umsteigebahnhof als Start ein und als Abfahrt die Zeit, zu der du am Gleis sein kannst.",
+            "x_en": "Without the app, enter the station where you change as the start in the route planner, and as departure the time you can be on the platform.",
+            "href": "../routenplaner/"
+          }
+        ],
+        "note": "Keine Auskunft kann einen Anschluss garantieren, auch der zweite Zug kann ausfallen oder das Gleis wechseln. Eine neue Route sagt nichts darüber, ob dein Ticket dort gilt. Das sagt dir der Betreiber oder das Zugpersonal.",
+        "note_en": "No app can guarantee a connection; the second train can be cancelled or change platform too. A new route says nothing about whether your ticket is valid on it. Ask the operator or the train staff."
+      },
+      {
+        "id": "abfahrtszeit",
+        "h": "Warum zeigt die App eine andere Abfahrtszeit als die Haltestelle?",
+        "h_en": "Why does the app show a different departure time than the stop?",
+        "intro": "Schau in Publit zuerst auf das Zeichen neben den Minuten: Grüne Funkwellen heißen Live-Zeit, das graue Kalendersymbol heißt Fahrplanzeit. App und Anzeige können aus verschiedenen Quellen kommen oder verschieden alt sein. Am Beispiel einer U-Bahn sind drei Angaben leicht zu verwechseln.",
+        "intro_en": "In Publit, look at the symbol next to the minutes first: green waves mean live time, the grey calendar symbol means timetable time. App and display can use different sources or be of a different age. Taking a metro as the example, three things are easy to mix up.",
+        "cards": [
+          {
+            "t": "Fahrplanzeit",
+            "t_en": "Timetable time",
+            "x": "So ist die U-Bahn geplant. Für diese Fahrt liegt Publit keine Live-Zeit vor, eine Verspätung siehst du hier also nicht.",
+            "x_en": "This is when the metro is planned to run. Publit has no live time for this ride, so a delay would not show up here.",
+            "href": "../wiki/in-der-naehe/#abfahrten"
+          },
+          {
+            "t": "Aktuelle Prognose",
+            "t_en": "Current prediction",
+            "x": "So spät kommt die U-Bahn voraussichtlich. Bei Verspätung steht die Fahrplanzeit daneben. In der Live-Fahrt sagt eine kleine Zeile, wann die Zeiten zuletzt aktualisiert wurden. Tipp darauf, um neu zu laden.",
+            "x_en": "This is when the metro is expected. If it is late, the timetable time is shown next to it. In the live trip, a small line says when the times were last updated. Tap it to reload.",
+            "href": "../wiki/live-fahrt/#kacheln"
+          },
+          {
+            "t": "Position auf der Karte",
+            "t_en": "Position on the map",
+            "x": "Wo die U-Bahn auf der Karte fährt, ist aus den Abfahrtszeiten geschätzt und nicht per GPS gemessen. Für die Abfahrt zählen die Minuten auf der Tafel, nicht der Punkt auf der Karte.",
+            "x_en": "Where the metro appears on the map is estimated from departure times, not measured by GPS. For the departure, go by the minutes on the board, not the dot on the map.",
+            "href": "../wiki/karte/#fahrzeuge"
+          },
+          {
+            "t": "Deine Fahrt fehlt",
+            "t_en": "Your ride is missing",
+            "x": "Prüf Richtung, Steig und den Filter nach Verkehrsmittel. Öffne dann die Abfahrtstafel der Haltestelle: Sie listet alle Abfahrten, die Suche von Tür zu Tür nur passende Wege zu deinem Ziel.",
+            "x_en": "Check the direction, the platform and the filter by mode. Then open the stop board: it lists every departure, while a door-to-door search only lists ways that suit your destination.",
+            "href": "../wiki/abfahrtstafel/"
+          },
+          {
+            "t": "Du sitzt noch im Zug",
+            "t_en": "You are still on the train",
+            "x": "Zeigt die Live-Fahrt schon den nächsten Schritt, obwohl du noch nicht ausgestiegen bist, tipp auf „Sitze noch drin“.",
+            "x_en": "If the live trip already shows the next step although you have not got off yet, tap \"Still on board\".",
+            "href": "../wiki/live-fahrt/#verspaetet"
+          },
+          {
+            "t": "Die Angaben widersprechen sich",
+            "t_en": "The information does not match",
+            "x": "Bei einer unklaren Störung zählt die Auskunft des Betreibers. Live-Zeiten gibt es nicht überall. Die Abdeckungskarte zeigt, wo Publit Fahrpläne und wo es Live-Daten hat.",
+            "x_en": "When a disruption is unclear, go by what the operator says. Live times do not exist everywhere. The coverage map shows where Publit has timetables and where it has live data.",
+            "href": "../abdeckung/"
           }
         ]
       },
@@ -2545,9 +2659,10 @@
           },
           {
             "t": "Verspätung am Morgen",
-            "x": "Wenn der Zug spät ankommt, zeigt die Live-Fahrt, welcher Anschluss noch klappt, wo Betriebe Echtzeit veröffentlichen.",
+            "x": "Wenn der Zug spät ankommt, zeigt die Live-Fahrt, welcher Anschluss noch klappt, wo Betriebe Echtzeit veröffentlichen. So prüfst du, ob du ihn erreichst.",
             "t_en": "Delays in the morning",
-            "x_en": "If the train arrives late, the live trip shows which connection still works, where operators publish real-time data."
+            "x_en": "If the train arrives late, the live trip shows which connection still works, where operators publish real-time data. Here is how to check whether you will make it.",
+            "href": "../ratgeber/#anschluss"
           }
         ]
       }
